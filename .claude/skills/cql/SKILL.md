@@ -93,6 +93,15 @@ fixtures for element-level functions), and `input/tests/HOB/` (a measure).
 
 ## Repository specifics
 
+- **Content comes from MADiE exports** in `bundles/mat/` (`shared/`, `measures-clinician/`,
+  `measures-hospital/`). `python scripts/extract_madie_export.py <export>.zip` extracts one (it
+  replaces CQF Tooling's `-ExtractMatBundle`): Libraries under this IG's canonical go to
+  `input/resources/library/<name>.json` with an `ig-loader-<name>.cql` attachment and their CQL to
+  `input/cql/<name>.cql`, the Measure to `input/resources/measure/<name>.json`, and the matching
+  `-TestCases.zip` to `input/tests/<library>/`. HL7 libraries (FHIRHelpers, FHIRCommon, USCoreCommon)
+  come from dependency packages and are skipped. A shared library at a different version than the one
+  in `input/cql` is left alone unless `--force`. A Measure titled with its bare name (as in the test
+  packages) is retitled `<name> Measure`, since its Library has the same title.
 - **FHIRBuilders** (`include FHIRBuilders version '0.1.000' called Build`) builds FHIR values for
   inline fixtures: `Build.id`, `Build.string`, `Build.uri`, `Build.code`, `Build.Period`,
   `Build.Quantity`, `Build.Coding`, `Build.CodeableConcept`, `Build.Identifier`, `Build.Reference`,
