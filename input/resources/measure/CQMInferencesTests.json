@@ -1,0 +1,984 @@
+{
+  "resourceType": "Measure",
+  "id": "CQMInferencesTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Helpers\n */\n\n// The case is the test case label, which is the patient's given name. The patient id (and the name of\n// the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.\n\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Encounter Inpatient\"] EncounterInpatient\n    where EncounterInpatient.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferences"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter During Measurement Period\":\n  CQMElements.\"Inpatient Encounter\" EncounterInpatient\n    where EncounterInpatient.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Keys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Keys\":\n  \"EncounterKeys\"(CQMInferences.\"Inpatient Encounter During Measurement Period\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEndsDuring"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Inpatient Encounter During Measurement Period: timing\n * Case 01 has finished inpatient encounters ending at different times relative to the 2026 Measurement\n * Period. An encounter is returned if its period ends during the Measurement Period, at day precision,\n * wherever it starts.\n */\n\n\ndefine TestInpatientEndsDuring:\n  case \"Case\"\n    when '01-Inpatient-Timing' then 'inp-01-during' in \"Inpatient Keys\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEndsOnFirstDay"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInpatientEndsOnFirstDay:\n  case \"Case\"\n    when '01-Inpatient-Timing' then 'inp-01-first-day' in \"Inpatient Keys\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEndsOnLastDay"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInpatientEndsOnLastDay:\n  case \"Case\"\n    when '01-Inpatient-Timing' then 'inp-01-last-day' in \"Inpatient Keys\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientStartsBefore"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Only the end counts: an encounter that starts before the Measurement Period and ends during it is returned\n\n\ndefine TestInpatientStartsBefore:\n  case \"Case\"\n    when '01-Inpatient-Timing' then 'inp-01-starts-before' in \"Inpatient Keys\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEndsBefore"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInpatientEndsBefore:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not ( 'inp-01-ends-before' in \"Inpatient Keys\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEndsAfter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInpatientEndsAfter:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not ( 'inp-01-ends-after' in \"Inpatient Keys\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientNotFinished"
+            },
+            {
+              "url": "statement",
+              "valueString": "// CQMElements returns only finished encounters\n\n\ndefine TestInpatientNotFinished:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not ( 'inp-01-cancelled' in \"Inpatient Keys\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientNoEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "// With no end, whether the encounter ends during the Measurement Period is unknown, so it isn't returned\n\n\ndefine TestInpatientNoEnd:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not ( 'inp-01-no-end' in \"Inpatient Keys\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEncounterDuringMeasurementPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInpatientEncounterDuringMeasurementPeriod:\n  case \"Case\"\n    when '01-Inpatient-Timing' then \"HasEncounterKeys\"(CQMInferences.\"Inpatient Encounter During Measurement Period\", { 'inp-01-during', 'inp-01-first-day', 'inp-01-last-day', 'inp-01-starts-before' })\n    when '02-Encounter-Types' then \"HasEncounterKeys\"(CQMInferences.\"Inpatient Encounter During Measurement Period\", { 'inp-02-during' })\n    when '03-No-Encounters' then not exists CQMInferences.\"Inpatient Encounter During Measurement Period\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Emergency Department Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Emergency Department Visit\"] EncounterEmergency\n    where EncounterEmergency.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferences"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Emergency Department Encounter During Measurement Period\":\n  CQMElements.\"Emergency Department Encounter\" EncounterEmergency\n    where EncounterEmergency.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmergencyDepartmentEncounterDuringMeasurementPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Encounter types\n * Case 02 has one encounter of each type ending during the Measurement Period, and an emergency\n * department, observation and outpatient surgery encounter ending before it. Each definition returns\n * only its own type's encounter. Case 01's encounters are inpatient, apart from a check-up visit\n * (`checkup-01`) in none of the value sets, so the other definitions return nothing for it.\n */\n\n\ndefine TestEmergencyDepartmentEncounterDuringMeasurementPeriod:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not exists CQMInferences.\"Emergency Department Encounter During Measurement Period\"\n    when '02-Encounter-Types' then \"HasEncounterKeys\"(CQMInferences.\"Emergency Department Encounter During Measurement Period\", { 'ed-02-during' })\n    when '03-No-Encounters' then not exists CQMInferences.\"Emergency Department Encounter During Measurement Period\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferences"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter During Measurement Period\":\n  CQMElements.\"Observation Encounter\" EncounterObservation\n    where EncounterObservation.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationEncounterDuringMeasurementPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestObservationEncounterDuringMeasurementPeriod:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not exists CQMInferences.\"Observation Encounter During Measurement Period\"\n    when '02-Encounter-Types' then \"HasEncounterKeys\"(CQMInferences.\"Observation Encounter During Measurement Period\", { 'obs-02-during' })\n    when '03-No-Encounters' then not exists CQMInferences.\"Observation Encounter During Measurement Period\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Outpatient Surgery Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Outpatient Surgery Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Outpatient Surgery Service\"] OutpatientSurgery\n    where OutpatientSurgery.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferences"
+            },
+            {
+              "url": "name",
+              "valueString": "Outpatient Surgery Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Outpatient Surgery Encounter During Measurement Period\":\n  CQMElements.\"Outpatient Surgery Encounter\" OutpatientSurgery\n    where OutpatientSurgery.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestOutpatientSurgeryEncounterDuringMeasurementPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestOutpatientSurgeryEncounterDuringMeasurementPeriod:\n  case \"Case\"\n    when '01-Inpatient-Timing' then not exists CQMInferences.\"Outpatient Surgery Encounter During Measurement Period\"\n    when '02-Encounter-Types' then \"HasEncounterKeys\"(CQMInferences.\"Outpatient Surgery Encounter During Measurement Period\", { 'surg-02-during' })\n    when '03-No-Encounters' then not exists CQMInferences.\"Outpatient Surgery Encounter During Measurement Period\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestInpatientEndsDuring\n    and TestInpatientEndsOnFirstDay\n    and TestInpatientEndsOnLastDay\n    and TestInpatientStartsBefore\n    and TestInpatientEndsBefore\n    and TestInpatientEndsAfter\n    and TestInpatientNotFinished\n    and TestInpatientNoEnd\n    and TestInpatientEncounterDuringMeasurementPeriod\n    and TestEmergencyDepartmentEncounterDuringMeasurementPeriod\n    and TestObservationEncounterDuringMeasurementPeriod\n    and TestOutpatientSurgeryEncounterDuringMeasurementPeriod"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "EncounterKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"EncounterKeys\"(encounters List<FHIR.Encounter>):\n  encounters E\n    return all \"EncounterKey\"(E)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "EncounterKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"EncounterKey\"(encounter FHIR.Encounter):\n  singleton from ( encounter.identifier I\n      where I.system = \"Key System\"('Encounter')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Key System"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Resources are identified by a readable key (e.g. `inp-01-during`) in an identifier, not by their ids:\n// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is\n// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.\n\n\n\n\ndefine function \"Key System\"(resourceType String):\n  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMInferencesTests"
+            },
+            {
+              "url": "name",
+              "valueString": "HasEncounterKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the encounters have exactly the given keys, in any order\n\n\ndefine function \"HasEncounterKeys\"(encounters List<FHIR.Encounter>, keys List<String>):\n  Count(encounters) = Count(keys)\n    and \"EncounterKeys\"(encounters) includes keys"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMInferences",
+          "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMElements",
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Outpatient Surgery Service",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CQMInferencesTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CQMInferencesTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:8e22e071-1b88-405b-aa50-2cf9f4d43b26"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:15974cac-6bd5-45b0-aa61-c97428d0d16c"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "CQMInferencesTests",
+  "title": "CQMInferencesTests Measure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-05T17:24:05+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the CQMInferences library",
+  "usage": "    Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The test data is in `input/tests/CQMInferencesTests/<patient id>/`, one folder per patient. Patient ids\n    are GUIDs, as MADiE expects, so each case is identified by its label, the patient's given name (e.g.\n    `01-Inpatient-Timing`). See the README there for what each case contains. Every expression is evaluated\n    once per case, so the tests list the expected result for each case they cover, and are `true` for any\n    other case. Every test must be `true` on every case: `false` or `null` is a failure.\n\n    MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resource\n    ids. Each resource has a readable key (e.g. `inp-01-during`) in an identifier with the system\n    `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase),\n    and the tests check which encounters a definition returns by that key.\n\n    The definitions run over the \"Measurement Period\" parameter of CQMInferences, whose default is 2026\n    (MADiE passes the measure's Measurement Period, also 2026). Every encounter in the test data ends at\n    12:00Z, so its date is the same in any time zone the engine normalizes to when it compares at day\n    precision. The retrieves need the CQMConcepts value set expansions, and the test data uses codes that\n    are members of them.\n\n<br />",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CQMInferencesTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "structure",
+                "display": "Structure"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}
