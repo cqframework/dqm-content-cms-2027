@@ -3,3 +3,25 @@
 
 # The measure and library content in this IG has CMS-assigned identifiers; no OID is necessary
 The resource ImplementationGuide/cms.madie could usefully have an OID assigned%
+
+# MADiE exports copyright as a data-absent-reason with no value, which crashes the publisher; see https://github.com/cqframework/dqm-content-cms-2027/issues/2 (scripts/extract_madie_export.py drops it, so there is no QA message to suppress)
+
+# CQMConcepts uses the wrong display for v3-ActCode EMER; see https://github.com/cqframework/dqm-content-cms-2027/issues/3
+Wrong Display Name 'EMER' for http://terminology.hl7.org/CodeSystem/v3-ActCode#EMER%
+
+# MADiE exports malformed depends-on URLs for HL7 libraries; see https://github.com/cqframework/dqm-content-cms-2027/issues/4 (the publisher rewrites them, so there is no QA message to suppress)
+
+# Known publisher issue with the FHIRTypes 'Any' code for US Quality Core result types; a publisher PR to address it is under review; see https://github.com/cqframework/dqm-content-cms-2027/issues/5
+%is not supported; implementations may not be able to use the result of this expression
+
+# MADiE exports Libraries without the contact required by cqm-publishablelibrary 2.0.0; see https://github.com/cqframework/dqm-content-cms-2027/issues/6
+%Library.contact: minimum required = 1, but only found 0 (from http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablelibrary%
+
+# MADiE exports Measures without the linkId extensions required by cqm 2.0.0; see https://github.com/cqframework/dqm-content-cms-2027/issues/7
+%StructureDefinition/extension-Measure.group.linkId': a matching slice is required, but not found%
+%StructureDefinition/extension-Measure.group.population.linkId': a matching slice is required, but not found%
+%extension: minimum required = 1, but only found 0 (from http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-c%
+
+# MADiE exports identifiers with made-up naming systems; to be raised with the MADiE team; see https://github.com/cqframework/dqm-content-cms-2027/issues/8
+%.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/login'%
+%.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%

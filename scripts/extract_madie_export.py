@@ -1,0 +1,220 @@
+"""Extract a MADiE measure export into this IG's input folders, and unpack its test cases.
+
+Replaces CQF Tooling's `-ExtractMatBundle` (the _extractMATBundle scripts). Usage, from the repo root:
+
+    python scripts/extract_madie_export.py bundles/mat/shared/CQMConceptsTests-v0.1.000-FHIR.zip
+    python scripts/extract_madie_export.py bundles/mat/shared/*-FHIR.zip
+
+For each MADiE export zip it reads the transaction Bundle at the zip's root and, for each entry:
+
+* Library -> input/resources/library/<name>.json, with id set to the name, and its CQL decoded to
+  input/cql/<name>.cql. The Library's inline CQL and ELM are replaced by one `ig-loader-<name>.cql`
+  attachment, so the IG Publisher compiles input/cql/<name>.cql, reports its errors and regenerates
+  the ELM, dataRequirement, parameter and depends-on entries. The narrative is dropped, since it
+  describes MADiE's content.
+* Measure -> input/resources/measure/<name>.json, with id set to the name and the narrative dropped
+  (as -ExtractMatBundle did). A Measure titled with its bare name is retitled "<name> Measure", since
+  its Library has the same title and the publisher rejects duplicate titles.
+
+Libraries whose canonical isn't under this IG's base (FHIRHelpers, FHIRCommon, USCoreCommon...) come
+from the IG's dependency packages and are skipped; --include-external extracts them too.
+
+A shared library (CQMConcepts, FHIRBuilders...) is in every package that uses it. If input/cql already
+has it at a different version, it is left alone and reported; --force replaces it.
+
+The test case export next to it (<export stem>-TestCases.zip) is unpacked into input/tests/<library>/
+with the cqf-skills madie skill's madie_to_vscode.py, where <library> is the Measure's primary library.
+--no-test-cases skips this; --force replaces existing test case folders.
+
+Unlike -ExtractMatBundle, nothing is written next to the export: the zip is read in memory.
+"""
+import argparse
+import base64
+import copy
+import json
+import os
+import re
+import sys
+import xml.etree.ElementTree as ET
+import zipfile
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+from cqf_skill import run  # noqa: E402
+
+INPUT = os.path.join(ROOT, 'input')
+LIBRARY_DIR = os.path.join(INPUT, 'resources', 'library')
+MEASURE_DIR = os.path.join(INPUT, 'resources', 'measure')
+CQL_DIR = os.path.join(INPUT, 'cql')
+TESTS_DIR = os.path.join(INPUT, 'tests')
+FHIR_NS = '{http://hl7.org/fhir}'
+
+
+def ig_base():
+    """This IG's canonical base, from the ImplementationGuide named in ig.ini."""
+    with open(os.path.join(ROOT, 'ig.ini'), encoding='utf-8') as f:
+        ig = re.search(r'^\s*ig\s*=\s*(\S+)', f.read(), re.M).group(1)
+    url = ET.parse(os.path.join(ROOT, ig)).getroot().find(FHIR_NS + 'url').get('value')
+    return url.split('/ImplementationGuide/')[0]
+
+
+def read_bundle(zf):
+    """The transaction Bundle at the root of a MADiE export zip."""
+    for name in zf.namelist():
+        if '/' in name or not name.endswith('.json'):
+            continue
+        resource = json.loads(zf.read(name).decode('utf-8'))
+        if resource.get('resourceType') == 'Bundle':
+            if resource.get('type') != 'transaction':
+                sys.exit(f'{name}: not a transaction Bundle')
+            return name, resource
+    sys.exit('no Bundle (.json) at the root of the zip: is this a MADiE measure export?')
+
+
+def write_json(path, resource):
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    text = json.dumps(resource, indent=2, ensure_ascii=False) + '\n'
+    status = 'new'
+    if os.path.exists(path):
+        with open(path, encoding='utf-8') as f:
+            status = 'unchanged' if f.read() == text else 'updated'
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        f.write(text)
+    return status
+
+
+def cql_version(path):
+    with open(path, encoding='utf-8-sig') as f:
+        m = re.search(r"^\s*library\s+\S+\s+version\s+'([^']+)'", f.read(), re.M)
+    return m.group(1) if m else None
+
+
+def drop_valueless_copyright(resource, log):
+    """MADiE writes a copyright it doesn't have as `_copyright` with a data-absent-reason extension and no
+    value. IG Publisher 3.0.9 then fails on the null copyright (NullPointerException in
+    PublisherIGLoader.loadResourceContent), so leave it out."""
+    if 'copyright' not in resource and '_copyright' in resource:
+        del resource['_copyright']
+        log.append(f'      {resource["resourceType"]} {resource["name"]}: dropped _copyright (no value; '
+                   'the publisher fails on it)')
+
+
+def extract_library(lib, zf, force, log):
+    name, version = lib['name'], lib.get('version')
+    cql = [c for c in lib.get('content', []) if c.get('contentType', '').split(';')[0].strip() == 'text/cql']
+    if not cql or 'data' not in cql[0]:
+        log.append(f'  ! Library {name}: no inline text/cql content, skipped')
+        return
+    data = base64.b64decode(cql[0]['data'])
+
+    # MADiE also writes the CQL as cql/<name>-<version>.cql; they should agree.
+    loose = f'cql/{name}-{version}.cql'
+    if loose in zf.namelist() and zf.read(loose).replace(b'\r\n', b'\n') != data.replace(b'\r\n', b'\n'):
+        log.append(f'  ! Library {name}: the bundle CQL differs from {loose} in the zip; used the bundle')
+
+    cql_path = os.path.join(CQL_DIR, name + '.cql')
+    if os.path.exists(cql_path) and not force:
+        existing = cql_version(cql_path)
+        if existing != version:
+            log.append(f'  ! Library {name}: input/cql has version {existing}, the export has {version}; '
+                       'left alone (use --force to replace)')
+            return
+
+    out = copy.deepcopy(lib)
+    out['id'] = name
+    out.pop('text', None)
+    out['content'] = [{'id': f'ig-loader-{name}.cql'}]
+    drop_valueless_copyright(out, log)
+
+    os.makedirs(CQL_DIR, exist_ok=True)
+    status = 'new'
+    if os.path.exists(cql_path):
+        with open(cql_path, 'rb') as f:
+            status = 'unchanged' if f.read() == data else 'updated'
+    with open(cql_path, 'wb') as f:
+        f.write(data)
+    lib_status = write_json(os.path.join(LIBRARY_DIR, name + '.json'), out)
+    log.append(f'    Library {name} {version}: library/{name}.json ({lib_status}), cql/{name}.cql ({status})')
+
+
+def extract_measure(measure, log):
+    name = measure['name']
+    out = copy.deepcopy(measure)
+    out['id'] = name
+    out.pop('text', None)
+    drop_valueless_copyright(out, log)
+    # A MADiE test package titles the Measure and its Library both with the name, and the publisher
+    # rejects two resources with the same title. A descriptive title is left as it is.
+    if out.get('title', name) == name:
+        out['title'] = f'{name} Measure'
+    status = write_json(os.path.join(MEASURE_DIR, name + '.json'), out)
+    log.append(f'    Measure {name} {measure.get("version")}: measure/{name}.json ({status})')
+    libs = measure.get('library', [])
+    return libs[0].split('|')[0].rstrip('/').split('/')[-1] if libs else None
+
+
+def extract(export, base, args):
+    log = [f'{os.path.relpath(export, ROOT)}']
+    with zipfile.ZipFile(export) as zf:
+        bundle_name, bundle = read_bundle(zf)
+        log.append(f'  bundle: {bundle_name}')
+        seen, measures = set(), []
+        for entry in bundle.get('entry', []):
+            r = entry.get('resource', {})
+            rtype = r.get('resourceType')
+            if rtype == 'Library':
+                key = (r.get('url'), r.get('version'))
+                if key in seen:
+                    continue
+                seen.add(key)
+                if not args.include_external and not (r.get('url') or '').startswith(base + '/'):
+                    log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): '
+                               'from a dependency package')
+                    continue
+                extract_library(r, zf, args.force, log)
+            elif rtype == 'Measure':
+                measures.append(r)
+            else:
+                log.append(f'  ! {rtype}/{r.get("id")}: not a Library or Measure, skipped')
+        primary = [extract_measure(m, log) for m in measures]
+    print('\n'.join(log), flush=True)
+
+    if args.no_test_cases:
+        return 0
+    stem = os.path.splitext(export)[0]
+    cases = stem + '-TestCases.zip'
+    library = next((p for p in primary if p), None)
+    if not os.path.exists(cases):
+        print(f'  no test case export ({os.path.basename(cases)})')
+        return 0
+    if not library:
+        print('  ! no Measure with a library, so the test cases were not unpacked')
+        return 1
+    print(f'  test cases: {os.path.basename(cases)} -> input/tests/{library}/', flush=True)
+    tool_args = [cases, '--library', library, '--tests', TESTS_DIR] + (['--force'] if args.force else [])
+    return run('madie', 'madie_to_vscode', tool_args)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0],
+                                 formatter_class=argparse.RawDescriptionHelpFormatter, epilog=__doc__)
+    ap.add_argument('exports', nargs='+', help='MADiE measure export zip(s) (not the -TestCases zips)')
+    ap.add_argument('--force', action='store_true',
+                    help='replace shared libraries at a different version, and existing test case folders')
+    ap.add_argument('--include-external', action='store_true',
+                    help='also extract libraries from outside this IG (FHIRHelpers, FHIRCommon...)')
+    ap.add_argument('--no-test-cases', action='store_true', help="don't unpack the -TestCases zip")
+    args = ap.parse_args()
+
+    base = ig_base()
+    rc = 0
+    for export in args.exports:
+        export = os.path.abspath(export)
+        if export.endswith('-TestCases.zip'):
+            continue
+        rc |= extract(export, base, args) or 0
+    return rc
+
+
+if __name__ == '__main__':
+    sys.exit(main())
