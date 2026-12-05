@@ -1,0 +1,192 @@
+{
+  "resourceType": "Library",
+  "id": "ClaimCommonTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-xml-library"
+    ]
+  },
+  "language": "en",
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "options",
+      "parameter": [
+        {
+          "name": "translatorVersion",
+          "valueString": "5.5.0"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableLocators"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListPromotion"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableResultTypes"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableDetailedErrors"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableAnnotations"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListDemotion"
+        },
+        {
+          "name": "signatureLevel",
+          "valueString": "Overloads"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
+      "valueReference": {
+        "reference": "#options"
+      }
+    }
+  ],
+  "url": "https://madie.cms.gov/Library/ClaimCommonTests",
+  "identifier": [
+    {
+      "use": "official",
+      "system": "https://madie.cms.gov/login",
+      "value": "ClaimCommonTests"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "ClaimCommonTests",
+  "title": "ClaimCommonTests",
+  "status": "active",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-12-05T17:53:00+00:00",
+  "publisher": "Lantana Consulting Group",
+  "description": "ClaimCommonTests",
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "USQualityCore model information",
+      "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+    },
+    {
+      "type": "depends-on",
+      "display": "FHIR model information",
+      "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRHelpers",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library ClaimCommon",
+      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system FinancialResourceStatusCodes",
+      "resource": "http://hl7.org/fhir/fm-status"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system ExplanationOfBenefitStatus",
+      "resource": "http://hl7.org/fhir/explanationofbenefit-status"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system Use",
+      "resource": "http://hl7.org/fhir/claim-use"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system ClaimTypeCodes",
+      "resource": "http://terminology.hl7.org/CodeSystem/claim-type"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system C4BBInstitutionalClaimSubType",
+      "resource": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system C4BBSupportingInfoType",
+      "resource": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system DiagnosisRole",
+      "resource": "http://terminology.hl7.org/CodeSystem/diagnosis-role"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system ExampleDiagnosisTypeCodes",
+      "resource": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system ExampleProcedureTypeCodes",
+      "resource": "http://terminology.hl7.org/CodeSystem/ex-procedure-type"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system PresentOnAdmission",
+      "resource": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+    }
+  ],
+  "dataRequirement": [
+    {
+      "type": "Patient",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ],
+      "mustSupport": [
+        "name"
+      ]
+    },
+    {
+      "type": "Claim",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+      ],
+      "mustSupport": [
+        "status",
+        "use"
+      ]
+    },
+    {
+      "type": "ExplanationOfBenefit",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/ExplanationOfBenefit"
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-ClaimCommonTests.cql"
+    }
+  ]
+}

@@ -1,0 +1,3839 @@
+{
+  "resourceType": "Measure",
+  "id": "ClaimCommonTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "cancelled",
+            "display": "Cancelled"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "draft",
+            "display": "Draft"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "entered-in-error",
+            "display": "Entered in Error"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/explanationofbenefit-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/explanationofbenefit-status",
+            "code": "cancelled",
+            "display": "Cancelled"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/explanationofbenefit-status",
+            "code": "draft",
+            "display": "Draft"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/explanationofbenefit-status",
+            "code": "entered-in-error",
+            "display": "Entered In Error"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "claim",
+            "display": "Claim"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "preauthorization",
+            "display": "Preauthorization"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "predetermination",
+            "display": "Predetermination"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+            "code": "institutional",
+            "display": "Institutional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+            "code": "oral",
+            "display": "Oral"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+            "code": "pharmacy",
+            "display": "Pharmacy"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+            "code": "professional",
+            "display": "Professional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+            "code": "vision",
+            "display": "Vision"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType",
+            "code": "inpatient",
+            "display": "Inpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType",
+            "code": "outpatient",
+            "display": "Outpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+            "code": "discharge-status",
+            "display": "Discharge Status"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType",
+            "code": "pointoforigin",
+            "display": "Point Of Origin"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "billing",
+            "display": "Billing"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "principal",
+            "display": "Principal Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "admitting",
+            "display": "Admitting Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "discharge",
+            "display": "Discharge Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "clinical",
+            "display": "Clinical Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "differential",
+            "display": "Differential Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "laboratory",
+            "display": "Laboratory Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "nursing",
+            "display": "Nursing Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "prenatal",
+            "display": "Prenatal Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "radiology",
+            "display": "Radiology Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "remote",
+            "display": "Remote Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "retrospective",
+            "display": "Retrospetive Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "self",
+            "display": "Self Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-procedure-type",
+            "code": "primary",
+            "display": "Primary procedure"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-procedure-type",
+            "code": "secondary",
+            "display": "Secondary procedure"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y",
+            "display": "POA-Y"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "N",
+            "display": "POA-N"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "W",
+            "display": "POA-W"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "1",
+            "display": "POA-1"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "U",
+            "display": "POA-U"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Helpers\n */\n\n// The case is the test case label, which is the patient's given name. The patient id (and the name of\n// the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.\n\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Claims"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Claims\":\n  [USQualityCore.Claim]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Explanations Of Benefit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Explanations Of Benefit\":\n  [FHIR.ExplanationOfBenefit]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCaseData"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Test data\n * Each case has exactly the claims and explanations of benefit the tests expect, so that a test of a\n * resource found by its key (in particular one that expects a null result) isn't passing because the\n * resource is missing.\n */\n\n\ndefine TestCaseData:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\"\n      and not exists \"Explanations Of Benefit\"\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\", { 'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-cancelled', 'clm-02-draft', 'clm-02-entered-in-error', 'clm-02-preauthorization', 'clm-02-predetermination' })\n      and not exists \"Explanations Of Benefit\"\n    when '03-Explanation-Of-Benefit' then not exists \"Claims\"\n      and \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\", { 'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-cancelled', 'eob-03-draft', 'eob-03-entered-in-error', 'eob-03-preauthorization', 'eob-03-predetermination' })\n    when '04-Claim-Details' then \"HasClaimKeys\"(\"Claims\", { 'clm-04-type-other-system', 'clm-04-type-two-codings', 'clm-04-supporting-info', 'clm-04-discharge-status-only', 'clm-04-point-of-origin-only', 'clm-04-category-other-system', 'clm-04-no-supporting-info', 'clm-04-details' })\n      and not exists \"Explanations Of Benefit\" \n    else false end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimStatusDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Code declarations\n */\n\n\ndefine TestClaimStatusDeclarations:\n  ClaimCommon.\"claim-active\" ~ Code 'active' from \"FinancialResourceStatusCodes\"\n    and ClaimCommon.\"claim-cancelled\" ~ Code 'cancelled' from \"FinancialResourceStatusCodes\"\n    and ClaimCommon.\"claim-draft\" ~ Code 'draft' from \"FinancialResourceStatusCodes\"\n    and ClaimCommon.\"claim-entered-in-error\" ~ Code 'entered-in-error' from \"FinancialResourceStatusCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestExplanationOfBenefitStatusDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestExplanationOfBenefitStatusDeclarations:\n  ClaimCommon.\"eob-active\" ~ Code 'active' from \"ExplanationOfBenefitStatus\"\n    and ClaimCommon.\"eob-cancelled\" ~ Code 'cancelled' from \"ExplanationOfBenefitStatus\"\n    and ClaimCommon.\"eob-draft\" ~ Code 'draft' from \"ExplanationOfBenefitStatus\"\n    and ClaimCommon.\"eob-entered-in-error\" ~ Code 'entered-in-error' from \"ExplanationOfBenefitStatus\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestUseDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestUseDeclarations:\n  ClaimCommon.\"use-claim\" ~ Code 'claim' from \"Use\"\n    and ClaimCommon.\"use-preauthorization\" ~ Code 'preauthorization' from \"Use\"\n    and ClaimCommon.\"use-predetermination\" ~ Code 'predetermination' from \"Use\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestTypeDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestTypeDeclarations:\n  ClaimCommon.\"type-institutional\" ~ Code 'institutional' from \"ClaimTypeCodes\"\n    and ClaimCommon.\"type-oral\" ~ Code 'oral' from \"ClaimTypeCodes\"\n    and ClaimCommon.\"type-pharmacy\" ~ Code 'pharmacy' from \"ClaimTypeCodes\"\n    and ClaimCommon.\"type-professional\" ~ Code 'professional' from \"ClaimTypeCodes\"\n    and ClaimCommon.\"type-vision\" ~ Code 'vision' from \"ClaimTypeCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestSubTypeDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestSubTypeDeclarations:\n  ClaimCommon.\"subtype-inpatient\" ~ Code 'inpatient' from \"C4BBInstitutionalClaimSubType\"\n    and ClaimCommon.\"subtype-outpatient\" ~ Code 'outpatient' from \"C4BBInstitutionalClaimSubType\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestSupportingInfoTypeDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestSupportingInfoTypeDeclarations:\n  ClaimCommon.\"discharge-status\" ~ Code 'discharge-status' from \"C4BBSupportingInfoType\"\n    and ClaimCommon.\"pointoforigin\" ~ Code 'pointoforigin' from \"C4BBSupportingInfoType\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDiagnosisRoleDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDiagnosisRoleDeclarations:\n  ClaimCommon.\"Billing\" ~ Code 'billing' from \"DiagnosisRole\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDiagnosisTypeDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The diagnosis type codes are declared twice, once with a diagnosistype- prefix and once by name\n\n\ndefine TestDiagnosisTypeDeclarations:\n  ClaimCommon.\"diagnosistype-principal\" ~ Code 'principal' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"diagnosistype-admitting\" ~ Code 'admitting' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"diagnosistype-discharge\" ~ Code 'discharge' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Principal Diagnosis\" ~ Code 'principal' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Admitting Diagnosis\" ~ Code 'admitting' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Discharge Diagnosis\" ~ Code 'discharge' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Clinical Diagnosis\" ~ Code 'clinical' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Differential Diagnosis\" ~ Code 'differential' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Laboratory Diagnosis\" ~ Code 'laboratory' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Nursing Diagnosis\" ~ Code 'nursing' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Prenatal Diagnosis\" ~ Code 'prenatal' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Radiology Diagnosis\" ~ Code 'radiology' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Remote Diagnosis\" ~ Code 'remote' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Retrospective Diagnosis\" ~ Code 'retrospective' from \"ExampleDiagnosisTypeCodes\"\n    and ClaimCommon.\"Self Diagnosis\" ~ Code 'self' from \"ExampleDiagnosisTypeCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureTypeDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProcedureTypeDeclarations:\n  ClaimCommon.\"proceduretype-primary\" ~ Code 'primary' from \"ExampleProcedureTypeCodes\"\n    and ClaimCommon.\"proceduretype-secondary\" ~ Code 'secondary' from \"ExampleProcedureTypeCodes\"\n    and ClaimCommon.\"Primary procedure\" ~ Code 'primary' from \"ExampleProcedureTypeCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPresentOnAdmissionDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPresentOnAdmissionDeclarations:\n  ClaimCommon.\"POA-Y\" ~ Code 'Y' from \"PresentOnAdmission\"\n    and ClaimCommon.\"POA-N\" ~ Code 'N' from \"PresentOnAdmission\"\n    and ClaimCommon.\"POA-W\" ~ Code 'W' from \"PresentOnAdmission\"\n    and ClaimCommon.\"POA-1\" ~ Code '1' from \"PresentOnAdmission\"\n    and ClaimCommon.\"POA-U\" ~ Code 'U' from \"PresentOnAdmission\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPresentOnAdmissionOrClinicallyUndetermined"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Value sets\n */\n\n\ndefine TestPresentOnAdmissionOrClinicallyUndetermined:\n  Code 'Y' from \"PresentOnAdmission\" in ClaimCommon.\"Present on Admission or Clinically Undetermined\"\n    and Code 'W' from \"PresentOnAdmission\" in ClaimCommon.\"Present on Admission or Clinically Undetermined\"\n    and not ( Code 'N' from \"PresentOnAdmission\" in ClaimCommon.\"Present on Admission or Clinically Undetermined\" )\n    and not ( Code 'U' from \"PresentOnAdmission\" in ClaimCommon.\"Present on Admission or Clinically Undetermined\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "TESTING SUPPORT: Present on Admission or Clinically Undetermined"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: TESTING SUPPORT ONLY\n@comment: This definition exists only to support testing of the Present on Admission or Clinically Undetermined value set.\n*/\ndefine \"TESTING SUPPORT: Present on Admission or Clinically Undetermined\":\n  \"POA-Y\" in \"Present on Admission or Clinically Undetermined\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestSupportPresentOnAdmissionOrClinicallyUndetermined"
+            },
+            {
+              "url": "statement",
+              "valueString": "// POA-Y is a member of the value set (see the test above), so the expression is true\n\n\ndefine TestSupportPresentOnAdmissionOrClinicallyUndetermined:\n  ClaimCommon.\"TESTING SUPPORT: Present on Admission or Clinically Undetermined\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim status\n * Case 02 has seven claims: active institutional (inpatient) and professional claims, cancelled\n * (institutional, outpatient), draft (professional) and entered-in-error (pharmacy) claims, and an\n * active oral preauthorization and vision predetermination.\n */\n\n\ndefine TestClaimIsActive:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-active-institutional').isActive ( )\n      and not \"Find Claim\"('clm-02-cancelled').isActive ( )\n      and not \"Find Claim\"('clm-02-draft').isActive ( )\n      and not \"Find Claim\"('clm-02-entered-in-error').isActive ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimActive:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".active ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".active(), { 'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-preauthorization', 'clm-02-predetermination' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimActiveEmpty"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimActiveEmpty:\n  not exists ( List < FHIR.Claim > { } ).active ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsCancelled:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-cancelled').isCancelled ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isCancelled ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsDraft:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-draft').isDraft ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isDraft ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsEnteredInError:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-entered-in-error').isEnteredInError ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isEnteredInError ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim use\n */\n\n\ndefine TestClaimIsClaim:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-active-institutional').isClaim ( )\n      and not \"Find Claim\"('clm-02-preauthorization').isClaim ( )\n      and not \"Find Claim\"('clm-02-predetermination').isClaim ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimClaims"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimClaims:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".claims ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".claims(), { 'clm-02-active-institutional', 'clm-02-active-professional', 'clm-02-cancelled', 'clm-02-draft', 'clm-02-entered-in-error' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsPreauthorization"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsPreauthorization:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-preauthorization').isPreauthorization ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isPreauthorization ( )\n      and not \"Find Claim\"('clm-02-predetermination').isPreauthorization ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsPredetermination"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsPredetermination:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-predetermination').isPredetermination ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isPredetermination ( )\n      and not \"Find Claim\"('clm-02-preauthorization').isPredetermination ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim type\n * Case 04 has claims with a type coding from another code system, alone and alongside a claim-type coding.\n */\n\n\ndefine TestClaimIsInstitutional:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-active-institutional').isInstitutional ( )\n      and not \"Find Claim\"('clm-02-active-professional').isInstitutional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsInstitutionalOtherSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsInstitutionalOtherSystem:\n  case \"Case\"\n    when '04-Claim-Details' then not \"Find Claim\"('clm-04-type-other-system').isInstitutional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsInstitutionalMatchesAnyCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A type is matched by any of its codings\n\n\ndefine TestClaimIsInstitutionalMatchesAnyCoding:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-type-two-codings').isInstitutional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimInstitutional:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".institutional ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".institutional(), { 'clm-02-active-institutional', 'clm-02-cancelled' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsProfessional:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-active-professional').isProfessional ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isProfessional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimProfessional:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".professional ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".professional(), { 'clm-02-active-professional', 'clm-02-draft' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsPharmacy"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsPharmacy:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-entered-in-error').isPharmacy ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isPharmacy ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsOral"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsOral:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-preauthorization').isOral ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isOral ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsVision"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsVision:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-predetermination').isVision ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isVision ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit status\n * Case 03 has seven explanations of benefit with the statuses, uses, types and subtypes of the claims\n * in case 02.\n */\n\n\ndefine TestEOBIsActive:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isActive ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-cancelled').isActive ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-draft').isActive ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-entered-in-error').isActive ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBActive:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".active ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".active(), { 'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-preauthorization', 'eob-03-predetermination' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsCancelled:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-cancelled').isCancelled ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isCancelled ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsDraft:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-draft').isDraft ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isDraft ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsEnteredInError:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-entered-in-error').isEnteredInError ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isEnteredInError ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit use\n */\n\n\ndefine TestEOBIsClaim:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isClaim ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-preauthorization').isClaim ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-predetermination').isClaim ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBClaims"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBClaims:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".claims ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".claims(), { 'eob-03-active-institutional', 'eob-03-active-professional', 'eob-03-cancelled', 'eob-03-draft', 'eob-03-entered-in-error' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsPreauthorization"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsPreauthorization:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-preauthorization').isPreauthorization ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isPreauthorization ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsPredetermination"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsPredetermination:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-predetermination').isPredetermination ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isPredetermination ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit type\n */\n\n\ndefine TestEOBIsInstitutional:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isInstitutional ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-professional').isInstitutional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBInstitutional:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".institutional ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".institutional(), { 'eob-03-active-institutional', 'eob-03-cancelled' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsProfessional:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-active-professional').isProfessional ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isProfessional ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBProfessional:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".professional ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".professional(), { 'eob-03-active-professional', 'eob-03-draft' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsPharmacy"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsPharmacy:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-entered-in-error').isPharmacy ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isPharmacy ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsOral"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsOral:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-preauthorization').isOral ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isOral ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsVision"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsVision:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-predetermination').isVision ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isVision ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDischargeStatus"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim supporting information\n * Case 04 has a claim with admission type, discharge status and point of origin supporting info, claims\n * with only one of the last two, a claim whose discharge status has the base FHIR category `discharge`\n * (claiminformationcategory) rather than the CARIN Blue Button one,\n * and a claim with no supporting info.\n */\n\n\ndefine TestDischargeStatus:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-supporting-info').dischargeStatus ( ) ~ \"NUBCPatientDischargeStatus\"('01') \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDischargeStatusMissing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDischargeStatusMissing:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-point-of-origin-only').dischargeStatus ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDischargeStatusNoSupportingInfo"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDischargeStatusNoSupportingInfo:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-no-supporting-info').dischargeStatus ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDischargeStatusOtherSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDischargeStatusOtherSystem:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-category-other-system').dischargeStatus ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPointOfOrigin"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPointOfOrigin:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-supporting-info').pointOfOrigin ( ) ~ \"NUBCPointOfOrigin\"('4') \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPointOfOriginMissing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPointOfOriginMissing:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-discharge-status-only').pointOfOrigin ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPointOfOriginNoSupportingInfo"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPointOfOriginNoSupportingInfo:\n  case \"Case\"\n    when '04-Claim-Details' then \"Find Claim\"('clm-04-no-supporting-info').pointOfOrigin ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsPrincipalDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim diagnosis and procedure type\n * Case 04's claim `clm-04-details` has diagnoses typed 1 principal, 2 admitting, 3 admitting and\n * principal, 4 principal from another code system, and 5 with no type; and procedures typed 1 primary,\n * 2 secondary, and 3 with no type.\n */\n\n\ndefine TestIsPrincipalDiagnosis:\n  case \"Case\"\n    when '04-Claim-Details' then \"Diagnosis Type\"('clm-04-details', 1).isPrincipalDiagnosis ( )\n      and \"Diagnosis Type\"('clm-04-details', 3).isPrincipalDiagnosis ( )\n      and not \"Diagnosis Type\"('clm-04-details', 2).isPrincipalDiagnosis ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsPrincipalDiagnosisOtherSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIsPrincipalDiagnosisOtherSystem:\n  case \"Case\"\n    when '04-Claim-Details' then not \"Diagnosis Type\"('clm-04-details', 4).isPrincipalDiagnosis ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsPrincipalDiagnosisNoType"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIsPrincipalDiagnosisNoType:\n  case \"Case\"\n    when '04-Claim-Details' then not \"Diagnosis Type\"('clm-04-details', 5).isPrincipalDiagnosis ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsAdmittingDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIsAdmittingDiagnosis:\n  case \"Case\"\n    when '04-Claim-Details' then \"Diagnosis Type\"('clm-04-details', 2).isAdmittingDiagnosis ( )\n      and \"Diagnosis Type\"('clm-04-details', 3).isAdmittingDiagnosis ( )\n      and not \"Diagnosis Type\"('clm-04-details', 1).isAdmittingDiagnosis ( )\n      and not \"Diagnosis Type\"('clm-04-details', 5).isAdmittingDiagnosis ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsPrimaryProcedure"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIsPrimaryProcedure:\n  case \"Case\"\n    when '04-Claim-Details' then \"Procedure Type\"('clm-04-details', 1).isPrimaryProcedure ( )\n      and not \"Procedure Type\"('clm-04-details', 2).isPrimaryProcedure ( )\n      and not \"Procedure Type\"('clm-04-details', 3).isPrimaryProcedure ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIsSecondaryProcedure"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIsSecondaryProcedure:\n  case \"Case\"\n    when '04-Claim-Details' then \"Procedure Type\"('clm-04-details', 2).isSecondaryProcedure ( )\n      and not \"Procedure Type\"('clm-04-details', 1).isSecondaryProcedure ( )\n      and not \"Procedure Type\"('clm-04-details', 3).isSecondaryProcedure ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Institutional claim subtype (US Realm)\n */\n\n\ndefine TestClaimIsInpatient:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-active-institutional').isInpatient ( )\n      and not \"Find Claim\"('clm-02-cancelled').isInpatient ( )\n      and not \"Find Claim\"('clm-02-active-professional').isInpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimInpatient:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".inpatient ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".inpatient(), { 'clm-02-active-institutional' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimIsOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimIsOutpatient:\n  case \"Case\"\n    when '02-Claims' then \"Find Claim\"('clm-02-cancelled').isOutpatient ( )\n      and not \"Find Claim\"('clm-02-active-institutional').isOutpatient ( )\n      and not \"Find Claim\"('clm-02-active-professional').isOutpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimOutpatient:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Claims\".outpatient ( )\n    when '02-Claims' then \"HasClaimKeys\"(\"Claims\".outpatient(), { 'clm-02-cancelled' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsInpatient:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isInpatient ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-cancelled').isInpatient ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-professional').isInpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBInpatient:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".inpatient ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".inpatient(), { 'eob-03-active-institutional' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBIsOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBIsOutpatient:\n  case \"Case\"\n    when '03-Explanation-Of-Benefit' then \"Find ExplanationOfBenefit\"('eob-03-cancelled').isOutpatient ( )\n      and not \"Find ExplanationOfBenefit\"('eob-03-active-institutional').isOutpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEOBOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEOBOutpatient:\n  case \"Case\"\n    when '01-No-Claims' then not exists \"Explanations Of Benefit\".outpatient ( )\n    when '03-Explanation-Of-Benefit' then \"HasExplanationOfBenefitKeys\"(\"Explanations Of Benefit\".outpatient(), { 'eob-03-cancelled' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * toServicedInterval\n * Case 04's claim `clm-04-details` has items serviced 1 on the date 2024-03-01, 2 over the period\n * 2024-03-01T08:00Z to 2024-03-05T10:00Z, 3 over a period from 2024-03-01T08:00Z with no end, and 4 with\n * no serviced element.\n */\n\n// A serviced date is a day-precision interval of DateTime\n\n\n\ndefine TestToServicedIntervalDate:\n  case \"Case\"\n    when '04-Claim-Details' then \"Item Serviced\"('clm-04-details', 1).toServicedInterval ( ) = Interval[ToDateTime(@2024-03-01), ToDateTime(@2024-03-01)]\n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalDateDuringDay"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The date is converted with the timezone offset of the evaluation, so the boundaries are kept at least a\n// day clear of it in any timezone\n\n\n\ndefine TestToServicedIntervalDateDuringDay:\n  case \"Case\"\n    when '04-Claim-Details' then \"Item Serviced\"('clm-04-details', 1).toServicedInterval ( ) during Interval[@2024-02-28T00:00:00.000Z, @2024-03-03T00:00:00.000Z]\n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalDateDuringSameDayBoundary"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A boundary with a time on the same day as the date can't be compared at day precision, so whether the\n// date is during the interval is unknown. 2024-03-01T12:00Z is on 2024-03-01 in every timezone.\n\n\n\ndefine TestToServicedIntervalDateDuringSameDayBoundary:\n  case \"Case\"\n    when '04-Claim-Details' then ( \"Item Serviced\"('clm-04-details', 1).toServicedInterval ( ) during Interval[@2024-03-01T12:00:00.000Z, @2024-03-03T00:00:00.000Z]) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToServicedIntervalPeriod:\n  case \"Case\"\n    when '04-Claim-Details' then \"Item Serviced\"('clm-04-details', 2).toServicedInterval ( ) = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]\n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalPeriodNoEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToServicedIntervalPeriodNoEnd:\n  case \"Case\"\n    when '04-Claim-Details' then start of \"Item Serviced\"('clm-04-details', 3).toServicedInterval ( ) = @2024-03-01T08:00:00.000Z\n      and \"Item Serviced\"('clm-04-details', 3).toServicedInterval ( ).high is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToServicedIntervalNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToServicedIntervalNull:\n  case \"Case\"\n    when '04-Claim-Details' then \"Item Serviced\"('clm-04-details', 4).toServicedInterval ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimStatusInvariant"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Invariants: these hold for whatever claims are loaded\n */\n\n\ndefine TestClaimStatusInvariant:\n  AllTrue(\"Claims\" C\n      return C.isActive() implies C.status = 'active'\n  )\n    and Count(\"Claims\".active()) = Count(\"Claims\" C\n        where C.status = 'active'\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimUseInvariant"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimUseInvariant:\n  AllTrue(\"Claims\" C\n      return C.isClaim() implies C.use = 'claim'\n  )\n    and Count(\"Claims\".claims()) = Count(\"Claims\" C\n        where C.use = 'claim'\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestClaimTypeInvariant"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestClaimTypeInvariant:\n  AllTrue(\"Claims\" C\n      return not(C.isInstitutional()\n          and C.isProfessional()\n      )\n  )\n    and AllTrue(\"Claims\" C\n        return not(C.isInpatient()\n            and C.isOutpatient()\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 81
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestCaseData\n    and TestClaimStatusDeclarations\n    and TestExplanationOfBenefitStatusDeclarations\n    and TestUseDeclarations\n    and TestTypeDeclarations\n    and TestSubTypeDeclarations\n    and TestSupportingInfoTypeDeclarations\n    and TestDiagnosisRoleDeclarations\n    and TestDiagnosisTypeDeclarations\n    and TestProcedureTypeDeclarations\n    and TestPresentOnAdmissionDeclarations\n    and TestPresentOnAdmissionOrClinicallyUndetermined\n    and TestSupportPresentOnAdmissionOrClinicallyUndetermined\n    and TestClaimIsActive\n    and TestClaimActive\n    and TestClaimActiveEmpty\n    and TestClaimIsCancelled\n    and TestClaimIsDraft\n    and TestClaimIsEnteredInError\n    and TestClaimIsClaim\n    and TestClaimClaims\n    and TestClaimIsPreauthorization\n    and TestClaimIsPredetermination\n    and TestClaimIsInstitutional\n    and TestClaimIsInstitutionalOtherSystem\n    and TestClaimIsInstitutionalMatchesAnyCoding\n    and TestClaimInstitutional\n    and TestClaimIsProfessional\n    and TestClaimProfessional\n    and TestClaimIsPharmacy\n    and TestClaimIsOral\n    and TestClaimIsVision\n    and TestEOBIsActive\n    and TestEOBActive\n    and TestEOBIsCancelled\n    and TestEOBIsDraft\n    and TestEOBIsEnteredInError\n    and TestEOBIsClaim\n    and TestEOBClaims\n    and TestEOBIsPreauthorization\n    and TestEOBIsPredetermination\n    and TestEOBIsInstitutional\n    and TestEOBInstitutional\n    and TestEOBIsProfessional\n    and TestEOBProfessional\n    and TestEOBIsPharmacy\n    and TestEOBIsOral\n    and TestEOBIsVision\n    and TestDischargeStatus\n    and TestDischargeStatusMissing\n    and TestDischargeStatusNoSupportingInfo\n    and TestDischargeStatusOtherSystem\n    and TestPointOfOrigin\n    and TestPointOfOriginMissing\n    and TestPointOfOriginNoSupportingInfo\n    and TestIsPrincipalDiagnosis\n    and TestIsPrincipalDiagnosisOtherSystem\n    and TestIsPrincipalDiagnosisNoType\n    and TestIsAdmittingDiagnosis\n    and TestIsPrimaryProcedure\n    and TestIsSecondaryProcedure\n    and TestClaimIsInpatient\n    and TestClaimInpatient\n    and TestClaimIsOutpatient\n    and TestClaimOutpatient\n    and TestEOBIsInpatient\n    and TestEOBInpatient\n    and TestEOBIsOutpatient\n    and TestEOBOutpatient\n    and TestToServicedIntervalDate\n    and TestToServicedIntervalDateDuringDay\n    and TestToServicedIntervalDateDuringSameDayBoundary\n    and TestToServicedIntervalPeriod\n    and TestToServicedIntervalPeriodNoEnd\n    and TestToServicedIntervalNull\n    and TestClaimStatusInvariant\n    and TestClaimUseInvariant\n    and TestClaimTypeInvariant"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 82
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 83
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "HasClaimKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the claims have exactly the given keys, in any order\n\n\ndefine function \"HasClaimKeys\"(claims List<FHIR.Claim>, keys List<String>):\n  Count(claims) = Count(keys)\n    and ( claims C\n        return all \"ClaimKey\"(C)\n    ) includes keys"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 84
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "ClaimKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"ClaimKey\"(claim FHIR.Claim):\n  singleton from ( claim.identifier I\n      where I.system = \"Key System\"('Claim')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 85
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 86
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Key System"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Resources are identified by a readable key (e.g. `clm-02-cancelled`) in an identifier, not by their\n// ids: MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is\n// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.\n\n\n\n\ndefine function \"Key System\"(resourceType String):\n  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 87
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "HasExplanationOfBenefitKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the explanations of benefit have exactly the given keys, in any order\n\n\ndefine function \"HasExplanationOfBenefitKeys\"(explanationsOfBenefit List<FHIR.ExplanationOfBenefit>, keys List<String>):\n  Count(explanationsOfBenefit) = Count(keys)\n    and ( explanationsOfBenefit E\n        return all \"ExplanationOfBenefitKey\"(E)\n    ) includes keys"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 88
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "ExplanationOfBenefitKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"ExplanationOfBenefitKey\"(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  singleton from ( explanationOfBenefit.identifier I\n      where I.system = \"Key System\"('ExplanationOfBenefit')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 89
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim status\n */\n\n/*\n@description: Returns true if the given claim has a status of active\n*/\ndefine fluent function isActive(claim FHIR.Claim):\n  claim.status ~ \"claim-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ClaimStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 91
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find Claim"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find Claim\"(key String):\n  singleton from ( \"Claims\" C\n      where \"ClaimKey\"(C) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 92
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "active"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that have a status of active\n*/\ndefine fluent function active(claims List<FHIR.Claim>):\n  claims claim\n    where claim.status ~ \"claim-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 93
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a status of cancelled\n*/\ndefine fluent function isCancelled(claim FHIR.Claim):\n  claim.status ~ \"claim-cancelled\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 94
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a status of draft\n@comment: A draft claim has not been submitted and should generally not be considered by measure logic.\n*/\ndefine fluent function isDraft(claim FHIR.Claim):\n  claim.status ~ \"claim-draft\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 95
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a status of entered-in-error\n@comment: A claim with this status is an erroneous record and should be excluded from consideration,\nregardless of measure intent.\n*/\ndefine fluent function isEnteredInError(claim FHIR.Claim):\n  claim.status ~ \"claim-entered-in-error\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 96
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim use\n */\n\n/*\n@description: Returns true if the given claim has a use of claim, i.e. it is a request for adjudication\nrather than a preauthorization or predetermination\n*/\ndefine fluent function isClaim(claim FHIR.Claim):\n  claim.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 97
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value Use): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 98
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "claims"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that have a use of claim\n*/\ndefine fluent function claims(claimList List<FHIR.Claim>):\n  claimList claim\n    where claim.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 99
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPreauthorization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a use of preauthorization\n*/\ndefine fluent function isPreauthorization(claim FHIR.Claim):\n  claim.use ~ \"use-preauthorization\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 100
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPredetermination"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a use of predetermination\n*/\ndefine fluent function isPredetermination(claim FHIR.Claim):\n  claim.use ~ \"use-predetermination\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 101
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim type\n */\n\n/*\n@description: Returns true if the given claim has a type of institutional\n*/\ndefine fluent function isInstitutional(claim FHIR.Claim):\n  claim.type ~ \"type-institutional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 102
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 103
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 104
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "institutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that have a type of institutional\n*/\ndefine fluent function institutional(claims List<FHIR.Claim>):\n  claims claim\n    where claim.type ~ \"type-institutional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 105
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a type of professional\n*/\ndefine fluent function isProfessional(claim FHIR.Claim):\n  claim.type ~ \"type-professional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 106
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "professional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that have a type of professional\n*/\ndefine fluent function professional(claims List<FHIR.Claim>):\n  claims claim\n    where claim.type ~ \"type-professional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 107
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPharmacy"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a type of pharmacy\n*/\ndefine fluent function isPharmacy(claim FHIR.Claim):\n  claim.type ~ \"type-pharmacy\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 108
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOral"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a type of oral\n*/\ndefine fluent function isOral(claim FHIR.Claim):\n  claim.type ~ \"type-oral\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 109
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isVision"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim has a type of vision\n*/\ndefine fluent function isVision(claim FHIR.Claim):\n  claim.type ~ \"type-vision\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 110
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit status\n */\n\n/*\n@description: Returns true if the given explanation of benefit has a status of active\n*/\ndefine fluent function isActive(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.status ~ \"eob-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 111
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ExplanationOfBenefitStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 112
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find ExplanationOfBenefit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find ExplanationOfBenefit\"(key String):\n  singleton from ( \"Explanations Of Benefit\" E\n      where \"ExplanationOfBenefitKey\"(E) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 113
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "active"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that have a status of active\n*/\ndefine fluent function active(explanationsOfBenefit List<FHIR.ExplanationOfBenefit>):\n  explanationsOfBenefit explanationOfBenefit\n    where explanationOfBenefit.status ~ \"eob-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 114
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a status of cancelled\n*/\ndefine fluent function isCancelled(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.status ~ \"eob-cancelled\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 115
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a status of draft\n*/\ndefine fluent function isDraft(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.status ~ \"eob-draft\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 116
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a status of entered-in-error\n*/\ndefine fluent function isEnteredInError(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.status ~ \"eob-entered-in-error\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 117
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit use\n */\n\n/*\n@description: Returns true if the given explanation of benefit has a use of claim\n*/\ndefine fluent function isClaim(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 118
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "claims"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that have a use of claim\n*/\ndefine fluent function claims(explanationOfBenefitList List<FHIR.ExplanationOfBenefit>):\n  explanationOfBenefitList explanationOfBenefit\n    where explanationOfBenefit.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 119
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPreauthorization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a use of preauthorization\n*/\ndefine fluent function isPreauthorization(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.use ~ \"use-preauthorization\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 120
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPredetermination"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a use of predetermination\n*/\ndefine fluent function isPredetermination(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.use ~ \"use-predetermination\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 121
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInstitutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ExplanationOfBenefit type\n */\n\n/*\n@description: Returns true if the given explanation of benefit has a type of institutional\n*/\ndefine fluent function isInstitutional(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.type ~ \"type-institutional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 122
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "institutional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that have a type of institutional\n*/\ndefine fluent function institutional(explanationsOfBenefit List<FHIR.ExplanationOfBenefit>):\n  explanationsOfBenefit explanationOfBenefit\n    where explanationOfBenefit.type ~ \"type-institutional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 123
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isProfessional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a type of professional\n*/\ndefine fluent function isProfessional(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.type ~ \"type-professional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 124
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "professional"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that have a type of professional\n*/\ndefine fluent function professional(explanationsOfBenefit List<FHIR.ExplanationOfBenefit>):\n  explanationsOfBenefit explanationOfBenefit\n    where explanationOfBenefit.type ~ \"type-professional\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 125
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPharmacy"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a type of pharmacy\n*/\ndefine fluent function isPharmacy(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.type ~ \"type-pharmacy\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 126
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOral"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a type of oral\n*/\ndefine fluent function isOral(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.type ~ \"type-oral\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 127
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isVision"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit has a type of vision\n*/\ndefine fluent function isVision(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.type ~ \"type-vision\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 128
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "dischargeStatus"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim supporting information\n */\n\n/*\n@description: Returns the discharge status for the given claim\n@comment: Discharge status is carried in supportingInfo rather than as a dedicated element. Note that\nsupportingInfo is at the root of the Claim while encounter linking happens at the item level, so a\nclaim covering more than one encounter cannot attribute a discharge status to a particular one.\n*/\ndefine fluent function dischargeStatus(claim FHIR.Claim):\n  (claim.supportingInfo SI where SI.category ~ \"discharge-status\").single().code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 129
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "NUBCPatientDischargeStatus"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Codes from code systems MADiE doesn't support (see the note on the codesystem declarations)\n */\n\n\ndefine function \"NUBCPatientDischargeStatus\"(code String):\n  Code { code: code, system: 'https://www.nubc.org/CodeSystem/PatDischargeStatus' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 130
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "pointOfOrigin"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the point of origin for the given claim\n@comment: As with discharge status, point of origin is carried in supportingInfo at the root of the Claim.\n*/\ndefine fluent function pointOfOrigin(claim FHIR.Claim):\n  (claim.supportingInfo SI where SI.category ~ \"pointoforigin\").single().code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 131
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "NUBCPointOfOrigin"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"NUBCPointOfOrigin\"(code String):\n  Code { code: code, system: 'https://www.nubc.org/CodeSystem/PointOfOrigin' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 132
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPrincipalDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim diagnosis and procedure type\n */\n\n/*\n@description: Returns true if the given claim Diagnosis Type Codes identifies a principal diagnosis\n@comment: Claim.diagnosis.type is a list, so this tests for the presence of the principal diagnosis\ncode rather than comparing the element directly.\n*/\ndefine fluent function isPrincipalDiagnosis(diagnosisType List<FHIR.CodeableConcept>):\n  exists (diagnosisType T where T ~ \"diagnosistype-principal\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 133
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Diagnosis Type"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Diagnosis Type\"(claimKey String, sequence Integer):\n  ( singleton from ( ( \"Find Claim\"(claimKey).diagnosis ) D\n        where D.sequence = sequence\n    )\n  ).type"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 134
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToInteger(value integer): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 135
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isAdmittingDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim Diagnosis Type Codes identifies an admitting diagnosis\n*/\ndefine fluent function isAdmittingDiagnosis(diagnosisType List<FHIR.CodeableConcept>):\n  exists (diagnosisType T where T ~ \"diagnosistype-admitting\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 136
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPrimaryProcedure"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim procedure type identifies a primary procedure\n@comment: Claim.procedure.type is a list, so this tests for the presence of the primary procedure\ncode rather than comparing the element directly.\n*/\ndefine fluent function isPrimaryProcedure(procedureType List<FHIR.CodeableConcept>):\n  exists (procedureType T where T ~ \"proceduretype-primary\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 137
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Procedure Type"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Procedure Type\"(claimKey String, sequence Integer):\n  ( singleton from ( ( \"Find Claim\"(claimKey).procedure ) P\n        where P.sequence = sequence\n    )\n  ).type"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 138
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isSecondaryProcedure"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim procedure type identifies a secondary procedure\n*/\ndefine fluent function isSecondaryProcedure(procedureType List<FHIR.CodeableConcept>):\n  exists (procedureType T where T ~ \"proceduretype-secondary\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 139
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Institutional claim subtype (US Realm)\n *\n * The functions in this section are specific to the US Realm. Unlike the rest of this library, they\n * depend on a CARIN Blue Button code system rather than a universal-realm one, and would not be\n * carried into FHIRCommon as they stand.\n */\n\n/*\n@description: Returns true if the given claim is an inpatient institutional claim\n@comment: US Realm. Inpatient and outpatient institutional claims share a type of institutional and are\ndistinguished by subType, using the CARIN Blue Button institutional claim subtype codes. Use\nisInstitutional for the universal-realm test that covers both.\n*/\ndefine fluent function isInpatient(claim FHIR.Claim):\n  claim.subType ~ \"subtype-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 140
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "inpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that are inpatient institutional claims\n@comment: US Realm. See isInpatient.\n*/\ndefine fluent function inpatient(claimList List<FHIR.Claim>):\n  claimList claim\n    where claim.subType ~ \"subtype-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 141
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given claim is an outpatient institutional claim\n@comment: US Realm. See isInpatient.\n*/\ndefine fluent function isOutpatient(claim FHIR.Claim):\n  claim.subType ~ \"subtype-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 142
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "outpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the claims in the given list that are outpatient institutional claims\n@comment: US Realm. See isInpatient.\n*/\ndefine fluent function outpatient(claimList List<FHIR.Claim>):\n  claimList claim\n    where claim.subType ~ \"subtype-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 143
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit is an inpatient institutional claim\n@comment: US Realm. The CARIN Blue Button Inpatient Institutional profile fixes subType to inpatient.\n*/\ndefine fluent function isInpatient(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.subType ~ \"subtype-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 144
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "inpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that are inpatient institutional claims\n@comment: US Realm. See isInpatient.\n*/\ndefine fluent function inpatient(explanationOfBenefitList List<FHIR.ExplanationOfBenefit>):\n  explanationOfBenefitList explanationOfBenefit\n    where explanationOfBenefit.subType ~ \"subtype-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 145
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given explanation of benefit is an outpatient institutional claim\n@comment: US Realm. The CARIN Blue Button Outpatient Institutional profile fixes subType to outpatient.\n*/\ndefine fluent function isOutpatient(explanationOfBenefit FHIR.ExplanationOfBenefit):\n  explanationOfBenefit.subType ~ \"subtype-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 146
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "outpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the explanations of benefit in the given list that are outpatient institutional claims\n@comment: US Realm. See isInpatient.\n*/\ndefine fluent function outpatient(explanationOfBenefitList List<FHIR.ExplanationOfBenefit>):\n  explanationOfBenefitList explanationOfBenefit\n    where explanationOfBenefit.subType ~ \"subtype-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 147
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toServicedInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the given Claim.item.serviced value as an interval of DateTime\n@comment: Intended only for the serviced element of a claim item, whose possible types are FHIR.date and\nFHIR.Period. A date gives a day-precision interval that starts and ends on that date; a period gives the\nsame interval.\n\nThis covers a gap in FHIRCommon 2.0.0, whose toInterval() does not accept FHIR.date: it returns null for a\ndate. Once FHIRCommon 3.0.0 is available, with a toInterval() that covers FHIR.date, calls to this function\ncan be replaced with serviced.toInterval() and this function removed.\n\nIt has its own name, rather than being an overload of toInterval(), because a library that includes both\nFHIRCommon and ClaimCommon gets no ambiguity error for a toInterval() call on a serviced element. When\nthis function was an overload of toInterval(), ClaimElements (which includes both) got null for every\nserviced date, consistent with the call being resolved to the FHIRCommon definition.\n*/\ndefine fluent function toServicedInterval(choice Choice<FHIR.date, FHIR.Period>):\n  case\n    when choice is FHIR.date then\n      Interval[ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date)), ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date))]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    else \n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 148
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 149
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 150
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Item Serviced"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Item Serviced\"(claimKey String, sequence Integer):\n  ( singleton from ( ( \"Find Claim\"(claimKey).item ) I\n        where I.sequence = sequence\n    )\n  ).serviced"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 151
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library ClaimCommon",
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Status Codes",
+          "resource": "http://hl7.org/fhir/fm-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Explanation Of Benefit Status Codes",
+          "resource": "http://hl7.org/fhir/explanationofbenefit-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Use Codes",
+          "resource": "http://hl7.org/fhir/claim-use"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Type Codes",
+          "resource": "http://terminology.hl7.org/CodeSystem/claim-type"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Institutional Claim Sub Type Codes",
+          "resource": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBInstitutionalClaimSubType"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Supporting Info Type Codes",
+          "resource": "http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBSupportingInfoType"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Diagnosis Role Codes",
+          "resource": "http://terminology.hl7.org/CodeSystem/diagnosis-role"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Diagnosis Type Codes",
+          "resource": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Procedure Type Codes",
+          "resource": "http://terminology.hl7.org/CodeSystem/ex-procedure-type"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Present On Admission Indicators",
+          "resource": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Present on Admission or Clinically Undetermined",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.197"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+          ],
+          "mustSupport": [
+            "diagnosis",
+            "procedure",
+            "item",
+            "status",
+            "use"
+          ]
+        },
+        {
+          "type": "ExplanationOfBenefit",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ExplanationOfBenefit"
+          ],
+          "mustSupport": [
+            "system",
+            "value",
+            "value.value",
+            "status",
+            "use",
+            "type",
+            "subType"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Claim"
+          ],
+          "mustSupport": [
+            "status",
+            "system",
+            "value",
+            "value.value",
+            "use",
+            "type",
+            "category",
+            "subType"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/ClaimCommonTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "ClaimCommonTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:2b7613ff-fb54-42f7-a4f0-3287d47983b3"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:a36c2f13-0021-4b2e-8e0e-67891ddec40b"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "ClaimCommonTests",
+  "title": "ClaimCommonTests Measure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-05T17:53:00+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the ClaimCommon library",
+  "usage": "    Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The fixtures build their resources inline with FHIRBuilders, so most tests need neither patient data\n    nor terminology. Fixture codings are built from code systems and codes declared in this library rather\n    than from the ClaimCommon code declarations, so that a wrong system or code in ClaimCommon makes a test\n    fail instead of being reproduced in the fixture. The code declarations are tested separately against\n    independently declared codes. The exceptions are:\n    * The value set test checks that the expected members are in the \"Present on Admission or Clinically\n      Undetermined\" value set, so it needs the expansion of that value set.\n    * The profile tests run the functions over retrieved US Quality Core claims. They check that the\n      FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever data\n      is loaded. With no data loaded they are vacuously true.\n\n    `dischargeStatus()` and `pointOfOrigin()` use `single()`, which throws when more than one matching\n    supporting info entry is present. That behavior cannot be expressed as a passing Boolean test, so it is\n    not covered here.\n\n<br />",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/ClaimCommonTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "structure",
+                "display": "Structure"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}
