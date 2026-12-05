@@ -1,0 +1,2524 @@
+{
+  "resourceType": "Measure",
+  "id": "CQMElementsTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+            "code": "1027-2",
+            "display": "Medical Critical Care"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code": "ER",
+            "display": "Emergency room"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code": "ETU",
+            "display": "Emergency trauma unit"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Helpers\n */\n\n// The case is the test case label, which is the patient's given name. The patient id (and the name of\n// the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.\n\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Encounter Inpatient\"] EncounterInpatient\n    where EncounterInpatient.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInpatientEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Retrieves\n */\n\n\ndefine TestInpatientEncounter:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(CQMElements.\"Inpatient Encounter\", { 'inp-01' })\n    when '03-Surgery-Inpatient' then \"HasEncounterKeys\"(CQMElements.\"Inpatient Encounter\", { 'inp-03' })\n    when '08-No-Encounters' then not exists CQMElements.\"Inpatient Encounter\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Emergency Department Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Emergency Department Visit\"] EncounterEmergency\n    where EncounterEmergency.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmergencyDepartmentEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEmergencyDepartmentEncounter:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(CQMElements.\"Emergency Department Encounter\", { 'ed-01' })\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"HasEncounterKeys\"(CQMElements.\"Emergency Department Encounter\", { 'ed-02' })\n    // A cancelled visit is excluded\n    \n    when '04-Cancelled-ED-Inpatient' then not exists CQMElements.\"Emergency Department Encounter\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestObservationEncounter:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(CQMElements.\"Observation Encounter\", { 'obs-01' })\n    when '02-ED-Inpatient-Gap-Over-Hour' then not exists CQMElements.\"Observation Encounter\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Outpatient Surgery Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Outpatient Surgery Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Outpatient Surgery Service\"] OutpatientSurgery\n    where OutpatientSurgery.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestOutpatientSurgeryEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestOutpatientSurgeryEncounter:\n  case \"Case\"\n    when '03-Surgery-Inpatient' then \"HasEncounterKeys\"(CQMElements.\"Outpatient Surgery Encounter\", { 'surg-03' })\n    when '01-ED-Observation-Inpatient' then not exists CQMElements.\"Outpatient Surgery Encounter\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestRetrievedEncountersFinished"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant\n\n\ndefine TestRetrievedEncountersFinished:\n  AllTrue(CQMElements.\"Inpatient Encounter\" E\n      return E.status = 'finished'\n  )\n    and AllTrue(CQMElements.\"Emergency Department Encounter\" E\n        return E.status = 'finished'\n    )\n    and AllTrue(CQMElements.\"Observation Encounter\" E\n        return E.status = 'finished'\n    )\n    and AllTrue(CQMElements.\"Outpatient Surgery Encounter\" E\n        return E.status = 'finished'\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Data\n */\n\n\ndefine \"Encounters\":\n  [USQualityCore.Encounter]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospitalizations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Hospitalizations\":\n  CQMElements.\"Hospitalization Encounters\" ( \"Encounters\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Hospitalization Encounters\n */\n\n\ndefine TestHospitalizationEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-01' })\n    // A gap of more than an hour separates the hospitalizations\n    \n    when '02-ED-Inpatient-Gap-Over-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-02', 'inp-02' })\n    when '03-Surgery-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-03' })\n    when '04-Cancelled-ED-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-04' })\n    // A gap of exactly one hour does not\n    \n    when '05-Gap-Exactly-One-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-05' })\n    when '06-Gap-One-Hour-One-Minute' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-06', 'inp-06' })\n    when '07-Inpatient-Two-ICU-Stays' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-07' })\n    when '08-No-Encounters' then not exists \"Hospitalizations\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The hospitalization each case is mostly about: the one ending with the case's inpatient encounter\n\n\ndefine \"Inpatient Hospitalization\":\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-01')\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Find\"(\"Hospitalizations\", 'inp-02')\n    when '03-Surgery-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-03')\n    when '04-Cancelled-ED-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-04')\n    when '05-Gap-Exactly-One-Hour' then \"Find\"(\"Hospitalizations\", 'inp-05')\n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'inp-06')\n    when '07-Inpatient-Two-ICU-Stays' then \"Find\"(\"Hospitalizations\", 'inp-07') \n    else null end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersContainedInOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalizationEncountersContainedInOrder:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-01', 'obs-01', 'inp-01' }\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'inp-02' }\n    when '03-Surgery-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'surg-03', 'inp-03' }\n    // The function does not filter by status, so a cancelled encounter in the input is included\n    \n    when '04-Cancelled-ED-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-04', 'inp-04' }\n    when '05-Gap-Exactly-One-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-05', 'inp-05' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersFilteredInput"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Callers are expected to pass only the encounters that should form hospitalizations, such as the\n// finished encounters from the CQMElements retrieves\n\n\n\ndefine TestHospitalizationEncountersFilteredInput:\n  case \"Case\"\n    when '04-Cancelled-ED-Inpatient' then \"ContainedKeys\"(\"Find\"(CQMElements.\"Hospitalization Encounters\"(CQMElements.\"Inpatient Encounter\"\n          union CQMElements.\"Emergency Department Encounter\"), 'inp-04'\n      ).contained\n    ) = { 'inp-04' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersIncludedEncounterExtensions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalizationEncountersIncludedEncounterExtensions:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( \"Inpatient Hospitalization\".extension E\n        return all E.url.value\n    ) = List < String > { 'http://cql.hl7.org/transient/StructureDefinition/includedEncounter', 'http://cql.hl7.org/transient/StructureDefinition/includedEncounter', 'http://cql.hl7.org/transient/StructureDefinition/includedEncounter' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Patient Reference"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Patient Reference\":\n  'Patient/' + FHIRHelpers.ToString ( Patient.id )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersKeepsLastEncounterElements"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalizationEncountersKeepsLastEncounterElements:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".period ~ \"Find\"(\"Encounters\", 'inp-01').period\n      and \"Inpatient Hospitalization\".status = 'finished'\n      and \"Inpatient Hospitalization\".type ~ \"Find\"(\"Encounters\", 'inp-01').type\n      and \"Inpatient Hospitalization\".subject.reference = \"Patient Reference\"\n      and \"Inpatient Hospitalization\".location ~ \"Find\"(\"Encounters\", 'inp-01').location \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersEmptyInput"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant\n\n\ndefine TestHospitalizationEncountersEmptyInput:\n  not exists CQMElements.\"Hospitalization Encounters\" ( List < USQualityCore.Encounter > { } )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationEncountersIncludeEveryEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant: every retrieved encounter is included in exactly one hospitalization\n\n\ndefine TestHospitalizationEncountersIncludeEveryEncounter:\n  Count(flatten(\"Hospitalizations\" H\n        return H.includedEncounters()\n    )\n  ) = Count(\"Encounters\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Normalized"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Normalized\":\n  CQMElements.\"Normalize Encounters\" ( \"Encounters\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestNormalizeEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Normalize Encounters\n */\n\n\ndefine TestNormalizeEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then Count(\"Normalized\") = 1\n      and \"Find Normalized\"('inp-01') is not null\n    when '02-ED-Inpatient-Gap-Over-Hour' then Count(\"Normalized\") = 2\n      and \"Find Normalized\"('ed-02') is not null\n      and \"Find Normalized\"('inp-02') is not null\n    when '08-No-Encounters' then not exists \"Normalized\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestNormalizeEncountersPeriodSpansEpisode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestNormalizeEncountersPeriodSpansEpisode:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then start of \"Find Normalized\"('inp-01').period = @2024-03-01T08:00:00.000Z\n      and end of \"Find Normalized\"('inp-01').period = @2024-03-05T10:00:00.000Z \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestNormalizeEncountersKeepsLastEncounterElements"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestNormalizeEncountersKeepsLastEncounterElements:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find Normalized\"('inp-01').status = 'finished'\n      and \"Find Normalized\"('inp-01').type ~ \"Find\"(\"Encounters\", 'inp-01').type\n      and \"Find Normalized\"('inp-01').subject.reference = \"Patient Reference\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Locations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Locations\":\n  [USQualityCore.Location]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestNormalizeEncountersFlattensLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestNormalizeEncountersFlattensLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Find Normalized\"('inp-01').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Find Normalized\"('inp-03').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestNormalizeEncountersIncludedEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestNormalizeEncountersIncludedEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"ContainedKeys\"(\"Find Normalized\"('inp-01').contained) = { 'ed-01', 'obs-01', 'inp-01' }\n      and \"EncounterKeys\"(\"Find Normalized\"('inp-01').includedEncounters()) = { 'ed-01', 'obs-01', 'inp-01' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIncludedEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * includedEncounters\n */\n\n\ndefine TestIncludedEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"EncounterKeys\"(\"Inpatient Hospitalization\".includedEncounters()) = { 'ed-01', 'obs-01', 'inp-01' }\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"EncounterKeys\"(\"Inpatient Hospitalization\".includedEncounters()) = { 'inp-02' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIncludedEncountersNoneOnRetrievedEncounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant: a retrieved encounter, not built by Hospitalization Encounters, has no included encounters\n\n\ndefine TestIncludedEncountersNoneOnRetrievedEncounter:\n  AllTrue(\"Encounters\" E\n      return not exists E.includedEncounters()\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEncounterLocationEntries"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Encounter location entries and locations\n */\n\n\ndefine TestEncounterLocationEntries:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then Count(CQMElements.\"Encounter Location Entries\"(\"Hospitalizations\")) = 5\n      and AllTrue((CQMElements.\"Encounter Location Entries\"(\"Hospitalizations\")) E\n          return E.encounterId.value = \"Find\"(\"Encounters\", 'inp-01').id.value\n      )\n    when '02-ED-Inpatient-Gap-Over-Hour' then Count((CQMElements.\"Encounter Location Entries\"(\"Hospitalizations\")) E\n        where E.encounterId.value = \"Find\"(\"Encounters\", 'ed-02').id.value\n    ) = 1\n      and Count((CQMElements.\"Encounter Location Entries\"(\"Hospitalizations\")) E\n          where E.encounterId.value = \"Find\"(\"Encounters\", 'inp-02').id.value\n      ) = 1\n    // The surgery has no locations, so only the inpatient location is listed\n    \n    when '03-Surgery-Inpatient' then Count(CQMElements.\"Encounter Location Entries\"(\"Hospitalizations\")) = 1 \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEncounterLocationEntriesElements"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEncounterLocationEntriesElements:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then exists ( ( CQMElements.\"Encounter Location Entries\" ( \"Hospitalizations\" ) ) E\n        where \"ResolveKey\"(E.location) = 'icu-01'\n          and E.status = 'completed'\n          and start of E.period = @2024-03-02T08:00:00.000Z\n          and end of E.period = @2024-03-04T08:00:00.000Z\n    ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEncounterLocationEntriesEmptyInput"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant\n\n\ndefine TestEncounterLocationEntriesEmptyInput:\n  not exists CQMElements.\"Encounter Location Entries\" ( List < USQualityCore.Encounter > { } )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "All Encounter Location Entries"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"All Encounter Location Entries\":\n  \"Encounter Location Entries\"(\"Hospitalization Encounters\"([USQualityCore.Encounter]))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestAllEncounterLocationEntries"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant: every location on every retrieved encounter is represented by an entry\n\n\ndefine TestAllEncounterLocationEntries:\n  Count(CQMElements.\"All Encounter Location Entries\") = Count(flatten(\"Encounters\" E\n        return E.location\n    )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEncounterLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEncounterLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then Count(CQMElements.\"Encounter Locations\"(\"Hospitalizations\", \"Locations\")) = 5\n      and exists ( ( CQMElements.\"Encounter Locations\" ( \"Hospitalizations\", \"Locations\" ) ) L\n          where \"LocationKey\"(L.location) = 'icu-01'\n            and L.location.type.includesCode ( \"Medical Critical Care\" )\n            and start of L.period = @2024-03-02T08:00:00.000Z\n      ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEncounterLocationsDropsUnresolvedReferences"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEncounterLocationsDropsUnresolvedReferences:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasLocationKeys\"((CQMElements.\"Encounter Locations\"(\"Hospitalizations\", \"Locations\" L\n        where \"LocationKey\"(L) in { 'er-01', 'icu-01' })) EL\n        return EL.location, { 'er-01', 'icu-01' }\n    ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "All Encounter Locations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"All Encounter Locations\":\n  \"Encounter Locations\"(\n    \"Hospitalization Encounters\"([USQualityCore.Encounter]),\n    [USQualityCore.Location]\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestAllEncounterLocationsReferenceRetrievedLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant: every resolved location is one of the retrieved locations\n\n\ndefine TestAllEncounterLocationsReferenceRetrievedLocations:\n  AllTrue(CQMElements.\"All Encounter Locations\" L\n      return \"LocationKey\"(L.location) in \"LocationKeys\"(\"Locations\")\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmergencyDepartmentLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEmergencyDepartmentLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasLocationKeys\"((CQMElements.\"Emergency Department Locations\"(\"Hospitalizations\", \"Locations\")) EL\n        return EL.location, { 'er-01' }\n    )\n    // An emergency trauma unit is an emergency department location\n    \n    when '02-ED-Inpatient-Gap-Over-Hour' then \"HasLocationKeys\"((CQMElements.\"Emergency Department Locations\"(\"Hospitalizations\", \"Locations\")) EL\n        return EL.location, { 'etu-02' }\n    )\n    when '03-Surgery-Inpatient' then not exists CQMElements.\"Emergency Department Locations\" ( \"Hospitalizations\", \"Locations\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Hospitalization timing functions\n */\n\n\ndefine TestHospitalization:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-06-01T09:00:00.000Z, @2024-06-03T09:00:00.000Z]\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-08-01T06:00:00.000Z, @2024-08-03T10:00:00.000Z]\n    when '05-Gap-Exactly-One-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-10-01T08:00:00.000Z, @2024-10-02T10:00:00.000Z]\n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalizationLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalizationLengthOfStay"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalizationLengthOfStay:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 4\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 2\n    // Same-day ED visit\n    \n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'ed-06').hospitalizationLengthOfStay ( ) = 0 \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalAdmissionTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalAdmissionTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalAdmissionTime ( ) = @2024-03-01T08:00:00.000Z\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalAdmissionTime ( ) = @2024-06-01T09:00:00.000Z\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalAdmissionTime ( ) = @2024-08-01T06:00:00.000Z \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalDischargeTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalDischargeTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalDischargeTime ( ) = @2024-03-05T10:00:00.000Z\n        // The discharge time doesn't depend on the included encounters\n      \n      and \"Find\"(\"Encounters\", 'inp-01').hospitalDischargeTime ( ) = @2024-03-05T10:00:00.000Z \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalArrivalTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-03-01T08:00:00.000Z\n    // Arrival is read from locations, and the surgery has none, so arrival is the start of the inpatient\n    // location, later than the admission time\n    \n    \n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-08-01T10:30:00.000Z \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestHospitalDepartureTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestHospitalDepartureTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-03-05T10:00:00.000Z\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-06-03T09:00:00.000Z \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmergencyDepartmentArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEmergencyDepartmentArrivalTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".emergencyDepartmentArrivalTime ( ) = @2024-03-01T08:00:00.000Z\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Find\"(\"Hospitalizations\", 'ed-02').emergencyDepartmentArrivalTime ( ) = @2024-06-01T03:00:00.000Z\n      and \"Inpatient Hospitalization\".emergencyDepartmentArrivalTime ( ) is null\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".emergencyDepartmentArrivalTime ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmergencyDepartmentArrivalTimeDuringHospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Invariant\n\n\ndefine TestEmergencyDepartmentArrivalTimeDuringHospitalization:\n  AllTrue(\"Hospitalizations\" H\n      let arrival: H.emergencyDepartmentArrivalTime()\n      where arrival is not null\n      return arrival during H.hospitalization()\n        and arrival on or after H.hospitalArrivalTime()\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFirstInpatientIntensiveCareUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFirstInpatientIntensiveCareUnit:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"ResolveKey\"(\"Find\"(\"Encounters\", 'inp-01').firstInpatientIntensiveCareUnit().location) = 'icu-01'\n      and start of \"Find\"(\"Encounters\", 'inp-01').firstInpatientIntensiveCareUnit ( ).period = @2024-03-02T08:00:00.000Z\n      and end of \"Find\"(\"Encounters\", 'inp-01').firstInpatientIntensiveCareUnit ( ).period = @2024-03-04T08:00:00.000Z\n    // The earliest ICU stay during the encounter, regardless of the order the locations are listed in,\n    // and ignoring an ICU entry outside the encounter period\n    \n    \n    when '07-Inpatient-Two-ICU-Stays' then \"ResolveKey\"(\"Find\"(\"Encounters\", 'inp-07').firstInpatientIntensiveCareUnit().location) = 'icu-a-07'\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Find\"(\"Encounters\", 'inp-02').firstInpatientIntensiveCareUnit ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEdVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Visit functions\n */\n\n\ndefine TestEdVisit:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"EncounterKey\"(\"Inpatient Hospitalization\".edVisit()) = 'ed-01'\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".edVisit ( ) is null\n    // A cancelled ED visit is not an ED visit, even though it is an included encounter\n    \n    when '04-Cancelled-ED-Inpatient' then \"Inpatient Hospitalization\".edVisit ( ) is null\n    when '05-Gap-Exactly-One-Hour' then \"EncounterKey\"(\"Inpatient Hospitalization\".edVisit()) = 'ed-05'\n    when '06-Gap-One-Hour-One-Minute' then \"Inpatient Hospitalization\".edVisit ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestObservationVisit:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"EncounterKey\"(\"Inpatient Hospitalization\".observationVisit()) = 'obs-01'\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".observationVisit ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestOutpatientSurgeryVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestOutpatientSurgeryVisit:\n  case \"Case\"\n    when '03-Surgery-Inpatient' then \"EncounterKey\"(\"Inpatient Hospitalization\".outpatientSurgeryVisit()) = 'surg-03'\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".outpatientSurgeryVisit ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestInpatientEncounter\n    and TestEmergencyDepartmentEncounter\n    and TestObservationEncounter\n    and TestOutpatientSurgeryEncounter\n    and TestRetrievedEncountersFinished\n    and TestHospitalizationEncounters\n    and TestHospitalizationEncountersContainedInOrder\n    and TestHospitalizationEncountersFilteredInput\n    and TestHospitalizationEncountersIncludedEncounterExtensions\n    and TestHospitalizationEncountersKeepsLastEncounterElements\n    and TestHospitalizationEncountersEmptyInput\n    and TestHospitalizationEncountersIncludeEveryEncounter\n    and TestNormalizeEncounters\n    and TestNormalizeEncountersPeriodSpansEpisode\n    and TestNormalizeEncountersKeepsLastEncounterElements\n    and TestNormalizeEncountersFlattensLocations\n    and TestNormalizeEncountersIncludedEncounters\n    and TestIncludedEncounters\n    and TestIncludedEncountersNoneOnRetrievedEncounter\n    and TestEncounterLocationEntries\n    and TestEncounterLocationEntriesElements\n    and TestEncounterLocationEntriesEmptyInput\n    and TestAllEncounterLocationEntries\n    and TestEncounterLocations\n    and TestEncounterLocationsDropsUnresolvedReferences\n    and TestAllEncounterLocationsReferenceRetrievedLocations\n    and TestEmergencyDepartmentLocations\n    and TestHospitalization\n    and TestHospitalizationLocations\n    and TestHospitalizationLengthOfStay\n    and TestHospitalAdmissionTime\n    and TestHospitalDischargeTime\n    and TestHospitalArrivalTime\n    and TestHospitalDepartureTime\n    and TestEmergencyDepartmentArrivalTime\n    and TestEmergencyDepartmentArrivalTimeDuringHospitalization\n    and TestFirstInpatientIntensiveCareUnit\n    and TestEdVisit\n    and TestObservationVisit\n    and TestOutpatientSurgeryVisit"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "HasEncounterKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the encounters (or the locations) have exactly the given keys, in any order\n\n\ndefine function \"HasEncounterKeys\"(encounters List<FHIR.Encounter>, keys List<String>):\n  Count(encounters) = Count(keys)\n    and \"EncounterKeys\"(encounters) includes keys"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "EncounterKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"EncounterKeys\"(encounters List<FHIR.Encounter>):\n  encounters E\n    return all \"EncounterKey\"(E)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "EncounterKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The key functions are separate for each resource type, rather than one function over FHIR.Resource\n// with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor\n// overloads like these correctly at runtime.\n\n\n\n\ndefine function \"EncounterKey\"(encounter FHIR.Encounter):\n  singleton from ( encounter.identifier I\n      where I.system = \"Key System\"('Encounter')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Key System"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Resources are identified by a readable key (e.g. `inp-01`) in an identifier, not by their ids:\n// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is\n// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.\n\n\n\n\ndefine function \"Key System\"(resourceType String):\n  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospitalization Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "uri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "string"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '\\\\s*') then\n    FHIR.string { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "ContainedKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The keys of contained encounters. Contained resources are typed FHIR.Resource, which has no\n// identifier, and reading it would need `as`, so each is matched by id to the retrieved encounter it\n// is a copy of.\n\n\n\n\ndefine function \"ContainedKeys\"(resources List<FHIR.Resource>):\n  resources R\n    return all \"EncounterKey\"(singleton from(\"Encounters\" E\n          where E.id.value = R.id.value\n      )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find\"(encounters List<USQualityCore.Encounter>, key String):\n  singleton from ( encounters E\n      where \"EncounterKey\"(E) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "includedEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function includedEncounters(encounter USQualityCore.Encounter):\n  (encounter.exts('http://cql.hl7.org/transient/StructureDefinition/includedEncounter')) E\n    return singleton from (\n      encounter.contained C\n        where C is FHIR.Encounter\n          and '#' + C.id = (E.value as FHIR.Reference).reference\n        return C as USQualityCore.Encounter\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Normalize Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: For a given set of encounters, returns normalized encounters that encompass the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an hour of the \nend of the previous encounter. For each such period, a \"normalized\" encounter is return that starts at the beginning of the first\nencounter during the interval, and ends at the end of the last encounter during the interval. All the included encounters are preserved \nin order as contained encounters.\n\nThe normalized encounter has:\n* An `id` equal to the last included encounter plus the `-primary`\n* The same status, class, type, and subject as the last included encounter\n* A period that spans from the start of the first included encounter to the end of the last included encounter\n* All the locations from the included encounters\n\nNOTE: Normalized encounters are a draft feature being considered to help simplify hospitalization logic. The current best-practice \napproach is the \"Hospitalization Encounters\" function.\n*/\ndefine function \"Normalize Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      primaryEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: Build.id(primaryEncounter.id + '-primary'),\n      status: primaryEncounter.status,\n      // statusHistory?\n      class: primaryEncounter.class, // TODO: Map to class based on encounter type if not present?\n      // classHistory?\n      type: primaryEncounter.type, // Include types from all includedEncounters?\n      subject: primaryEncounter.subject,\n      // participant?\n      period: Build.Period(Interval[start of First(includedEncounters).period, end of primaryEncounter.period]),\n      // length: ? Sum of included durations?\n      // reasonCode: ? All included reasonCode?\n      // reasonReference: ? Challenging, because of the reference\n      // diagnosis (condition, use, rank): ?\n      // hospitalization (origin, admitSource, dischargeDisposition)\n      location: flatten ( includedEncounters IE return all IE.location ),\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          }\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "id"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function id(value String):\n  if value is not null and value != '' then\n    FHIR.id { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A null boundary gives no start or end element. The raw boundary is tested because start of and end of\n// return the minimum or maximum DateTime for a closed null boundary, not null.\ndefine function Period(value Interval<DateTime>):\n  if value is not null then\n    FHIR.Period {\n      start: if value.low is null then null else dateTime(start of value),\n      end: if value.high is null then null else dateTime(end of value)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "dateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function dateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find Normalized"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A normalized encounter has no identifier; its id is the id of its last included encounter plus\n// `-primary`\n\n\n\ndefine function \"Find Normalized\"(key String):\n  singleton from ( \"Normalized\" N\n      where N.id = \"Find\"(\"Encounters\", key).id + '-primary'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "ResolveKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The key of the retrieved location a reference points to\n\n\ndefine function \"ResolveKey\"(reference FHIR.Reference):\n  \"LocationKey\"(singleton from(\"Locations\" L\n        where reference.references(L)\n    )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "LocationKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"LocationKey\"(location FHIR.Location):\n  singleton from ( location.identifier I\n      where I.system = \"Key System\"('Location')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter Location Entries"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Encounter Location Entries\"(encounters List<USQualityCore.Encounter>):\n  flatten (\n    encounters E\n      return \n        (E.hospitalizationLocations()) EL\n          return {\n            encounterId: E.id,\n            location: EL.location,\n            status: EL.status,\n            physicalType: EL.physicalType,\n            period: EL.period\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalizationLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns list of all locations within an encounter, including locations \nfor immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalizationLocations(encounter USQualityCore.Encounter):\n  flatten ((encounter.includedEncounters()) IE return all IE.location)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterLocationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter Locations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Encounter Locations\"(encounters List<USQualityCore.Encounter>, locations List<USQualityCore.Location>):\n  from\n      (\"Encounter Location Entries\"(encounters)) EL,\n      locations L\n    where EL.location.references(L)\n    return {\n      encounterId: EL.encounterId,\n      location: L,\n      status: EL.status,\n      physicalType: EL.physicalType,\n      period: EL.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "includesCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given code is in the given codeList\n@comment: Returns true if the `code` is equivalent to any of the codes in the given `codeList`, false otherwise.\n*/\ndefine fluent function includesCode(codeList List<CodeableConcept>, code Concept):\n  exists (codeList C where C ~ code)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 81
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 82
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 83
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "HasLocationKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"HasLocationKeys\"(locations List<FHIR.Location>, keys List<String>):\n  Count(locations) = Count(keys)\n    and \"LocationKeys\"(locations) includes keys"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 84
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElementsTests"
+            },
+            {
+              "url": "name",
+              "valueString": "LocationKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"LocationKeys\"(locations List<FHIR.Location>):\n  locations L\n    return all \"LocationKey\"(L)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 85
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Locations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Emergency Department Locations\"(encounters List<USQualityCore.Encounter>, locations List<USQualityCore.Location>):\n  (\"Encounter Locations\"(encounters, locations)) EL\n    where EL.location.type.includesCode(CQMConcepts.\"Emergency room\") \n      or EL.location.type.includesCode(CQMConcepts.\"Emergency trauma unit\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 86
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Hospitalization returns the total interval for admission to discharge \nfor the given encounter, including any immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalization(encounter USQualityCore.Encounter):\n  encounter X\n    let encounters: X.includedEncounters()\n    return Interval[start of First(encounters).period, end of Last(encounters).period]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 87
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalizationLengthOfStay"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the length of stay in days (i.e. the number of days between \nadmission and discharge) for the given encounter, or from the admission of any \nimmediately prior encounters, to the discharge of the encounter\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalizationLengthOfStay(encounter USQualityCore.Encounter):\n   encounter.hospitalization().lengthInDays()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 88
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "lengthInDays"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Calculates the difference in calendar days between the start and end of the given interval.\n*/\ndefine fluent function lengthInDays(Value Interval<DateTime> ):\n  difference in days between start of Value and end of Value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 89
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalAdmissionTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns admission time for an encounter or for immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalAdmissionTime(encounter USQualityCore.Encounter):\n  start of (encounter.\"hospitalization\"())"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalDischargeTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Hospital Discharge Time returns the discharge time for an encounter\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalDischargeTime(encounter USQualityCore.Encounter):\n  end of encounter.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 91
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns earliest arrival time for an encounter including any prior ED visit.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalArrivalTime(encounter USQualityCore.Encounter):\n  start of First(\n    (encounter.hospitalizationLocations()) HospitalLocation\n\t\t\tsort by start of period\n\t).period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 92
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalDepartureTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the latest departure time for encounter including any prior ED visit.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalDepartureTime(encounter USQualityCore.Encounter):\n\tend of Last(\n    (encounter.hospitalizationLocations()) HospitalLocation\n      sort by start of period\n\t).period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 93
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "emergencyDepartmentArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the emergency department arrival time for the encounter.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n\nAlternatively, this can be determined by accessing the first location returned from\nthe \"Emergency Department Locations\" function, sorted by location period.\n*/\ndefine fluent function emergencyDepartmentArrivalTime(encounter USQualityCore.Encounter):\n  start of (\n    First(\n      (encounter.hospitalizationLocations()) HospitalLocation\n\t\t\t  with [Location] Location\n\t\t\t    such that HospitalLocation.location.references(Location)\n\t\t\t\t  and (\n            Location.type.includesCode(CQMConcepts.\"Emergency room\")\n              or Location.type.includesCode(CQMConcepts.\"Emergency trauma unit\")\n          )\n        sort by start of period\n\t\t)\n\t).period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 94
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "firstInpatientIntensiveCareUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: First Inpatient Intensive Care Unit returns the first intensive care unit for the given encounter, without considering any immediately prior encounters.\n*/\ndefine fluent function firstInpatientIntensiveCareUnit(encounter USQualityCore.Encounter):\n  First(\n    encounter.location HospitalLocation\n      with [Location] Location \n        such that HospitalLocation.location.references(Location) \n          and Location.type in CQMConcepts.\"Intensive Care Unit\"\n      where HospitalLocation.period during encounter.period\n      sort by start of period\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 95
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "edVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the most recent emergency department visit, if any, that occurs \n1 hour or less prior to the given encounter.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function edVisit(encounter USQualityCore.Encounter ):\n  Last(\n    (encounter.includedEncounters()) IncludedEncounter\n      where IncludedEncounter.type in CQMConcepts.\"Emergency Department Visit\"\n        and IncludedEncounter.status = 'finished'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 96
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "observationVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the most recent emergency department visit, if any, that occurs \n1 hour or less prior to the given encounter.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function observationVisit(encounter USQualityCore.Encounter ):\n  Last(\n    (encounter.includedEncounters()) IncludedEncounter\n      where IncludedEncounter.type in CQMConcepts.\"Observation Services\"\n        and IncludedEncounter.status = 'finished'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 97
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "outpatientSurgeryVisit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the most recent emergency department visit, if any, that occurs \n1 hour or less prior to the given encounter.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function outpatientSurgeryVisit(encounter USQualityCore.Encounter ):\n  Last(\n    (encounter.includedEncounters()) IncludedEncounter\n      where IncludedEncounter.type in CQMConcepts.\"Outpatient Surgery Service\"\n        and IncludedEncounter.status = 'finished'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 98
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMElements",
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Build",
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system HSLOC",
+          "resource": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system RoleCode",
+          "resource": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Outpatient Surgery Service",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Intensive Care Unit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.206"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name",
+            "id"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "url",
+            "url.value",
+            "id",
+            "location",
+            "encounterId",
+            "physicalType"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "url",
+            "url.value",
+            "id",
+            "location",
+            "encounterId",
+            "physicalType"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "url",
+            "url.value",
+            "id",
+            "location",
+            "encounterId",
+            "physicalType"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "url",
+            "url.value",
+            "id",
+            "location",
+            "encounterId",
+            "physicalType"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.38"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "period",
+            "url",
+            "url.value",
+            "id",
+            "location",
+            "encounterId",
+            "status",
+            "physicalType",
+            "type",
+            "id.value",
+            "contained",
+            "subject",
+            "subject.reference",
+            "encounterId.value"
+          ]
+        },
+        {
+          "type": "Location",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-location"
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id",
+            "id.value"
+          ]
+        },
+        {
+          "type": "Location",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Location"
+          ],
+          "mustSupport": [
+            "type",
+            "system",
+            "value",
+            "value.value"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CQMElementsTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:606651a3-94f1-4954-aed1-c0455bc35518"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:c64424d5-a81b-4849-b82c-057a50ae7bd1"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "CQMElementsTests",
+  "title": "CQMElementsTests Measure",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-12-05T17:12:34+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the CQMElements library",
+  "usage": "    Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The test data is in `input/tests/CQMElementsTests/<case>/`, one folder per patient, with the patient id\n    equal to the folder name. See the README there for what each case contains. Every expression is\n    evaluated once per case, so:\n    * Case tests list the expected result for each case they cover, and are `true` for any other case.\n    * Invariant tests (marked as such) must hold for every case.\n\n    So every test must be `true` on every case: `false` or `null` is a failure. A `null` on a case a test\n    covers means the assertion couldn't be evaluated, e.g. because an element it reads came back null.\n    Because a case a test doesn't cover passes, a misspelled case name in a `when` clause would pass\n    silently; `.claude/skills/cql/check_results.py` checks the names against the case folders.\n\n    The retrieves and the visit functions need the CQMConcepts value set expansions, and the test data uses\n    codes that are members of them.\n\n<br />",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CQMElementsTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "structure",
+                "display": "Structure"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}
