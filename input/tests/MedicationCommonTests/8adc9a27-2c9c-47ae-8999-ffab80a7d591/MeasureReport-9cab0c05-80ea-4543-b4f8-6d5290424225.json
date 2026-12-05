@@ -1,0 +1,105 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9cab0c05-80ea-4543-b4f8-6d5290424225",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ec308089-2b53-41fa-b0a9-a5b7909b90cf-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "8adc9a27-2c9c-47ae-8999-ffab80a7d591"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ec308089-2b53-41fa-b0a9-a5b7909b90cf-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "One MedicationRequest for each intent (status active)"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "One MedicationRequest for each intent (status active)"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/MedicationCommonTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/8adc9a27-2c9c-47ae-8999-ffab80a7d591"
+    },
+    {
+      "reference": "MedicationRequest/f335b965-079d-4797-9acc-42f774b4faff"
+    },
+    {
+      "reference": "MedicationRequest/1a5da213-e544-499a-9f5c-ff235efb088c"
+    },
+    {
+      "reference": "MedicationRequest/64da1314-52c0-431f-8edd-7d59516d7bd5"
+    },
+    {
+      "reference": "MedicationRequest/57487eee-b440-41a8-8d62-d6801ac03b1c"
+    },
+    {
+      "reference": "MedicationRequest/191706f5-afd0-4005-a445-a6d072e7f8c3"
+    },
+    {
+      "reference": "MedicationRequest/89f88f22-d94a-443f-885e-f784ac3abf1c"
+    },
+    {
+      "reference": "MedicationRequest/0a8d498a-19e6-4940-9d7e-1d8bf8fd9b7e"
+    },
+    {
+      "reference": "MedicationRequest/79fa6735-c468-4d38-9a22-ef4e343c82c6"
+    },
+    {
+      "reference": "Practitioner/ee949f9e-e2be-4df1-b50e-abb4a3ef1d75"
+    }
+  ]
+}
