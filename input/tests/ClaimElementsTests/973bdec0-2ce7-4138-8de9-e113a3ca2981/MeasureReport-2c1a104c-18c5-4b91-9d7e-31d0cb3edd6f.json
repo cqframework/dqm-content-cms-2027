@@ -1,0 +1,102 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "2c1a104c-18c5-4b91-9d7e-31d0cb3edd6f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d89f715a-8ac8-41a4-86cc-a8a50acc48c0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "973bdec0-2ce7-4138-8de9-e113a3ca2981"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d89f715a-8ac8-41a4-86cc-a8a50acc48c0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Five claims: active, cancelled, draft, entered-in-error, and an active preauthorization. Only the active claim with a use of claim appears in any expression."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Five claims: active, cancelled, draft, entered-in-error, and an active preauthorization. Only the active claim with a use of claim appears in any expression."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/ClaimElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/973bdec0-2ce7-4138-8de9-e113a3ca2981"
+    },
+    {
+      "reference": "Claim/d4be1d4e-f3c0-4105-9b91-2690485e7ec1"
+    },
+    {
+      "reference": "Claim/3e2414b9-1d31-4e44-aabc-cb516b803510"
+    },
+    {
+      "reference": "Claim/d59ba9a7-3d2e-4ab4-b7f9-37b5cd2b2c8e"
+    },
+    {
+      "reference": "Claim/52229eb0-a7cb-4f40-8f38-447bb0c5aeb1"
+    },
+    {
+      "reference": "Claim/edb2d8a7-ce02-4c66-815b-ac37bc2b67ca"
+    },
+    {
+      "reference": "Coverage/d5e73824-7cc6-44f7-9182-1d265eb58f7c"
+    },
+    {
+      "reference": "Organization/7be2f339-8eb2-4116-aeca-d7e8de51e06d"
+    },
+    {
+      "reference": "Organization/4a7ae486-b45a-4828-bc09-005b3131b392"
+    }
+  ]
+}
