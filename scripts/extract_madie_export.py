@@ -20,7 +20,11 @@ Libraries whose canonical isn't under this IG's base (FHIRHelpers, FHIRCommon, U
 from the IG's dependency packages and are skipped; --include-external extracts them too.
 
 A shared library (CQMConcepts, FHIRBuilders...) is in every package that uses it. If input/cql already
-has it at a different version, it is left alone and reported; --force replaces it.
+has different CQL for it (apart from line endings), at a different version or the same one, it is left
+alone and reported; --force replaces it. A Library or Measure whose only change is `date` (MADiE's export
+time) is not rewritten.
+
+Problems are marked `!` as they happen and listed again at the end, and the exit status is then 1.
 
 The test case export next to it (<export stem>-TestCases.zip) is unpacked into input/tests/<library>/
 with the cqf-skills madie skill's madie_to_vscode.py, where <library> is the Measure's primary library.
@@ -71,15 +75,34 @@ def read_bundle(zf):
     sys.exit('no Bundle (.json) at the root of the zip: is this a MADiE measure export?')
 
 
+WARNINGS = []  # (export, message), listed again at the end of the run
+
+
+def warn(log, export, message):
+    log.append(f'  ! {message}')
+    WARNINGS.append((os.path.relpath(export, ROOT), message))
+
+
+def same_text(a, b):
+    """Equal apart from line endings (git may check files out with CRLF; MADiE writes LF)."""
+    return a.replace(b'\r\n', b'\n') == b.replace(b'\r\n', b'\n')
+
+
 def write_json(path, resource):
+    """Write the resource unless the file already has it. `date` (MADiE's export time) is ignored in the
+    comparison, so re-exporting an unchanged library doesn't rewrite it."""
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    text = json.dumps(resource, indent=2, ensure_ascii=False) + '\n'
-    status = 'new'
     if os.path.exists(path):
-        with open(path, encoding='utf-8') as f:
-            status = 'unchanged' if f.read() == text else 'updated'
+        with open(path, encoding='utf-8-sig') as f:
+            existing = json.load(f)
+        strip = lambda r: {k: v for k, v in r.items() if k != 'date'}  # noqa: E731
+        if strip(existing) == strip(resource):
+            return 'unchanged'
+        status = 'updated'
+    else:
+        status = 'new'
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
-        f.write(text)
+        f.write(json.dumps(resource, indent=2, ensure_ascii=False) + '\n')
     return status
 
 
@@ -99,26 +122,39 @@ def drop_valueless_copyright(resource, log):
                    'the publisher fails on it)')
 
 
-def extract_library(lib, zf, force, log):
+def extract_library(lib, zf, force, log, export):
     name, version = lib['name'], lib.get('version')
     cql = [c for c in lib.get('content', []) if c.get('contentType', '').split(';')[0].strip() == 'text/cql']
     if not cql or 'data' not in cql[0]:
-        log.append(f'  ! Library {name}: no inline text/cql content, skipped')
+        warn(log, export, f'Library {name}: no inline text/cql content, skipped')
         return
     data = base64.b64decode(cql[0]['data'])
 
     # MADiE also writes the CQL as cql/<name>-<version>.cql; they should agree.
     loose = f'cql/{name}-{version}.cql'
-    if loose in zf.namelist() and zf.read(loose).replace(b'\r\n', b'\n') != data.replace(b'\r\n', b'\n'):
-        log.append(f'  ! Library {name}: the bundle CQL differs from {loose} in the zip; used the bundle')
+    if loose in zf.namelist() and not same_text(zf.read(loose), data):
+        warn(log, export, f'Library {name}: the bundle CQL differs from {loose} in the zip; used the bundle')
 
+    # A shared library is in every package that uses it. Keep what input/cql has unless the export's
+    # CQL is the same (apart from line endings), or --force.
     cql_path = os.path.join(CQL_DIR, name + '.cql')
-    if os.path.exists(cql_path) and not force:
-        existing = cql_version(cql_path)
-        if existing != version:
-            log.append(f'  ! Library {name}: input/cql has version {existing}, the export has {version}; '
-                       'left alone (use --force to replace)')
+    cql_status = 'new'
+    if os.path.exists(cql_path):
+        with open(cql_path, 'rb') as f:
+            existing_data = f.read()
+        if same_text(existing_data, data):
+            cql_status = 'unchanged'
+        elif not force:
+            existing = cql_version(cql_path)
+            if existing != version:
+                warn(log, export, f'Library {name}: input/cql has version {existing}, the export has '
+                     f'{version}; left alone (use --force to replace)')
+            else:
+                warn(log, export, f'Library {name}: input/cql has the same version ({version}) but different '
+                     'CQL; left alone (use --force to replace)')
             return
+        else:
+            cql_status = 'updated'
 
     out = copy.deepcopy(lib)
     out['id'] = name
@@ -126,15 +162,12 @@ def extract_library(lib, zf, force, log):
     out['content'] = [{'id': f'ig-loader-{name}.cql'}]
     drop_valueless_copyright(out, log)
 
-    os.makedirs(CQL_DIR, exist_ok=True)
-    status = 'new'
-    if os.path.exists(cql_path):
-        with open(cql_path, 'rb') as f:
-            status = 'unchanged' if f.read() == data else 'updated'
-    with open(cql_path, 'wb') as f:
-        f.write(data)
+    if cql_status != 'unchanged':
+        os.makedirs(CQL_DIR, exist_ok=True)
+        with open(cql_path, 'wb') as f:
+            f.write(data)
     lib_status = write_json(os.path.join(LIBRARY_DIR, name + '.json'), out)
-    log.append(f'    Library {name} {version}: library/{name}.json ({lib_status}), cql/{name}.cql ({status})')
+    log.append(f'    Library {name} {version}: library/{name}.json ({lib_status}), cql/{name}.cql ({cql_status})')
 
 
 def extract_measure(measure, log):
@@ -171,11 +204,11 @@ def extract(export, base, args):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): '
                                'from a dependency package')
                     continue
-                extract_library(r, zf, args.force, log)
+                extract_library(r, zf, args.force, log, export)
             elif rtype == 'Measure':
                 measures.append(r)
             else:
-                log.append(f'  ! {rtype}/{r.get("id")}: not a Library or Measure, skipped')
+                warn(log, export, f'{rtype}/{r.get("id")}: not a Library or Measure, skipped')
         primary = [extract_measure(m, log) for m in measures]
     print('\n'.join(log), flush=True)
 
@@ -188,7 +221,9 @@ def extract(export, base, args):
         print(f'  no test case export ({os.path.basename(cases)})')
         return 0
     if not library:
-        print('  ! no Measure with a library, so the test cases were not unpacked')
+        msg = 'no Measure with a library, so the test cases were not unpacked'
+        print(f'  ! {msg}')
+        WARNINGS.append((os.path.relpath(export, ROOT), msg))
         return 1
     print(f'  test cases: {os.path.basename(cases)} -> input/tests/{library}/', flush=True)
     tool_args = [cases, '--library', library, '--tests', TESTS_DIR] + (['--force'] if args.force else [])
@@ -213,6 +248,11 @@ def main():
         if export.endswith('-TestCases.zip'):
             continue
         rc |= extract(export, base, args) or 0
+    if WARNINGS:
+        print(f'\n{len(WARNINGS)} warning(s):')
+        for export, message in WARNINGS:
+            print(f'  {export}: {message}')
+        rc = rc or 1
     return rc
 
 
