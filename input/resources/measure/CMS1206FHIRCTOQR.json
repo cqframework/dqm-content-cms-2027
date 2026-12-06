@@ -1,0 +1,1742 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS1206FHIRCTOQR",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "96914-7",
+            "display": "CT dose and image quality category"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "96912-1",
+            "display": "Calculated CT global noise"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "96913-9",
+            "display": "Calculated CT size-adjusted dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31752-1",
+            "display": "Abdomen and Pelvis Low Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31753-9",
+            "display": "Abdomen and Pelvis Routine Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31754-7",
+            "display": "Abdomen and Pelvis High Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31755-4",
+            "display": "Cardiac Low Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31756-2",
+            "display": "Cardiac Routine Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31758-8",
+            "display": "Chest Low Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31759-6",
+            "display": "Chest Routine Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31761-2",
+            "display": "Cardiac High Dose or Chest High Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31762-0",
+            "display": "Head Low Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31763-8",
+            "display": "Head Routine Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31764-6",
+            "display": "Head High Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31765-3",
+            "display": "Extremity"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31766-1",
+            "display": "Neck or Cervical Spine"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31767-9",
+            "display": "Thoracic or Lumbar Spine"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31768-7",
+            "display": "Simultaneous Chest and Abdomen and Pelvis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31851-1",
+            "display": "Simultaneous Thoracic and Lumbar Spine"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31769-5",
+            "display": "Simultaneous Head and Neck Routine Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31770-3",
+            "display": "Simultaneous Head and Neck High Dose"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "LA31771-1",
+            "display": "Full Body"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualified Scan"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualified Scan\":\n  [ObservationClinicalResult: \"CT dose and image quality category\"] CTScan\n    where CTScan.status in { 'final', 'amended', 'corrected' }\n      and CTScan.effective.toInterval ( ) ends during day of \"Measurement Period\"\n      and AgeInYearsAt(date from start of \"Measurement Period\") >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualified Scan Without Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualified Scan Without Inpatient Encounter\":\n  \"Qualified Scan\" QualifiedCTScan\n    without [Encounter: \"Encounter Inpatient\"] Encounter\n      such that Encounter.status ~ 'finished'\n        and Encounter.period ends during day of \"Measurement Period\"\n        and QualifiedCTScan.effective.toInterval ( ) starts during Encounter.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualified Scan With Values"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualified Scan With Values\":\n  \"Qualified Scan Without Inpatient Encounter\" CTScan\n    where CTScan.globalNoiseValue ( ) is not null\n      and CTScan.sizeAdjustedValue ( ) is not null\n      and CTScan.value is not null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Qualified Scan With Values\" CTScan\n    where CTScan.ctScanQualifies ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Qualified Scan With Values\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"Qualified Scan Without Inpatient Encounter\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusion"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusion\":\n  \"Qualified Scan With Values\" CTScan\n    where FHIRHelpers.ToConcept ( CTScan.value as FHIR.CodeableConcept ).codes contains \"Full Body\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1206FHIRCTOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "AlaraCommonFunctions"
+            },
+            {
+              "url": "name",
+              "valueString": "globalNoiseValue"
+            },
+            {
+              "url": "statement",
+              "valueString": "/* Note since the units has a special character in it this must be escaped in the CQL */\ndefine fluent function \"globalNoiseValue\"(Study ObservationClinicalResult ):\n  First (Study.component StudyComponents\n    where Study.status in { 'final', 'amended', 'corrected' }\n        and StudyComponents.code ~ \"Calculated CT global noise\"\n        and ( StudyComponents.value as Quantity ).unit = '[hnsf\\'U]'\n      return (StudyComponents.value as Quantity).value \n   )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "AlaraCommonFunctions"
+            },
+            {
+              "url": "name",
+              "valueString": "sizeAdjustedValue"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"sizeAdjustedValue\"(Study ObservationClinicalResult ):\n  First (Study.component StudyComponents\n    where Study.status in { 'final', 'amended', 'corrected' }\n        and StudyComponents.code ~ \"Calculated CT size-adjusted dose\"\n        and ( StudyComponents.value as Quantity ).unit = 'mGy.cm'\n      return (StudyComponents.value as Quantity).value \n   )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "AlaraCommonFunctions"
+            },
+            {
+              "url": "name",
+              "valueString": "ctScanQualifies"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"ctScanQualifies\"(Result ObservationClinicalResult ):\n  Result.qualifies(\"Abdomen and Pelvis Low Dose\", 64, 598)\n    or Result.qualifies(\"Abdomen and Pelvis Routine Dose\", 29, 644)\n    or Result.qualifies(\"Abdomen and Pelvis High Dose\", 29, 1260)\n    or Result.qualifies(\"Cardiac Low Dose\", 55, 93)\n    or Result.qualifies(\"Cardiac Routine Dose\", 32, 576)\n    or Result.qualifies(\"Chest Low Dose\", 55, 377)\n    or Result.qualifies(\"Chest Routine Dose\", 49, 377)\n    or Result.qualifies(\"Cardiac High Dose or Chest High Dose\", 49, 1282)\n    or Result.qualifies(\"Head Low Dose\", 115, 582)\n    or Result.qualifies(\"Head Routine Dose\", 115, 1025)\n    or Result.qualifies(\"Head High Dose\", 115, 1832)\n    or Result.qualifies(\"Extremity\", 73, 320)\n    or Result.qualifies(\"Neck or Cervical Spine\", 25, 1260)\n    or Result.qualifies(\"Thoracic or Lumbar Spine\", 25, 1260)\n    or Result.qualifies(\"Simultaneous Chest and Abdomen and Pelvis\", 29, 1637)\n    or Result.qualifies(\"Simultaneous Thoracic and Lumbar Spine\", 25, 2520)\n    or Result.qualifies(\"Simultaneous Head and Neck Routine Dose\", 25, 2285)\n    or Result.qualifies(\"Simultaneous Head and Neck High Dose\", 25, 3092)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "AlaraCommonFunctions"
+            },
+            {
+              "url": "name",
+              "valueString": "qualifies"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"qualifies\"(Result ObservationClinicalResult, code System.Code, noiseThreshold Decimal, sizeDoseThreshold Decimal ):\n  FHIRHelpers.ToConcept(Result.value as FHIR.CodeableConcept) ~ code\n    and ( Result.globalNoiseValue() >= noiseThreshold\n        or Result.sizeAdjustedValue() >= sizeDoseThreshold\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDecimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDecimal(value decimal): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library AlaraCommon",
+          "resource": "https://madie.cms.gov/Library/AlaraCommonFunctions|1.12.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator Exclusion",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-clinical-result"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "effective",
+            "value",
+            "value.unit",
+            "value.value",
+            "value.codes"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "96914-7",
+                  "display": "CT dose and image quality category"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-clinical-result"
+          ],
+          "mustSupport": [
+            "status",
+            "code",
+            "value",
+            "value.unit",
+            "value.value",
+            "value.codes"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS1206FHIRCTOQR",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS1206FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:65c110b9-5f5f-46a5-a10c-81e1341f901f"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:ac6ae462-af87-4d10-a9ee-266599b7b6a3"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "endorser",
+            "display": "Endorser"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cbeId",
+      "value": "3663e",
+      "assigner": {
+        "display": "CMS Consensus Based Entity"
+      }
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "1206FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.001",
+  "name": "CMS1206FHIRCTOQR",
+  "title": "Excessive Radiation Dose or Inadequate Image Quality for Diagnostic Computed Tomography in Adults (Facility Outpatient) FHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-10-30T19:11:11+00:00",
+  "publisher": "Alara Imaging, Inc.",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.alaracare.com/our-commitment"
+        }
+      ]
+    }
+  ],
+  "description": "This measure is an episode of care measure that provides a standardized method for monitoring the performance of diagnostic CT to discourage unnecessarily high radiation doses, a risk factor for cancer, while preserving image quality. This measure is expressed as a percentage of CT exams that are out-of-range based on having either excessive radiation dose or inadequate image quality relative to evidence-based thresholds based on the clinical indication for the exam. All diagnostic CT exams of specified anatomic sites performed in hospital non-inpatient care settings (including emergency settings) are eligible. This dQM requires the use of additional software to access primary data elements stored within radiology electronic health records and translate them into data elements that can be ingested by this dQM. Additional details are included in the Guidance (Usage) field.",
+  "usage": "The level of aggregation for this dQM is the facility. A parallel dQM measures CT exams aggregated at the level of the clinician or clinician group. A single CT exam may be simultaneously measured in both the Merit-based Incentive Payment System (MIPS) and one of the hospital reporting programs (inpatient or outpatient); however, a single exam cannot be measured in both the inpatient and outpatient hospital quality reporting programs.\n\nTRANSLATION SOFTWARE\n\nAs a radiology measure, the measure derives standardized data elements from structured fields within both the electronic health record (EHR) and the radiology electronic clinical data systems, including the Radiology Information System (RIS) and the Picture Archiving and Communication System (PACS). Primary imaging data including Radiation Dose Structured Reports and image pixel data are stored in the PACS in Digital Imaging and Communications in Medicine (DICOM) format, a universally adopted standard for medical imaging information. Because of limitations in their specifications and format, dQMs cannot currently access and consume elements from these radiology sources in their original DICOM formats. Thus, translation software was developed to transform primary data into a format that the dQM can consume. This dQM requires the use of additional software (translation software) to access the primary data elements that are required for measure computation and translate them into data elements that can be ingested by this dQM. The purpose of this translation software is to access and link these primary data elements with minimal site burden, assess each CT exam for eligibility based on initial population criteria, and generate the three data elements mapped to a clinical terminology for dQM consumption: CT Dose and Image Quality Category, Calculated CT Size-Adjusted Dose, and Calculated CT Global Noise. The free translation software necessary to use this dQM is written and maintained by Alara Imaging, Inc. However, any software vendor capable of calculating and reporting this dQM in accordance with the measure's specifications, including combining radiology data with electronic health system data, and transforming radiology data into a format compatible with dQM reporting, may report this measure on behalf of hospitals and clinicians.\n\nCODING\n\nThe translation software will create three variables required for measure computation including the CT Dose and Image Quality Category (LOINC(R) Code 96914-7), the Calculated CT Global Noise (LOINC(R) Code 96912-1) and the Calculated CT Size-Adjusted Dose (LOINC(R) Code 96913-9). These variables are defined in the Definition field above. These transformed data elements can be stored in the EHR.\n\nMEASURE CALCULATION\n\nThe measure will evaluate each included CT exam based on allowable thresholds that are specified by the CT Dose and Image Quality Category. An exam is considered out of range if either the Calculated CT Global Noise or the Calculated CT Size-Adjusted Dose is out of range for the CT Dose and Image Quality Category. Exams will be evaluated against their corresponding threshold, shown below with the following format: \\[Category shorthand (=CT Dose and Image Quality Category), threshold for the Calculated CT Global Noise in Hounsfield units, threshold for the Calculated CT Size-Adjusted Dose in dose length product\\].\n\n\\[LA31752-1 (=Abdomen and Pelvis, Low Dose), 64, 598\\];\n\n\\[LA31753-9 (=Abdomen and Pelvis, Routine Dose), 29, 644\\];\n\n\\[LA31754-7 (=Abdomen and Pelvis, High Dose), 29, 1260\\];\n\n\\[LA31755-4 (=Cardiac Low Dose), 55, 93\\];\n\n\\[LA31756-2 (=Cardiac Routine Dose), 32, 576\\];\n\n\\[LA31758-8 (=Chest Low Dose), 55, 377\\];\n\n\\[LA31759-6 (=Chest Routine Dose), 49, 377\\];\n\n\\[LA31761-2 (=Chest High Dose or Cardiac High Dose), 49, 1282\\];\n\n\\[LA31762-0 (=Head Low Dose), 115, 582\\];\n\n\\[LA31763-8 (=Head Routine Dose), 115, 1025\\];\n\n\\[LA31764-6 (=Head High Dose), 115, 1832\\];\n\n\\[LA31765-3 (=Upper or Lower Extremity), 73, 320\\];\n\n\\[LA31766-1 (=Neck or Cervical Spine), 25, 1260\\];\n\n\\[LA31767-9 (=Thoracic or Lumbar Spine), 25, 1260\\];\n\n\\[LA31768-7 (=Combined Chest, Abdomen and Pelvis), 29, 1637\\];\n\n\\[LA31851-1 (=Combined Thoracic and Lumbar Spine), 25, 2520\\];\n\n\\[LA31769-5 (=Combined Head and Neck, Routine Dose), 25, 2285\\];\n\n\\[LA31770-3 (=Combined Head and Neck, High Dose), 25, 3092\\]\n\nEXCLUSIONS\n\nCT scans with missing patient age or missing CT Dose and Image Quality Category (LOINC(R) 96914-7) are excluded from the initial population. CT scans with a missing Calculated Global Noise value or a missing Calculated CT Size-Adjusted Dose value are not included in the denominator. CT scans assigned a CT Dose and Image Quality Category (LOINC(R) 96914-7) value using the LOINC(R) answer list (LL5824-9) of full body (LA31771-1) are excluded from the denominator. These exams are included in the initial population because they have a non-missing CT Dose and Image Quality Category but are then removed as a Denominator Exclusion in the dQM because the value is full body, which reflects CT exams that cannot be categorized by anatomical area or by clinical indication, either because they are simultaneous exams of multiple body regions outside of four commonly encountered multiple region groupings, or because there is insufficient data for their classification based on the given diagnosis and procedure codes. This dQM is an episode-based measure and should be reported for each eligible CT scan performed in a hospital outpatient setting.\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS1206v4. Please refer to the US Quality Core Implementation Guide (<https://fhir.org/guides/onc/us-quality-core/>) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 ([https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html](https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-)).",
+  "copyright": "The translation software was written and will be updated and maintained by Alara Imaging, Inc. and will be accessible by creating a secure account through Alara's website.\n\nCopyright (C) 2026 Alara Imaging, Inc. All Rights Reserved.\n\nThis Measure and related data specifications are owned by Alara Imaging, Inc. Alara Imaging, Inc. is not responsible for any use of the Measure. Alara Imaging, Inc. makes no representations, warranties, or endorsement about the quality of any organization or physician that uses or reports performance measures and Alara Imaging, Inc. has no liability to anyone who relies on such measures or specifications.\n\nThe Measure can be reproduced and distributed, without modification, for noncommercial purposes (e.g., use by healthcare providers in connection with their practices). Commercial use is defined as the sale, licensing, or distribution of the Measure for commercial gain, or incorporation of the Measure into a product or service that is sold, licensed or distributed for commercial gain. All commercial uses or requests for modification must be approved by Alara Imaging, Inc. and are subject to a license at the discretion of Alara Imaging, Inc.\n\nLimited proprietary coding is contained in the Measure specifications for convenience. Users of the proprietary code sets should obtain all necessary licenses from the owners of these code sets. Alara Imaging disclaims all liability for use or accuracy of any third-party code contained in the specifications.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R) was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.\n\nCPT (TM) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (TM). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC ([++http://loinc.org++](http://loinc.org)). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at [++http://loinc.org/license++](http://loinc.org/license). LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "University of California San Francisco",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.ucsf.edu/"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "Berrington de Gonzalez A, Mahesh M, Kim KP, et al. Projected cancer risks from computed tomographic scans performed in the United States in 2007. Arch Intern Med. 2009;169(22):2071-2077."
+    },
+    {
+      "type": "citation",
+      "citation": "Board of Radiation Effects Research Division on Earth and Life Sciences National Research Council of the National Academies. Health Risks from Exposure to Low Levels of Ionizing Radiation: BEIR VII Phase 2, Washington, D.C.: The National Academies Press; 2006."
+    },
+    {
+      "type": "citation",
+      "citation": "Brenner DJ, Doll R, Goodhead DT, et al. Cancer risks attributable to low doses of ionizing radiation: assessing what we really know. Proc Natl Acad Sci U S A. 2003;100(24):13761-13766."
+    },
+    {
+      "type": "citation",
+      "citation": "Demb J, Chu P, Nelson T, et al. Optimizing Radiation Doses for Computed Tomography Across Institutions: Dose Auditing and Best Practices. JAMA Intern Med. 2017;177(6):810-81."
+    },
+    {
+      "type": "citation",
+      "citation": "Dieguez G, Ferro C, Pyenson B. Milliman Research Report: A Multi-Year Look at the Cost Burden of Cancer Care. April 11, 2017. https://www.milliman.com/en/insight/2017/a-multi-year-look-at-the-cost-burden-of-cancer-care"
+    },
+    {
+      "type": "citation",
+      "citation": "Halliburton SS, Abbara S, Chen MY, et al. SCCT guidelines on radiation dose and dose-optimization strategies in cardiovascular CT. J Cardiovasc Comput Tomogr. 2011;5(4):198-224."
+    },
+    {
+      "type": "citation",
+      "citation": "Hong JY, Han K, Jung JH, Kim JS. Association of Exposure to Diagnostic Low-Dose Ionizing Radiation With Risk of Cancer Among Youths in South Korea. JAMA Netw Open. 2019;2(9):e1910584."
+    },
+    {
+      "type": "citation",
+      "citation": "Hricak H, Brenner DJ, Adelstein SJ, et al. Managing Radiation Use in Medical Imaging: A Multifaceted Challenge. Radiology. 2010."
+    },
+    {
+      "type": "citation",
+      "citation": "Image Wisely 2020. The American College of Radiology and the Radiological Society of North America formed the Joint Task Force on Adult Radiation Protection to address concerns about the surge of public exposure to ionizing radiation from medical imaging. The Joint Task Force collaborated with the American Association of Physicists in Medicine and the American Society of Radiologic Technologists to create the Image Wisely campaign with the objective of lowering the amount of radiation used in medically necessary imaging studies and eliminating unnecessary procedures. https://www.imagewisely.org/"
+    },
+    {
+      "type": "citation",
+      "citation": "IMV 2019 CT Market Outlook Report, https://imvinfo.com/ct-departments-seek-workflow-improvements-to-address-increased-ct-utilization/"
+    },
+    {
+      "type": "citation",
+      "citation": "Kanal KM, Butler PF, Sengupta D, Bhargavan-Chatfield M, Coombs LP, Morin RL. U.S. Diagnostic Reference Levels and Achievable Doses for 10 Adult CT Examinations. Radiology. 2017;284(1):120-133."
+    },
+    {
+      "type": "citation",
+      "citation": "Mariotto AB, Yabroff KR, Shao Y, Feuer EJ, Brown ML. Projections of the cost of cancer care in the United States: 2010-2020. J Natl Cancer Inst. 2011 Jan 19;103(2):117-28. doi: 10.1093/jnci/djq495. Epub 2011 Jan 12. Erratum in: J Natl Cancer Inst. 2011 Apr 20;103(8):699. PMID: 21228314."
+    },
+    {
+      "type": "citation",
+      "citation": "National Cancer Institute Cancer Statistics. https://www.cancer.gov/about-cancer/understanding/statistics accessed May 25, 2021"
+    },
+    {
+      "type": "citation",
+      "citation": "Pearce MS, Salotti JA, Little MP, et al. Radiation exposure from CT scans in childhood and subsequent risk of leukaemia and brain tumours: a retrospective cohort study. Lancet. 2012;380(9840):499-505."
+    },
+    {
+      "type": "citation",
+      "citation": "Pierce DA, Preston DL. Radiation-related cancer risks at low doses among atomic bomb survivors. Radiation research. 2000;154(2):178-186."
+    },
+    {
+      "type": "citation",
+      "citation": "Preston DL, Ron E, Tokuoka S, et al. Solid cancer incidence in atomic bomb survivors: 1958-1998. Radiation research. 2007;168(1):1-64."
+    },
+    {
+      "type": "citation",
+      "citation": "Shuryak I, Sachs RK, et al. Cancer risks after radiation exposure in middle age. J Natl Cancer Inst. 2010;102(21):1628-1636."
+    },
+    {
+      "type": "citation",
+      "citation": "Smith-Bindman R, Lipson J, Marcus R, et al. Radiation dose associated with common computed tomography examinations and the associated lifetime attributable risk of cancer. Arch Intern Med. 2009;169(22):2078-2086."
+    },
+    {
+      "type": "citation",
+      "citation": "Smith-Bindman R, Moghadassi M, Wilson N, et al. Radiation Doses in Consecutive CT Examinations from Five University of California Medical Centers. Radiology. 2015;277(1):134-141."
+    },
+    {
+      "type": "citation",
+      "citation": "Smith-Bindman R, Wang Y, Chu P, et al. International variation in radiation dose for computed tomography examinations: prospective cohort study. BMJ. 2019;364:k4931."
+    },
+    {
+      "type": "citation",
+      "citation": "Smith-Bindman R, Chu P, Wang Y, et al. Comparison of the Effectiveness of Single-Component and Multicomponent Interventions for Reducing Radiation Doses in Patients Undergoing Computed Tomography: A Randomized Clinical Trial. JAMA Intern Med. 2020 May 1;180(5):666-675."
+    },
+    {
+      "type": "citation",
+      "citation": "Stecker MS, Balter S, Towbin RB, et al. Guidelines for patient radiation dose management. J Vasc Interv Radiol. 2009;20(7 Suppl):S263-273."
+    },
+    {
+      "type": "citation",
+      "citation": "U.S. Food and Drug Administration. FDA White Paper: Initiative to Reduce Unnecessary Radiation Exposure from Medical Imaging. 2019; https://www.fda.gov/radiation-emitting-products/initiative-reduce-unnecessary-radiation-exposure-medical-imaging/white-paper-initiative-reduce-unnecessary-radiation-exposure-medical-imaging."
+    },
+    {
+      "type": "citation",
+      "citation": "Vance EA, Xie X, Henry A, Wernz C, Slonim AD. Computed tomography scan use variation: patient, hospital, and geographic factors. Am J Manag Care. 2013 Mar 1;19(3):e93-9. PMID: 23534948."
+    },
+    {
+      "type": "citation",
+      "citation": "Writing Committee M, Hirshfeld JW, Jr., Ferrari VA, et al. 2018 ACC/HRS/NASCI/SCAI/SCCT Expert Consensus Document on Optimal Use of Ionizing Radiation in Cardiovascular Imaging-Best Practices for Safety and Effectiveness, Part 2: Radiological Equipment Operation, Dose-Sparing Methodologies, Patient and Medical Personnel Protection. J Am Coll Cardiol. 2018."
+    },
+    {
+      "type": "citation",
+      "citation": "Writing Committee M, Hirshfeld JW, Jr., Ferrari VA, et al. 2018 ACC/HRS/NASCI/SCAI/SCCT Expert Consensus Document on Optimal Use of Ionizing Radiation in Cardiovascular Imaging: Best Practices for Safety and Effectiveness: A Report of the American College of Cardiology Task Force on Expert Consensus Decision Pathways. J Am Coll Cardiol. 2018."
+    },
+    {
+      "type": "citation",
+      "citation": "Writing Committee M, Hirshfeld JW, Jr., Ferrari VA, et al. 2018 ACC/HRS/NASCI/SCAI/SCCT Expert Consensus Document on Optimal Use of Ionizing Radiation in Cardiovascular Imaging-Best Practices for Safety and Effectiveness, Part 1: Radiation Physics and Radiation Biology. J Am Coll Cardiol. 2018."
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS1206FHIRCTOQR"
+  ],
+  "disclaimer": "The Measure is not a clinical guideline, does not establish a standard of medical care, and has not been tested for all potential applications.\n\nAlara Imaging, Inc., the University of California San Francisco, and its members and users shall not be responsible for any use or accuracy of the Measure or any code contained within the Measure. THE MEASURE AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.",
+  "rationale": "Diagnostic imaging using CT occurs in more than a third of acute care hospitalizations in the U.S. (Vance et al., 2013) and greater than 90 million scans are performed annually in the U.S. (IMV, 2019). There is marked observed variation in the radiation doses used to perform these exams (Smith-Bindman et al., 2019). The inconsistency in how CT exams are performed represents a significant, unnecessary, and modifiable iatrogenic health risk, as there is extensive epidemiological and biological evidence that suggests exposure to radiation in the same range as that routinely delivered by CT increases a person's risk of developing cancer (Board of Radiation Effects, 2006; Hong, Han, Jung, \\& Kim, 2019). It is estimated that 2% (37,000) of the 1.8 million cancers diagnosed annually in the U.S. are caused by CT exams (Berrington de Gonzalez et al., 2009; NCI Cancer Statistics, 2020).\n\nThe measure focuses on reducing radiation dose in CT, an intermediate outcome directly and proportionally related to cancer prevention. As radiation dose is known to be directly related and proportional to future cancer risk (Board of Radiation Effects, 2006; Berrington de Gonzalez et al., 2009), any reduction in radiation exposure would be expected to lead to a proportional reduction in cancers. Research suggests that when healthcare organizations and clinicians are provided with a summary of their CT radiation doses, their subsequent doses can be reduced without changing the usefulness of these tests (Smith-Bindman, 2020).\n\nOn the basis of the current estimated number of CT scans performed annually in the U.S. (IMV, 2019), distribution in scan types and observed doses (Demb et al., 2017; Smith-Bindman et al., 2019), modeling of the cancer risk associated with CT at different ages of exposure (Berrington de Gonzalez et al., 2009), and costs of cancer care (Dieguez, Ferro, \\& Pyenson, 2017; Mariotto, Yabroff, Shao, Feuer, \\& Brown, 2011), an estimated 13,982 cancers could be prevented among Medicare beneficiaries annually, resulting in $1.86 billion to $5.21 billion annual cost savings. These cost calculations were supported by more recent data on cancer survivorship and costs, which yielded an estimated $3.04 billion dollars in annual costs savings to Medicare (Mariotto, 2020; NCI Office of Cancer Survivorship, 2022).",
+  "clinicalRecommendationStatement": "The measure aligns with numerous evidence- and consensus-based clinical guidelines asking radiologists to track, optimize, and lower CT radiation doses, guidelines that have been written by the American College of Radiology (Kanal et al., 2017), cardiovascular imaging societies (Hirshfeld et al., 2018, references a, b and c noted below), Image Gently Alliance, an initiative begun by the American College of Radiology, the Radiological Society of North America, American Society of Radiologic Technologists, the American Association of Physicists in Medicine, and the Society of Pediatric Radiology, which dozens of U.S. and international organizations have joined as recently as 2020 (Image Gently Alliance, 2022), and the US Food and Drug Administration (FDA, 2019).\n\nThis measure has been strongly supported by a Technical Expert Panel (TEP) comprising a diverse group of clinicians, patient advocates, and leaders of medical specialty societies, payers, and healthcare safety and accrediting organizations, all of whom were engaged through every stage of measure conceptualization, development, and testing. In assessing the face validity of the measure, 100% of TEP members agreed radiation dose and global noise are relevant metrics of CT quality, that size is an appropriate method of risk adjustment, and that performance on this measure of radiation dose and image quality as specified is a representation of quality.",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "Observation"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "intermediate-outcome",
+                "display": "Intermediate Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "None"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "Patients aged 18 years and older that have a CT Dose and Image Quality Category and were not performed in a hospital inpatient setting",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All CT scans in adults aged 18 years and older at the start of the measurement period that have a CT Dose and Image Quality Category and were not performed in a hospital inpatient setting, that ends during the measurement period, and not part of an inpatient hospitalization.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population with a CT Dose and Image Quality Category, a Calculated Global Noise value, and a Calculated CT Size-Adjusted Dose value",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Denominator, where a CT scan with a CT Dose and Image Quality Category = full body",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusion"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Calculated CT Size-Adjusted Dose greater than or equal to a threshold specific to the CT Dose and Image Quality Category, or Calculated CT Global Noise value greater than or equal to a threshold specific to the CT Dose and Image Quality Category",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-race",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    }
+  ]
+}
