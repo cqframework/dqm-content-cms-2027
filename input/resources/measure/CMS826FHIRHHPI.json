@@ -1,0 +1,2498 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS826FHIRHHPI",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "claim",
+            "display": "Claim"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "8709-8",
+            "display": "Physical findings of Skin"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Age 18 And Older"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Age 18 And Older\":\n  [\"USQualityCore.Encounter\": \"Encounter Inpatient\"] InpatientEncounter\n    where InpatientEncounter.status = 'finished'\n      and InpatientEncounter.period ends during day of \"Measurement Period\"\n      and AgeInYearsAt(date from start of InpatientEncounter.period) >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"Encounter With Age 18 And Older\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim items unfolded\n*/\ndefine \"Claim Item\":\n  flatten (\n    [USQualityCore.Claim] C \n      where C.isActive()\n        and C.isClaim()\n      return\n        C.item I\n          return {\n            claim: C,\n            claimId: C.id,\n            sequence: I.sequence,\n            careTeamSequence: I.careTeamSequence,\n            diagnosisSequence: I.diagnosisSequence,\n            procedureSequence: I.procedureSequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced.toServicedInterval(),\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim diagnoses unfolded\n*/\ndefine \"Claim Diagnosis\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n      return\n        C.diagnosis D\n          return {\n            claimId: C.id,\n            sequence: D.sequence,\n            diagnosis: D.diagnosis,\n            type: D.type,\n            onAdmission: D.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim item diagnoses unfolded\n*/\ndefine \"Claim Item Diagnosis\":\n  flatten (\n    \"Claim Item\" I\n      return \n        I.diagnosisSequence DS\n          let claimDiagnosis: (\"Claim Diagnosis\" D where D.claimId = I.claimId and D.sequence = DS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            diagnosisSequence: DS,\n            diagnosis: claimDiagnosis.diagnosis,\n            diagnosisType: claimDiagnosis.type,\n            onAdmission: claimDiagnosis.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Deep Tissue Pressure Injury Not POA By Indicator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Deep Tissue Pressure Injury Not POA By Indicator\":\n  \"Initial Population\" QualifyingEncounter\n    let claimDiagnosis: ( ClaimElements.\"Claim Item Diagnosis\" CID\n        where CID.serviced during QualifyingEncounter.period\n    )\n    where if exists ( claimDiagnosis ) then exists ( claimDiagnosis CD\n        where CD.diagnosis in \"Pressure Injury Deep Tissue Diagnoses\"\n          and CD.onAdmission in \"Not Present On Admission or Documentation Insufficient to Determine\"\n    ) \n      else exists ( QualifyingEncounter.diagnosis D\n        with [\"USQualityCore.ConditionEncounterDiagnosis\": \"Pressure Injury Deep Tissue Diagnoses\"] DPTI\n          such that D.condition.references ( DPTI )\n        where ( D.presentOnAdmission ( ) in \"Not Present On Admission or Documentation Insufficient to Determine\"\n            or D.presentOnAdmission ( ) is null\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Emergency Department Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Emergency Department Visit\"] EncounterEmergency\n    where EncounterEmergency.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Clinical Skin Exams With Deep Tissue Pressure Injury"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Clinical Skin Exams With Deep Tissue Pressure Injury\":\n  [\"USQualityCore.ObservationClinicalResult\": \"Physical findings of Skin\"] ClinicalSkinExam\n    where ClinicalSkinExam.value is FHIR.CodeableConcept\n      and FHIRHelpers.ToConcept ( ClinicalSkinExam.value as FHIR.CodeableConcept ) in \"Pressure Injury Deep Tissue\"\n      and ClinicalSkinExam.status in { 'final', 'amended', 'corrected' }\n      and ClinicalSkinExam.effective.toInterval ( ) during \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Simple Skin Exams With Deep Tissue Pressure Injury"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Simple Skin Exams With Deep Tissue Pressure Injury\":\n  [\"USQualityCore.SimpleObservation\": \"Physical findings of Skin\"] ObsSkinExam\n    where ObsSkinExam.value is FHIR.CodeableConcept\n      and FHIRHelpers.ToConcept ( ObsSkinExam.value as FHIR.CodeableConcept ) in \"Pressure Injury Deep Tissue\"\n      and ObsSkinExam.status in { 'final', 'amended', 'corrected' }\n      and ObsSkinExam.effective.toInterval ( ) during \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Skin Exams With Deep Tissue Pressure Injury"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Skin Exams With Deep Tissue Pressure Injury\":\n  \"Clinical Skin Exams With Deep Tissue Pressure Injury\"\n    union \"Simple Skin Exams With Deep Tissue Pressure Injury\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Deep Tissue Pressure Injury By Skin Exam After First 72 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Deep Tissue Pressure Injury By Skin Exam After First 72 Hours\":\n  \"Encounter With Age 18 And Older\" InpatientHospitalization\n    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n    with \"Skin Exams With Deep Tissue Pressure Injury\" SkinExam\n      such that SkinExam.effective.toInterval ( ) starts more than 72 hours after start of hospitalizationPeriod"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Deep Tissue Pressure Injury"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Deep Tissue Pressure Injury\":\n  \"Encounter With New Deep Tissue Pressure Injury Not POA By Indicator\"\n    union \"Encounter With New Deep Tissue Pressure Injury By Skin Exam After First 72 Hours\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury Not POA By Indicator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury Not POA By Indicator\":\n  \"Initial Population\" QualifyingEncounter\n    let claimDiagnosis: ( ClaimElements.\"Claim Item Diagnosis\" CID\n        where CID.serviced during QualifyingEncounter.period\n    )\n    where if exists ( claimDiagnosis ) then exists ( claimDiagnosis CD\n        where CD.diagnosis in \"Pressure Injury Stage 2, 3, 4, or Unstageable Diagnoses\"\n          and CD.onAdmission in \"Not Present On Admission or Documentation Insufficient to Determine\"\n    ) \n      else exists ( QualifyingEncounter.diagnosis D\n        with [\"USQualityCore.ConditionEncounterDiagnosis\": \"Pressure Injury Stage 2, 3, 4, or Unstageable Diagnoses\"] PI234Unstaged\n          such that D.condition.references ( PI234Unstaged )\n        where ( D.presentOnAdmission ( ) in \"Not Present On Admission or Documentation Insufficient to Determine\"\n            or D.presentOnAdmission ( ) is null\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Clinical Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Clinical Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\":\n  [\"USQualityCore.ObservationClinicalResult\": \"Physical findings of Skin\"] ClinicalSkinExam\n    where ClinicalSkinExam.value is FHIR.CodeableConcept\n      and FHIRHelpers.ToConcept ( ClinicalSkinExam.value as FHIR.CodeableConcept ) in \"Pressure Injury Stage 2, 3, 4 or Unstageable\"\n      and ClinicalSkinExam.status in { 'final', 'amended', 'corrected' }\n      and ClinicalSkinExam.effective.toInterval ( ) during \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Simple Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Simple Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\":\n  [\"USQualityCore.SimpleObservation\": \"Physical findings of Skin\"] ObsSkinExam\n    where ObsSkinExam.value is FHIR.CodeableConcept\n      and FHIRHelpers.ToConcept ( ObsSkinExam.value as FHIR.CodeableConcept ) in \"Pressure Injury Stage 2, 3, 4 or Unstageable\"\n      and ObsSkinExam.status in { 'final', 'amended', 'corrected' }\n      and ObsSkinExam.effective.toInterval ( ) during \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\":\n  \"Clinical Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\"\n    union \"Simple Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury By Skin Exam After First 24 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury By Skin Exam After First 24 Hours\":\n  \"Encounter With Age 18 And Older\" InpatientHospitalization\n    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n    with \"Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\" SkinExam\n      such that SkinExam.effective.toInterval ( ) starts more than 24 hours after start of hospitalizationPeriod"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury\":\n  \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury Not POA By Indicator\"\n    union \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury By Skin Exam After First 24 Hours\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Encounter With New Deep Tissue Pressure Injury\"\n    union \"Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE All Encounter Diagnoses With POA Indication"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE All Encounter Diagnoses With POA Indication\":\n  \"Initial Population\" QualifyingEncounter\n    let ClaimDiagnoses: ( ClaimElements.\"Claim Item Diagnosis\" ClaimDiagnosis\n        where ( ClaimDiagnosis.encounter.references ( QualifyingEncounter )\n            or ClaimDiagnosis.serviced during QualifyingEncounter.period\n            or ClaimDiagnosis.claim.billablePeriod during QualifyingEncounter.period\n        )\n    )\n    return Tuple {\n      encounterId: QualifyingEncounter.id,\n      diagnosis: ClaimDiagnoses.diagnosis,\n      POA: ClaimDiagnoses.onAdmission\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Deep Tissue Pressure Injury POA By Indicator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Deep Tissue Pressure Injury POA By Indicator\":\n  \"Initial Population\" QualifyingEncounter\n    let claimDiagnosis: ( ClaimElements.\"Claim Item Diagnosis\" CID\n        where CID.serviced during QualifyingEncounter.period\n    )\n    where if exists ( claimDiagnosis ) then exists ( claimDiagnosis CD\n        where CD.diagnosis in \"Pressure Injury Deep Tissue Diagnoses\"\n          and CD.onAdmission in \"Present on Admission or Clinically Undetermined\"\n    ) \n      else exists ( QualifyingEncounter.diagnosis D\n        with [\"USQualityCore.ConditionEncounterDiagnosis\": \"Pressure Injury Deep Tissue Diagnoses\"] DPTI\n          such that D.condition.references ( DPTI )\n        where D.presentOnAdmission ( ) in \"Present on Admission or Clinically Undetermined\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Deep Tissue Pressure Injury POA By Skin Exam Within First 72 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Deep Tissue Pressure Injury POA By Skin Exam Within First 72 Hours\":\n  \"Encounter With Age 18 And Older\" InpatientHospitalization\n    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n    with \"Skin Exams With Deep Tissue Pressure Injury\" SkinExam\n      such that SkinExam.effective.toInterval ( ) starts 72 hours or less on or after start of hospitalizationPeriod"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Deep Tissue Pressure Injury POA By Indicator Or Skin Exam Within First 72 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Deep Tissue Pressure Injury POA By Indicator Or Skin Exam Within First 72 Hours\":\n  \"Encounter With Deep Tissue Pressure Injury POA By Indicator\"\n    union \"Encounter With Deep Tissue Pressure Injury POA By Skin Exam Within First 72 Hours\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Stage 2, 3, 4, Or Unstageable Pressure Injury Present On Admission By POA Indicator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Stage 2, 3, 4, Or Unstageable Pressure Injury Present On Admission By POA Indicator\":\n  \"Initial Population\" QualifyingEncounter\n    let claimDiagnosis: ( ClaimElements.\"Claim Item Diagnosis\" CID\n        where CID.serviced during QualifyingEncounter.period\n    )\n    where if exists ( claimDiagnosis ) then exists ( claimDiagnosis CD\n        where CD.diagnosis in \"Pressure Injury Stage 2, 3, 4, or Unstageable Diagnoses\"\n          and CD.onAdmission in \"Present on Admission or Clinically Undetermined\"\n    ) \n      else exists ( QualifyingEncounter.diagnosis D\n        with [\"USQualityCore.ConditionEncounterDiagnosis\": \"Pressure Injury Stage 2, 3, 4, or Unstageable Diagnoses\"] PI234Unstaged\n          such that D.condition.references ( PI234Unstaged )\n        where D.presentOnAdmission ( ) in \"Present on Admission or Clinically Undetermined\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Skin Exam Within 24 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Skin Exam Within 24 Hours\":\n  \"Encounter With Age 18 And Older\" InpatientHospitalization\n    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n    with \"Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable\" SkinExam\n      such that SkinExam.effective.toInterval ( ) starts 24 hours or less on or after start of hospitalizationPeriod"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Indicator Or By Skin Exam Within First 24 Hours"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Indicator Or By Skin Exam Within First 24 Hours\":\n  \"Encounter With Stage 2, 3, 4, Or Unstageable Pressure Injury Present On Admission By POA Indicator\"\n    union \"Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Skin Exam Within 24 Hours\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions\":\n  \"Encounter With Deep Tissue Pressure Injury POA By Indicator Or Skin Exam Within First 72 Hours\"\n    union \"Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Indicator Or By Skin Exam Within First 24 Hours\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim status\n */\n\n/*\n@description: Returns true if the given claim has a status of active\n*/\ndefine fluent function isActive(claim FHIR.Claim):\n  claim.status ~ \"claim-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ClaimStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim use\n */\n\n/*\n@description: Returns true if the given claim has a use of claim, i.e. it is a request for adjudication\nrather than a preauthorization or predetermination\n*/\ndefine fluent function isClaim(claim FHIR.Claim):\n  claim.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value Use): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toServicedInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the given Claim.item.serviced value as an interval of DateTime\n@comment: Intended only for the serviced element of a claim item, whose possible types are FHIR.date and\nFHIR.Period. A date gives a day-precision interval that starts and ends on that date; a period gives the\nsame interval.\n\nThis covers a gap in FHIRCommon 2.0.0, whose toInterval() does not accept FHIR.date: it returns null for a\ndate. Once FHIRCommon 3.0.0 is available, with a toInterval() that covers FHIR.date, calls to this function\ncan be replaced with serviced.toInterval() and this function removed.\n\nIt has its own name, rather than being an overload of toInterval(), because a library that includes both\nFHIRCommon and ClaimCommon gets no ambiguity error for a toInterval() call on a serviced element. When\nthis function was an overload of toInterval(), ClaimElements (which includes both) got null for every\nserviced date, consistent with the call being resolved to the FHIRCommon definition.\n*/\ndefine fluent function toServicedInterval(choice Choice<FHIR.date, FHIR.Period>):\n  case\n    when choice is FHIR.date then\n      Interval[ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date)), ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date))]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    else \n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "presentOnAdmission"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the presentOnAdmission extension\n*/\ndefine fluent function presentOnAdmission(diagnosis USQualityCore.\"Encounter.Diagnosis\"):\n  diagnosis.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter-diagnosisPresentOnAdmission').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS826FHIRHHPI"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalizationWithPriorEDAndObservation"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):\n  ( singleton from ( ( CQMElements.\"Hospitalization Encounters\" ( { InpatientEncounter }\n      union ( CQMElements.\"Observation Encounter\" Obs\n          where start of Obs.period before start of InpatientEncounter.period\n      )\n      union ( CQMElements.\"Emergency Department Encounter\" ED\n          where start of ED.period before start of InpatientEncounter.period\n      ) ) ) GroupedEncounter\n      where GroupedEncounter.id = InpatientEncounter.id\n  ) ) GroupedHospitalization\n    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospitalization Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "uri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "string"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '\\\\s*') then\n    FHIR.string { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "includedEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function includedEncounters(encounter USQualityCore.Encounter):\n  (encounter.exts('http://cql.hl7.org/transient/StructureDefinition/includedEncounter')) E\n    return singleton from (\n      encounter.contained C\n        where C is FHIR.Encounter\n          and '#' + C.id = (E.value as FHIR.Reference).reference\n        return C as USQualityCore.Encounter\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if any of the given references are to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of any of the given references.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(references List<FHIR.Reference>, resource FHIR.Resource):\n  exists (references R where R.references(resource))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library ClaimElements",
+          "resource": "https://madie.cms.gov/Library/ClaimElements|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library ClaimCommon",
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USQualityCoreCommon",
+          "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMElements",
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Build",
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Status Codes",
+          "resource": "http://hl7.org/fhir/fm-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Use Codes",
+          "resource": "http://hl7.org/fhir/claim-use"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pressure Injury Deep Tissue Diagnoses",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.194"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Not Present On Admission or Documentation Insufficient to Determine",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.198"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pressure Injury Deep Tissue",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.112"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pressure Injury Stage 2, 3, 4, or Unstageable Diagnoses",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.196"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pressure Injury Stage 2, 3, 4 or Unstageable",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.113"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Present on Admission or Clinically Undetermined",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.197"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator Exclusions",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE All Encounter Diagnoses With POA Indication",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "period",
+            "id"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id",
+            "diagnosis"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Claim"
+          ],
+          "mustSupport": [
+            "status",
+            "use"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+          ],
+          "mustSupport": [
+            "item",
+            "id",
+            "diagnosis",
+            "claimId",
+            "sequence",
+            "type",
+            "onAdmission",
+            "diagnosisSequence",
+            "claim",
+            "category",
+            "productOrService",
+            "modifier",
+            "programCode",
+            "serviced",
+            "location",
+            "bodySite",
+            "subSite",
+            "encounter",
+            "claim.billablePeriod"
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.194"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.196"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-clinical-result"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "effective"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8709-8",
+                  "display": "Physical findings of Skin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "effective"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8709-8",
+                  "display": "Physical findings of Skin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity, sex, and encounter diagnoses with their POA indicators</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Inpatient hospitalizations"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "Includes time in the emergency department and/or in observation status when the transition between discharge from these encounters and admission to the inpatient encounter is one hour or less."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Present on Admission"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "In addition to clinical electronic health record data, this measure uses Present on Admission (POA) indicators as found in billing/claims system within the measure criteria.\n\nThe POA indicator is intended to differentiate conditions present at the time of admission from those conditions that develop during the inpatient admission.\n\n* A POA Indicator of Y = yes (Diagnosis was present at time of inpatient admission).\n\n* A POA Indicator of N = no (Diagnosis was not present at time of inpatient admission).\n\n* A POA Indicator of W = clinically undetermined.\n\n* A POA Indicator of U = documentation insufficient to determine if the condition was present at the time of inpatient admission.\n\n* A POA indicator that is not reported or has a null value will be treated as indication that a diagnosis was not present on admission.\n\nPer CMS and the Agency for Healthcare Research and Quality (AHRQ) convention, POA indicators of Y and W are accepted indicators of a diagnosis present on admission. POA indicators of N and U are accepted indicators of a diagnosis that is not present on admission. A POA indicator that is not reported or has a null value is also treated as indicating that the diagnosis was not present on admiss"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS826FHIRHHPI",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS826FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:75ae89cd-c418-4de1-98c3-0230c72402b6"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:0696b2b0-eb09-4973-94b5-9a4d6dbfd7d4"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "endorser",
+            "display": "Endorser"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cbeId",
+      "value": "3498e",
+      "assigner": {
+        "display": "CMS Consensus Based Entity"
+      }
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "0826FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.002",
+  "name": "CMS826FHIRHHPI",
+  "title": "Hospital Harm - Pressure InjuryFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-03T00:27:26+00:00",
+  "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.cms.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "The measure assesses the proportion of inpatient hospitalizations for patients age 18 years and older who suffer the harm of developing a new stage 2, stage 3, stage 4, deep tissue, or unstageable pressure injury",
+  "usage": "This dQM is an episode-based measure. An episode is defined as each inpatient hospitalization or encounter that ends during the measurement period.\n\n\n<br />\n\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS826v5. US Quality Core Implementation Guide (++https://fhir.org/guides/onc/us-quality-core/)++ for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 (++https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html).++",
+  "copyright": "Limited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets. Mathematica disclaims all liability for use or accuracy of any third-party codes contained in the specifications.\n\n<br />\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\n<br />\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\n<br />\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "Mathematica",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.mathematica.org/"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "Bly, D., Schallom, M., Sona, C., \\& Klinkenberg, D. (2016). A model of pressure, oxygenation, and perfusion risk factors for pressure ulcers in the intensive care unit. *American Journal of Critical Care* , *25* (2), 156--154. <https://doi.org/10.4037/ajcc2016840>"
+    },
+    {
+      "type": "citation",
+      "citation": "European Pressure Ulcer Advisory Panel, National Pressure Injury Advisory Panel, and Pan Pacific Pressure Injury Alliance. (2026). Prevention and treatment of pressure ulcers/injuries: clinical practice guideline (the international guideline). <https://internationalguideline.com/2025>"
+    },
+    {
+      "type": "citation",
+      "citation": "Joint Commission and National Quality Forum (NQF). (2026). Aligning patient safety event reporting: 2025 updates to sentinel events and serious reportable events. <https://www.qualityforum.org/en/key-initiatives/updating-the-serious-reportable-events-sre-list>"
+    },
+    {
+      "type": "citation",
+      "citation": "Li, Z., Lin, F., Thalib, L., \\& Chaboyer, W. (2020). Global prevalence and incidence of pressure injuries in hospitalised adult patients: A systematic review and meta-analysis. *International Journal of Nursing Studies* , *105* , 103546. <https://doi.org/10.1016/j.ijnurstu.2020.103546>"
+    },
+    {
+      "type": "citation",
+      "citation": "National Pressure Ulcer Advisory Panel (NPUAP). (2019). NPUAP response to the open comment period for Measure #3498 titled Hospital Harm -- Pressure Injury. <https://cdn.ymaws.com/npiap.com/resource/resmgr/npuap_nqf_response_final_8.2.pdf>."
+    },
+    {
+      "type": "citation",
+      "citation": "Rondinelli, J., Zuniga, S., Kipnis, P., Kawar, L. N., Liu, V., \\& Escobar, G. J. (2018). Hospital-acquired pressure injury: Risk-adjusted comparisons in an integrated healthcare delivery system. *Nursing Research* , *67* (1), 16--25. <https://doi.org/10.1097/nnr.0000000000000258>"
+    },
+    {
+      "type": "citation",
+      "citation": "Shui, A. M., Kim, P., Aribindi, V., Huang, C. Y., Kim, M. O., Rangarajan, S., Schorger, K., Aldrich, J. M., \\& Lee, H. (2021). Dynamic risk prediction for hospital-acquired pressure injury in adult critical care patients. *Critical Care Explorations* , *3* (11), e0580. <https://doi.org/10.1097/CCE.0000000000000580>"
+    },
+    {
+      "type": "citation",
+      "citation": "Tayyib, N., Coyer, F., \\& Lewis, P. (2016). Saudi Arabian adult intensive care unit pressure ulcer incidence and risk factors: A prospective cohort study. *International Wound Journal* , *13*(5), 912--919. https://doi.org/10.1111/iwj.12406"
+    },
+    {
+      "type": "citation",
+      "citation": "Tescher, A. N., Thompson, S. L., McCormack, H. E., Bearden, B. A., Christopherson, M. W., Mielke, C. L., \\& Sievers, B. A. (2018). A retrospective, descriptive analysis of hospital-acquired deep tissue injuries. *Wound Management \\& Prevention* , *64* (11), 30-41. <https://doi.org/10.25270/owm.2018.11.3041>"
+    },
+    {
+      "type": "citation",
+      "citation": "Tschannen, D., \\& Anderson, C. (2020). The pressure injury predictive model: a framework for hospital‐acquired pressure injuries. *Journal of Clinical Nursing* , *29* (7-8), 1398-1421. <https://doi.org/10.1111/jocn.15171>"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS826FHIRHHPI"
+  ],
+  "disclaimer": "This performance measure is not a clinical guideline, does not establish a standard of medical care, and has not been tested for all potential applications.\n\nTHE MEASURES AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.\n\nDue to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "This safety dQM captures the proportion of inpatient hospitalizations in which patients experience harm in the form of a pressure injury during their inpatient hospitalization. The global incidence of pressure injuries in hospitalized patients has been estimated at 5.4 per 10,000 patient-days, and the global rate of hospital-acquired pressure injuries (HAPIs) has been estimated at 8.4% (Li et al., 2020). Over 50% of reported pressure injuries in hospitals were stage 2 or higher (Li et al., 2020). HAPIs are serious events and one of the most common patient harms. Pressure injuries commonly cause local infection, osteomyelitis, anemia, and sepsis in addition to causing significant depression, pain, and discomfort to patients (Shui et al., 2021). Any stage 3, stage 4, unstageable, or deep tissue pressure injury acquired after admission/presentation to a healthcare setting is considered a serious reportable event by Joint Commission and the National Quality Forum (NQF) (Joint Commission and NQF, 2026).\n\n<br />\n\nStudies have shown that age, severity of illness, comorbidity indexes, and Braden scores are predictors of HAPIs (Rondinelli et al., 2018). However, even after risk adjustment for patient risk factors, significant variation in rates of HAPI exist between hospitals (Rondinelli et al., 2018). It is widely accepted that the risk of developing a pressure injury can be reduced through best practices. Hospital-controlled factors that have been found to be significantly associated with an increase in pressure injury risk include infrequent repositioning (p=0.005) and number of days to bed change (OR, 2.89 \\[95% CI, 1.26-6.63\\]) (Tayyib et al., 2016; Bly et al., 2016). Nurse staffing, measured as hours per patient day, skill mix, and expertise are also significant predictors of HAPI development; patients who require more nursing activity have been found to have a lower risk for HAPIs (Tschannen \\& Anderson, 2020). Systematically measuring patients who develop new pressure injuries while in the hospital setting will provide hospitals with a reliable and timely measurement to assess harm reduction efforts and modify their improvement efforts in near real-time. This dQM fills a gap in measurement and supports monitoring and quality improvement efforts.\n\n<br />\n\nThe intent of this measure is to incentivize greater achievements in reducing pressure injury-related harms and enhance hospital performance on patient safety outcomes.\n\nStage 2 pressure injuries, characterized by partial-thickness skin loss, carry a less serious burden in terms of patient harm than stage 3, stage 4, unstageable, and deep tissue pressure injuries. Partial-thickness wounds heal primarily as a result of epidermal regeneration and often heal without untoward consequences, loss of skin function, or scar tissue formation. Based on the healing capabilities inherent in these partial-thickness wounds, it is the expert opinion of the National Pressure Injury Advisory Panel (NPIAP) that the presentation of stage 2 pressure injuries does not carry the same potential longstanding negative consequences to patients as do full-thickness pressure injuries. While the relative level of harm of stage 2 pressure injuries is less than with stage 3, stage 4, unstageable pressure injuries and potentially deep tissue pressure injuries (DTPIs), stage 2 pressure injuries constitute a very real patient harm that should be monitored and addressed (NPUAP, 2019).\n\n<br />\n\nThe accurate and timely identification of DTPIs is important for several reasons. Early discovery of DTPIs allows prompt identification of possible causes, initiation of treatment, and potential development of preventive strategies. In addition, 24 to 72 hours can lapse between the precipitating pressure event and the onset of purple or maroon skin. This delayed manifestation becomes particularly important when the precipitating event occurred before the patient's admission, yet the DTPI appears beyond the 24-hour window for present-on-admission status (Tescher et al., 2018). The measure accounts for the delayed manifestation of DTPIs by excluding encounters with a DTPI identified in the first 72 hours of the hospitalization, so that hospitals are not penalized for DTPIs resulting from pressure events that occur prior to the start of hospital care.",
+  "clinicalRecommendationStatement": "The European Pressure Ulcer Advisory Panel, National Pressure Injury Advisory Panel, and Pan Pacific Pressure Injury Alliance's Prevention and Treatment of Pressure Ulcers/Injuries: Clinical Practice Guideline (The International Guideline) provides guidance for categorizing pressure injuries and recommendations for structured skin and pressure injury risk assessment. The guideline includes recommendations regarding nutrition, repositioning, support surfaces, and seating in pressure injury prevention efforts and also provides information on how to prevent specific types of pressure injuries, including heel pressure injuries and device-related pressure injuries. Implementers should refer to the complete International Guideline for detailed recommendations and best practices related to pressure injury prevention (European Pressure Ulcer Advisory Panel, National Pressure Injury Advisory Panel, and Pan Pacific Pressure Injury Alliance, 2026).",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "None"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Inpatient hospitalizations that end during the measurement period for patients age 18 years and older",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "* Inpatient hospitalizations for patients with a DTPI or stage 2, 3, 4, or unstageable pressure injury diagnosis present on admission as indicated by a POA indicator of Y or W.\n\n* Inpatient hospitalizations for patients with a DTPI found on exam 72 hours or less after the start of the hospitalization.\n\n* Inpatient hospitalizations for patients with a stage 2, 3, 4, or unstageable pressure injury found on exam 24 hours or less after the start of the hospitalization.\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Inpatient hospitalizations for patients with a new DTPI or stage 2, 3, 4, or unstageable pressure injury, as evidenced by any of the following:\n\n* A DTPI or stage 2, 3, 4, or unstageable pressure injury diagnosis not present on admission as indicated by a POA indicator of N or U or by a missing or null value POA indicator.\n\n* A DTPI found on exam greater than 72 hours after the start of the hospitalization.\n\n* A stage 2, 3, 4 or unstageable pressure injury found on exam greater than 24 hours after the start of the hospitalization.\n\nOnly one harm (new qualifying pressure injury) is necessary to qualify a hospitalization for the measure's numerator",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-race",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    },
+    {
+      "id": "sde-all-encounter-diagnoses-with-poa-indication",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE All Encounter Diagnoses With POA Indication",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE All Encounter Diagnoses With POA Indication"
+      }
+    }
+  ]
+}
