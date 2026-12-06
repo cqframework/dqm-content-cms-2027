@@ -1,0 +1,2273 @@
+{
+  "resourceType": "Measure",
+  "id": "NHSNHOB",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "final",
+            "display": "Final"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "amended",
+            "display": "Amended"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "corrected",
+            "display": "Corrected"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "119297000",
+            "display": "Blood specimen (specimen)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Encounter Inpatient\"] EncounterInpatient\n    where EncounterInpatient.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Emergency Department Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Emergency Department Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Emergency Department Visit\"] EncounterEmergency\n    where EncounterEmergency.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospital Stays"
+            },
+            {
+              "url": "statement",
+              "valueString": "// TODO: Consider this IP:\n// https://measures-ci.nhsnlink.org/Library-NHSNAcuteCareHospitalMonthlyInitialPopulation.html\n\n// TODO: Consider \"Outpatient Surgery Encounter\"?\n\n\n\n\ndefine \"Hospital Stays\":\n  CQMElements.\"Hospitalization Encounters\" ( CQMElements.\"Inpatient Encounter\"\n    union CQMElements.\"Emergency Department Encounter\"\n    union CQMElements.\"Observation Encounter\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter\":\n  \"Hospital Stays\" Stay\n    where Stay.type in CQMConcepts.\"Encounter Inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Bacterial and Fungal Blood Culture Test Results"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Bacterial and Fungal Blood Culture Test Results\":\n  [USQualityCore.LaboratoryResultObservation: \"Bacterial and Fungal Blood Culture Tests\"] O\n    where O.isResulted ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "HOBOrganismTaxonomy"
+            },
+            {
+              "url": "name",
+              "valueString": "OrganismTaxonomy"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Organism species and genus information\n@comment: This definition is a subset of the complete organism taxonomy for the\nHOB measure for illustration purposes. For the complete taxonomy, refer to the\nHOB measure guidance: https://www.cdc.gov/nhsn/fhirportal/dqm/hob.html\n*/\ndefine \"OrganismTaxonomy\":\n{\n  { \"snomed_preferred_term\": '(Cholera) or (Vibrio cholerae)', \"snomed_concept_id\": '186087007', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Vibrio', \"roll_up_genus_conceptid\": '34872001', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Vibrio cholerae', \"roll_up_species_conceptid\": '75953000', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": '(Legionella) or (Legionnaire\\'s disease)', \"snomed_concept_id\": '266186009', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Legionella', \"roll_up_genus_conceptid\": '7527002', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": '(Legionella) or (Legionnaire\\'s disease)', \"snomed_concept_id\": '154315008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Legionella', \"roll_up_genus_conceptid\": '7527002', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": '(Shigella dysenteriae - group A) or (bacillary dysentery)', \"snomed_concept_id\": '186103005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Shigella', \"roll_up_genus_conceptid\": '77352002', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Shigella dysenteriae', \"roll_up_species_conceptid\": '43612004', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": '(Whooping cough) or (Bordetella)', \"snomed_concept_id\": '186350009', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Bordetella', \"roll_up_genus_conceptid\": '46466005', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abiotrophia', \"snomed_concept_id\": '115161005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abiotrophia', \"roll_up_genus_conceptid\": '115161005', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abiotrophia defectiva', \"snomed_concept_id\": '113714003', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abiotrophia', \"roll_up_genus_conceptid\": '115161005', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Abiotrophia defectiva', \"roll_up_species_conceptid\": '113714003', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abiotrophia para-adiacens', \"snomed_concept_id\": '409815006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abiotrophia', \"roll_up_genus_conceptid\": '115161005', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Abiotrophia para-adiacens', \"roll_up_species_conceptid\": '409815006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abiotrophia species', \"snomed_concept_id\": '372391001', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abiotrophia', \"roll_up_genus_conceptid\": '115161005', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abortiporus', \"snomed_concept_id\": '736080001', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abortiporus', \"roll_up_genus_conceptid\": '736080001', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abortiporus biennis', \"snomed_concept_id\": '736079004', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abortiporus', \"roll_up_genus_conceptid\": '736080001', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Abortiporus biennis', \"roll_up_species_conceptid\": '736079004', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia', \"snomed_concept_id\": '57145009', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia caerulea', \"snomed_concept_id\": '2591000146102', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia caerulea', \"roll_up_species_conceptid\": '2591000146102', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia corymbifera', \"snomed_concept_id\": '243420008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia corymbifera', \"roll_up_species_conceptid\": '243420008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia cylindrospora', \"snomed_concept_id\": '49931000087108', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia cylindrospora', \"roll_up_species_conceptid\": '49931000087108', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia glauca', \"snomed_concept_id\": '785768009', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia glauca', \"roll_up_species_conceptid\": '785768009', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia halospora', \"snomed_concept_id\": '8296004', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia halospora', \"roll_up_species_conceptid\": '8296004', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia lichtheimii', \"snomed_concept_id\": '359802007', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia lichtheimii', \"roll_up_species_conceptid\": '359802007', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia ramosa', \"snomed_concept_id\": '36013002', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Absidia ramosa', \"roll_up_species_conceptid\": '36013002', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Absidia species', \"snomed_concept_id\": '404226006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Absidia', \"roll_up_genus_conceptid\": '57145009', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abyssicoccus', \"snomed_concept_id\": '541341000124105', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abyssicoccus', \"roll_up_genus_conceptid\": '541341000124105', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Abyssicoccus albus', \"snomed_concept_id\": '541351000124107', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Abyssicoccus', \"roll_up_genus_conceptid\": '541341000124105', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Abyssicoccus albus', \"roll_up_species_conceptid\": '541351000124107', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acaromyces', \"snomed_concept_id\": '28861000087102', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acaromyces', \"roll_up_genus_conceptid\": '28861000087102', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acaromyces ingoldii', \"snomed_concept_id\": '28871000087106', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acaromyces', \"roll_up_genus_conceptid\": '28861000087102', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acaromyces ingoldii', \"roll_up_species_conceptid\": '28871000087106', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acaulium', \"snomed_concept_id\": '785735002', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acaulium', \"roll_up_genus_conceptid\": '785735002', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acaulium acremonium', \"snomed_concept_id\": '59520005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acaulium', \"roll_up_genus_conceptid\": '785735002', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acaulium acremonium', \"roll_up_species_conceptid\": '59520005', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetanaerobacterium', \"snomed_concept_id\": '423947001', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetanaerobacterium', \"roll_up_genus_conceptid\": '423947001', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetanaerobacterium elongatum', \"snomed_concept_id\": '423867006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetanaerobacterium', \"roll_up_genus_conceptid\": '423947001', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetanaerobacterium elongatum', \"roll_up_species_conceptid\": '423867006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetitomaculum', \"snomed_concept_id\": '424162006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetitomaculum', \"roll_up_genus_conceptid\": '424162006', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetitomaculum ruminis', \"snomed_concept_id\": '425276005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetitomaculum', \"roll_up_genus_conceptid\": '424162006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetitomaculum ruminis', \"roll_up_species_conceptid\": '425276005', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio', \"snomed_concept_id\": '72806006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio aldrichii', \"snomed_concept_id\": '432614007', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetivibrio aldrichii', \"roll_up_species_conceptid\": '432614007', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio cellulolyticus', \"snomed_concept_id\": '86860008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetivibrio cellulolyticus', \"roll_up_species_conceptid\": '86860008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio ethanolgignens', \"snomed_concept_id\": '64755006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetivibrio ethanolgignens', \"roll_up_species_conceptid\": '64755006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio species', \"snomed_concept_id\": '131199002', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio straminisolvens', \"snomed_concept_id\": '432622000', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetivibrio straminisolvens', \"roll_up_species_conceptid\": '432622000', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetivibrio thermocellus', \"snomed_concept_id\": '68100006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetivibrio', \"roll_up_genus_conceptid\": '72806006', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetivibrio thermocellus', \"roll_up_species_conceptid\": '68100006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetoanaerobium', \"snomed_concept_id\": '423611000', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetoanaerobium', \"roll_up_genus_conceptid\": '423611000', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetoanaerobium noterae', \"snomed_concept_id\": '422656003', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetoanaerobium', \"roll_up_genus_conceptid\": '423611000', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetoanaerobium noterae', \"roll_up_species_conceptid\": '422656003', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetoanaerobium sticklandii', \"snomed_concept_id\": '78437006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetoanaerobium', \"roll_up_genus_conceptid\": '423611000', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetoanaerobium sticklandii', \"roll_up_species_conceptid\": '78437006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter', \"snomed_concept_id\": '396949003', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter aceti', \"snomed_concept_id\": '396950003', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter aceti', \"roll_up_species_conceptid\": '396950003', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter calcoaceticus', \"snomed_concept_id\": '413398000', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter calcoaceticus', \"roll_up_species_conceptid\": '413398000', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter cerevisiae', \"snomed_concept_id\": '413399008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter cerevisiae', \"roll_up_species_conceptid\": '413399008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter cibinongensis', \"snomed_concept_id\": '413400001', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter cibinongensis', \"roll_up_species_conceptid\": '413400001', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter estunensis', \"snomed_concept_id\": '413401002', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter estunensis', \"roll_up_species_conceptid\": '413401002', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter fabarum', \"snomed_concept_id\": '116881000181108', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter fabarum', \"roll_up_species_conceptid\": '116881000181108', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter ghanensis', \"snomed_concept_id\": '23731000181109', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter ghanensis', \"roll_up_species_conceptid\": '23731000181109', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter hansenii', \"snomed_concept_id\": '396953001', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter hansenii', \"roll_up_species_conceptid\": '396953001', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter indonesiensis', \"snomed_concept_id\": '413402009', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter indonesiensis', \"roll_up_species_conceptid\": '413402009', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter lambici', \"snomed_concept_id\": '23741000181102', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter lambici', \"roll_up_species_conceptid\": '23741000181102', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter liquefaciens', \"snomed_concept_id\": '396951004', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter liquefaciens', \"roll_up_species_conceptid\": '396951004', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter lovaniensis', \"snomed_concept_id\": '413403004', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter lovaniensis', \"roll_up_species_conceptid\": '413403004', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter malorum', \"snomed_concept_id\": '413404005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter malorum', \"roll_up_species_conceptid\": '413404005', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter musti', \"snomed_concept_id\": '23751000181104', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter musti', \"roll_up_species_conceptid\": '23751000181104', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter nitrogenifigens', \"snomed_concept_id\": '23761000181101', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter nitrogenifigens', \"roll_up_species_conceptid\": '23761000181101', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter oeni', \"snomed_concept_id\": '23771000181106', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter oeni', \"roll_up_species_conceptid\": '23771000181106', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter orientalis', \"snomed_concept_id\": '413405006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter orientalis', \"roll_up_species_conceptid\": '413405006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter orleanensis', \"snomed_concept_id\": '413406007', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter orleanensis', \"roll_up_species_conceptid\": '413406007', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter pasteurianus', \"snomed_concept_id\": '396952006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter pasteurianus', \"roll_up_species_conceptid\": '396952006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter peroxydans', \"snomed_concept_id\": '413407003', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter peroxydans', \"roll_up_species_conceptid\": '413407003', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter persici', \"snomed_concept_id\": '708522006', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter persici', \"roll_up_species_conceptid\": '708522006', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter polyoxogenes', \"snomed_concept_id\": '413408008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter polyoxogenes', \"roll_up_species_conceptid\": '413408008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter pomorum', \"snomed_concept_id\": '413409000', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Acetobacter pomorum', \"roll_up_species_conceptid\": '413409000', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Acetobacter species', \"snomed_concept_id\": '413410005', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Acetobacter', \"roll_up_genus_conceptid\": '396949003', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '0', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Staphylococcus aureus', \"snomed_concept_id\": '3092008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Staphylococcus', \"roll_up_genus_conceptid\": '65119002', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Staphylococcus aureus', \"roll_up_species_conceptid\": '3092008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Staphylococcus aureus complex', \"snomed_concept_id\": '44651000087108', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Staphylococcus', \"roll_up_genus_conceptid\": '65119002', \"roll_up_species_level\": '0', \"roll_up_species_name\": null as String, \"roll_up_species_conceptid\": null as String, \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Staphylococcus aureus ss aureus', \"snomed_concept_id\": '113961008', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Staphylococcus', \"roll_up_genus_conceptid\": '65119002', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Staphylococcus aureus', \"roll_up_species_conceptid\": '3092008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String },\n  { \"snomed_preferred_term\": 'Staphylococcus aureus ss. anaerobius', \"snomed_concept_id\": '50269000', \"roll_up_genus_level\": '1', \"roll_up_genus_name\": 'Staphylococcus', \"roll_up_genus_conceptid\": '65119002', \"roll_up_species_level\": '1', \"roll_up_species_name\": 'Staphylococcus aureus', \"roll_up_species_conceptid\": '3092008', \"nhsn_community_associated\": '0', \"nhsn_skin_commensal\": '0', \"snomed_status\": '1', \"L\": null as String }\n}"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "HOBOrganismTaxonomy"
+            },
+            {
+              "url": "name",
+              "valueString": "Bacteria and Fungi - HOB Specific"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: The organisms identified at the genus level or more specifically, as codes\n@comment: The protocol requires final organism identification at the genus level or more\nspecific, so organisms that don't roll up to a genus (roll_up_genus_level '0') are left out.\nEvery entry in the current data set is at the genus level or more specific, so the filter has\nno effect on it (and no test case can exercise it); it guards against future versions of the\ndata set that include entries above the genus level.\n*/\ndefine \"Bacteria and Fungi - HOB Specific\":\n  OrganismTaxonomy T\n    where T.roll_up_genus_level = '1'\n    return System.Concept {\n      \"codes\": {\n        System.Code {\n          \"code\": T.\"snomed_concept_id\",\n          \"system\": 'http://snomed.info/sct',\n          \"display\": T.\"snomed_preferred_term\"\n        }\n      }\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Bacteremia or Fungemia Result"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Bacteremia or Fungemia Result\":\n  \"Bacterial and Fungal Blood Culture Test Results\" R\n    // Equivalence (~) compares codes by code and system only; equality (and so `in` a list)\n    // would also require the coding's display to match the taxonomy's.\n    \n    \n    where exists ( HOBOrganismTaxonomy.\"Bacteria and Fungi - HOB Specific\" Organism\n        where Organism ~ ( R.value as CodeableConcept )\n    )\n      and not ( ( R.value as CodeableConcept ) in \"Bacterial Skin Commensals\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Blood Specimen"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Blood Specimen\":\n  [USCore.SpecimenProfile: \"Specimen Type - Blood\"] S\n    where S.status = 'available'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Bacteremia or Fungemia Result With Specimen"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Bacteremia or Fungemia Result With Specimen\":\n  \"Bacteremia or Fungemia Result\" R\n    let specimen: singleton from ( \"Blood Specimen\" S\n        where R.specimen.references ( S )\n    )\n    return {\n      result: R,\n      specimen: specimen\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "COB Event"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nA COB event occurs when a patient has a bacterial or fungal organism identified from a blood \nculture performed on a blood specimen collected on Hospital Stay days 1 through 3 of a Hospital \nStay that includes an inpatient admission.\n*/\n\n\ndefine \"COB Event\":\n  \"Inpatient Encounter\" E\n    let results: ( \"Bacteremia or Fungemia Result With Specimen\" RS\n        where RS.collectionTime ( ) during E.communityOnsetWindow ( )\n    )\n    where exists ( results )\n    return {\n      encounter: E,\n      indexDate: Min(results R\n          return start of R.collectionTime()\n      ),\n      organisms: results R\n        return R.result.value as CodeableConcept\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "COB Prevalence Rate Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"COB Prevalence Rate Numerator\":\n  \"COB Event\" COBEvent\n    where COBEvent.indexDate during \"Measurement Period\"\n    return COBEvent.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Event"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nAn HOB event occurs when a patient has a bacterial or fungal organism identified from a blood\nculture performed on a blood specimen collected on Hospital Stay day 4 or later of a Hospital \nStay that includes an inpatient admission.\n\nPrevious matching COB: if at least one organism in a blood culture set matches an organism from\nthe COB event of the same Hospital Stay, the entire set is excluded from HOB event determination.\nA blood culture set is the results from one blood specimen (its aerobic and anaerobic bottles,\none accession number); without a specimen, the results with the same collection time.\n*/\n\n\ndefine \"HOB Event\":\n  \"Inpatient Encounter\" E\n    let COB: singleton from ( \"COB Event\" COBEvent\n        where E.id = COBEvent.encounter.id\n    ),\n    results: ( \"Bacteremia or Fungemia Result With Specimen\" RS\n        where RS.collectionTime ( ) during E.hospitalOnsetWindow ( )\n          and not exists ( ( RS.cultureSet ( ) ) SetResult\n              where exists ( COB.organisms O\n                  where O.organismMatches ( SetResult.result.value as CodeableConcept )\n              )\n          )\n    )\n    where exists ( results )\n    return {\n      encounter: E,\n      indexDate: Min(results R\n          return start of R.collectionTime()\n      ),\n      organisms: results R\n        return R.result.value as CodeableConcept\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospital Eligible Inpatient Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nMetric: HOB Crude Risk\nScoring: Proportion\nInitial Population: Patients on Hospital Stay day 4 or later during the measurement period whose Hospital Stay includes an inpatient admission.\nNumerator: Number of Hospital Stays with an HOB event occurring within the measurement period\nDenominator: Number of Hospital Stays that include an inpatient admission where Hospital Stay day 4 or later falls within the measurement period\nThe denominator for HOB crude risk includes Hospital stays eligible for an HOB event during measurement period:\n* If an event occurs, the Hospital Stay will not be included in the denominator of subsequent measurement periods. \n*/\n\n\ndefine \"Hospital Eligible Inpatient Encounter During Measurement Period\":\n  \"Inpatient Encounter\" I\n    where I.hospitalOnsetWindow ( ) overlaps \"Measurement Period\"\n      and not exists ( \"HOB Event\" HOBEvent\n          where HOBEvent.encounter.id = I.id\n            and HOBEvent.indexDate before start of \"Measurement Period\"\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Crude Risk Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"HOB Crude Risk Denominator\":\n  \"Hospital Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Outpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Outpatient Encounter\":\n  \"Hospital Stays\"\n    except \"Inpatient Encounter\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Outpatient Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nMetric: O-COB Prevalence Rate\nScoring: Proportion\nInitial Population: All encounters for patients of any age in an ED/Observation-only \nHospital Stay during the measurement period that does not include an inpatient admission.\nNumerator: Number of outpatient O-COB events occurring within the measurement period\nDenominator: Number ED/OBS-only Hospital Stays occurring within the measurement period\n*/\n\n\ndefine \"Outpatient Encounter During Measurement Period\":\n  \"Outpatient Encounter\" O\n    where O.hospitalization ( ) overlaps \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "O-COB Prevalence Rate Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"O-COB Prevalence Rate Initial Population\":\n  \"Outpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Incidence Density Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nMetric: HOB Incidence Density\nScoring: Ratio /100.d\nNumerator: Number of HOB events\nDenominator: Number of Hospital Stay days eligible for a hospital-onset event during the measurement period\nNotes: Eligible Hospital Stay days are defined as:\n* Hospital Stay day 4 through discharge or index HOB event date.\nThe denominator observation counts those days as calendar hospital days, including both the first\nand the last, limited to the measurement period.\n*/\n\n\ndefine \"HOB Incidence Density Initial Population\":\n  \"Hospital Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "Community Eligible Inpatient Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nMetric: COB Prevalence Rate\nScoring: Proportion\nInitial Population: Patients on Hospital Stay days 1 – 3 during the measurement period whose Hospital Stay includes an inpatient admission\nNumerator: Number of COB events occurring within the measurement period\nDenominator: Number of Hospital stays that include an inpatient admission where at least one of Hospital Stay days 1-3 falls within the measurement period \n*/\n\n\ndefine \"Community Eligible Inpatient Encounter During Measurement Period\":\n  \"Inpatient Encounter\" I\n    where I.communityOnsetWindow ( ) overlaps \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "COB Prevalence Rate Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"COB Prevalence Rate Initial Population\":\n  \"Community Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "O-COB Prevalence Rate Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"O-COB Prevalence Rate Denominator\":\n  \"Outpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Incidence Density Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"HOB Incidence Density Denominator\":\n  \"Hospital Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Crude Risk Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"HOB Crude Risk Initial Population\":\n  \"Hospital Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Crude Risk Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"HOB Crude Risk Numerator\":\n  \"HOB Event\" HOBEvent\n    where HOBEvent.indexDate during \"Measurement Period\"\n    return HOBEvent.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Incidence Density Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"HOB Incidence Density Numerator\":\n  \"HOB Event\" HOBEvent\n    where HOBEvent.indexDate during \"Measurement Period\"\n    return HOBEvent.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "COB Prevalence Rate Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"COB Prevalence Rate Denominator\":\n  \"Community Eligible Inpatient Encounter During Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "O-COB Event"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nAn O-COB event occurs when a patient has a bacterial or fungal organism identified \nfrom a blood culture performed on a blood specimen collected during an ED/Observation-only \nHospital Stay that does not include an inpatient admission.\n*/\n\n\ndefine \"O-COB Event\":\n  \"Outpatient Encounter\" E\n    let results: ( \"Bacteremia or Fungemia Result With Specimen\" RS\n        where RS.collectionTime ( ) during E.hospitalization ( )\n    )\n    where exists ( results )\n    return {\n      encounter: E,\n      indexDate: Min(results R\n          return start of R.collectionTime()\n      ),\n      organisms: results R\n        return R.result.value as CodeableConcept\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "O-COB Prevalence Rate Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"O-COB Prevalence Rate Numerator\":\n  \"O-COB Event\" OCOBEvent\n    where OCOBEvent.indexDate during \"Measurement Period\"\n    return OCOBEvent.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Hospitalization Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "uri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "string"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '\\\\s*') then\n    FHIR.string { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isResulted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given observation has status final, amended, or corrected\n*/\ndefine fluent function isResulted(observation FHIR.Observation):\n  observation.status ~ \"observation-final\".code\n    or observation.status ~ \"observation-amended\".code\n    or observation.status ~ \"observation-corrected\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value SpecimenStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "collectionTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the specimen collection time if available, falling back to the effective time\n@comment: Note that specimen collection time is not a USCI+Qualtiy or USCDI element\n*/\n\n\ndefine fluent function collectionTime(resultWithSpecimen Tuple {\n  result USQualityCore.LaboratoryResultObservation,\n  specimen USCore.SpecimenProfile\n}):\n  Coalesce(resultWithSpecimen.specimen.collection.collected.toInterval(), resultWithSpecimen.result.effective.toInterval())"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "communityOnsetWindow"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the community onset window, hospital days 1 to 3\n*/\n\n\ndefine fluent function communityOnsetWindow(encounter USQualityCore.Encounter):\n  encounter.hospitalization ( ).hospitalDays ( 1, 3 )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalDays"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the interval of time covering the given hospital days, or null\nif the starting day begins after the hospitalization ends\n@comment: Hospital day 1 is the date the hospitalization starts, and each day starts at\nmidnight. The interval starts at midnight on the starting day, or at the start of the\nhospitalization if that is later. It ends just before midnight after the ending day, or\nat the end of the hospitalization (inclusive) if that is earlier. A null endDayNumber\nmeans through the end of the hospitalization.\n\nNOTE: Proposed for inclusion in CQMConcepts\n*/\n\n\ndefine fluent function hospitalDays(hospitalization Interval<DateTime>, startDayNumber Integer, endDayNumber Integer):\n  hospitalization H\n    let dayOne: DateTimeWithSamePrecision(date from start of H, start of H),\n    daysStart: dayOne + ( ( startDayNumber - 1 ) * 1 day ),\n    daysEnd: dayOne + ( endDayNumber * 1 day )\n    return if daysStart > H.high then null \n      else if daysEnd is null\n      or H.high < daysEnd then Interval[Max({ start of H, daysStart }), H.high]\n      else Interval[Max({ start of H, daysStart }), daysEnd )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "DateTimeWithSamePrecision"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns midnight at the start of the given date, as a DateTime with the\nprecision and timezone offset of the given date time\n@comment: Hospital days are counted in the timezone of the hospitalization start, so\nmidnight takes its offset, not the evaluation's.\nNOTE: Proposed for inclusion in CQMConcepts\n*/\n\n\ndefine function DateTimeWithSamePrecision(_date Date, _dateTime DateTime):\n  DateTime(year from _date, month from _date, day from _date, if hour from _dateTime is not null then 0 \n      else null, if minute from _dateTime is not null then 0 \n      else null, if second from _dateTime is not null then 0 \n      else null, if millisecond from _dateTime is not null then 0 \n      else null, timezoneoffset from _dateTime\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Hospitalization returns the total interval for admission to discharge \nfor the given encounter, including any immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalization(encounter USQualityCore.Encounter):\n  encounter X\n    let encounters: X.includedEncounters()\n    return Interval[start of First(encounters).period, end of Last(encounters).period]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "includedEncounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function includedEncounters(encounter USQualityCore.Encounter):\n  (encounter.exts('http://cql.hl7.org/transient/StructureDefinition/includedEncounter')) E\n    return singleton from (\n      encounter.contained C\n        where C is FHIR.Encounter\n          and '#' + C.id = (E.value as FHIR.Reference).reference\n        return C as USQualityCore.Encounter\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalOnsetWindow"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the hospital onset window, hospital day 4 to the end of the hospitalization\n*/\n\n\ndefine fluent function hospitalOnsetWindow(encounter USQualityCore.Encounter):\n  encounter.hospitalization ( ).hospitalDays ( 4, null )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "cultureSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the results in the same blood culture set as the given result: every\nresult from the same blood specimen. When either result has no specimen, results with the same\ncollection time are taken to be from the same set.\n@comment: A shared specimen is preferred to a shared collection time, because separate sets\n(from different sites) are often drawn at the same time.\n*/\n\n\ndefine fluent function cultureSet(resultWithSpecimen Tuple {\n  result USQualityCore.LaboratoryResultObservation,\n  specimen USCore.SpecimenProfile\n}):\n  \"Bacteremia or Fungemia Result With Specimen\" RS\n    where RS.result.id = resultWithSpecimen.result.id\n      or RS.specimen.id = resultWithSpecimen.specimen.id\n      or ( ( RS.specimen is null\n            or resultWithSpecimen.specimen is null\n        )\n          and start of RS.collectionTime ( ) same as start of resultWithSpecimen.collectionTime ( )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "HOBOrganismTaxonomy"
+            },
+            {
+              "url": "name",
+              "valueString": "organismMatches"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function organismMatches(organismA Concept, organismB Concept):\n  organismA ~ organismB\n    or organismA.species() = organismB.species()\n    or (\n      organismA.species() is null \n        and organismB.species() is null\n        and organismA.genus() = organismB.genus()\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "HOBOrganismTaxonomy"
+            },
+            {
+              "url": "name",
+              "valueString": "species"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function species(organism Concept):\n  OrganismTaxonomy T\n    where exists (organism.codes C where C.system = 'http://snomed.info/sct' and C.code = T.snomed_concept_id)\n    return T.roll_up_species_conceptid"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "HOBOrganismTaxonomy"
+            },
+            {
+              "url": "name",
+              "valueString": "genus"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function genus(organism Concept):\n  OrganismTaxonomy T\n    where exists (organism.codes C where C.system = 'http://snomed.info/sct' and C.code = T.snomed_concept_id)\n    return T.roll_up_genus_conceptid"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Incidence Density Denominator Observation"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"HOB Incidence Density Denominator Observation\"(encounter USQualityCore.Encounter):\n  ( encounter.hospitalization ( ) ) H\n    let eligible: encounter.hospitalOnsetWindow ( )\n      intersect \"Measurement Period\",\n    lastEligible: Min({(\"HOB Event\" HOBEvent\n          where HOBEvent.encounter.id = encounter.id\n      ).single().indexDate, \n      end of eligible }\n    )\n    return H.hospitalDayNumber ( lastEligible ) - H.hospitalDayNumber ( start of eligible ) + 1"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalDayNumber"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the hospital day number of the given date time: 1 on the date the\nhospitalization starts, 2 on the following date, and so on\n@comment: Uses difference in days between, which counts calendar dates, so a date time on\nthe date before the hospitalization starts has a day number of 0. As the CQL specification\ndefines for calculations at day precision, each date is taken in the timezone offset of its\nown value, so the result agrees with hospitalDay when the date time has the same timezone\noffset as the start of the hospitalization. Subtracting two day numbers and adding 1 gives\nthe number of calendar hospital days from one to the other, inclusive.\n\nNOTE: Proposed for inclusion in CQMConcepts\n*/\n\n\ndefine fluent function hospitalDayNumber(hospitalization Interval<DateTime>, dateTime DateTime):\n  ( difference in days between start of hospitalization and dateTime ) + 1"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "NHSNHOB"
+            },
+            {
+              "url": "name",
+              "valueString": "HOB Incidence Density Numerator Observation"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Just counting, so return 1\n\n\ndefine function \"HOB Incidence Density Numerator Observation\"(encounter USQualityCore.Encounter):\n  1"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMElements",
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Build",
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library HOBOrganismTaxonomy",
+          "resource": "https://madie.cms.gov/Library/HOBOrganismTaxonomy|0.3.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ObservationStatusCodes",
+          "resource": "http://hl7.org/fhir/observation-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Bacterial and Fungal Blood Culture Tests",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Bacterial Skin Commensals",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.24.7.281"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "COB Prevalence Rate Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Crude Risk Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "O-COB Prevalence Rate Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Incidence Density Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "COB Prevalence Rate Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "O-COB Prevalence Rate Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Incidence Density Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Crude Risk Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Crude Risk Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "HOB Incidence Density Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "COB Prevalence Rate Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "O-COB Prevalence Rate Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period",
+            "id"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "period",
+            "type",
+            "id"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Observation"
+          ],
+          "mustSupport": [
+            "status"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "specimen"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1190.63"
+            }
+          ]
+        },
+        {
+          "type": "Specimen",
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-specimen"
+          ],
+          "mustSupport": [
+            "type",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "119297000",
+                  "display": "Blood specimen (specimen)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/NHSNHOB",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "NHSNHOB"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:a22f3289-5a34-478b-9c30-5c1a78680ba5"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:eec6f6c9-c711-4162-9333-aa618f720e54"
+    }
+  ],
+  "version": "Draft based on 0.0.000",
+  "name": "NHSNHOB",
+  "title": "NHSN Hospital Onset Bacteremia and Fungemia",
+  "status": "draft",
+  "experimental": false,
+  "date": "2026-12-01T04:43:42+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "The NHSN Bacteremia \\& Fungemia Surveillance Module provides a mechanism for automated reporting of bacteremia and fungemia events as part of patient-safety and quality improvement efforts. It provides acute care hospitals with an approach for tracking a broad scope of bloodstream infections, leveraging Healthcare Level Seven International® (HL7®) Fast Healthcare Interoperability Resources® (FHIR®) to enable algorithmic determinations from clinical data available in electronic health records (EHRs).",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Centers for Disease Control and Prevention (CDC)",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "www.cdc.gov/hiv/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/NHSNHOB"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "O-COB Prevalence Rate",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All encounters for patients of any age in an ED/Observation-only Hospital Stay during the measurement period that does not include an inpatient admission.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "O-COB Prevalence Rate Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Number ED/OBS-only Hospital Stays occurring within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "O-COB Prevalence Rate Denominator"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Number of outpatient O-COB events occurring within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "O-COB Prevalence Rate Numerator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_2",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Patients on Hospital Stay days 1 -- 3 during the measurement period whose Hospital Stay includes an inpatient admission",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "COB Prevalence Rate Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Number of Hospital stays that include an inpatient admission where at least one of Hospital Stay days 1-3 falls within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "COB Prevalence Rate Denominator"
+          }
+        },
+        {
+          "id": "Numerator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Number of COB events occurring within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "COB Prevalence Rate Numerator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_3",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "HOB Crude Risk",
+      "population": [
+        {
+          "id": "InitialPopulation_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Patients on Hospital Stay day 4 or later during the measurement period whose Hospital Stay includes an inpatient admission.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Crude Risk Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Number of Hospital Stays that include an inpatient admission where Hospital Stay day 4 or later falls within the measurement period\n\n<br />\n\nThe denominator for HOB crude risk includes Hospital stays eligible for an HOB event during measurement period:\n\n\\* If an event occurs, the Hospital Stay will not be included in the denominator of subsequent measurement periods.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Crude Risk Denominator"
+          }
+        },
+        {
+          "id": "Numerator_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Number of Hospital Stays with an HOB event occurring within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Crude Risk Numerator"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_4",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "ratio",
+                "display": "Ratio"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoringUnit",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://unitsofmeasure.org/",
+                "code": "/100.d",
+                "display": "/100.d"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "description": "HOB Incidence Density",
+      "population": [
+        {
+          "id": "InitialPopulation_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Patients on Hospital Stay day 4 or later during the measurement period whose Hospital Stay includes an inpatient admission.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Incidence Density Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Number of Hospital Stays that include an inpatient admission where Hospital Stay day 4 or later falls within the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Incidence Density Denominator"
+          }
+        },
+        {
+          "id": "Numerator_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Number of HOB events",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Incidence Density Numerator"
+          }
+        },
+        {
+          "id": "MeasureObservation_4_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
+              "valueCode": "sum"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/cqf-criteriaReference",
+              "valueString": "Denominator_4"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "description": "Number of Hospital Stay days eligible for a hospital-onset event during the measurement period\n\n<br />\n\nEligible Hospital Stay days are defined as:\n\n\\* Hospital Stay day 4 through discharge or index HOB event date.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Incidence Density Denominator Observation"
+          }
+        },
+        {
+          "id": "MeasureObservation_4_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-aggregateMethod",
+              "valueCode": "sum"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/cqf-criteriaReference",
+              "valueString": "Numerator_4"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "description": "Number of HOB events",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "HOB Incidence Density Numerator Observation"
+          }
+        }
+      ]
+    }
+  ]
+}
