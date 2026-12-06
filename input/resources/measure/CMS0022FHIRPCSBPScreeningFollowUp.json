@@ -1,0 +1,3200 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS0022FHIRPCSBPScreeningFollowUp",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "VR",
+            "display": "virtual"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "8480-6",
+            "display": "Systolic blood pressure"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "8462-4",
+            "display": "Diastolic blood pressure"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "N18.1",
+            "display": "Chronic kidney disease, stage 1"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "N18.2",
+            "display": "Chronic kidney disease, stage 2 (mild)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "N18.4",
+            "display": "Chronic kidney disease, stage 4 (severe)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "N18.5",
+            "display": "Chronic kidney disease, stage 5"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "N18.9",
+            "display": "Chronic kidney disease, unspecified"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "recurrence"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "relapse"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "confirmed",
+            "display": "confirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "unconfirmed",
+            "display": "unconfirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "provisional",
+            "display": "provisional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "differential",
+            "display": "differential"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "34534-8",
+            "display": "12 lead EKG panel"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "11524-6",
+            "display": "EKG study"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "85354-9",
+            "display": "Blood pressure panel with all children optional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/task-code",
+            "code": "fulfill",
+            "display": "Fulfill"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounter During Measurement Period\":\n  [USQualityCore.Encounter: \"Encounter to Screen for Blood Pressure\"] ValidEncounter\n    where ValidEncounter.period during day of \"Measurement Period\"\n      and ValidEncounter.status ~ 'finished'\n      and ValidEncounter.class !~ \"virtual\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Normal Blood Pressure Reading"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Normal Blood Pressure Reading\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n        where BloodPressure.effective.toInterval() during day of QualifyingEncounter.period\n          and BloodPressure.status in { 'final', 'amended', 'corrected' }\n        sort by start of effective.toInterval()\n    )\n    where ( singleton from ( EncounterLastBP.component C\n          where C.code ~ \"Systolic blood pressure\"\n      )\n    ).value in Interval[1 'mm[Hg]', 120 'mm[Hg]' )\n      and ( singleton from ( EncounterLastBP.component C\n            where C.code ~ \"Diastolic blood pressure\"\n        )\n      ).value in Interval[1 'mm[Hg]', 80 'mm[Hg]' )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n        where BloodPressure.effective.toInterval() during day of QualifyingEncounter.period\n          and BloodPressure.status in { 'final', 'amended', 'corrected' }\n        sort by start of effective.toInterval()\n    )\n    where ( ( singleton from ( EncounterLastBP.component C\n            where C.code ~ \"Systolic blood pressure\"\n        )\n      ).value in Interval[120 'mm[Hg]', 129 'mm[Hg]']\n        and ( singleton from ( EncounterLastBP.component C\n              where C.code ~ \"Diastolic blood pressure\"\n          )\n        ).value in Interval[1 'mm[Hg]', 80 'mm[Hg]' )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Follow Up With Rescreen Within 3 To 6 Months"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Follow Up With Rescreen Within 3 To 6 Months\":\n  [USQualityCore.ServiceRequest: \"Follow Up Within 3 to 6 Months\"] FollowUp\n    where FollowUp.intent ~ 'order'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "NonPharmacological Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"NonPharmacological Interventions\":\n  ( [USQualityCore.ServiceRequest: \"Lifestyle Recommendation\"]\n    union [USQualityCore.ServiceRequest: \"Weight Reduction Recommended\"]\n    union [USQualityCore.ServiceRequest: \"Dietary Recommendations\"]\n    union [USQualityCore.ServiceRequest: \"Recommendation to Increase Physical Activity\"]\n    union [USQualityCore.ServiceRequest: \"Referral or Counseling for Alcohol Consumption\"] ) NonPharmaInterventions\n    where NonPharmaInterventions.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\":\n  [USQualityCore.ServiceRequest: \"Referral to Primary Care or Alternate Provider\"] Referral\n    where Referral.reasonCode in \"Finding of Elevated Blood Pressure or Hypertension\"\n      and Referral.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80 And Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80 And Interventions\":\n  ( \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80\" ElevatedEncounter\n      with \"Follow Up With Rescreen Within 3 To 6 Months\" RescreenWithin6Mo\n        such that RescreenWithin6Mo.authoredOn during day of ElevatedEncounter.period\n      with \"NonPharmacological Interventions\" NonPharmInterventions\n        such that NonPharmInterventions.authoredOn during day of ElevatedEncounter.period\n  )\n    union ( \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80\" ElevatedEncounter\n        with \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" Referral\n          such that Referral.authoredOn during day of ElevatedEncounter.period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Hypertensive Reading Within Year Prior"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Hypertensive Reading Within Year Prior\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n        where BloodPressure.effective.toInterval() ends 1 year or less before day of QualifyingEncounter.period.toInterval()\n          and BloodPressure.status in { 'final', 'amended', 'corrected' }\n        sort by start of effective.toInterval()\n    )\n    where ( singleton from ( EncounterLastBP.component C\n          where C.code ~ \"Systolic blood pressure\"\n      )\n    ).value > 0 'mm[Hg]'\n      and ( singleton from ( EncounterLastBP.component C\n            where C.code ~ \"Diastolic blood pressure\"\n        )\n      ).value > 0 'mm[Hg]'\n      and ( ( singleton from ( EncounterLastBP.component C\n              where C.code ~ \"Systolic blood pressure\"\n          )\n        ).value >= 130 'mm[Hg]'\n          or ( singleton from ( EncounterLastBP.component C\n                where C.code ~ \"Diastolic blood pressure\"\n            )\n          ).value >= 80 'mm[Hg]'\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80\":\n  ( \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n      let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n          where BloodPressure.effective.toInterval() during day of QualifyingEncounter.period\n            and BloodPressure.status in { 'final', 'amended', 'corrected' }\n          sort by start of effective.toInterval()\n      )\n      where ( ( singleton from ( EncounterLastBP.component C\n              where C.code ~ \"Systolic blood pressure\"\n          )\n        ).value > 0 'mm[Hg]'\n          and ( singleton from ( EncounterLastBP.component C\n                where C.code ~ \"Diastolic blood pressure\"\n            )\n          ).value > 0 'mm[Hg]'\n          and ( ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Systolic blood pressure\"\n              )\n            ).value >= 130 'mm[Hg]'\n              or ( singleton from ( EncounterLastBP.component C\n                    where C.code ~ \"Diastolic blood pressure\"\n                )\n              ).value >= 80 'mm[Hg]'\n          )\n      )\n  )\n    except \"Encounter With Hypertensive Reading Within Year Prior\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "First Hypertensive Reading Interventions Or Referral To Alternate Professional"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"First Hypertensive Reading Interventions Or Referral To Alternate Professional\":\n  ( \"Follow Up With Rescreen Within 3 To 6 Months\" SixMonthRescreen\n      with \"NonPharmacological Interventions\" NonPharmInterventionsHTN\n        such that SixMonthRescreen.authoredOn during day of \"Measurement Period\"\n          and NonPharmInterventionsHTN.authoredOn during day of \"Measurement Period\"\n  )\n    union ( \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80 And Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80 And Interventions\":\n  ( \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80\" FirstHTNEncounter\n      with \"First Hypertensive Reading Interventions Or Referral To Alternate Professional\" FirstHTNIntervention\n        such that FirstHTNIntervention.authoredOn during day of FirstHTNEncounter.period\n  )\n    union ( \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80\" FirstHTNEncounter\n        with \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" Referral\n          such that Referral.authoredOn during day of FirstHTNEncounter.period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounter Without Additional Risk Factors"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounter Without Additional Risk Factors\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    where not exists ( ( [FHIR.Condition: \"Chronic Kidney Disease\"]\n        union [FHIR.Condition: \"Chronic kidney disease, stage 1\"]\n        union [FHIR.Condition: \"Chronic kidney disease, stage 2 (mild)\"]\n        union [FHIR.Condition: \"Chronic kidney disease, stage 4 (severe)\"]\n        union [FHIR.Condition: \"Chronic kidney disease, stage 5\"]\n        union [FHIR.Condition: \"Chronic kidney disease, unspecified\"]\n        union [FHIR.Condition: \"Diabetes\"] ) RiskFactors\n        where RiskFactors.prevalencePeriod ( ) overlaps before QualifyingEncounter.period\n          and RiskFactors.isVerified ( )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors\":\n  ( ( \"Qualifying Encounter Without Additional Risk Factors\" QualifyingEncounterNoRisk\n        let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n            where BloodPressure.effective.toInterval() during day of QualifyingEncounterNoRisk.period\n              and BloodPressure.status in { 'final', 'amended', 'corrected' }\n            sort by start of effective.toInterval()\n        )\n        where ( ( singleton from ( EncounterLastBP.component C\n                where C.code ~ \"Systolic blood pressure\"\n            )\n          ).value in Interval[130 'mm[Hg]', 139 'mm[Hg]']\n            or ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Diastolic blood pressure\"\n              )\n            ).value in Interval[80 'mm[Hg]', 89 'mm[Hg]']\n        )\n          and not ( ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Systolic blood pressure\"\n              )\n            ).value >= 140 'mm[Hg]'\n              or ( singleton from ( EncounterLastBP.component C\n                    where C.code ~ \"Diastolic blood pressure\"\n                )\n              ).value >= 90 'mm[Hg]'\n          )\n    )\n      intersect \"Encounter With Hypertensive Reading Within Year Prior\"\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Laboratory Tests Or ECG For Hypertension"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Laboratory Tests Or ECG For Hypertension\":\n  ( [USQualityCore.ServiceRequest: \"12 lead EKG panel\"]\n    union [USQualityCore.ServiceRequest: \"EKG study\"]\n    union [USQualityCore.ServiceRequest: \"Laboratory Tests for Hypertension\"] ) EKGLab\n    where EKGLab.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions\":\n  \"Follow Up With Rescreen Within 3 To 6 Months\" RescreenWithin6Mo\n    with \"Laboratory Tests Or ECG For Hypertension\" LabECGIntervention\n      such that RescreenWithin6Mo.authoredOn during day of \"Measurement Period\"\n        and LabECGIntervention.authoredOn during day of \"Measurement Period\"\n    with \"NonPharmacological Interventions\" NonPharmSecondIntervention\n      such that NonPharmSecondIntervention.authoredOn during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors And Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors And Interventions\":\n  ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors\" SecondHTNEncounterNoRiskReading\n      with \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions\" EncounterInterventions\n        such that EncounterInterventions.authoredOn during day of SecondHTNEncounterNoRiskReading.period\n  )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors\" SecondHTNEncounterNoRiskReading\n        with \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" ReferralForHTN\n          such that ReferralForHTN.authoredOn during day of SecondHTNEncounterNoRiskReading.period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounter With Additional Risk Factors"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounter With Additional Risk Factors\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    with ( [FHIR.Condition: \"Chronic Kidney Disease\"]\n      union [FHIR.Condition: \"Chronic kidney disease, stage 1\"]\n      union [FHIR.Condition: \"Chronic kidney disease, stage 2 (mild)\"]\n      union [FHIR.Condition: \"Chronic kidney disease, stage 4 (severe)\"]\n      union [FHIR.Condition: \"Chronic kidney disease, stage 5\"]\n      union [FHIR.Condition: \"Chronic kidney disease, unspecified\"]\n      union [FHIR.Condition: \"Diabetes\"] ) RiskFactors\n      such that RiskFactors.prevalencePeriod ( ) overlaps before QualifyingEncounter.period\n        and RiskFactors.isVerified ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors\":\n  ( ( \"Qualifying Encounter With Additional Risk Factors\" RiskFactorEncounter\n        let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n            where BloodPressure.effective.toInterval() during day of RiskFactorEncounter.period\n              and BloodPressure.status in { 'final', 'amended', 'corrected' }\n            sort by start of effective.toInterval()\n        )\n        where ( ( singleton from ( EncounterLastBP.component C\n                where C.code ~ \"Systolic blood pressure\"\n            )\n          ).value in Interval[130 'mm[Hg]', 139 'mm[Hg]']\n            or ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Diastolic blood pressure\"\n              )\n            ).value in Interval[80 'mm[Hg]', 89 'mm[Hg]']\n        )\n          and not ( ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Systolic blood pressure\"\n              )\n            ).value >= 140 'mm[Hg]'\n              or ( singleton from ( EncounterLastBP.component C\n                    where C.code ~ \"Diastolic blood pressure\"\n                )\n              ).value >= 90 'mm[Hg]'\n          )\n    )\n      intersect \"Encounter With Hypertensive Reading Within Year Prior\"\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions\":\n  ( [USQualityCore.ServiceRequest: \"Follow Up Within 4 Weeks\"] WeeksRescreen\n      with \"Laboratory Tests Or ECG For Hypertension\" ECGLabTest\n        such that WeeksRescreen.authoredOn during day of \"Measurement Period\"\n          and ECGLabTest.authoredOn during \"Measurement Period\"\n          and WeeksRescreen.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }\n      with \"NonPharmacological Interventions\" HTNInterventions\n        such that HTNInterventions.authoredOn during day of \"Measurement Period\"\n      with [USQualityCore.MedicationRequest: \"Pharmacologic Therapy for Hypertension\"] Medications\n        such that Medications.authoredOn during day of \"Measurement Period\"\n          and Medications.status in { 'active', 'completed' }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors And Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors And Interventions\":\n  ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors\" SecondHTNEncounterRiskReading\n      with \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions\" EncounterInterventions\n        such that EncounterInterventions.authoredOn during day of SecondHTNEncounterRiskReading.period\n  )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors\" SecondHTNEncounterRiskReading\n        with \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" ReferralForHTN\n          such that ReferralForHTN.authoredOn during day of SecondHTNEncounterRiskReading.period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90\":\n  ( ( \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n        let EncounterLastBP: Last([USCore.BloodPressureProfile] BloodPressure\n            where BloodPressure.effective.toInterval() during day of QualifyingEncounter.period\n              and BloodPressure.status in { 'final', 'amended', 'corrected' }\n            sort by start of effective.toInterval()\n        )\n        where ( singleton from ( EncounterLastBP.component C\n              where C.code ~ \"Systolic blood pressure\"\n          )\n        ).value > 0 'mm[Hg]'\n          and ( singleton from ( EncounterLastBP.component C\n                where C.code ~ \"Diastolic blood pressure\"\n            )\n          ).value > 0 'mm[Hg]'\n          and ( ( singleton from ( EncounterLastBP.component C\n                  where C.code ~ \"Systolic blood pressure\"\n              )\n            ).value >= 140 'mm[Hg]'\n              or ( singleton from ( EncounterLastBP.component C\n                    where C.code ~ \"Diastolic blood pressure\"\n                )\n              ).value >= 90 'mm[Hg]'\n          )\n    )\n      intersect \"Encounter With Hypertensive Reading Within Year Prior\"\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions\":\n  ( [USQualityCore.ServiceRequest: \"Follow Up Within 4 Weeks\"] WeeksRescreen\n      with \"Laboratory Tests Or ECG For Hypertension\" ECGLabTest\n        such that WeeksRescreen.authoredOn during day of \"Measurement Period\"\n          and ECGLabTest.authoredOn during \"Measurement Period\"\n          and WeeksRescreen.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }\n      with \"NonPharmacological Interventions\" HTNInterventions\n        such that HTNInterventions.authoredOn during day of \"Measurement Period\"\n      with [USQualityCore.MedicationRequest: \"Pharmacologic Therapy for Hypertension\"] Medications\n        such that Medications.authoredOn during day of \"Measurement Period\"\n          and Medications.status in { 'active', 'completed' }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 And Interventions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 And Interventions\":\n  ( \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90\" SecondHTNEncounterReading140Over90\n      with \"Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions\" SecondHTN140Over90Interventions\n        such that SecondHTN140Over90Interventions.authoredOn during day of SecondHTNEncounterReading140Over90.period\n  )\n    union \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90\" SecondHTNEncounterReading140Over90\n      with \"Referral To Alternate Or Primary Healthcare Professional For Hypertensive Reading\" ReferralToProfessional\n        such that ReferralToProfessional.authoredOn during day of SecondHTNEncounterReading140Over90.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Encounter With Normal Blood Pressure Reading\"\n    union ( \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80 And Interventions\" )\n    union ( \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80 And Interventions\" )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors And Interventions\" )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors And Interventions\" )\n    union ( \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 And Interventions\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    where AgeInYearsAt(date from start of \"Measurement Period\") >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions\":\n  // Original:\n  //   \"Qualifying Encounter during Measurement Period\" QualifyingEncounter\n  //     with [USQualityCore.ConditionProblemsHealthConcerns: \"Diagnosis of Hypertension\"] Hypertension\n  //       such that Hypertension.prevalenceInterval ( ) starts before or on day of QualifyingEncounter.period\n  \n  \n  \n  \n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    with [FHIR.Condition: \"Diagnosis of Hypertension\"] Hypertension\n      such that Hypertension.prevalenceInterval ( ) overlaps before QualifyingEncounter.period\n        and Hypertension.isVerified ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Blood Pressure Measurement Rejected"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Blood Pressure Measurement Rejected\":\n  ( [USQualityCore.ServiceRequest: code ~ \"Blood pressure panel with all children optional\"]\n    union [USQualityCore.ServiceRequest: code ~ \"Systolic blood pressure\"]\n    union [USQualityCore.ServiceRequest: code ~ \"Diastolic blood pressure\"] ) BPScreen\n    with [USQualityCore.TaskRejected] BPScreenRejected\n      such that BPScreenRejected.focus.references ( BPScreen )\n        and BPScreenRejected.code ~ FHIRCommon.\"Fulfill\"\n        and ( BPScreenRejected.statusReason in \"Patient Declined\"\n            or BPScreenRejected.statusReason in \"Medical Reason\"\n        )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Medical Reason For Not Obtaining Or Patient Declined Blood Pressure Measurement"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Medical Reason For Not Obtaining Or Patient Declined Blood Pressure Measurement\":\n  \"Qualifying Encounter During Measurement Period\" QualifyingEncounter\n    with \"Blood Pressure Measurement Rejected\" NoBPScreen\n      such that NoBPScreen.authoredOn during day of QualifyingEncounter.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "NonPharmacological Interventions Not Ordered"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"NonPharmacological Interventions Not Ordered\":\n  ( [USQualityCore.ServiceNotRequested: \"Lifestyle Recommendation\"]\n    union [USQualityCore.ServiceNotRequested: \"Weight Reduction Recommended\"]\n    union [USQualityCore.ServiceNotRequested: \"Dietary Recommendations\"]\n    union [USQualityCore.ServiceNotRequested: \"Recommendation to Increase Physical Activity\"]\n    union [USQualityCore.ServiceNotRequested: \"Referral or Counseling for Alcohol Consumption\"] ) NonPharmIntervention\n    where NonPharmIntervention.status in { 'active', 'completed', 'on-hold' }\n      and NonPharmIntervention.reasonRefused ( ) in \"Patient Declined\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Laboratory Tests Or ECG For Hypertension Not Ordered"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Laboratory Tests Or ECG For Hypertension Not Ordered\":\n  ( [USQualityCore.ServiceNotRequested: \"12 lead EKG panel\"]\n    union [USQualityCore.ServiceNotRequested: \"EKG study\"]\n    union [USQualityCore.ServiceNotRequested: \"Laboratory Tests for Hypertension\"] ) LabECGNotDone\n    where LabECGNotDone.status in { 'active', 'completed', 'on-hold' }\n      and LabECGNotDone.reasonRefused ( ) in \"Patient Declined\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions Declined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions Declined\":\n  ( ( [USQualityCore.ServiceNotRequested: \"Referral to Primary Care or Alternate Provider\"]\n      union [USQualityCore.ServiceNotRequested: \"Follow Up Within 3 to 6 Months\"] ) SecondHTNDeclinedReferralAndFollowUpNoRisk\n      where SecondHTNDeclinedReferralAndFollowUpNoRisk.status in { 'active', 'completed', 'on-hold' }\n        and SecondHTNDeclinedReferralAndFollowUpNoRisk.reasonRefused ( ) in \"Patient Declined\"\n  )\n    union \"Laboratory Tests Or ECG For Hypertension Not Ordered\"\n    union \"NonPharmacological Interventions Not Ordered\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions Declined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions Declined\":\n  ( ( [USQualityCore.ServiceNotRequested: \"Referral to Primary Care or Alternate Provider\"]\n      union [USQualityCore.ServiceNotRequested: \"Follow Up Within 4 Weeks\"] ) SecondHTNDeclinedReferralAndFollowUpRisk\n      where SecondHTNDeclinedReferralAndFollowUpRisk.status in { 'active', 'completed', 'on-hold' }\n        and SecondHTNDeclinedReferralAndFollowUpRisk.reasonRefused ( ) in \"Patient Declined\"\n  )\n    union ( [USQualityCore.MedicationNotRequested: \"Pharmacologic Therapy for Hypertension\"] MedicationNotOrderedRisk\n        where MedicationNotOrderedRisk.status in { 'active', 'completed' }\n          and MedicationNotOrderedRisk.reasonCode in \"Patient Declined\"\n    )\n    union \"Laboratory Tests Or ECG For Hypertension Not Ordered\"\n    union \"NonPharmacological Interventions Not Ordered\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions Declined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions Declined\":\n  ( ( [USQualityCore.ServiceNotRequested: \"Referral to Primary Care or Alternate Provider\"]\n      union [USQualityCore.ServiceNotRequested: \"Follow Up Within 4 Weeks\"] ) SecondHTN140Over90ReferralFollowUpNotDone\n      where SecondHTN140Over90ReferralFollowUpNotDone.status in { 'active', 'completed', 'on-hold' }\n        and SecondHTN140Over90ReferralFollowUpNotDone.reasonRefused ( ) in \"Patient Declined\"\n  )\n    union ( [USQualityCore.MedicationNotRequested: \"Pharmacologic Therapy for Hypertension\"] MedicationRequestNotOrdered\n        where MedicationRequestNotOrdered.status in { 'active', 'completed' }\n          and MedicationRequestNotOrdered.reasonCode in \"Patient Declined\"\n    )\n    union \"Laboratory Tests Or ECG For Hypertension Not Ordered\"\n    union \"NonPharmacological Interventions Not Ordered\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Order For Hypertension Follow Up Declined By Patient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Order For Hypertension Follow Up Declined By Patient\":\n  ( \"Encounter With Elevated Blood Pressure Reading SBP 120 To 129 AND DBP Less Than 80\" ElevatedBPEncounter\n      with ( \"NonPharmacological Interventions Not Ordered\"\n        union ( ( [USQualityCore.ServiceNotRequested: \"Referral to Primary Care or Alternate Provider\"]\n            union [USQualityCore.ServiceNotRequested: \"Follow Up Within 3 to 6 Months\"] ) ElevatedBPReferralFollowUpNotOrdered\n            where ElevatedBPReferralFollowUpNotOrdered.status in { 'active', 'completed', 'on-hold' }\n              and ElevatedBPReferralFollowUpNotOrdered.reasonRefused ( ) in \"Patient Declined\"\n        ) ) ElevatedBPDeclinedInterventions\n        such that ElevatedBPDeclinedInterventions.authoredOn during day of ElevatedBPEncounter.period\n  )\n    union ( \"Encounter With First Hypertensive Reading SBP Greater Than Or Equal To 130 OR DBP Greater Than Or Equal To 80\" FirstHTNEncounter\n        with ( \"NonPharmacological Interventions Not Ordered\"\n          union ( ( [USQualityCore.ServiceNotRequested: \"Follow Up Within 3 to 6 Months\"]\n              union [USQualityCore.ServiceNotRequested: \"Referral to Primary Care or Alternate Provider\"] ) FirstHTNReferralFollowUpNotOrdered\n              where FirstHTNReferralFollowUpNotOrdered.status in { 'active', 'completed', 'on-hold' }\n                and FirstHTNReferralFollowUpNotOrdered.reasonRefused ( ) in \"Patient Declined\"\n          ) ) FirstHTNDeclinedInterventions\n          such that FirstHTNDeclinedInterventions.authoredOn during day of FirstHTNEncounter.period\n    )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors\" SecondHTNEncounterNoRisk\n        with \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 Without Additional Risk Factors Interventions Declined\" SecondHTNDeclinedInterventions\n          such that SecondHTNDeclinedInterventions.authoredOn during day of SecondHTNEncounterNoRisk.period\n    )\n    union ( \"Encounter With Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors\" SecondHTNEncounterRisk\n        with \"Second Hypertensive Reading SBP 130 To 139 OR DBP 80 To 89 With Additional Risk Factors Interventions Declined\" SecondHTNDeclinedInterventions\n          such that SecondHTNDeclinedInterventions.authoredOn during day of SecondHTNEncounterRisk.period\n    )\n    union ( \"Encounter With Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90\" SecondHTN140Over90Encounter\n        with \"Second Hypertensive Reading SBP Greater Than Or Equal To 140 OR DBP Greater Than Or Equal To 90 Interventions Declined\" SecondHTN140Over90DeclinedInterventions\n          such that SecondHTN140Over90DeclinedInterventions.authoredOn during day of SecondHTN140Over90Encounter.period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exceptions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exceptions\":\n  \"Encounter With Medical Reason For Not Obtaining Or Patient Declined Blood Pressure Measurement\"\n    union \"Encounter With Order For Hypertension Follow Up Declined By Patient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestIntent): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "prevalencePeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized prevalence period of a given Condition resource.\n@comment: Uses the toInterval and toAbatementInterval functions to determine the widest potential interval from\nonset to abatement as specified in the given Condition.\n\nNOTE: The prevalenceInterval function in FHIRCommon 2.0.0 has a known issue (https://jira.hl7.org/browse/FHIR-59708). \nThis function addresses that issue. The correction to prevalenceInterval is being added to FHIRCommon 3.0.0.\n*/\ndefine fluent function prevalencePeriod(condition Condition):\n  Period(\n    start of condition.onset.toInterval(),\n    end of condition.abatementInterval(),\n    condition.isActive()\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns a DateTime interval from start to end, with active (i.e. ongoing) semantics \nas determined by the active parameter.\n@comment: The interval returned will be closed unless isActive is false and the end date is null.\nThese semantics ensure that an unknown ending boundary is preserved. Note that this is not possible\nto represent in FHIR so conversion of an interval with an unknown ending boundary (i.e. null and \nopen) to a FHIR.Period should raise an error, not silently fail.\n\nAs well, if isActive is true, the end date is ignored, as an \"active\" period is one that is ongoing.\n\nNOTE: This function is being promoted to FHIRCommon in 3.0.0\n*/\ndefine function Period(start System.DateTime, end System.DateTime, isActive System.Boolean):\n  if isActive or end is not null then\n    Interval[start, if isActive then null else end]\n  else\n    Interval[start, if isActive then null else end)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "abatementInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized Abatement of a given Condition resource.\n@comment: @comment: If the abatement element of the Condition is represented as a DateTime, the result\nis an interval beginning and ending on that DateTime.\nIf the abatement is represented as a Quantity, the quantity is expected to be a calendar-duration and is interpreted as the age of the patient. The\nresult is an interval from the date the patient turned that age to immediately before one year later.\nIf the abatement is represented as a Quantity Interval, the quantities are expected to be calendar-durations and are interpreted as an age range during\nwhich the abatement occurred. The result is an interval from the date the patient turned the starting age of the quantity interval, and ending immediately\nbefore one year later than the date the patient turned the ending age of the quantity interval.\n\nNOTE: Due to the complexity of determining an interval from a String, this function will throw\na run-time exception if used with a Condition instance that has a String as the abatement value.\n*/\ndefine fluent function abatementInterval(condition Condition):\n  if condition.abatement is FHIR.dateTime then\n    Interval[FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime), FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime)]\n  else if condition.abatement is FHIR.Period then\n    FHIRHelpers.ToInterval(condition.abatement as FHIR.Period)\n  else if condition.abatement is FHIR.string then\n    Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n  else if condition.abatement is FHIR.Age then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age) + 1 year)\n  else if condition.abatement is FHIR.Range then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).low),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).high) + 1 year)\n  else if condition.abatement is FHIR.boolean then\n    Interval[end of condition.onset.toInterval(), condition.recordedDate)\n  else \n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition has a clinical status of active, recurrence, or relapse\n*/\ndefine fluent function isActive(condition FHIR.Condition):\n  condition.clinicalStatus ~ \"active\"\n    or condition.clinicalStatus ~ \"recurrence\"\n    or condition.clinicalStatus ~ \"relapse\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0022FHIRPCSBPScreeningFollowUp"
+            },
+            {
+              "url": "name",
+              "valueString": "isVerified"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition either has no verification status or has a verification status of confirmed, unconfirmed, provisional, or differential\n*/\n// Original:\n//   define fluent function isVerified(condition Choice<ConditionProblemsHealthConcerns, ConditionEncounterDiagnosis>):\n\n\n\n\ndefine fluent function isVerified(condition FHIR.Condition):\n  condition.verificationStatus is not null implies ( condition.verificationStatus ~ Status.\"confirmed\"\n      or condition.verificationStatus ~ Status.\"unconfirmed\"\n      or condition.verificationStatus ~ Status.\"provisional\"\n      or condition.verificationStatus ~ Status.\"differential\"\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationRequestStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "prevalenceInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized prevalence period of a given Condition resource.\n@comment: Uses the toInterval and toAbatementInterval functions to determine the widest potential interval from\nonset to abatement as specified in the given Condition.\n*/\ndefine fluent function prevalenceInterval(condition Condition):\nif condition.clinicalStatus ~ \"active\"\n  or condition.clinicalStatus ~ \"recurrence\"\n  or condition.clinicalStatus ~ \"relapse\" then\n  Interval[start of condition.onset.toInterval(), end of condition.abatementInterval()]\nelse\n  (end of condition.abatementInterval()) abatementDate\n    return \n\t  if abatementDate is null then\n        Interval[start of condition.onset.toInterval(), abatementDate)\n      else\n        Interval[start of condition.onset.toInterval(), abatementDate]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "reasonRefused"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Medication Administration Not Done\n*/\ndefine fluent function reasonRefused(serviceNotRequested ServiceNotRequested):\n  serviceNotRequested.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Status",
+          "resource": "https://madie.cms.gov/Library/Status|2.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USQualityCoreCommon",
+          "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ActCode",
+          "resource": "http://terminology.hl7.org/CodeSystem/v3-ActCode"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ICD10CM",
+          "resource": "http://hl7.org/fhir/sid/icd-10-cm"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionClinicalStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionVerificationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system TaskCodeSystem",
+          "resource": "http://hl7.org/fhir/CodeSystem/task-code"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter to Screen for Blood Pressure",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1920"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Follow Up Within 3 to 6 Months",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.477"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Lifestyle Recommendation",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1581"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Weight Reduction Recommended",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1510"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Dietary Recommendations",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1515"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Recommendation to Increase Physical Activity",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1518"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Referral or Counseling for Alcohol Consumption",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1583"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Referral to Primary Care or Alternate Provider",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1580"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Finding of Elevated Blood Pressure or Hypertension",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1047.514"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Chronic Kidney Disease",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.492"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Diabetes",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Laboratory Tests for Hypertension",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1482"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Follow Up Within 4 Weeks",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1578"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pharmacologic Therapy for Hypertension",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.1577"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Diagnosis of Hypertension",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.263"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Patient Declined",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1582"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Medical Reason",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1007"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator Exclusions",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator Exceptions",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status",
+            "class"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1920"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+          ],
+          "mustSupport": [
+            "effective",
+            "status",
+            "component"
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1581"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1510"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1515"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1518"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1583"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "34534-8",
+                  "display": "12 lead EKG panel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11524-6",
+                  "display": "EKG study"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1482"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.477"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "authoredOn",
+            "intent"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1578"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "reasonCode",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1580"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "85354-9",
+                  "display": "Blood pressure panel with all children optional"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.492"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "N18.1",
+                  "display": "Chronic kidney disease, stage 1"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "N18.2",
+                  "display": "Chronic kidney disease, stage 2 (mild)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "N18.4",
+                  "display": "Chronic kidney disease, stage 4 (severe)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "N18.5",
+                  "display": "Chronic kidney disease, stage 5"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10-cm",
+                  "code": "N18.9",
+                  "display": "Chronic kidney disease, unspecified"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "abatement",
+            "abatement.low",
+            "abatement.high",
+            "onset",
+            "recordedDate",
+            "clinicalStatus",
+            "verificationStatus"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.263"
+            }
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+          ],
+          "mustSupport": [
+            "medication",
+            "authoredOn",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "medication",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.1577"
+            }
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+          ],
+          "mustSupport": [
+            "medication.reference",
+            "authoredOn",
+            "status"
+          ]
+        },
+        {
+          "type": "Medication",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medication"
+          ],
+          "mustSupport": [
+            "id",
+            "code"
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id"
+          ]
+        },
+        {
+          "type": "Task",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+          ],
+          "mustSupport": [
+            "focus",
+            "code",
+            "statusReason"
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1581"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1510"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1515"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1518"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1583"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "34534-8",
+                  "display": "12 lead EKG panel"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "11524-6",
+                  "display": "EKG study"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1482"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1578"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.477"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1580"
+            }
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationnotrequested"
+          ],
+          "mustSupport": [
+            "medication",
+            "status",
+            "reasonCode"
+          ],
+          "codeFilter": [
+            {
+              "path": "medication",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.1577"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Blood Pressure (BP) Classification"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "BP is defined by four (4) BP reading classifications: Normal, Elevated, First Hypertensive, and Second Hypertensive Readings:\n\n* Normal BP: Systolic BP (SBP) \\< 120 mmHg AND Diastolic BP (DBP) \\< 80 mmHg\n\n* Elevated BP: SBP of 120-129 mmHg AND DBP \\< 80 mmHg\n\n* First Hypertensive Reading: SBP of \\>= 130 mmHg OR DBP of \\>= 80 mmHg without a previous SBP of \\>= 130 mmHg OR DBP of \\>= 80 mmHg during the 12 months prior to the encounter\n\n* Second Hypertensive Reading: Requires a SBP \\>= 130 mmHg OR DBP \\>= 80 mmHg during the current encounter AND a most recent BP reading within the last 12 months SBP \\>= 130 mmHg OR DBP \\>= 80 mmHg\n\nThe Second Hypertensive Reading classification is stratified into three groups:\n\n1. Second Hypertensive BP Reading 130-139 OR 80-89 without Additional Risk Factors\n\n2. Second Hypertensive BP Reading 130-139 OR 80-89 with Diabetes and/or Chronic Kidney Disease (CKD)\n\n3. Second Hypertensive BP Reading \\>=140 OR \\>=90\n\n**Recommended Blood Pressure Follow-Up Interventions based on BP Classification**:\n\n|                                 **Blood Pressure Classification**                                 |  **Systolic BP mmHg**  | **Diastolic BP mmHg**  |                                                                                                   **Recommended Nonpharmacological Interventions**                                                                                                    |\n|---------------------------------------------------------------------------------------------------|------------------------|------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|\n| Normal BP Reading                                                                                 | \\<120                  | AND \\<80               | No follow-up required                                                                                                                                                                                                                                 |\n| Elevated BP Reading                                                                               | 120-129                | AND \\<80               | Rescreen BP in 3 to 6 months **++AND++**recommended nonpharmacologic intervention **++OR++** * Referral to Alternate/Primary Care Provider                                                                                                            |\n| First Hypertensive BP Reading                                                                     | \\>=130                 | OR \\>=80               | * Rescreen BP in 3 to 6 months **++AND++**recommended nonpharmacologic interventions **++OR++** * Referral to Alternate/Primary Care Provider                                                                                                         |\n| Second Hypertensive BP Reading 130-139 OR 80-89 without Additional Risk Factors                   | 130-139 and NOT \\>=140 | OR 80-89 and NOT \\>=90 | * Recommended nonpharmacologic intervention **++AND++** reassessment in 3 to 6 months **++AND++**an order for laboratory test or ECG for hypertension **++OR++** * Referral to Alternate/Primary Care Provider                                        |\n| Second Hypertensive BP Reading 130-139 OR 80-89 with Diabetes and/or Chronic Kidney Disease (CKD) | 130-139 and NOT \\>=140 | OR 80-89 and NOT \\>=90 | * Recommended nonpharmacologic intervention **++AND++** BP-lowering medication **++AND++** reassessment within 4 weeks **++AND++** an order for and ECG or laboratory tests for hypertension **++OR++** * Referral to Alternate/Primary Care Provider |\n| Second Hypertensive BP Reading \\>=140 OR \\>=90                                                    | \\>=140                 | OR \\>=90               | * Recommended nonpharmacologic intervention **++AND++** BP-lowering medication **++AND++** reassessment within 4 weeks **++AND++** an order for and ECG or laboratory tests for hypertension **++OR++** * Referral to Alternate/Primary Care Provider |\n\n**The 2025 Guideline outlines nonpharmacologic interventions (lifestyle modifications) which must include one or more of the following as indicated:**\n\n* Weight reduction\n\n* A \"heart-healthy diet,\" such as Dietary Approaches to Stop Hypertension (DASH) Eating Plan or Mediterranean diet\n\n* Reduced sodium intake\n\n* Potassium supplementation (unless contraindicated by the presence of chronic kidney disease or use of medications that reduce potassium excretion)\n\n* Increased physical activity with a structured program\n\n* Moderation in alcohol consumption\n\n* Participation in transcendental meditation, yoga, and breathing control techniques\n\n**The 2025 Guideline outlines routine laboratory testing for new diagnosis of hypertension:**\n\n* Complete blood count\n\n* Serum sodium, potassium, calcium\n\n* Serum creatinine with estimation of glomerular filtration rate (based on the 2021 CKD-EPI Creatinine Equation)\n\n* Lipid profile\n\n* Fasting blood glucose or Hemoglobin A1c\n\n* Thyroid-stimulating hormone (TSH) testing\n\n* Urinalysis\n\n* Urine albumin-to-creatinine ratio; urine protein-to-creatinine ratio\n\n* ECG\n\n<br />"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Out-of-office blood pressure monitoring"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "* Out-of-office blood pressure monitoring can be used as a nonpharmacological intervention for patients with blood pressure measurement less than 160/100 mmHg\n\n<br />"
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS0022FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:1b17d846-cbe0-49fa-b503-518addf19fb0"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:f0051464-d40f-4822-ac4a-8d59bcae15f9"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "0022FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.002",
+  "name": "CMS0022FHIRPCSBPScreeningFollowUp",
+  "title": "Preventive Care and Screening: Screening for High Blood Pressure and Follow-Up DocumentedFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-03T04:07:13+00:00",
+  "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.cms.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "Percentage of patient visits for patients aged 18 years and older seen during the measurement period who were screened for high blood pressure AND a recommended follow-up plan is documented, as indicated, if blood pressure is elevated or hypertensive",
+  "usage": "This dQM is an episode-based measure. An episode is defined as each eligible encounter for patients aged 18 years and older during the measurement period. This measure should be reported for every visit. The measure requires that blood pressure measurements (i.e., diastolic and systolic) be obtained during each visit in order to determine the blood pressure reading used to evaluate if an intervention is needed. Both the systolic and diastolic blood pressure measurements are required for inclusion. If there are multiple blood pressures obtained during a patient visit, only the last, or most recent, pressure measurement will be used to evaluate the measure requirements. The intent of this measure is to screen patients for high blood pressure and provide recommended follow-up as indicated. The documented follow-up plan must be related to the current blood pressure reading as indicated, example: \"Patient referred to primary care provider for BP management.\" Telehealth encounters are not eligible for this measure because the measure requires a clinical action that cannot be conducted via telehealth.\n\n\nThis FHIR-based digital quality measure (dQM) was derived from the QDM-based electronic clinical quality measure (eCQM), CMS0022v15. Refer to the US Quality Core (USQC) v0.5.0 Implementation Guide(<https://fhir.org/guides/onc/us-quality-core/0.5.0/en/>) for requirements and guidance on representing United States Core Data for Interoperability Plus Quality (USCDI+ Quality) data elements using FHIR.",
+  "copyright": "This electronic clinical quality measure (Measure) and related data specifications are owned and stewarded by the Centers for Medicare \\& Medicaid Services (CMS). CMS contracted (Contract # 75FCMC18D0027/ Task Order #: 75FCMC24F0144) with the American Institutes for Research (AIR) to develop this electronic measure. AIR is not responsible for any use of the Measure. AIR makes no representations, warranties, or endorsement about the quality of any organization or physician that uses or reports performance measures and AIR has no liability to anyone who relies on such measures or specifications.\n\nLimited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets. AIR disclaims all liability for use or accuracy of any third-party codes contained in the specifications.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nSome measures use RxNorm, a standardized nomenclature and coding for clinical drugs and drug delivery devices, which is made publicly available courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services. NLM is not responsible for the measures and does not endorse or recommend this or any other product.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "American Institutes for Research (AIR)",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.air.org"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "Chen, V., Ning, H., Allen, N., Kershaw, K., Khan, S., Lloyd-Jones, D. M., \\& Wilkins, J. T. (2019). Lifetime risks for hypertension by contemporary guidelines in African American and White men and women. *JAMA Cardiology* , *4* (5), 455. <https://doi.org/10.1001/jamacardio.2019.0529>"
+    },
+    {
+      "type": "citation",
+      "citation": "Fryar, C. D., Kit, B., Carroll, M. D., \\& Afful, J. (2024). *Hypertension prevalence, awareness, treatment, and control among adults age 18 and older: United States, August 2021-August 2023* (NCHS Data Brief No. 511). National Center for Health Statistics (U.S.). <https://doi.org/10.15620/cdc/164016>"
+    },
+    {
+      "type": "citation",
+      "citation": "Guirguis-Blake, J. M., Evans, C. V., Webber, E. M., Coppola, E. L., Perdue, L. A., \\& Weyrich, M. S. (2021). Screening for hypertension in adults: Updated evidence report and systematic review for the US Preventive Services Task Force. *JAMA* , *325* (16), 1657. <https://doi.org/10.1001/jama.2020.21669>"
+    },
+    {
+      "type": "citation",
+      "citation": "Jones, D. W., Ferdinand, K. C., Taler, S. J., Johnson, H. M., Shimbo, D., Abdalla, M., Altieri, M. M., Bansal, N., Bello, N. A., Bress, A. P., Carter, J., Cohen, J. B., Collins, K. J., Commodore-Mensah, Y., Davis, L. L., Egan, B., Khan, S. S., Lloyd-Jones, D. M., Melnyk, B. M., . . . Williamson, J. D. (2025). 2025 AHA/ACC/AANP/AAPA/ABC/ACCP/ACPM/AGS/AMA/ASPC/NMA/PCNA/SGIM guideline for the prevention, detection, evaluation and management of high blood pressure in adults: A report of the American College of Cardiology/American Heart Association Joint Committee on Clinical Practice Guidelines. *Hypertension* , *82* (10), e212--e316. <https://doi.org/10.1161/HYP.0000000000000249>"
+    },
+    {
+      "type": "citation",
+      "citation": "Mancia, G., Kreutz, R., Brunström, M., Burnier, M., Grassi, G., Januszewicz, A., Muiesan, M. L., Tsioufis, K., Agabiti-Rosei, E., Algharably, E. A. E., Azizi, M., Benetos, A., Borghi, C., Hitij, J. B., Cifkova, R., Coca, A., Cornelissen, V., Cruickshank, J. K., Cunha, P. G., ... Kjeldsen, S. E. (2023). 2023 ESH guidelines for the management of arterial hypertension: The Task Force for the management of arterial hypertension of the European Society of Hypertension. *Journal of Hypertension, 41* (12), 1874--2071. <https://doi.org/10.1097/hjh.0000000000003480>"
+    },
+    {
+      "type": "citation",
+      "citation": "Palaniappan, L. P., Allen, N. B., Almarzooq, Z. I., Anderson, C. A. M., Arora, P., Avery, C. L., Baker-Smith, C. M., Bansal, N., Currie, M. E., Earlie, R. S., Fan, W., Fetterman, J. L., Barone Gibbs, B., Heard, D. G., Hiremath, S., Hong, H., Hyacinth, H. I., Ibeh, C., Jiang, T., ... Khan, S. S. (2026). 2026 heart disease and stroke statistics: A report of US and global data from the American Heart Association. *Circulation* , *153* (9), e275--e906. <https://doi.org/10.1161/CIR.0000000000001412>"
+    },
+    {
+      "type": "citation",
+      "citation": "Santo, L., \\& Kang, K. (2023). *National hospital ambulatory medical care survey: 2019 national summary tables.* National Center for Health Statistics. <https://dx.doi.org/10.15620/cdc:123251>"
+    },
+    {
+      "type": "citation",
+      "citation": "Tschanz, M. P., Cushman, W. C., Harrell, T. E., Berlowitz, D. R., \\& Sall, J. L. (2020). Synopsis of the 2020 U.S. Department of Veterans Affairs/U.S. Department of Defense clinical practice guideline: The diagnosis and management of hypertension in the primary care setting. *Annals of Internal Medicine* , *173* (11), 904--913. <https://doi.org/10.7326/M20-3798>"
+    },
+    {
+      "type": "citation",
+      "citation": "Vasan, R. S., Beiser, A., Seshadri, S., Larson, M. G., Kannel, W. B., D'Agostino, R. B., \\& Levy, D. (2002). Residual lifetime risk for developing hypertension in middle-aged women and men: The Framingham Heart Study. *JAMA* , *287* (8), 1003--1010. <https://doi.org/10.1001/jama.287.8.1003>"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS0022FHIRPCSBPScreeningFollowUp"
+  ],
+  "disclaimer": "These performance measures are not clinical guidelines and do not establish a standard of medical care, and have not been tested for all potential applications. THE MEASURES AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND. Due to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "Hypertension is a prevalent condition in the United States, affecting about 48% of the adult population (an estimated 125.9 million adults); the majority of adults over 60 years of age have hypertension (Fryar et al., 2024; Palaniappan et al., 2026) The lifetime risk of hypertension exceeds 80% in US populations (Chen et al., 2019; Vasan et al., 2002). Males and non-Hispanic Black adults have the highest prevalence of hypertension (Palaniappan et al., 2026). Risk factors for hypertension include older age, family history of hypertension/genetic factors, excess weight and obesity, tobacco use, lack of physical activity, and certain dietary factors, including excessive alcohol intake (Palaniappan et al., 2026). Hypertension is a major risk factor for coronary heart disease, heart failure, stroke, renal failure, and dementia (Palaniappan et al., 2026). In 2019, there were almost 57 million ambulatory care office visits attributed to hypertension (Santo et al., 2019). More than half of adults with hypertension are currently taking antihypertensive medications, but only one-fifth of adults with hypertension have their blood pressure under control (\\<130/80 mm Hg) (Fryar et al., 2024).\n\nHypertension is generally asymptomatic and periodic BP screening can identify individuals who develop elevated BP over time. Office-based blood pressure measurement (OBPM) is standard of care for initial blood pressure screening and a diagnosis of hypertension typically involves a confirmatory measurement of an elevated OBPM (Guirguis-Blake et al., 2021). Confirmatory measurement can be done with a subsequent OBPM or with out-of-office blood pressure measurements -- ambulatory blood pressure monitoring (ABPM; a programmed device that takes frequent blood pressure measurements over the course of a day and/or night) and/or home blood pressure monitoring (HBPM; generally involves patients taking their own blood pressure at home with a home blood pressure device). In addition to confirming elevated OBPM, out-of-office blood pressure measurements can identify white-coat hypertension (elevated office blood pressure but normal blood pressure outside the clinical setting, resulting from anxiety or stress related to the clinical visit) and masked hypertension (normal office blood pressure but elevated blood pressure outside the clinical setting, often attributed to lifestyle factors such as stress, physical activity or smoking) (Guirguis-Blake et al., 2021).\n\nAppropriate follow-up for adults diagnosed with elevated blood pressure or hypertension include regular follow-up blood pressure measurements, lifestyle modifications supporting cardiovascular health and blood pressure control (e.g., weight loss, physical activity, heart healthy diets, smoking cessation) and pharmacologic treatment with antihypertensive medications (Jones et al., 2025, Mancia et al., 2023).",
+  "clinicalRecommendationStatement": "The 2025 American Heart Association (AHA) and American College of Cardiology (ACC) guidelines recommend \"accurate measurement and documentation of blood pressure\" using oscillometric devices with a validated measurement protocol (Jones et al., 2025). The ACC/AHA guidelines recommend using out-of-office blood pressure (ABPM or HBPM) measurements to confirm the diagnosis of hypertension (Jones et al., 2025). Adults with a normal blood pressure (BP) reading should be rescreened annually. The AHA/ACC guidelines define an elevated BP as SBP of 120-129 mmHg AND DBP \\< 80 mmHg, stage 1 hypertension as SBP of 130-139 or DBP of 80-89, and stage 2 hypertension as SBP \\>140 mm Hg or DBP \\>90 mm Hg. The ACC/AHA guidelines recommend that adults with an elevated BP or stage 1 hypertension without risk factors (e.g., diabetes mellitus, chronic kidney disease, or increased short term risk of CVD based on a 10-year PREVENT risk score \\<7.5) be managed with nonpharmacological therapy and have another BP screening within 3 to 6 months. Adults with stage 1 hypertension and risk factors or with stage 2 hypertension should be managed with a combination of nonpharmacological and antihypertensive drug therapy and have another BP screening in 1 month (Jones et al., 2025).\n\nThe 2025 AHA/ACC guidelines recommend several nonpharmacological interventions to manage hypertension, including (Jones et al., 2025):\n\n* Weight loss for patients with elevated BP or hypertension who are overweight or obese\n\n* Transitioning to a heart-healthy diet, such as the DASH diet (Dietary Approaches to Stop Hypertension) or Mediterranean diet\n\n* Reduced sodium intake\n\n* Potassium supplementation (unless contraindicated by the presence of chronic kidney disease or use of medications that reduce potassium excretion)\n\n* Increased physical activity with a structured exercise program\n\n* Limiting alcohol intake to no more than 2 standard drinks per day for men, and 1 standard drink per day for women.\n\nThe 2023 European Society of Hypertension (ESH) guidelines for the management of hypertension recommend opportunistic screening for hypertension in all adults and regular blood pressure measurements in adults ages 40 years of age and older (earlier in patients considered at high risk). ESH guidelines recommend use of automatic electronic cuff devices for office and out-of-office blood pressure measurement. The ESH guidelines define hypertension based on repeated office SBP of 140 mmHg and/or DBP of 90 mmHg. For adults with elevated blood pressure, the ESH guidelines recommend weight reduction through lifestyle interventions (e.g., reduced sodium intake, limiting alcohol intake, increased physical activity) as well as pharmacological treatment (Mancia et al., 2023).\n\nIn 2021, the U.S. Preventive Services Task Force (USPSTF) recommended screening for high blood pressure in adults aged 18 years and older with office blood pressure measurement (OBPM). The USPSTF notes that OBPM is most commonly performed using a manual or automated sphygmomanometer. The USPSTF recommends obtaining blood pressure measurements outside of the clinical setting (i.e., ambulatory blood pressure monitoring \\[ABPM\\] or home blood pressure monitoring \\[HBPM\\]) for diagnostic confirmation before starting treatment. The USPSTF recommends annual screening in adults 40 years of age or older and for adults at increased risk of hypertension; screening less frequently (every 3-5 years) may be appropriate for adults ages 18 to 39 years who are not at increased risk and with a prior normal blood pressure reading. The USPSTF recommendation is not tied to a specific threshold to define hypertension versus normal blood pressure, noting that some organizations use 130/80 mmHg or greater and others use 140/90 mmHg or greater (Guirguis-Blake et al., 2021).\n\nThe 2020 Department of Veterans Affairs/Department of Defense (VA/DoD) guidelines recommend that adult patients receive periodic screening for elevated blood pressure, using fully automated office measurement device, standard technique with a properly calibrated and validated sphygmomanometer, ambulatory 24-hour monitoring, and/or home blood pressure measurements. The VA/DoD guidelines recommend that patients being treated for hypertension should also be offered home blood pressure self-monitoring to help lower SBP and/or DBP (Tschanz et al., 2020).",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patient visits for patients aged 18 years and older at the beginning of the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Patient has an active diagnosis of hypertension",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patient visits where patients were screened for high blood pressure AND have a recommended follow-up plan documented, as indicated, if the blood pressure is elevated or hypertensive",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "description": "Documentation of medical reason(s) for not screening for high blood pressure (e.g., patient is in an urgent or emergent medical situation where time is of the essence and to delay treatment would jeopardize the patient's health status).\n\nDocumentation of patient reason(s) for not screening for blood pressure measurements or for not ordering an appropriate follow-up intervention if patient BP is elevated or hypertensive (e.g., patient refuses).",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exceptions"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-race",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    }
+  ]
+}
