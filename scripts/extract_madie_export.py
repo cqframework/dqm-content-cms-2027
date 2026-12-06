@@ -270,7 +270,8 @@ def extract(export, base, args):
                 if key in seen:
                     continue
                 seen.add(key)
-                if r.get('name') in PACKAGE_LIBRARIES and not args.include_external:
+                if (r.get('name') in PACKAGE_LIBRARIES and not args.include_external
+                        and (r.get('url') or '').startswith(base + '/')):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): MADiE copy of a '
                                'dependency package library; includes of it point to the package')
                     continue
