@@ -1,0 +1,201 @@
+{
+  "resourceType": "Library",
+  "id": "CMS1074FHIRCTIQR",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-xml-library"
+    ]
+  },
+  "language": "en",
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "options",
+      "parameter": [
+        {
+          "name": "translatorVersion",
+          "valueString": "5.3.0"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableLocators"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListPromotion"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableResultTypes"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableDetailedErrors"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableAnnotations"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListDemotion"
+        },
+        {
+          "name": "signatureLevel",
+          "valueString": "Overloads"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+      "valueCoding": {
+        "system": "http://loinc.org",
+        "code": "96914-7",
+        "display": "CT dose and image quality category"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+      "valueCoding": {
+        "system": "http://loinc.org",
+        "code": "LA31771-1",
+        "display": "Full Body"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
+      "valueReference": {
+        "reference": "#options"
+      }
+    }
+  ],
+  "url": "https://madie.cms.gov/Library/CMS1074FHIRCTIQR",
+  "identifier": [
+    {
+      "use": "official",
+      "system": "https://madie.cms.gov/login",
+      "value": "CMS1074FHIRCTIQR"
+    }
+  ],
+  "version": "1.0.001",
+  "name": "CMS1074FHIRCTIQR",
+  "title": "CMS1074FHIRCTIQR",
+  "status": "active",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-10-30T19:12:18+00:00",
+  "publisher": "Alara Imaging, Inc.",
+  "description": "CMS1074FHIRCTIQR",
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "USQualityCore model information",
+      "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+    },
+    {
+      "type": "depends-on",
+      "display": "FHIR model information",
+      "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library SDE",
+      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRHelpers",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library AlaraCommon",
+      "resource": "https://madie.cms.gov/Library/AlaraCommonFunctions|1.12.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system LOINC",
+      "resource": "http://loinc.org"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Encounter Inpatient",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+    }
+  ],
+  "dataRequirement": [
+    {
+      "type": "Patient",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Encounter"
+      ],
+      "mustSupport": [
+        "type",
+        "status",
+        "period"
+      ],
+      "codeFilter": [
+        {
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-clinical-result"
+      ],
+      "mustSupport": [
+        "code",
+        "status",
+        "effective",
+        "value",
+        "value.codes"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "code": [
+            {
+              "system": "http://loinc.org",
+              "code": "96914-7",
+              "display": "CT dose and image quality category"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-CMS1074FHIRCTIQR.cql"
+    }
+  ]
+}
