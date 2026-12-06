@@ -29,7 +29,9 @@ for a library outside it, the highest version any measure package carries. A mea
 version older than the kept one has its `include` updated to the kept version (in its CQL and its
 Library's depends-on canonicals), and the update is listed at the end of the run, to be recorded on the
 "Library version issues" issue. An include of a newer version than the kept one is left alone and reported
-(it won't compile in the IG). To take a library at the kept version from a package that has it, use --only,
+(it won't compile in the IG). MADiE's own copies of a dependency package library (USQualityCoreCommon
+0.1.000 and 0.2.000 under this IG's canonical) aren't extracted: includes of them are updated to the
+package's library (fhir.onc."us-quality-core".USQualityCoreCommon 0.5.0) and listed the same way. To take a library at the kept version from a package that has it, use --only,
 for example:
 
     python scripts/extract_madie_export.py bundles/mat/measures-clinician/CMS0050FHIR-R1-MADiE.zip --only CQMCommon
@@ -87,6 +89,12 @@ def read_bundle(zf):
 
 WARNINGS = []  # (export, message), listed again at the end of the run
 UPGRADES = []  # (export, library, included library, from version, to version), listed at the end of the run
+# Libraries MADiE also exports as its own copy, under this IG's canonical, that this IG takes from a dependency
+# package instead: name -> (qualified name for the include, package version, package canonical).
+PACKAGE_LIBRARIES = {
+    'USQualityCoreCommon': ('fhir.onc."us-quality-core".USQualityCoreCommon', '0.5.0',
+                            'http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon'),
+}
 INCLUDE = re.compile(r"^(\s*include\s+)([A-Za-z_]\w*)(\s+version\s+')([^']+)(')", re.M)
 
 
@@ -137,6 +145,12 @@ def update_includes(lib, data, base, log, export):
 
     def sub(m):
         included, version = m.group(2), m.group(4)
+        if included in PACKAGE_LIBRARIES:
+            qualified, kept, canonical = PACKAGE_LIBRARIES[included]
+            changed[included] = (version, kept, canonical)
+            UPGRADES.append((os.path.relpath(export, ROOT), name, included, version, f'{qualified} {kept}'))
+            log.append(f'      Library {name}: include {included} {version} (MADiE copy) updated to {qualified} {kept}')
+            return m.group(1) + qualified + m.group(3) + kept + m.group(5)
         kept_path = os.path.join(CQL_DIR, included + '.cql')
         kept = cql_version(kept_path) if included != name and os.path.exists(kept_path) else None
         if kept is None or kept == version:
@@ -145,16 +159,16 @@ def update_includes(lib, data, base, log, export):
             warn(log, export, f'Library {name}: includes {included} {version}, newer than the {kept} this IG '
                  "keeps; left alone (it won't compile)")
             return m.group(0)
-        changed[included] = (version, kept)
+        changed[included] = (version, kept, f'{base}/Library/{included}')
         UPGRADES.append((os.path.relpath(export, ROOT), name, included, version, kept))
         log.append(f'      Library {name}: include {included} {version} updated to {kept}')
         return m.group(1) + included + m.group(3) + kept + m.group(5)
 
     text = INCLUDE.sub(sub, text)
     for ra in lib.get('relatedArtifact', []):
-        for included, (old, new) in changed.items():
+        for included, (old, new, canonical) in changed.items():
             if ra.get('resource') == f'{base}/Library/{included}|{old}':
-                ra['resource'] = f'{base}/Library/{included}|{new}'
+                ra['resource'] = f'{canonical}|{new}'
     return text.encode('utf-8')
 
 
@@ -256,6 +270,10 @@ def extract(export, base, args):
                 if key in seen:
                     continue
                 seen.add(key)
+                if r.get('name') in PACKAGE_LIBRARIES and not args.include_external:
+                    log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): MADiE copy of a '
+                               'dependency package library; includes of it point to the package')
+                    continue
                 if not args.include_external and not (r.get('url') or '').startswith(base + '/'):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): '
                                'from a dependency package')
