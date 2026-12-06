@@ -1,0 +1,1415 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS0074FHIRDentalCariesPrevention",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "428361000124107",
+            "display": "Discharge to home for hospice care (procedure)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "428371000124100",
+            "display": "Discharge to healthcare facility for hospice care (procedure)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "45755-6",
+            "display": "Hospice care [Minimum Data Set]"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "373066001",
+            "display": "Yes (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "confirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "unconfirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "provisional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "differential"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "recurrence"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "relapse"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0074FHIRDentalCariesPrevention"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  Count((([USQualityCore.Procedure: \"Fluoride Varnish Application for Children\"]).isProcedurePerformed()) FluorideApplication\n      where FluorideApplication.performed.toInterval() ends during day of \"Measurement Period\"\n      return distinct date from \n      end of FluorideApplication.performed.toInterval()\n  ) >= 2"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0074FHIRDentalCariesPrevention"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounters\":\n  ( ( [USQualityCore.Encounter: \"Clinical Oral Evaluation\"] ).isEncounterPerformed ( ) ) ValidEncounter\n    where ValidEncounter.period during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0074FHIRDentalCariesPrevention"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  AgeInYearsAt(date from start of \"Measurement Period\") in Interval[1, 20]\n    and exists ( \"Qualifying Encounters\" )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0074FHIRDentalCariesPrevention"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Hospice"
+            },
+            {
+              "url": "name",
+              "valueString": "Has Hospice Services"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has Hospice Services\":\n   exists ((([USQualityCore.Encounter: \"Encounter Inpatient\"]).isEncounterPerformed()) InpatientEncounter\n      where (InpatientEncounter.hospitalization.dischargeDisposition ~ \"Discharge to home for hospice care (procedure)\"\n          or InpatientEncounter.hospitalization.dischargeDisposition ~ \"Discharge to healthcare facility for hospice care (procedure)\"\n      )\n        and InpatientEncounter.period ends during day of \"Measurement Period\"\n  )\n    or exists ((([USQualityCore.Encounter: \"Hospice Encounter\"]).isEncounterPerformed()) HospiceEncounter\n        where HospiceEncounter.period overlaps day of \"Measurement Period\"\n    )\n    or exists ((([USQualityCore.ObservationScreeningAssessment: \"Hospice care [Minimum Data Set]\"]).isAssessmentPerformed()) HospiceAssessment\n        where HospiceAssessment.value ~ \"Yes (qualifier value)\"\n          and HospiceAssessment.effective.toInterval() overlaps day of \"Measurement Period\"\n    )\n    or exists ((([USQualityCore.ServiceRequest: \"Hospice Care Ambulatory\"]).isInterventionOrder()) HospiceOrder\n        where HospiceOrder.authoredOn during day of \"Measurement Period\"\n    )\n    or exists ((([USQualityCore.Procedure: \"Hospice Care Ambulatory\"]).isInterventionPerformed()) HospicePerformed\n        where HospicePerformed.performed.toInterval() overlaps day of \"Measurement Period\"\n    )\n    or exists ((([FHIR.Condition: \"Hospice Diagnosis\"]).verified()) HospiceCareDiagnosis\n        where HospiceCareDiagnosis.prevalenceInterval() overlaps day of \"Measurement Period\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS0074FHIRDentalCariesPrevention"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions\":\n  Hospice.\"Has Hospice Services\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Status"
+            },
+            {
+              "url": "name",
+              "valueString": "isProcedurePerformed"
+            },
+            {
+              "url": "statement",
+              "valueString": "//Procedure, Performed\ndefine fluent function isProcedurePerformed(Proc List<Procedure>):\n  Proc P\n    where P.status ~ 'completed'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ProcedureStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Status"
+            },
+            {
+              "url": "name",
+              "valueString": "isEncounterPerformed"
+            },
+            {
+              "url": "statement",
+              "valueString": "//Encounter, Performed\n//General usage unless required otherwise by measure intent (e.g., follow-up encounters)\ndefine fluent function isEncounterPerformed(Enc List<Encounter>):\n  Enc E\n    where E.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Status"
+            },
+            {
+              "url": "name",
+              "valueString": "isAssessmentPerformed"
+            },
+            {
+              "url": "statement",
+              "valueString": "//Assessment, Performed\ndefine fluent function isAssessmentPerformed(Obs List<ObservationScreeningAssessment>):\n  Obs O\n    where O.status in { 'final', 'amended', 'corrected' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Status"
+            },
+            {
+              "url": "name",
+              "valueString": "isInterventionOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "//Intervention, Order\ndefine fluent function isInterventionOrder(ServiceRequest List<ServiceRequest>):\n  ServiceRequest S\n    where S.status in { 'active', 'completed' }\n      and S.intent in {'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order'}"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestIntent): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "Status"
+            },
+            {
+              "url": "name",
+              "valueString": "isInterventionPerformed"
+            },
+            {
+              "url": "statement",
+              "valueString": "//Intervention, Performed\ndefine fluent function isInterventionPerformed(Proc List<Procedure>):\n  Proc P\n    where P.status ~ 'completed'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "verified"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns conditions in the given list that either have no verification status or have a verification status of confirmed, unconfirmed, provisional, or differential\n*/\ndefine fluent function verified(conditions List<FHIR.Condition>):\n  conditions C\n    where C.verificationStatus is not null implies\n      (C.verificationStatus ~ \"confirmed\"\n        or C.verificationStatus ~ \"unconfirmed\"\n        or C.verificationStatus ~ \"provisional\"\n        or C.verificationStatus ~ \"differential\"\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "prevalenceInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized prevalence period of a given Condition resource.\n@comment: Uses the toInterval and toAbatementInterval functions to determine the widest potential interval from\nonset to abatement as specified in the given Condition.\n*/\ndefine fluent function prevalenceInterval(condition Condition):\nif condition.clinicalStatus ~ \"active\"\n  or condition.clinicalStatus ~ \"recurrence\"\n  or condition.clinicalStatus ~ \"relapse\" then\n  Interval[start of condition.onset.toInterval(), end of condition.abatementInterval()]\nelse\n  (end of condition.abatementInterval()) abatementDate\n    return \n\t  if abatementDate is null then\n        Interval[start of condition.onset.toInterval(), abatementDate)\n      else\n        Interval[start of condition.onset.toInterval(), abatementDate]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "abatementInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized Abatement of a given Condition resource.\n@comment: @comment: If the abatement element of the Condition is represented as a DateTime, the result\nis an interval beginning and ending on that DateTime.\nIf the abatement is represented as a Quantity, the quantity is expected to be a calendar-duration and is interpreted as the age of the patient. The\nresult is an interval from the date the patient turned that age to immediately before one year later.\nIf the abatement is represented as a Quantity Interval, the quantities are expected to be calendar-durations and are interpreted as an age range during\nwhich the abatement occurred. The result is an interval from the date the patient turned the starting age of the quantity interval, and ending immediately\nbefore one year later than the date the patient turned the ending age of the quantity interval.\n\nNOTE: Due to the complexity of determining an interval from a String, this function will throw\na run-time exception if used with a Condition instance that has a String as the abatement value.\n*/\ndefine fluent function abatementInterval(condition Condition):\n  if condition.abatement is FHIR.dateTime then\n    Interval[FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime), FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime)]\n  else if condition.abatement is FHIR.Period then\n    FHIRHelpers.ToInterval(condition.abatement as FHIR.Period)\n  else if condition.abatement is FHIR.string then\n    Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n  else if condition.abatement is FHIR.Age then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age) + 1 year)\n  else if condition.abatement is FHIR.Range then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).low),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).high) + 1 year)\n  else if condition.abatement is FHIR.boolean then\n    Interval[end of condition.onset.toInterval(), condition.recordedDate)\n  else \n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Status",
+          "resource": "https://madie.cms.gov/Library/Status|2.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Hospice",
+          "resource": "https://madie.cms.gov/Library/Hospice|7.0.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionVerificationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionClinicalStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Fluoride Varnish Application for Children",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.125.12.1002"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Clinical Oral Evaluation",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.125.12.1003"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Hospice Encounter",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.1003"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Hospice Care Ambulatory",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1584"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Hospice Diagnosis",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.1165"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator Exclusions",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "performed"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.125.12.1002"
+            }
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "performed"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1584"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.125.12.1003"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "hospitalization",
+            "hospitalization.dischargeDisposition",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.1003"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "abatement",
+            "verificationStatus",
+            "abatement.low",
+            "abatement.high",
+            "onset",
+            "recordedDate",
+            "clinicalStatus"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code",
+            "verificationStatus"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.1165"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-screening-assessment"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "effective",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "45755-6",
+                  "display": "Hospice care [Minimum Data Set]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1584"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS0074FHIRDentalCariesPrevention",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS0074FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:1c99917f-438b-4cdb-ba95-d2fb32f9d715"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:fd283560-619a-45ca-b705-230c3ac5f2bb"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "0074FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.001",
+  "name": "CMS0074FHIRDentalCariesPrevention",
+  "title": "Primary Caries Prevention Intervention as Offered by DentistsFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-02T19:54:29+00:00",
+  "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.cms.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "Percentage of children, 1-20 years of age, who receive two or more fluoride varnish applications during the measurement period as determined by a dentist",
+  "usage": "This dQM is a patient-based measure.\n\nTelehealth encounters are not eligible for this measure because the measure does not contain telehealth-eligible codes and requires a clinical action that cannot be conducted via telehealth.\n\nThis FHIR-based digital quality measure (dQM) was derived from the QDM-based electronic clinical quality measure (eCQM), CMS0074v16. Refer to the US Quality Core (USQC) v0.5.0 Implementation Guide(<https://fhir.org/guides/onc/us-quality-core/0.5.0/en/>) for requirements and guidance on representing United States Core Data for Interoperability Plus Quality (USCDI+ Quality) data elements using FHIR.",
+  "copyright": "This Physician Performance Measure (Measure) and related data specifications are owned and stewarded by the Centers for Medicare \\& Medicaid Services (CMS). CMS contracted (Contract # 75FCMC18D0027/ Task Order #: 75FCMC24F0144) with the American Institutes for Research (AIR) to develop this electronic measure. AIR disclaims all liability for use or accuracy of any third-party codes contained in the specifications.\n\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\n\nThe American Dental Association (\"ADA\") holds a copyright to the Current Dental Terminology (\"CDT\") codes contained in certain measure specifications. The CDT codes in the measure specifications are included with the permission of the ADA. All uses of the CDT codes require a license from the ADA. No alteration, amendments, or modifications of the CDT or any portion thereof is allowed. Resale, transmission, or distribution of copies of the CDT or other portions of the CDT is also not allowed. To inquire about licensing, contact [CDT-SNODENT@ada.org](mailto:CDT-SNODENT@ada.org).\n\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.\n\n\"HL7\" is the registered trademark of Health Level Seven International.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "American Institutes for Research (AIR)",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.air.org"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "American Academy of Pediatric Dentistry (2023) Fluoride therapy. The Reference Manual of Pediatric Dentistry. Chicago, Ill.: American Academy of Pediatric Dentistry; 352-8."
+    },
+    {
+      "type": "citation",
+      "citation": "Chou, R., Cantor, A., Zakher, B., Mitchell, J. P., \\& Pappas, M. (2014). Prevention of dental caries in children younger than 5 years old: Systematic review to update the U.S. Preventive services task force recommendation. Agency for Healthcare Research and Quality (US). [++http://www.ncbi.nlm.nih.gov/books/NBK202090/++](http://www.ncbi.nlm.nih.gov/books/NBK202090/)"
+    },
+    {
+      "type": "citation",
+      "citation": "U.S. Preventive Services Task Force. (2023). Screening and preventive interventions for oral health in children and adolescents aged 5 to 17 years: U.S. Preventive Services Task Force Recommendation Statement. *JAMA* , *330* (17), 1666. [++https://doi.org/10.1001/jama.2023.21408++](https://doi.org/10.1001/jama.2023.21408)"
+    },
+    {
+      "type": "citation",
+      "citation": "Weyant, R. J., Tracy, S. L., Anselmo, T. T., Beltrán-Aguilar, E. D., Donly, K. J., Frese, W. A., Hujoel, P. P., Iafolla, T., Kohn, W., Kumar, J., Levy, S. M., Tinanoff, N., Wright, J. T., Zero, D., Aravamudhan, K., Frantsve-Hawley, J., Meyer, D. M., \\& American Dental Association Council on Scientific Affairs Expert Panel on Topical Fluoride Caries Preventive Agents (2013). Topical fluoride for caries prevention: executive summary of the updated clinical recommendations and supporting systematic review. *Journal of the American Dental Association (1939)* , *144* (11), 1279--1291. [++https://doi.org/10.14219/jada.archive.2013.0057++](https://doi.org/10.14219/jada.archive.2013.0057)"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS0074FHIRDentalCariesPrevention"
+  ],
+  "disclaimer": "The performance Measure is not a clinical guideline and does not establish a standard of medical care, and has not been tested for all potential applications.\n\nTHE MEASURE AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.\n\nDue to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "The literature reflects that fluoride varnish, when applied to the teeth of high-risk children, reduces, in conjunction with anticipatory guidance provided to the caregiver, the risk of the child developing caries (Weyant et al., 2013). Evidence in the literature also specifically supports the effectiveness of professionally applied fluoride varnish at preventing caries in higher risk children (Chou et al., 2014).",
+  "clinicalRecommendationStatement": "The 2013 American Dental Association (ADA) clinical recommendations for use of professionally applied or prescription-strength, home-use topical fluorides for caries prevention in patients at elevated risk of developing caries:\n\n* Younger Than 6 Years - 2.26 percent fluoride varnish at least every three to six months.\n\n* 6-18 Years - 2.26 percent fluoride varnish at least every three to six months OR 1.23 percent fluoride (APF\\*) gel for four minutes at least every three to six months.\n\n* Older Than 18 Years - 2.26 percent fluoride varnish at least every three to six months OR 1.23 percent fluoride (APF) gel for four minutes at least every three to six months (Weyant et al., 2013).\n\nThe United States Preventive Services Taskforce (USPSTF) recommends that primary care clinicians apply fluoride varnish to the primary teeth of all infants and children starting at the age of primary tooth eruption (B grade recommendation). For children aged 5 to 17 years, the USPSTF concluded that there is insufficient evidence to recommend for or against primary care clinicians to administer preventive interventions for oral health conditions, including dental caries (USPSTF, 2023).\n\nThe American Academy of Pediatric Dentistry (AAPD) recommends the application of topical fluoride treatments at least twice per year to reduce the incidence of dental caries, with precise timing based upon the unique needs, risks, and benefits inherent to the individual patient (AAPD, 2023).",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Children, 1-20 years of age at the start of the measurement period, with a clinical oral evaluation by a dentist during the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Exclude patients who are in hospice care or have a hospice care order documented during any part of the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Children who receive two or more fluoride varnish applications on different days during the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        }
+      ],
+      "stratifier": [
+        {
+          "id": "Stratification_1_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator-exclusion",
+                    "display": "Denominator Exclusion"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "Population 1: Patients age 1-5 years at the start of the Measurement Period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Stratification_1_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator-exclusion",
+                    "display": "Denominator Exclusion"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "Population 2: Patients age 6-12 years at the start of the Measurement Period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Stratification_1_3",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator-exclusion",
+                    "display": "Denominator Exclusion"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "Population 3: Patients age 13-20 years at the start of the Measurement Period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        }
+      ]
+    }
+  ]
+}
