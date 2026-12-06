@@ -1,0 +1,148 @@
+{: toc}
+
+### Summary
+
+This page assesses moving the measures and libraries in this guide from [CQMCommon](Library-CQMCommon.html) to the newer Common libraries, [CQMConcepts](Library-CQMConcepts.html), [CQMElements](Library-CQMElements.html) and [CQMInferences](Library-CQMInferences.html). The aim is that every library uses the hospitalization logic in CQMElements, which handles overlapping and linked encounters.
+
+| Group | Libraries | Change |
+|---|---|---|
+| [Use CQMCommon](#libraries-that-use-cqmcommon) | 12 | Move to CQMConcepts and CQMElements |
+| [Use a local helper built partly on CQMElements](#measures-with-a-local-hospitalization-helper) | 7 | Move to the population-level pattern |
+| [PCMaternal and its measures](#pcmaternal-cms0334-and-cms1028) | 3 | Enable the migration already drafted in PCMaternal |
+| [Include CQMCommon without using it](#libraries-that-include-cqmcommon-without-using-it) | 34 | Delete the include |
+{: .grid}
+
+The groups overlap: CMS1017 both uses CQMCommon and has the local helper, and eight of the 34 libraries with an unused include are in the second or third group.
+
+17 measures should see their results change: 8 from the first group, the 7 in the second, and CMS0334 and CMS1028. The CQL changes are about 6–8 days of work, and the test cases to verify them about 8.5–17 days: roughly **3–5 person-weeks** in all, most of it test cases. When the migration is done, nothing in this guide uses CQMCommon and it can be retired.
+
+The measures are authored in MADiE, so their developers make these changes there. A change made only in this guide is overwritten at the next extraction.
+
+### Why results will change
+
+Encounter data in EHRs overlaps. An emergency department (ED) visit often ends after the inpatient admission starts, observation stays overlap inpatient stays, and a single stay can be recorded as several inpatient encounters (a transfer, or a split encounter). CQMCommon's hospitalization functions don't see most of this:
+
+* **One link of each kind, in a fixed order.** They link at most one observation stay and one ED visit to an inpatient stay, in the order ED, observation, inpatient.
+* **No overlap.** A prior visit is linked only if it *ends* in the hour before the next encounter *starts*. A visit that overlaps the admission is dropped, so the hospitalization starts late.
+* **Raw retrieves.** Each call queries the encounters again, so a measure that has already grouped its encounters doesn't get the benefit.
+
+CQMElements' `"Hospitalization Encounters"` function links any number of encounters that start within an hour of the end of the previous one, overlapping or not, in any order. It returns one encounter for each hospitalization, carrying the encounters it links. Its fluent functions (`hospitalization()`, `edVisit()`, `hospitalizationLengthOfStay()`, `hospitalAdmissionTime()` and others) read those linked encounters.
+
+So for any patient with overlapping or linked encounters, a measure's hospitalization start, length of stay and every timing window based on them will change. That is the intended correction, not a regression. Test cases should check the corrected results, not agreement with CQMCommon.
+
+### Approach
+
+For each measure:
+
+1. Build the episode population once, with `CQMElements."Hospitalization Encounters"` over the encounters that make up a hospitalization: ED, observation and inpatient, plus outpatient surgery or OB triage where the measure needs them.
+2. Replace the CQMCommon or local hospitalization functions with CQMElements' fluent functions on those encounters.
+3. Include CQMElements directly. Fluent functions resolve only from directly included libraries.
+
+Two things to watch:
+
+* **The CQMElements functions need the grouped encounters.** Called on an encounter retrieved directly, `hospitalization()` and the related functions find no linked encounters and return an empty interval or null, with no error.
+* **Removing CQMCommon can rebind calls silently.** CQMCommon and CQMElements both define `edVisit()` and `lengthInDays()` (also in CQMConcepts) with the same signatures. Where a library includes both, the translator binds these calls to CQMCommon today (confirmed in the ELM for CMS0529). With CQMCommon removed, the same calls bind to the CQMElements or CQMConcepts versions without any compile error.
+
+One design choice is left to each measure. `"Hospitalization Encounters"` represents each linked group by its *last* encounter. A measure that selects inpatient episodes by that encounter's type (for example `where H.type in "Encounter Inpatient"`, as [JCCommon](Library-JCCommon.html) does) drops a group whose last encounter is an ED or observation visit starting within the hour after discharge. Selecting groups that *contain* an inpatient encounter keeps them. Which one is right is part of the measure's definition.
+
+### Libraries that use CQMCommon
+
+Effort is for the CQL change and getting it to compile; test cases are counted [separately](#effort-and-order).
+
+| Library | Uses from CQMCommon | Change | Complexity | Effort |
+|---|---|---|---|---|
+| [NHSNAcuteCareHospitalMonthlyInitialPopulation](Library-NHSNAcuteCareHospitalMonthlyInitialPopulation.html) | The value sets `Encounter Inpatient`, `Emergency Department Visit`, `Observation Services` | Use the same value sets from CQMConcepts | Trivial | 0.5 h |
+| [CMS1017FHIR](Library-CMS1017FHIRHHFI.html), [CMS1061FHIR](Library-PostopVTEFHIR.html) | `lengthInDays()` ×1 | None beyond removing the include: CQMConcepts has an identical `lengthInDays()` | Trivial | 15 min each |
+| [CMS0136FHIR](Library-CMS0136FHIRChildADHDMedFollowUp.html) | `ToDateInterval` ×6, `GetLocation` ×1, neither of which CQMCommon 5.2.000 has | Use CQMConcepts' `toDateInterval()` and look up the Location inline. This also fixes the library, which doesn't compile today | Low | 2–3 h |
+| [JCCommon](Library-JCCommon.html), [CMS0071FHIR](Library-CMS71FHIRSTKAnticoagAFFlutter.html), [CMS0072FHIR](Library-CMS72FHIRSTKAntithromboticDay2.html) | `hospitalizationWithObservation()` ×3, ×1 and ×9; `lengthInDays()` ×1 | `"Ischemic Stroke Encounter"` already comes from `"Hospitalization Encounters"` over ED, observation and inpatient encounters, but the CQMCommon function ignores the grouping. Use `hospitalization()`, and include CQMElements in the two measures | Low | ~4 h together |
+| [CMS0871FHIR](Library-CMS871FHIRHHHyper.html) | `hospitalizationWithObservation()` ×1 | Build `"Qualifying Encounter"` from `"Hospitalization Encounters"`, then use `hospitalization()` | Low | ~0.5 day |
+| [CMS0986FHIR](Library-CMS986FHIRMalnutritionScore.html) | `hospitalizationWithObservation()` ×12 | As CMS0871. The screening, assessment and care plan windows move with the hospitalization start | Low–moderate | ~0.5 day |
+| [CMS0832FHIR](Library-CMS832FHIRHHAKI.html) | `hospitalizationWithObservation()` ×25 | As CMS0871. The 48-hour stay requirement and the creatinine and dialysis timing count from the earliest linked encounter | Moderate | ~1 day |
+| [CMS0529FHIR](Library-CMSFHIR0529HybridHospitalWideReadmission.html), [CMS0844FHIR](Library-CMSFHIR0844HybridHospitalWideMortality.html) | `hospitalizationWithObservationAndOutpatientSurgeryService()` ×14 and ×11, `edVisit()` ×2 each, `lengthInDays()` | The populations already use `"Hospitalization Encounters"` over inpatient and ED encounters. Add observation and outpatient surgery encounters, use `hospitalization()` and CQMElements' `edVisit()`, and settle the episode selection. The first vital signs and labs, the 365-day length-of-stay limit and the oxygen order window all feed risk adjustment | Moderate | 1–1.5 days together |
+{: .grid}
+
+CQMElements requires outpatient surgery encounters to be finished; CQMCommon's outpatient surgery variant accepts any status.
+
+### Measures with a local hospitalization helper
+
+These seven measures don't use CQMCommon, but each carries an identical local function, `hospitalizationWithPriorEDAndObservation()`. It calls `"Hospitalization Encounters"` for one inpatient encounter at a time, together with the ED and observation visits that start before it. That handles overlapping ED and observation visits, but it still:
+
+* doesn't link inpatient encounters to each other, so a stay recorded as several inpatient encounters counts as several episodes;
+* drops ED and observation visits whose recorded start is after the inpatient start;
+* rebuilds the grouping on every call (29 times per encounter in CMS0877), where building it once for the population should cost less.
+
+Each measure retrieves its inpatient encounters directly (`["USQualityCore.Encounter": "Encounter Inpatient"]`). The change: build that population with `"Hospitalization Encounters"` over ED, observation and inpatient encounters, replace each helper call with `hospitalization()` (the helper returns the same interval type, so this is a search and replace), and delete the helper.
+
+| Measure | Helper calls | Notes | Effort |
+|---|---|---|---|
+| [CMS0506FHIR](Measure-CMS506FHIRSafeUseofOpioids.html) Safe Use of Opioids | 3 | | ~2 h |
+| [CMS0816FHIR](Measure-CMS816FHIRHHHypo.html) Hospital Harm - Severe Hypoglycemia | 5 | | ~2 h |
+| [CMS0819FHIR](Measure-CMS819FHIRHHORAE.html) Hospital Harm - Opioid-Related Adverse Events | 3 | | ~2 h |
+| [CMS0826FHIR](Measure-CMS826FHIRHHPI.html) Hospital Harm - Pressure Injury | 4 | | ~2 h |
+| [CMS1336FHIR](Measure-TobaccoCessationFHIR.html) Tobacco Use Screening and Cessation Intervention | 13 | | 2–4 h |
+| [CMS1017FHIR](Measure-CMS1017FHIRHHFI.html) Hospital Harm - Falls with Injury | 19 | Decide whether the 120-day limit (`period.lengthInDays() <= 120`, on the inpatient encounter alone) should use `hospitalizationLengthOfStay()` | ~0.5 day |
+| [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html) Hospital Harm - Anticoagulant-Related Major Bleeding | 29 | The most call sites, across many definitions | 0.5–1 day |
+{: .grid}
+
+### PCMaternal, CMS0334 and CMS1028
+
+[PCMaternal](Library-PCMaternal.html) has its own `hospitalizationWithEDOBTriageObservation()`. It uses the CQMCommon approach (one observation stay and one ED or OB triage visit, each linked only if it ends in the hour before the next encounter starts, over raw retrieves), so delivery stays that begin with an overlapping triage or observation encounter start late.
+
+The migration is already written in PCMaternal, commented out with the note "testing issue when using the following definitions and functions":
+
+```
+define "Hospitalization Encounter with OB Triage":
+  (CQMElements."Hospitalization Encounters"(
+    CQMElements."Inpatient Encounter"
+      union CQMElements."Observation Encounter"
+      union "Emergency and OB Triage Encounter"
+  )) HospitalizationEncounter
+    where HospitalizationEncounter.type in CQMConcepts."Encounter Inpatient"
+      and HospitalizationEncounter.period ends during day of "Measurement Period"
+
+define fluent function hospitalizationWithEDOBTriageObservation (TheEncounter USQualityCore.Encounter ):
+  TheEncounter.hospitalization()
+```
+
+The change stays inside PCMaternal: base `"Encounter With Age Range"` on this definition in place of `CQMInferences."Inpatient Encounter During Measurement Period"`, and keep the helper's name. Neither measure retrieves encounters itself; every encounter they pass to the helper comes from `PCMaternal."Delivery Encounter With Age Range"`, so their CQL doesn't change.
+
+| Library | Helper calls | Change | Effort |
+|---|---|---|---|
+| [PCMaternal](Library-PCMaternal.html) | 5 | Enable the draft, after finding out what the testing issue was | 2–3 h, plus 0.5–2 days for the testing issue |
+| [CMS0334FHIR](Measure-CMS0334FHIRPCCesareanBirth.html) PC Cesarean Birth | 2 | None. It doesn't compile today, for unrelated reasons, which has to be fixed before it can be tested | Test cases only |
+| [CMS1028FHIR](Measure-CMS1028FHIRPCSevereOBComps.html) PC Severe Obstetric Complications | 13 | None. The lab and vital sign windows run from the hospitalization start, so results move for overlapping stays | Test cases only |
+{: .grid}
+
+**Resolve the testing issue first.** Every change on this page uses the same `"Hospitalization Encounters"` pattern, so whatever stopped it here may affect all of them. The function returns new Encounter instances as population members, which is the likeliest place for MADiE testing to have trouble. The Joint Commission publishes PCMaternal and also uses the pattern in JCCommon, so it may already know.
+
+### Libraries that include CQMCommon without using it
+
+These 34 measure libraries include CQMCommon but use nothing from it. The include can simply be deleted, at about 15 minutes each, most of it MADiE's draft, version and export steps: about 1 day in all. Their results don't change.
+
+[CMS0002FHIR](Measure-CMS0002FHIRPCSDepScreenAndFollowUp.html), [CMS0050FHIR](Measure-CMS0050FHIRReceiptofSpecialistReport.html), [CMS0117FHIR](Measure-CMS0117FHIRChildImmunStatus.html), [CMS0129FHIR](Measure-CMS0129FHIRProstCaBoneScanUse.html), [CMS0143FHIR](Measure-CMS0143FHIRPOAGOpticNerveEval.html), [CMS0144FHIR](Measure-CMS0144FHIRHFBetaBlockerForLVSD.html), [CMS0149FHIR](Measure-CMS0149FHIRDementiaCognitiveAssess.html), [CMS0159FHIR](Measure-CMS0159FHIRDepRemissionat12Months.html), [CMS0177FHIR](Measure-CMS0177FHIRChildMDDSuicideAssmt.html), [CMS0314FHIR](Measure-CMS0314FHIRHIVViralSuppression.html), [CMS0334FHIR](Measure-CMS0334FHIRPCCesareanBirth.html), [CMS0349FHIR](Measure-CMS0349FHIRHIVScreening.html), [CMS0506FHIR](Measure-CMS506FHIRSafeUseofOpioids.html), [CMS0645FHIR](Measure-CMS0645FHIRBoneDensityPCADTherapy.html), [CMS0646FHIR](Measure-CMS0646FHIRIntravesicalBCGTherapy.html), [CMS0771FHIR](Measure-CMS0771FHIRUrinarySymptomScoreBPH.html), [CMS0816FHIR](Measure-CMS816FHIRHHHypo.html), [CMS0819FHIR](Measure-CMS819FHIRHHORAE.html), [CMS0826FHIR](Measure-CMS826FHIRHHPI.html), [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html), [CMS0951FHIR](Measure-CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn.html), [CMS0996FHIR](Measure-CMS0996AptTxforSTEMIinED.html), [CMS1028FHIR](Measure-CMS1028FHIRPCSevereOBComps.html), [CMS1056FHIR](Measure-CMS1056FHIRCTClinical.html), [CMS1074FHIR](Measure-CMS1074FHIRCTIQR.html), [CMS1154FHIR](Measure-CMS1154ScreeningPrediabetesFHIR.html), [CMS1157FHIR](Measure-CMS1157FHIRHIVRetention.html), [CMS1188FHIR](Measure-CMS1188FHIRHIVSTITesting.html), [CMS1206FHIR](Measure-CMS1206FHIRCTOQR.html), [CMS1218FHIR](Measure-CMS1218FHIRHHRF.html), [CMS1244FHIR](Measure-CMS1244FHIRECATHOQR.html), [CMS1264FHIR](Measure-CMS1264FHIRECATREHQR.html), [CMS1336FHIR](Measure-TobaccoCessationFHIR.html), [CMS1340FHIR](Measure-CMS1317AdvancedCarePlanningFHIR.html)
+
+Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also in the [local helper](#measures-with-a-local-hospitalization-helper) group, and CMS0334 and CMS1028 in the [PCMaternal](#pcmaternal-cms0334-and-cms1028) group; deleting their include is part of that work.
+
+### Effort and order
+
+| Step | Effort |
+|---|---|
+| 1. Find out what stopped the PCMaternal draft, and whether it affects the pattern generally | 0.5–2 days |
+| 2. Trivial changes: the 34 unused includes, NHSN, CMS1017's and CMS1061's `lengthInDays()`, CMS0136 | ~1.5 days |
+| 3. JCCommon, CMS0071 and CMS0072 | ~0.5 day |
+| 4. CMS0871, CMS0986, CMS0832 | ~2 days |
+| 5. The seven local-helper measures | ~2 days |
+| 6. PCMaternal | ~0.5 day |
+| 7. CMS0529 and CMS0844 | 1–1.5 days |
+| Test cases for the 17 measures whose results change, at 0.5–1 day each | 8.5–17 days |
+{: .grid}
+
+None of the measures in this guide have test cases yet ([#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59)), so each measure that changes needs new ones. They should cover overlapping and linked encounters: an ED visit that ends after the admission starts, an observation stay chained to an inpatient stay, a stay recorded as two inpatient encounters, and a visit that starts within the hour after discharge.
+
+### Method
+
+The counts on this page come from the CQL in `input/cql`, as extracted from the 2027AU MADiE exports:
+
+* A library "uses" CQMCommon if it references one of CQMCommon's declarations through its alias, or calls one of CQMCommon's fluent functions without defining a local function of the same name.
+* Which library an ambiguous fluent call binds to was checked in the ELM the IG Publisher generates.
+* Call counts are occurrences in the CQL, excluding comments.

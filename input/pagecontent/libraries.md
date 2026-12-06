@@ -10,7 +10,7 @@ The [test libraries](#test-libraries) test the Common libraries.
 
 ### Common Libraries
 
-The Measures column counts the measures that use each library, directly or through another library.
+The Measures column counts the measures that use each library, directly or through another library. CQMCommon is being replaced by CQMConcepts, CQMElements and CQMInferences; see the [CQMCommon Migration Assessment](cqmcommon-migration.html).
 
 {% include index-libraries-common.xhtml %}
 
