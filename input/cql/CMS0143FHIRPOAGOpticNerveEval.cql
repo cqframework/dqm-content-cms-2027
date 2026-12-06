@@ -1,0 +1,127 @@
+library CMS0143FHIRPOAGOpticNerveEval version '1.0.001'
+
+using USQualityCore version '0.5.0'
+using USCore version '6.1.0-derived'
+using FHIR version '4.0.1'
+
+include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
+include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
+include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
+include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
+include CQMCommon version '5.2.000' called CQMCommon
+include CQMConcepts version '0.5.000' called CQMConcepts
+include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include SupplementalDataElements version '6.1.000' called SDE
+include Status version '2.1.000' called Status
+
+codesystem "ActCode": 'http://terminology.hl7.org/CodeSystem/v3-ActCode'
+
+valueset "Care Services in Long-Term Residential Facility": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1014'
+valueset "Cup to Disc Ratio": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1333'
+valueset "Medical Reason": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1007'
+valueset "Nursing Facility Visit": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1012'
+valueset "Office Visit": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1001'
+valueset "Ophthalmological Services": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1285'
+valueset "Optic Disc Exam for Structural Abnormalities": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1334'
+valueset "Outpatient Consultation": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1008'
+valueset "Primary Open-Angle Glaucoma": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.326'
+
+code "virtual": 'VR' from "ActCode" display 'virtual'
+
+parameter "Measurement Period" Interval<DateTime>default Interval[@2028-01-01T00:00:00.000Z, @2029-01-01T00:00:00.000Z )
+
+context Patient
+
+define "SDE Ethnicity":
+  SDE."SDE Ethnicity"
+
+define "SDE Payer":
+  SDE."SDE Payer"
+
+define "SDE Race":
+  SDE."SDE Race"
+
+define "SDE Sex":
+  SDE."SDE Sex"
+
+define "Denominator":
+  "Initial Population"
+
+define "Denominator Exceptions":
+  exists "Medical Reason for Not Performing Cup to Disc Ratio"
+    or exists "Medical Reason for Not Performing Optic Disc Exam"
+
+define "Qualifying Encounter During Measurement Period":
+  ( [USQualityCore.Encounter: "Office Visit"]
+    union [USQualityCore.Encounter: "Ophthalmological Services"]
+    union [USQualityCore.Encounter: "Outpatient Consultation"]
+    union [USQualityCore.Encounter: "Nursing Facility Visit"]
+    union [USQualityCore.Encounter: "Care Services in Long-Term Residential Facility"] ) QualifyingEncounter
+    where QualifyingEncounter.period during day of "Measurement Period"
+      and QualifyingEncounter.status = 'finished'
+      and QualifyingEncounter.class !~ "virtual"
+
+define "Initial Population":
+  AgeInYearsAt(date from start of "Measurement Period") >= 18
+    and exists "Primary Open Angle Glaucoma Encounter"
+
+define "Primary Open Angle Glaucoma Encounter":
+  "Qualifying Encounter During Measurement Period" ValidQualifyingEncounter
+    with (
+      // Original:
+      //   ( ["ConditionProblemsHealthConcerns": "Primary Open-Angle Glaucoma"]
+      //     union ["ConditionEncounterDiagnosis": "Primary Open-Angle Glaucoma"] )
+    
+    
+    [FHIR.Condition: "Primary Open-Angle Glaucoma"] ) PrimaryOpenAngleGlaucoma
+      such that PrimaryOpenAngleGlaucoma.prevalencePeriod ( ) overlaps day of ValidQualifyingEncounter.period
+        and PrimaryOpenAngleGlaucoma.isVerified ( )
+
+define "Cup to Disc Ratio Performed with Result":
+  [USQualityCore.ObservationClinicalResult: "Cup to Disc Ratio"] CupToDiscExamPerformed
+    with "Primary Open Angle Glaucoma Encounter" EncounterWithPOAG
+      such that CupToDiscExamPerformed.effective.toInterval ( ) during day of EncounterWithPOAG.period
+    where CupToDiscExamPerformed.value is not null
+      and CupToDiscExamPerformed.status in { 'final', 'amended', 'corrected' }
+
+define "Optic Disc Exam Performed with Result":
+  [USQualityCore.ObservationClinicalResult: "Optic Disc Exam for Structural Abnormalities"] OpticDiscExamPerformed
+    with "Primary Open Angle Glaucoma Encounter" EncounterWithPOAG
+      such that OpticDiscExamPerformed.effective.toInterval ( ) during day of EncounterWithPOAG.period
+    where OpticDiscExamPerformed.value is not null
+      and OpticDiscExamPerformed.status in { 'final', 'amended', 'corrected' }
+
+define "Numerator":
+  exists "Cup to Disc Ratio Performed with Result"
+    and exists "Optic Disc Exam Performed with Result"
+
+define "Cup to Disc Ratio Rejected":
+  [USQualityCore.ServiceRequest: "Cup to Disc Ratio"] CupToDiscExam
+    with [USQualityCore.TaskRejected] CupToDiscExamRejected
+      such that CupToDiscExamRejected.focus.references ( CupToDiscExam )
+        and CupToDiscExamRejected.code ~ USQualityCoreCommon."Fulfill"
+        and CupToDiscExamRejected.statusReason in "Medical Reason"
+
+define "Medical Reason for Not Performing Cup to Disc Ratio":
+  "Cup to Disc Ratio Rejected" CupToDiscExamNotPerformed
+    with "Primary Open Angle Glaucoma Encounter" EncounterWithPOAG
+      such that CupToDiscExamNotPerformed.authoredOn during day of EncounterWithPOAG.period
+
+define "Optic Disc Exam Rejected":
+  [USQualityCore.ServiceRequest: "Optic Disc Exam for Structural Abnormalities"] OpticDiscExam
+    with [USQualityCore.TaskRejected] OpticDiscExamRejected
+      such that OpticDiscExamRejected.focus.references ( OpticDiscExam )
+        and OpticDiscExamRejected.code ~ USQualityCoreCommon."Fulfill"
+        and OpticDiscExamRejected.statusReason in "Medical Reason"
+
+define "Medical Reason for Not Performing Optic Disc Exam":
+  "Optic Disc Exam Rejected" OpticDiscExamNotPerformed
+    with "Primary Open Angle Glaucoma Encounter" EncounterWithPOAG
+      such that OpticDiscExamNotPerformed.authoredOn during day of EncounterWithPOAG.period
+
+define fluent function isVerified(condition Choice<ConditionEncounterDiagnosis, ConditionProblemsHealthConcerns>):
+  condition.verificationStatus is not null implies ( condition.verificationStatus ~ Status."confirmed"
+      or condition.verificationStatus ~ Status."unconfirmed"
+      or condition.verificationStatus ~ Status."provisional"
+      or condition.verificationStatus ~ Status."differential"
+  )
