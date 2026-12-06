@@ -1,0 +1,3878 @@
+{
+  "resourceType": "Measure",
+  "id": "MedicationCommonTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "on-hold",
+            "display": "On Hold"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "cancelled",
+            "display": "Cancelled"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "completed",
+            "display": "Completed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "entered-in-error",
+            "display": "Entered in Error"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "stopped",
+            "display": "Stopped"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "draft",
+            "display": "Draft"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-status",
+            "code": "unknown",
+            "display": "Unknown"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "proposal",
+            "display": "Proposal"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "plan",
+            "display": "Plan"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "order",
+            "display": "Order"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "original-order",
+            "display": "Original Order"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "reflex-order",
+            "display": "Reflex Order"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "filler-order",
+            "display": "Filler Order"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "instance-order",
+            "display": "Instance Order"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent",
+            "code": "option",
+            "display": "Option"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+            "code": "inpatient",
+            "display": "Inpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+            "code": "outpatient",
+            "display": "Outpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+            "code": "community",
+            "display": "Community"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+            "code": "discharge",
+            "display": "Discharge"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+            "code": "inpatient",
+            "display": "Inpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+            "code": "outpatient",
+            "display": "Outpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
+            "code": "community",
+            "display": "Community"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "in-progress",
+            "display": "In Progress"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "not-done",
+            "display": "Not Done"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "on-hold",
+            "display": "On Hold"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "completed",
+            "display": "Completed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "entered-in-error",
+            "display": "Entered in Error"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "stopped",
+            "display": "Stopped"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "unknown",
+            "display": "Unknown"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "preparation",
+            "display": "Preparation"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "in-progress",
+            "display": "In Progress"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "cancelled",
+            "display": "Cancelled"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "on-hold",
+            "display": "On Hold"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "completed",
+            "display": "Completed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "entered-in-error",
+            "display": "Entered in Error"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "stopped",
+            "display": "Stopped"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "declined",
+            "display": "Declined"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medicationdispense-status",
+            "code": "unknown",
+            "display": "Unknown"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestStatusDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Code declarations\n */\n\n\ndefine TestMedicationRequestStatusDeclarations:\n  MedicationCommon.\"medicationrequest-active\" ~ Code 'active' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-on-hold\" ~ Code 'on-hold' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-cancelled\" ~ Code 'cancelled' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-completed\" ~ Code 'completed' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-entered-in-error\" ~ Code 'entered-in-error' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-stopped\" ~ Code 'stopped' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-draft\" ~ Code 'draft' from \"MedicationRequestStatus\"\n    and MedicationCommon.\"medicationrequest-unknown\" ~ Code 'unknown' from \"MedicationRequestStatus\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIntentDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIntentDeclarations:\n  MedicationCommon.\"medicationrequest-proposal\" ~ Code 'proposal' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-plan\" ~ Code 'plan' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-order\" ~ Code 'order' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-original-order\" ~ Code 'original-order' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-reflex-order\" ~ Code 'reflex-order' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-filler-order\" ~ Code 'filler-order' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-instance-order\" ~ Code 'instance-order' from \"MedicationRequestIntent\"\n    and MedicationCommon.\"medicationrequest-option\" ~ Code 'option' from \"MedicationRequestIntent\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestCategoryDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestCategoryDeclarations:\n  MedicationCommon.\"medicationrequest-inpatient\" ~ Code 'inpatient' from \"MedicationRequestCategory\"\n    and MedicationCommon.\"medicationrequest-outpatient\" ~ Code 'outpatient' from \"MedicationRequestCategory\"\n    and MedicationCommon.\"medicationrequest-community\" ~ Code 'community' from \"MedicationRequestCategory\"\n    and MedicationCommon.\"medicationrequest-discharge\" ~ Code 'discharge' from \"MedicationRequestCategory\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationCategoryDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationCategoryDeclarations:\n  MedicationCommon.\"medicationadministration-inpatient\" ~ Code 'inpatient' from \"MedicationAdministrationCategoryCodes\"\n    and MedicationCommon.\"medicationadministration-outpatient\" ~ Code 'outpatient' from \"MedicationAdministrationCategoryCodes\"\n    and MedicationCommon.\"medicationadministration-community\" ~ Code 'community' from \"MedicationAdministrationCategoryCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationStatusDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationStatusDeclarations:\n  MedicationCommon.\"medicationadministration-in-progress\" ~ Code 'in-progress' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-not-done\" ~ Code 'not-done' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-on-hold\" ~ Code 'on-hold' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-completed\" ~ Code 'completed' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-entered-in-error\" ~ Code 'entered-in-error' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-stopped\" ~ Code 'stopped' from \"MedicationAdministrationStatusCodes\"\n    and MedicationCommon.\"medicationadministration-unknown\" ~ Code 'unknown' from \"MedicationAdministrationStatusCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseStatusDeclarations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseStatusDeclarations:\n  MedicationCommon.\"medicationdispense-preparation\" ~ Code 'preparation' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-in-progress\" ~ Code 'in-progress' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-cancelled\" ~ Code 'cancelled' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-on-hold\" ~ Code 'on-hold' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-completed\" ~ Code 'completed' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-entered-in-error\" ~ Code 'entered-in-error' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-stopped\" ~ Code 'stopped' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-declined\" ~ Code 'declined' from \"MedicationDispenseStatusCodes\"\n    and MedicationCommon.\"medicationdispense-unknown\" ~ Code 'unknown' from \"MedicationDispenseStatusCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Helpers\n */\n\n// The case is the test case label, which is the patient's given name. The patient id (and the name of\n// the test case folder) is a GUID, as MADiE expects, so it doesn't say which case this is.\n\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Requests"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Requests\":\n  [USQualityCore.MedicationRequest]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest status\n */\n\n\ndefine TestMedicationRequestIsActive:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-active').isActive ( )\n      and not \"Request\"('mr-01-completed').isActive ( )\n      and not \"Request\"('mr-01-on-hold').isActive ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestActive:\n  case \"Case\"\n    when '01-Request-Status' then \"SameKeys\"(\"Request Keys\"(\"Requests\".active()), { 'mr-01-active' })\n    when '09-No-Medications' then not exists \"Requests\".active ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsOnHold:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-on-hold').isOnHold ( )\n      and not \"Request\"('mr-01-active').isOnHold ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestOnHold:\n  case \"Case\"\n    when '01-Request-Status' then \"SameKeys\"(\"Request Keys\"(\"Requests\".onHold()), { 'mr-01-on-hold' })\n    when '09-No-Medications' then not exists \"Requests\".onHold ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsCompleted:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-completed').isCompleted ( )\n      and not \"Request\"('mr-01-active').isCompleted ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestCompleted:\n  case \"Case\"\n    when '01-Request-Status' then \"SameKeys\"(\"Request Keys\"(\"Requests\".completed()), { 'mr-01-completed' })\n    when '09-No-Medications' then not exists \"Requests\".completed ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestActiveOrCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The composition the library header recommends in place of an aggregate helper\n\n\ndefine TestMedicationRequestActiveOrCompleted:\n  case \"Case\"\n    when '01-Request-Status' then \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n          where MR.isActive()\n            or MR.isCompleted()\n      ), { 'mr-01-active', 'mr-01-completed' }\n    ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsCancelled:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-cancelled').isCancelled ( )\n      and not \"Request\"('mr-01-stopped').isCancelled ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsStopped:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-stopped').isStopped ( )\n      and not \"Request\"('mr-01-cancelled').isStopped ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsDraft:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-draft').isDraft ( )\n      and not \"Request\"('mr-01-active').isDraft ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsEnteredInError:\n  case \"Case\"\n    when '01-Request-Status' then \"Request\"('mr-01-entered-in-error').isEnteredInError ( )\n      and not \"Request\"('mr-01-active').isEnteredInError ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestStatusPredicatesExclusive"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Each status predicate holds for exactly the request with that status\n\n\ndefine TestMedicationRequestStatusPredicatesExclusive:\n  case \"Case\"\n    when '01-Request-Status' then \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n          where MR.isActive()\n      ), { 'mr-01-active' }\n    )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isOnHold()\n        ), { 'mr-01-on-hold' }\n      )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isCompleted()\n        ), { 'mr-01-completed' }\n      )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isCancelled()\n        ), { 'mr-01-cancelled' }\n      )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isStopped()\n        ), { 'mr-01-stopped' }\n      )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isDraft()\n        ), { 'mr-01-draft' }\n      )\n      and \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n            where MR.isEnteredInError()\n        ), { 'mr-01-entered-in-error' }\n      ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest intent\n */\n\n\ndefine TestMedicationRequestIsOrder:\n  case \"Case\"\n    when '02-Request-Intent' then \"Request\"('mr-02-order').isOrder ( )\n        // Only the order intent, not the other order intents\n      \n      and not \"Request\"('mr-02-original-order').isOrder ( )\n      and not \"Request\"('mr-02-plan').isOrder ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsPlan"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsPlan:\n  case \"Case\"\n    when '02-Request-Intent' then \"Request\"('mr-02-plan').isPlan ( )\n      and not \"Request\"('mr-02-order').isPlan ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsProposal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsProposal:\n  case \"Case\"\n    when '02-Request-Intent' then \"Request\"('mr-02-proposal').isProposal ( )\n      and not \"Request\"('mr-02-order').isProposal ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsOrderIntent"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsOrderIntent:\n  case \"Case\"\n    when '02-Request-Intent' then \"Request\"('mr-02-order').isOrderIntent ( )\n      and \"Request\"('mr-02-original-order').isOrderIntent ( )\n      and \"Request\"('mr-02-reflex-order').isOrderIntent ( )\n      and \"Request\"('mr-02-filler-order').isOrderIntent ( )\n      and \"Request\"('mr-02-instance-order').isOrderIntent ( )\n      and not \"Request\"('mr-02-proposal').isOrderIntent ( )\n      and not \"Request\"('mr-02-plan').isOrderIntent ( )\n      and not \"Request\"('mr-02-option').isOrderIntent ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestOrderIntent"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestOrderIntent:\n  case \"Case\"\n    when '02-Request-Intent' then \"SameKeys\"(\"Request Keys\"(\"Requests\".orderIntent()), { 'mr-02-order', 'mr-02-original-order', 'mr-02-reflex-order', 'mr-02-filler-order', 'mr-02-instance-order' })\n    when '09-No-Medications' then not exists \"Requests\".orderIntent ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Request Community"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Request Community\":\n  Code 'community' from \"MedicationRequestCategory\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Request Discharge"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Request Discharge\":\n  Code 'discharge' from \"MedicationRequestCategory\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest category\n */\n\n\ndefine TestMedicationRequestHasCategory:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-community').hasCategory ( \"Request Community\" )\n      and not \"Request\"('mr-03-community').hasCategory ( \"Request Discharge\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategoryAmongSeveral"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestHasCategoryAmongSeveral:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-community-discharge').hasCategory ( \"Request Community\" )\n      and \"Request\"('mr-03-community-discharge').hasCategory ( \"Request Discharge\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategoryMatchesAnyCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A category is matched by any of its codings\n\n\ndefine TestMedicationRequestHasCategoryMatchesAnyCoding:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-discharge-among-codings').hasCategory ( \"Request Discharge\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategoryWrongSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The same code in another code system doesn't match, including the MedicationAdministration category\n// code system, which has the same codes\n\n\n\ndefine TestMedicationRequestHasCategoryWrongSystem:\n  case \"Case\"\n    when '03-Request-Category' then not \"Request\"('mr-03-wrong-system').hasCategory ( \"Request Community\" )\n      and not \"Request\"('mr-03-administration-category').hasCategory ( \"Request Community\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategoryNoCategories"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestHasCategoryNoCategories:\n  case \"Case\"\n    when '03-Request-Category' then not \"Request\"('mr-03-uncategorized').hasCategory ( \"Request Community\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestHasCategoryNullCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestHasCategoryNullCategory:\n  case \"Case\"\n    when '03-Request-Category' then not \"Request\"('mr-03-community').hasCategory ( null as Code ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsInpatient:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-inpatient').isInpatient ( )\n      and not \"Request\"('mr-03-outpatient').isInpatient ( )\n      and not \"Request\"('mr-03-uncategorized').isInpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestInpatient:\n  case \"Case\"\n    when '03-Request-Category' then \"SameKeys\"(\"Request Keys\"(\"Requests\".inpatient()), { 'mr-03-inpatient' })\n    when '09-No-Medications' then not exists \"Requests\".inpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsOutpatient:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-outpatient').isOutpatient ( )\n      and not \"Request\"('mr-03-inpatient').isOutpatient ( )\n      and not \"Request\"('mr-03-uncategorized').isOutpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestOutpatient:\n  case \"Case\"\n    when '03-Request-Category' then \"SameKeys\"(\"Request Keys\"(\"Requests\".outpatient()), { 'mr-03-outpatient' })\n    when '09-No-Medications' then not exists \"Requests\".outpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsCommunity:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-community').isCommunity ( )\n      and \"Request\"('mr-03-community-discharge').isCommunity ( )\n      and not \"Request\"('mr-03-discharge').isCommunity ( )\n      and not \"Request\"('mr-03-uncategorized').isCommunity ( )\n      and not \"Request\"('mr-03-wrong-system').isCommunity ( )\n      and not \"Request\"('mr-03-administration-category').isCommunity ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestCommunity:\n  case \"Case\"\n    when '03-Request-Category' then \"SameKeys\"(\"Request Keys\"(\"Requests\".community()), { 'mr-03-community', 'mr-03-community-discharge' })\n    when '09-No-Medications' then not exists \"Requests\".community ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestIsDischarge"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestIsDischarge:\n  case \"Case\"\n    when '03-Request-Category' then \"Request\"('mr-03-discharge').isDischarge ( )\n      and \"Request\"('mr-03-community-discharge').isDischarge ( )\n      and \"Request\"('mr-03-discharge-among-codings').isDischarge ( )\n      and not \"Request\"('mr-03-community').isDischarge ( )\n      and not \"Request\"('mr-03-uncategorized').isDischarge ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestDischarge"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestDischarge:\n  case \"Case\"\n    when '03-Request-Category' then \"SameKeys\"(\"Request Keys\"(\"Requests\".discharge()), { 'mr-03-discharge', 'mr-03-community-discharge', 'mr-03-discharge-among-codings' })\n    when '09-No-Medications' then not exists \"Requests\".discharge ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestCommunityOrDischarge"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The composition used for discharge medications in CMS measure logic\n\n\ndefine TestMedicationRequestCommunityOrDischarge:\n  case \"Case\"\n    when '03-Request-Category' then \"SameKeys\"(\"Request Keys\"(\"Requests\" MR\n          where MR.isCommunity()\n            or MR.isDischarge()\n      ), { 'mr-03-community', 'mr-03-discharge', 'mr-03-community-discharge', 'mr-03-discharge-among-codings' }\n    ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestMostRecent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest selection\n */\n\n\ndefine TestMedicationRequestMostRecent:\n  case \"Case\"\n    // The time of day is taken into account, not just the date, and a request with no authoredOn is\n    // not the most recent\n    \n    \n    when '04-Request-Most-Recent' then \"MedicationRequestKey\"(\"Requests\".mostRecent()) = 'mr-04-march-5-later' \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestMostRecentOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The order of the input doesn't matter\n\n\ndefine TestMedicationRequestMostRecentOrder:\n  case \"Case\"\n    when '04-Request-Most-Recent' then \"MedicationRequestKey\"(({ \"Request\"('mr-04-march-5'), \"Request\"('mr-04-march-1') }).mostRecent()) = 'mr-04-march-5'\n      and \"MedicationRequestKey\"(({ \"Request\"('mr-04-march-1'), \"Request\"('mr-04-march-5') }).mostRecent()) = 'mr-04-march-5' \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestMostRecentIgnoresNotAuthored"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Nulls sort first, so a request with no authoredOn is not the most recent, whatever the input order\n\n\ndefine TestMedicationRequestMostRecentIgnoresNotAuthored:\n  case \"Case\"\n    when '04-Request-Most-Recent' then \"MedicationRequestKey\"(({ \"Request\"('mr-04-march-1'), \"Request\"('mr-04-not-authored') }).mostRecent()) = 'mr-04-march-1'\n      and \"MedicationRequestKey\"(({ \"Request\"('mr-04-not-authored'), \"Request\"('mr-04-march-1') }).mostRecent()) = 'mr-04-march-1' \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestMostRecentOnlyNotAuthored"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestMostRecentOnlyNotAuthored:\n  case \"Case\"\n    when '04-Request-Most-Recent' then \"MedicationRequestKey\"(({ \"Request\"('mr-04-not-authored') }).mostRecent()) = 'mr-04-not-authored' \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationRequestMostRecentEmpty"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationRequestMostRecentEmpty:\n  case \"Case\"\n    when '09-No-Medications' then \"Requests\".mostRecent ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administrations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Administrations\":\n  [USQualityCore.MedicationAdministration]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration status\n */\n\n\ndefine TestMedicationAdministrationIsCompleted:\n  case \"Case\"\n    when '05-Administration-Status' then \"Administration\"('ma-05-completed').isCompleted ( )\n      and not \"Administration\"('ma-05-in-progress').isCompleted ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationCompleted:\n  case \"Case\"\n    when '05-Administration-Status' then \"SameKeys\"(\"Administration Keys\"(\"Administrations\".completed()), { 'ma-05-completed' })\n    when '09-No-Medications' then not exists \"Administrations\".completed ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsInProgress"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsInProgress:\n  case \"Case\"\n    when '05-Administration-Status' then \"Administration\"('ma-05-in-progress').isInProgress ( )\n      and not \"Administration\"('ma-05-completed').isInProgress ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsOnHold:\n  case \"Case\"\n    when '05-Administration-Status' then \"Administration\"('ma-05-on-hold').isOnHold ( )\n      and not \"Administration\"('ma-05-in-progress').isOnHold ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsStopped:\n  case \"Case\"\n    when '05-Administration-Status' then \"Administration\"('ma-05-stopped').isStopped ( )\n      and not \"Administration\"('ma-05-completed').isStopped ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administrations Not Done"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The negation profiles are disjoint from the positive ones over the base resources: the positive\n// profiles exclude the negation statuses (not-done, declined) and MedicationRequest excludes\n// doNotPerform true, and a retrieve returns only resources tagged with its profile. So a not-done\n// administration or declined dispense is only found through these retrieves.\n\n\n\n\n\ndefine \"Administrations Not Done\":\n  [USQualityCore.MedicationAdministrationNotDone]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsNotDone:\n  case \"Case\"\n    when '05-Administration-Status' then \"SameKeys\"(\"Administration Keys\"(\"Administrations Not Done\" MA\n          where MA.isNotDone()\n      ), { 'ma-05-not-done' }\n    )\n      and not \"Administration\"('ma-05-completed').isNotDone ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsEnteredInError:\n  case \"Case\"\n    when '05-Administration-Status' then \"Administration\"('ma-05-entered-in-error').isEnteredInError ( )\n      and not \"Administration\"('ma-05-completed').isEnteredInError ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationStatusPredicatesExclusive"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Each status predicate holds for exactly the administration with that status\n\n\ndefine TestMedicationAdministrationStatusPredicatesExclusive:\n  case \"Case\"\n    when '05-Administration-Status' then \"SameKeys\"(\"Administration Keys\"(\"Administrations\" MA\n          where MA.isCompleted()\n      ), { 'ma-05-completed' }\n    )\n      and \"SameKeys\"(\"Administration Keys\"(\"Administrations\" MA\n            where MA.isInProgress()\n        ), { 'ma-05-in-progress' }\n      )\n      and \"SameKeys\"(\"Administration Keys\"(\"Administrations\" MA\n            where MA.isOnHold()\n        ), { 'ma-05-on-hold' }\n      )\n      and \"SameKeys\"(\"Administration Keys\"(\"Administrations\" MA\n            where MA.isStopped()\n        ), { 'ma-05-stopped' }\n      )\n      and not exists ( \"Administrations\" MA\n          where MA.isNotDone ( )\n      )\n      and \"SameKeys\"(\"Administration Keys\"(\"Administrations\" MA\n            where MA.isEnteredInError()\n        ), { 'ma-05-entered-in-error' }\n      ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administration Community"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Administration Community\":\n  Code 'community' from \"MedicationAdministrationCategoryCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administration Inpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Administration Inpatient\":\n  Code 'inpatient' from \"MedicationAdministrationCategoryCodes\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationHasCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration category\n */\n\n\ndefine TestMedicationAdministrationHasCategory:\n  case \"Case\"\n    when '06-Administration-Category' then \"Administration\"('ma-06-community').hasCategory ( \"Administration Community\" )\n      and not \"Administration\"('ma-06-community').hasCategory ( \"Administration Inpatient\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationHasCategoryMatchesAnyCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A category is matched by any of its codings\n\n\ndefine TestMedicationAdministrationHasCategoryMatchesAnyCoding:\n  case \"Case\"\n    when '06-Administration-Category' then \"Administration\"('ma-06-community-among-codings').hasCategory ( \"Administration Community\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationHasCategoryWrongSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The same code in another code system doesn't match, including the MedicationRequest category code\n// system, which has the same codes\n\n\n\ndefine TestMedicationAdministrationHasCategoryWrongSystem:\n  case \"Case\"\n    when '06-Administration-Category' then not \"Administration\"('ma-06-wrong-system').hasCategory ( \"Administration Community\" )\n      and not \"Administration\"('ma-06-request-category').hasCategory ( \"Administration Inpatient\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationHasCategoryNoCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationHasCategoryNoCategory:\n  case \"Case\"\n    when '06-Administration-Category' then not \"Administration\"('ma-06-uncategorized').hasCategory ( \"Administration Community\" ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationHasCategoryNullCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationHasCategoryNullCategory:\n  case \"Case\"\n    when '06-Administration-Category' then not \"Administration\"('ma-06-community').hasCategory ( null as Code ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsInpatient:\n  case \"Case\"\n    when '06-Administration-Category' then \"Administration\"('ma-06-inpatient').isInpatient ( )\n      and not \"Administration\"('ma-06-outpatient').isInpatient ( )\n      and not \"Administration\"('ma-06-uncategorized').isInpatient ( )\n      and not \"Administration\"('ma-06-request-category').isInpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationInpatient:\n  case \"Case\"\n    when '06-Administration-Category' then \"SameKeys\"(\"Administration Keys\"(\"Administrations\".inpatient()), { 'ma-06-inpatient' })\n    when '09-No-Medications' then not exists \"Administrations\".inpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsOutpatient:\n  case \"Case\"\n    when '06-Administration-Category' then \"Administration\"('ma-06-outpatient').isOutpatient ( )\n      and not \"Administration\"('ma-06-inpatient').isOutpatient ( )\n      and not \"Administration\"('ma-06-uncategorized').isOutpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationOutpatient:\n  case \"Case\"\n    when '06-Administration-Category' then \"SameKeys\"(\"Administration Keys\"(\"Administrations\".outpatient()), { 'ma-06-outpatient' })\n    when '09-No-Medications' then not exists \"Administrations\".outpatient ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationIsCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationIsCommunity:\n  case \"Case\"\n    when '06-Administration-Category' then \"Administration\"('ma-06-community').isCommunity ( )\n      and \"Administration\"('ma-06-community-among-codings').isCommunity ( )\n      and not \"Administration\"('ma-06-inpatient').isCommunity ( )\n      and not \"Administration\"('ma-06-uncategorized').isCommunity ( )\n      and not \"Administration\"('ma-06-wrong-system').isCommunity ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationCommunity:\n  case \"Case\"\n    when '06-Administration-Category' then \"SameKeys\"(\"Administration Keys\"(\"Administrations\".community()), { 'ma-06-community', 'ma-06-community-among-codings' })\n    when '09-No-Medications' then not exists \"Administrations\".community ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Dispenses"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Dispenses\":\n  [USQualityCore.MedicationDispense]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationDispense status\n */\n\n\ndefine TestMedicationDispenseIsCompleted:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-completed').isCompleted ( )\n      and not \"Dispense\"('md-07-in-progress').isCompleted ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseCompleted:\n  case \"Case\"\n    when '07-Dispense-Status' then \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\".completed()), { 'md-07-completed' })\n    when '09-No-Medications' then not exists \"Dispenses\".completed ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsInProgress"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsInProgress:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-in-progress').isInProgress ( )\n      and not \"Dispense\"('md-07-preparation').isInProgress ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsPreparation"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsPreparation:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-preparation').isPreparation ( )\n      and not \"Dispense\"('md-07-in-progress').isPreparation ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsOnHold:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-on-hold').isOnHold ( )\n      and not \"Dispense\"('md-07-in-progress').isOnHold ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsCancelled:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-cancelled').isCancelled ( )\n      and not \"Dispense\"('md-07-stopped').isCancelled ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsStopped:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-stopped').isStopped ( )\n      and not \"Dispense\"('md-07-cancelled').isStopped ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Dispenses Declined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Dispenses Declined\":\n  [USQualityCore.MedicationDispenseDeclined]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsDeclined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsDeclined:\n  case \"Case\"\n    when '07-Dispense-Status' then \"SameKeys\"(\"Dispense Keys\"(\"Dispenses Declined\" MD\n          where MD.isDeclined()\n      ), { 'md-07-declined' }\n    )\n      and not \"Dispense\"('md-07-cancelled').isDeclined ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseIsEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseIsEnteredInError:\n  case \"Case\"\n    when '07-Dispense-Status' then \"Dispense\"('md-07-entered-in-error').isEnteredInError ( )\n      and not \"Dispense\"('md-07-completed').isEnteredInError ( ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispensePositiveEvent"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The composition the library header gives for a positive dispensing event\n\n\ndefine TestMedicationDispensePositiveEvent:\n  case \"Case\"\n    when '07-Dispense-Status' then \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n          where MD.isInProgress()\n            or MD.isCompleted()\n            or MD.isOnHold()\n      ), { 'md-07-in-progress', 'md-07-completed', 'md-07-on-hold' }\n    ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 81
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseStatusPredicatesExclusive"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Each status predicate holds for exactly the dispense with that status\n\n\ndefine TestMedicationDispenseStatusPredicatesExclusive:\n  case \"Case\"\n    when '07-Dispense-Status' then \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n          where MD.isCompleted()\n      ), { 'md-07-completed' }\n    )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isInProgress()\n        ), { 'md-07-in-progress' }\n      )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isPreparation()\n        ), { 'md-07-preparation' }\n      )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isOnHold()\n        ), { 'md-07-on-hold' }\n      )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isCancelled()\n        ), { 'md-07-cancelled' }\n      )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isStopped()\n        ), { 'md-07-stopped' }\n      )\n      and not exists ( \"Dispenses\" MD\n          where MD.isDeclined ( )\n      )\n      and \"SameKeys\"(\"Dispense Keys\"(\"Dispenses\" MD\n            where MD.isEnteredInError()\n        ), { 'md-07-entered-in-error' }\n      ) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 82
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProfileMedicationNotRequested"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Negation profiles\n *\n * The functions also resolve and run for the negation profiles, which fix the element the predicate\n * tests (MedicationNotRequested fixes doNotPerform, the other two fix the status).\n */\n\n\ndefine TestProfileMedicationNotRequested:\n  case \"Case\"\n    when '08-Negation-Profiles' then \"SameKeys\"(\"Request Keys\"([USQualityCore.MedicationNotRequested]), { 'mr-08-not-requested' })\n      and \"SameKeys\"(\"Request Keys\"(([USQualityCore.MedicationNotRequested]).completed()), { 'mr-08-not-requested' })\n      and not exists ( [USQualityCore.MedicationNotRequested] ).active ( )\n      and not exists \"Requests\"\n    when '09-No-Medications' then not exists [USQualityCore.MedicationNotRequested] \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 83
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProfileMedicationAdministrationNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProfileMedicationAdministrationNotDone:\n  case \"Case\"\n    when '08-Negation-Profiles' then \"SameKeys\"(\"Administration Keys\"([USQualityCore.MedicationAdministrationNotDone] MA\n          where MA.isNotDone()\n      ), { 'ma-08-not-done' }\n    )\n      and not exists ( [USQualityCore.MedicationAdministrationNotDone] ).completed ( )\n      and not exists \"Administrations\"\n    when '09-No-Medications' then not exists [USQualityCore.MedicationAdministrationNotDone] \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 84
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProfileMedicationDispenseDeclined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProfileMedicationDispenseDeclined:\n  case \"Case\"\n    when '08-Negation-Profiles' then \"SameKeys\"(\"Dispense Keys\"([USQualityCore.MedicationDispenseDeclined] MD\n          where MD.isDeclined()\n      ), { 'md-08-declined' }\n    )\n      and not exists ( [USQualityCore.MedicationDispenseDeclined] ).completed ( )\n      and not exists \"Dispenses\"\n    when '09-No-Medications' then not exists [USQualityCore.MedicationDispenseDeclined] \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 85
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestMedicationRequestStatusDeclarations\n    and TestMedicationRequestIntentDeclarations\n    and TestMedicationRequestCategoryDeclarations\n    and TestMedicationAdministrationCategoryDeclarations\n    and TestMedicationAdministrationStatusDeclarations\n    and TestMedicationDispenseStatusDeclarations\n    and TestMedicationRequestIsActive\n    and TestMedicationRequestActive\n    and TestMedicationRequestIsOnHold\n    and TestMedicationRequestOnHold\n    and TestMedicationRequestIsCompleted\n    and TestMedicationRequestCompleted\n    and TestMedicationRequestActiveOrCompleted\n    and TestMedicationRequestIsCancelled\n    and TestMedicationRequestIsStopped\n    and TestMedicationRequestIsDraft\n    and TestMedicationRequestIsEnteredInError\n    and TestMedicationRequestStatusPredicatesExclusive\n    and TestMedicationRequestIsOrder\n    and TestMedicationRequestIsPlan\n    and TestMedicationRequestIsProposal\n    and TestMedicationRequestIsOrderIntent\n    and TestMedicationRequestOrderIntent\n    and TestMedicationRequestHasCategory\n    and TestMedicationRequestHasCategoryAmongSeveral\n    and TestMedicationRequestHasCategoryMatchesAnyCoding\n    and TestMedicationRequestHasCategoryWrongSystem\n    and TestMedicationRequestHasCategoryNoCategories\n    and TestMedicationRequestHasCategoryNullCategory\n    and TestMedicationRequestIsInpatient\n    and TestMedicationRequestInpatient\n    and TestMedicationRequestIsOutpatient\n    and TestMedicationRequestOutpatient\n    and TestMedicationRequestIsCommunity\n    and TestMedicationRequestCommunity\n    and TestMedicationRequestIsDischarge\n    and TestMedicationRequestDischarge\n    and TestMedicationRequestCommunityOrDischarge\n    and TestMedicationRequestMostRecent\n    and TestMedicationRequestMostRecentOrder\n    and TestMedicationRequestMostRecentIgnoresNotAuthored\n    and TestMedicationRequestMostRecentOnlyNotAuthored\n    and TestMedicationRequestMostRecentEmpty\n    and TestMedicationAdministrationIsCompleted\n    and TestMedicationAdministrationCompleted\n    and TestMedicationAdministrationIsInProgress\n    and TestMedicationAdministrationIsOnHold\n    and TestMedicationAdministrationIsStopped\n    and TestMedicationAdministrationIsNotDone\n    and TestMedicationAdministrationIsEnteredInError\n    and TestMedicationAdministrationStatusPredicatesExclusive\n    and TestMedicationAdministrationHasCategory\n    and TestMedicationAdministrationHasCategoryMatchesAnyCoding\n    and TestMedicationAdministrationHasCategoryWrongSystem\n    and TestMedicationAdministrationHasCategoryNoCategory\n    and TestMedicationAdministrationHasCategoryNullCategory\n    and TestMedicationAdministrationIsInpatient\n    and TestMedicationAdministrationInpatient\n    and TestMedicationAdministrationIsOutpatient\n    and TestMedicationAdministrationOutpatient\n    and TestMedicationAdministrationIsCommunity\n    and TestMedicationAdministrationCommunity\n    and TestMedicationDispenseIsCompleted\n    and TestMedicationDispenseCompleted\n    and TestMedicationDispenseIsInProgress\n    and TestMedicationDispenseIsPreparation\n    and TestMedicationDispenseIsOnHold\n    and TestMedicationDispenseIsCancelled\n    and TestMedicationDispenseIsStopped\n    and TestMedicationDispenseIsDeclined\n    and TestMedicationDispenseIsEnteredInError\n    and TestMedicationDispensePositiveEvent\n    and TestMedicationDispenseStatusPredicatesExclusive\n    and TestProfileMedicationNotRequested\n    and TestProfileMedicationAdministrationNotDone\n    and TestProfileMedicationDispenseDeclined"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 86
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 87
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest status\n */\n\n/*\n@description: Returns true if the given medication request has a status of active\n*/\ndefine fluent function isActive(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 88
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationRequestStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 89
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Request"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The retrieved resource with the given key. A key that isn't in the case gives null, so an assertion\n// on it is null and fails.\n\n\n\ndefine function \"Request\"(key String):\n  singleton from ( \"Requests\" R\n      where \"MedicationRequestKey\"(R) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "MedicationRequestKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The key functions are separate for each resource type, rather than one function over FHIR.Resource\n// with `is` / `as`, and are not overloads of one name: the MADiE engine resolves neither `is` nor\n// overloads like these correctly at runtime.\n\n\n\n\ndefine function \"MedicationRequestKey\"(request FHIR.MedicationRequest):\n  singleton from ( request.identifier I\n      where I.system = \"Key System\"('MedicationRequest')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 91
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 92
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Key System"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Resources are identified by a readable key (e.g. `mr-01-active`) in an identifier, not by their ids:\n// MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is\n// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.\n\n\n\n\ndefine function \"Key System\"(resourceType String):\n  'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 93
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "SameKeys"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the keys are exactly the expected keys, in any order\n\n\ndefine function \"SameKeys\"(keys List<String>, expected List<String>):\n  Count(keys) = Count(expected)\n    and keys includes expected"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 94
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Request Keys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Request Keys\"(requests List<FHIR.MedicationRequest>):\n  requests R\n    return all \"MedicationRequestKey\"(R)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 95
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "active"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a status of active\n*/\ndefine fluent function active(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.status ~ \"medicationrequest-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 96
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of on-hold\n*/\ndefine fluent function isOnHold(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-on-hold\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 97
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "onHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a status of on-hold\n*/\ndefine fluent function onHold(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.status ~ \"medicationrequest-on-hold\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 98
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of completed\n*/\ndefine fluent function isCompleted(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 99
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "completed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a status of completed\n*/\ndefine fluent function completed(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.status ~ \"medicationrequest-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 100
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of cancelled\n*/\ndefine fluent function isCancelled(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-cancelled\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 101
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of stopped\n*/\ndefine fluent function isStopped(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-stopped\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 102
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isDraft"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of draft\n*/\ndefine fluent function isDraft(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-draft\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 103
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a status of entered-in-error\n@comment: A medication request with this status is an erroneous record and should be excluded from\nconsideration, regardless of measure intent.\n*/\ndefine fluent function isEnteredInError(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.status ~ \"medicationrequest-entered-in-error\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 104
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest intent\n */\n\n/*\n@description: Returns true if the given medication request has an intent of order\n@comment: Note that this tests only the order intent. Use isOrderIntent to test for any of the\norder intents.\n*/\ndefine fluent function isOrder(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.intent ~ \"medicationrequest-order\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 105
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationRequestIntent): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 106
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPlan"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has an intent of plan\n*/\ndefine fluent function isPlan(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.intent ~ \"medicationrequest-plan\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 107
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isProposal"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has an intent of proposal\n*/\ndefine fluent function isProposal(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.intent ~ \"medicationrequest-proposal\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 108
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOrderIntent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has any of the order intents, i.e. order,\noriginal-order, reflex-order, filler-order, or instance-order\n@comment: This is the intent set used by the Active Medication Orders expression in the USCoreElements\nlibrary, and distinguishes an actual order from a proposal, plan, or option.\n*/\ndefine fluent function isOrderIntent(medicationRequest FHIR.MedicationRequest):\n  medicationRequest.intent ~ \"medicationrequest-order\".code\n    or medicationRequest.intent ~ \"medicationrequest-original-order\".code\n    or medicationRequest.intent ~ \"medicationrequest-reflex-order\".code\n    or medicationRequest.intent ~ \"medicationrequest-filler-order\".code\n    or medicationRequest.intent ~ \"medicationrequest-instance-order\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 109
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "orderIntent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have any of the order intents\n*/\ndefine fluent function orderIntent(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.isOrderIntent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 110
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hasCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest category\n *\n * FHIRCommon 2.0.0 defines hasCategory, isCommunity, and isDischarge for MedicationRequest. They are\n * defined here as well, with the same signatures, so that the category functions for the medication\n * resources are together; the FHIRCommon definitions should be removed when this library is promoted.\n * Until then, a library that includes both FHIRCommon and MedicationCommon gets no ambiguity error for\n * these calls: the translator resolves them to one of the two definitions, which have the same meaning.\n */\n\n/*\n@description: Returns true if the given medication request has the given category\n@comment: MedicationRequest.category is a list, so this tests whether any of the categories matches.\nA category is matched by any of its codings.\n*/\ndefine fluent function hasCategory(medicationRequest FHIR.MedicationRequest, category Code):\n  exists (medicationRequest.category C where C ~ category)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 111
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 112
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 113
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a category of inpatient\n*/\ndefine fluent function isInpatient(medicationRequest FHIR.MedicationRequest):\n  exists (medicationRequest.category C where C ~ \"medicationrequest-inpatient\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 114
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "inpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a category of inpatient\n*/\ndefine fluent function inpatient(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.isInpatient()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 115
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a category of outpatient\n*/\ndefine fluent function isOutpatient(medicationRequest FHIR.MedicationRequest):\n  exists (medicationRequest.category C where C ~ \"medicationrequest-outpatient\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 116
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "outpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a category of outpatient\n*/\ndefine fluent function outpatient(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.isOutpatient()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 117
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a category of community\n*/\ndefine fluent function isCommunity(medicationRequest FHIR.MedicationRequest):\n  exists (medicationRequest.category C where C ~ \"medicationrequest-community\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 118
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "community"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a category of community\n*/\ndefine fluent function community(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.isCommunity()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 119
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isDischarge"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication request has a category of discharge\n*/\ndefine fluent function isDischarge(medicationRequest FHIR.MedicationRequest):\n  exists (medicationRequest.category C where C ~ \"medicationrequest-discharge\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 120
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "discharge"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication requests in the given list that have a category of discharge\n*/\ndefine fluent function discharge(medicationRequests List<FHIR.MedicationRequest>):\n  medicationRequests medicationRequest\n    where medicationRequest.isDischarge()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 121
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "mostRecent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationRequest selection\n *\n * FHIRCommon 2.0.0 defines this overload of mostRecent alongside those for Observation, Procedure, and\n * ServiceRequest. It is defined here with the same signature and meaning, and the FHIRCommon overload\n * should be removed when this library is promoted.\n */\n\n/*\n@description: Returns the most recent medication request by authoredOn\n@comment: Requests are sorted by authoredOn, and nulls sort first, so a request with no authoredOn is\nonly returned if none of the requests has one.\n*/\ndefine fluent function mostRecent(medicationRequests List<FHIR.MedicationRequest>):\n  Last(\n    medicationRequests MR\n      sort by authoredOn.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 122
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration status\n */\n\n/*\n@description: Returns true if the given medication administration has a status of completed\n*/\ndefine fluent function isCompleted(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 123
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationAdministrationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 124
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Administration\"(key String):\n  singleton from ( \"Administrations\" A\n      where \"MedicationAdministrationKey\"(A) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 125
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "MedicationAdministrationKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"MedicationAdministrationKey\"(administration FHIR.MedicationAdministration):\n  singleton from ( administration.identifier I\n      where I.system = \"Key System\"('MedicationAdministration')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 126
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administration Keys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Administration Keys\"(administrations List<FHIR.MedicationAdministration>):\n  administrations A\n    return all \"MedicationAdministrationKey\"(A)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 127
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "completed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication administrations in the given list that have a status of completed\n*/\ndefine fluent function completed(medicationAdministrations List<FHIR.MedicationAdministration>):\n  medicationAdministrations medicationAdministration\n    where medicationAdministration.status ~ \"medicationadministration-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 128
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInProgress"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of in-progress\n*/\ndefine fluent function isInProgress(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-in-progress\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 129
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of on-hold\n*/\ndefine fluent function isOnHold(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-on-hold\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 130
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of stopped\n*/\ndefine fluent function isStopped(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-stopped\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 131
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of not-done\n@comment: The MedicationAdministration Not Done profile fixes status to not-done, so logic using that\nprofile does not need this function. It is provided for use with unprofiled administrations.\n*/\ndefine fluent function isNotDone(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-not-done\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 132
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of entered-in-error\n*/\ndefine fluent function isEnteredInError(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-entered-in-error\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 133
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hasCategory"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration category\n */\n\n/*\n@description: Returns true if the given medication administration has the given category\n@comment: MedicationAdministration.category has at most one value, so this compares the element\ndirectly. A category is matched by any of its codings.\n*/\ndefine fluent function hasCategory(medicationAdministration FHIR.MedicationAdministration, category Code):\n  medicationAdministration.category ~ category"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 134
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a category of inpatient\n*/\ndefine fluent function isInpatient(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.category ~ \"medicationadministration-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 135
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "inpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication administrations in the given list that have a category of inpatient\n*/\ndefine fluent function inpatient(medicationAdministrations List<FHIR.MedicationAdministration>):\n  medicationAdministrations medicationAdministration\n    where medicationAdministration.category ~ \"medicationadministration-inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 136
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOutpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a category of outpatient\n*/\ndefine fluent function isOutpatient(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.category ~ \"medicationadministration-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 137
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "outpatient"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication administrations in the given list that have a category of outpatient\n*/\ndefine fluent function outpatient(medicationAdministrations List<FHIR.MedicationAdministration>):\n  medicationAdministrations medicationAdministration\n    where medicationAdministration.category ~ \"medicationadministration-outpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 138
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCommunity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a category of community\n*/\ndefine fluent function isCommunity(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.category ~ \"medicationadministration-community\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 139
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "community"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication administrations in the given list that have a category of community\n*/\ndefine fluent function community(medicationAdministrations List<FHIR.MedicationAdministration>):\n  medicationAdministrations medicationAdministration\n    where medicationAdministration.category ~ \"medicationadministration-community\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 140
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationDispense status\n */\n\n/*\n@description: Returns true if the given medication dispense has a status of completed\n*/\ndefine fluent function isCompleted(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 141
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationDispenseStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 142
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Dispense"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Dispense\"(key String):\n  singleton from ( \"Dispenses\" D\n      where \"MedicationDispenseKey\"(D) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 143
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "MedicationDispenseKey"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"MedicationDispenseKey\"(dispense FHIR.MedicationDispense):\n  singleton from ( dispense.identifier I\n      where I.system = \"Key System\"('MedicationDispense')\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 144
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Dispense Keys"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Dispense Keys\"(dispenses List<FHIR.MedicationDispense>):\n  dispenses D\n    return all \"MedicationDispenseKey\"(D)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 145
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "completed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the medication dispenses in the given list that have a status of completed\n*/\ndefine fluent function completed(medicationDispenses List<FHIR.MedicationDispense>):\n  medicationDispenses medicationDispense\n    where medicationDispense.status ~ \"medicationdispense-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 146
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInProgress"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of in-progress\n*/\ndefine fluent function isInProgress(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-in-progress\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 147
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPreparation"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of preparation\n*/\ndefine fluent function isPreparation(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-preparation\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 148
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isOnHold"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of on-hold\n*/\ndefine fluent function isOnHold(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-on-hold\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 149
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of cancelled\n*/\ndefine fluent function isCancelled(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-cancelled\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 150
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isStopped"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of stopped\n*/\ndefine fluent function isStopped(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-stopped\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 151
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isDeclined"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of declined\n@comment: The MedicationDispense Declined profile fixes status to declined, so logic using that\nprofile does not need this function. It is provided for use with unprofiled dispenses.\n*/\ndefine fluent function isDeclined(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-declined\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 152
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isEnteredInError"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication dispense has a status of entered-in-error\n*/\ndefine fluent function isEnteredInError(medicationDispense FHIR.MedicationDispense):\n  medicationDispense.status ~ \"medicationdispense-entered-in-error\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 153
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library MedicationCommon",
+          "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationRequestStatusCodes",
+          "resource": "http://hl7.org/fhir/CodeSystem/medicationrequest-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationRequestIntentCodes",
+          "resource": "http://hl7.org/fhir/CodeSystem/medicationrequest-intent"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationRequestCategoryCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/medicationrequest-category"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationAdministrationCategoryCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/medication-admin-category"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationAdministrationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/medication-admin-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationDispenseStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/medicationdispense-status"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name"
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationRequest"
+          ],
+          "mustSupport": [
+            "status",
+            "system",
+            "value",
+            "value.value",
+            "intent"
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
+          ],
+          "mustSupport": [
+            "status",
+            "system",
+            "value",
+            "value.value",
+            "category"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministrationnotdone"
+          ]
+        },
+        {
+          "type": "MedicationDispense",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationDispense"
+          ],
+          "mustSupport": [
+            "status",
+            "system",
+            "value",
+            "value.value"
+          ]
+        },
+        {
+          "type": "MedicationDispense",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispense"
+          ]
+        },
+        {
+          "type": "MedicationDispense",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispensedeclined"
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationnotrequested"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/MedicationCommonTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "MedicationCommonTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:a49eafb6-8b16-49a8-a231-fcb43252d87c"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:32b334f6-cf47-4d17-b928-ebf032e39d40"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "MedicationCommonTests",
+  "title": "MedicationCommonTests Measure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-03T15:10:25+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the MedicationCommon library",
+  "usage": "    Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The fixtures build their resources inline with FHIRBuilders, so most tests need neither patient data\n    nor terminology. The status and intent functions compare only the code value of the status or intent\n    element, so the fixtures set those elements directly. The category functions compare codings, so the\n    category fixtures are built from code systems and codes declared in this library rather than from the\n    MedicationCommon code declarations. The code declarations are tested separately against independently\n    declared codes, so that a wrong system or code in MedicationCommon makes a test fail.\n\n    The profile tests run the functions over retrieved US Quality Core medication resources. They check that\n    the FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever\n    data is loaded. With no data loaded they are vacuously true.\n\n<br />",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/MedicationCommonTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "structure",
+                "display": "Structure"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}
