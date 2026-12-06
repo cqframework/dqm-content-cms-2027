@@ -1,0 +1,2887 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS1244FHIRECATHOQR",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code": "ER",
+            "display": "Emergency room"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+            "code": "ETU",
+            "display": "Emergency trauma unit"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "21541000119102",
+            "display": "Patient left without being seen (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "5751000175101",
+            "display": "Patient bed assigned (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "claim",
+            "display": "Claim"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+            "code": "principal",
+            "display": "Principal Diagnosis"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "billing",
+            "display": "Billing"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Evaluation and Management"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Evaluation and Management\":\n  [USQualityCore.Encounter: \"Emergency Department Evaluation and Management Visit\"] EDEvalManagementVisit\n    where EDEvalManagementVisit.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Triage"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Triage\":\n  [USQualityCore.Encounter: \"Triage\"] EDTriage\n    where EDTriage.period ends during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Triage Excluding Those Overlaps With ED Encounters"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Triage Excluding Those Overlaps With ED Encounters\":\n  \"ED Triage\" EDTriageinMP\n    where not exists ( \"ED Evaluation and Management\" EDEvalManagementInMP\n        where ( ( EDTriageinMP.period overlaps EDEvalManagementInMP.period )\n            or ( EDTriageinMP.period ends 120 minutes or less before start of EDEvalManagementInMP.period )\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"ED Evaluation and Management\"\n    union \"ED Triage Excluding Those Overlaps With ED Encounters\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Triage Overlaps With Evaluation Management"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Triage Overlaps With Evaluation Management\":\n  \"ED Triage\" EDTriageinMP\n    with \"Denominator\" EDEncounter\n      such that ( ( EDTriageinMP.period overlaps EDEncounter.period )\n          or ( EDTriageinMP.period ends 120 minutes or less before start of EDEncounter.period )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Triage and Evaluation Management"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Triage and Evaluation Management\":\n  \"Denominator\"\n    union \"ED Triage Overlaps With Evaluation Management\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Time To Treatment Room Missing Or Greater Than 60 Minutes"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Time To Treatment Room Missing Or Greater Than 60 Minutes\":\n  \"Denominator\" EDEncounter\n    where EDEncounter.\"edArrivalTime\" ( ) is not null\n      and ( EDEncounter.\"edTreatmentRoomTimeArrivalTime\" ( ) is null\n          or EDEncounter.\"edArrivalTime\" ( ) more than 60 minutes before EDEncounter.\"edTreatmentRoomTimeArrivalTime\" ( )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Arrival Left Without Being Seen"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Arrival Left Without Being Seen\":\n  \"Denominator\" EDEncounter\n    where EDEncounter.hospitalization.dischargeDisposition ~ \"Patient left without being seen (finding)\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Encounter\":\n  [USQualityCore.Encounter: \"Encounter Inpatient\"] IP\n    where start of IP.period during Interval[start of \"Measurement Period\", end of \"Measurement Period\" + 1 day]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Encounters With Inpatient Stays"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Encounters With Inpatient Stays\":\n  \"Denominator\" EDEncounter\n    with \"Inpatient Encounter\" Inpatient\n      such that start of Inpatient.period during Interval[start of EDEncounter.period, end of EDEncounter.period + 1 day]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED To Inpatient Order"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED To Inpatient Order\":\n  [ServiceRequest: \"Decision to Admit to Hospital Inpatient\"]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Decision to Admit Encounter Order"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Decision to Admit Encounter Order\":\n  \"ED Encounters With Inpatient Stays\" EDEncounterInpatient\n    where EDEncounterInpatient.admitDecisionUsingEncounterOrder ( ) more than 240 minutes before EDEncounterInpatient.edDepartureTime ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Assessment In ED"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Assessment In ED\":\n  [\"ObservationClinicalResult\": \"Emergency Department Evaluation\"]\n    union [\"SimpleObservation\": \"Emergency Department Evaluation\"] ObsInED\n      where ObsInED.value as FHIR.CodeableConcept in \"Admit Inpatient\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Decision to Admit Using Assessment"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Decision to Admit Using Assessment\":\n  \"ED Encounters With Inpatient Stays\" EDEncounterInpatient\n    where EDEncounterInpatient.admitDecisionUsingAssessment ( ) more than 240 minutes before EDEncounterInpatient.edDepartureTime ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Inpatient Or Bed Assignment Encounter Order"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Inpatient Or Bed Assignment Encounter Order\":\n  ( [ServiceRequest: \"Encounter Inpatient\"]\n      union [ServiceRequest: \"Patient bed assigned (finding)\"]\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Time Of Admit Order Or Bed Assignment To Departure Greater Than 240 Minutes"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Time Of Admit Order Or Bed Assignment To Departure Greater Than 240 Minutes\":\n  \"ED Encounters With Inpatient Stays\" EDEncounterInpatient\n    where EDEncounterInpatient.admitInpatientOrBedAssignmentEncounterOrder ( ) more than 240 minutes before EDEncounterInpatient.edDepartureTime ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Admitted To Inpatient 240 Minutes Before Departure"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Admitted To Inpatient 240 Minutes Before Departure\":\n  \"ED Encounters With Inpatient Stays\" EDEncounterInpatient\n    where EDEncounterInpatient.holdingInEDAfterAdmission ( ) more than 240 minutes before EDEncounterInpatient.edDepartureTime ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Boarded Time Greater Than 240 Minutes"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Boarded Time Greater Than 240 Minutes\":\n  \"Decision to Admit Encounter Order\"\n    union \"Decision to Admit Using Assessment\"\n    union \"Time Of Admit Order Or Bed Assignment To Departure Greater Than 240 Minutes\"\n    union \"Admitted To Inpatient 240 Minutes Before Departure\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Observation Status"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Observation Status\":\n  [USQualityCore.Encounter: \"Observation Services\"] EDObsEncounter\n    with \"Denominator\" EDEncounter\n      such that EDObsEncounter.period overlaps Interval[start of EDEncounter.period, end of EDEncounter.period + 60 minutes]\n        and start of EDObsEncounter.period > start of EDEncounter.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Boarded Time Greater Than 240 Minutes and No Observation Stay"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Boarded Time Greater Than 240 Minutes and No Observation Stay\":\n  ( \"Boarded Time Greater Than 240 Minutes\" Boarding\n      where not exists ( \"ED Observation Status\" EDObs\n          where EDObs.period overlaps Interval[start of Boarding.period, end of Boarding.period + 60 minutes]\n      )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Length of Stay Greater Than 480 Minutes"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Length of Stay Greater Than 480 Minutes\":\n  \"Denominator\" EDEncounter\n    where EDEncounter.edArrivalTime ( ) more than 480 minutes before EDEncounter.edDepartureTime ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Length of Stay Greater Than 480 Minutes and No Observation Stay"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Length of Stay Greater Than 480 Minutes and No Observation Stay\":\n  ( \"ED Length of Stay Greater Than 480 Minutes\" EDStay\n      where not exists ( \"ED Observation Status\" EDObs\n          where EDObs.period overlaps Interval[start of EDStay.period, end of EDStay.period + 60 minutes]\n      )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Time To Treatment Room Missing Or Greater Than 60 Minutes\"\n    union \"ED Arrival Left Without Being Seen\"\n    union \"Boarded Time Greater Than 240 Minutes and No Observation Stay\"\n    union \"ED Length of Stay Greater Than 480 Minutes and No Observation Stay\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Encounter or Triage of Patients 18 Years and Older"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Encounter or Triage of Patients 18 Years and Older\":\n  \"Denominator\" EDEncounter\n    where AgeInYearsAt(date from start of \"Measurement Period\") >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim items unfolded\n*/\ndefine \"Claim Item\":\n  flatten (\n    [USQualityCore.Claim] C \n      where C.isActive()\n        and C.isClaim()\n      return\n        C.item I\n          return {\n            claim: C,\n            claimId: C.id,\n            sequence: I.sequence,\n            careTeamSequence: I.careTeamSequence,\n            diagnosisSequence: I.diagnosisSequence,\n            procedureSequence: I.procedureSequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced.toServicedInterval(),\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim diagnoses unfolded\n*/\ndefine \"Claim Diagnosis\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n      return\n        C.diagnosis D\n          return {\n            claimId: C.id,\n            sequence: D.sequence,\n            diagnosis: D.diagnosis,\n            type: D.type,\n            onAdmission: D.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim item diagnoses unfolded\n*/\ndefine \"Claim Item Diagnosis\":\n  flatten (\n    \"Claim Item\" I\n      return \n        I.diagnosisSequence DS\n          let claimDiagnosis: (\"Claim Diagnosis\" D where D.claimId = I.claimId and D.sequence = DS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            diagnosisSequence: DS,\n            diagnosis: claimDiagnosis.diagnosis,\n            diagnosisType: claimDiagnosis.type,\n            onAdmission: claimDiagnosis.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Adult With Mental Health Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Adult With Mental Health Diagnosis\":\n  ( \"ED Encounter or Triage of Patients 18 Years and Older\" AdultEDEncounters\n      where ( AdultEDEncounters.hasPrincipalDiagnosisOf ( \"Mental Health Diagnosis without Substance Use Disorders\" ) )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Stratification 4"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Stratification 4\":\n  \"Adult With Mental Health Diagnosis\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "ED Encounter or Triage of Patients Less Than 18 Years"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"ED Encounter or Triage of Patients Less Than 18 Years\":\n  \"Denominator\" EDEncounter\n    where AgeInYearsAt(date from start of \"Measurement Period\") < 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Pediatric With Mental Health Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Pediatric With Mental Health Diagnosis\":\n  ( \"ED Encounter or Triage of Patients Less Than 18 Years\" PediatricEDEncounters\n      where ( PediatricEDEncounters.hasPrincipalDiagnosisOf ( \"Mental Health Diagnosis without Substance Use Disorders\" ) )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Stratification 3"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Stratification 3\":\n  \"Pediatric With Mental Health Diagnosis\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Adult With No Mental Health Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Adult With No Mental Health Diagnosis\":\n  ( \"ED Encounter or Triage of Patients 18 Years and Older\" AdultEDEncounters\n      where not ( AdultEDEncounters.hasPrincipalDiagnosisOf ( \"Mental Health Diagnosis without Substance Use Disorders\" ) )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Stratification 2"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Stratification 2\":\n  \"Adult With No Mental Health Diagnosis\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Pediatric With No Mental Health Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Pediatric With No Mental Health Diagnosis\":\n  ( \"ED Encounter or Triage of Patients Less Than 18 Years\" PediatricEDEncounters\n      where not ( PediatricEDEncounters.hasPrincipalDiagnosisOf ( \"Mental Health Diagnosis without Substance Use Disorders\" ) )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "Stratification 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Stratification 1\":\n  \"Pediatric With No Mental Health Diagnosis\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "edArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"edArrivalTime\"(EDEncounter Encounter):\n  First(\"ED Triage and Evaluation Management\".location EDLocation\n      with [Location] Location\n        such that EDLocation.location.references(Location)\n          and exists(Location.type LocationType\n              where LocationType in \"Emergency Department Location\"\n                or LocationType ~ \"Emergency room\"\n                or LocationType ~ \"Emergency trauma unit\"\n          )\n          and start of EDLocation.period is not null\n          and(EDLocation.period overlaps EDEncounter.period\n              or(EDLocation.period ends 120 minutes or less before start of EDEncounter.period\n                  and exists(\"ED Evaluation and Management\" E\n                      where E = EDEncounter\n                  )\n                  and exists(\"ED Triage\" T\n                      where exists(T.location TL\n                          with [Location] TriageLocation\n                            such that TL.location.references(TriageLocation)\n                              and exists(TriageLocation.type LocationType\n                                  where LocationType in \"Emergency Department Location\"\n                                    or LocationType ~ \"Emergency room\"\n                                    or LocationType ~ \"Emergency trauma unit\"\n                              )\n                          where TL.period = EDLocation.period\n                      )\n                  )\n              )\n          )\n      return start of EDLocation.period\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "edTreatmentRoomTimeArrivalTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"edTreatmentRoomTimeArrivalTime\"(EDEncounter Encounter):\n  First(EDEncounter.location Location\n      with [Location] TreatmentLocation\n        such that Location.location.references(TreatmentLocation)\n          and TreatmentLocation.type in \"Emergency Department Treatment Location\"\n      where start of Location.period is not null\n      return start of Location.period\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "admitDecisionUsingEncounterOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"admitDecisionUsingEncounterOrder\"(EDEncounterInpatient Encounter):\n  First(\"ED To Inpatient Order\" AdmitOrder\n      where AdmitOrder.authoredOn during EDEncounterInpatient.period\n      return AdmitOrder.authoredOn\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "edDepartureTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"edDepartureTime\"(EDEncounter Encounter):\n  Last(\"ED Triage and Evaluation Management\".location EDLocation\n      with [Location] Location\n        such that EDLocation.location.references(Location)\n          and exists(Location.type LocationType\n              where LocationType in \"Emergency Department Location\"\n                or LocationType ~ \"Emergency room\"\n                or LocationType ~ \"Emergency trauma unit\"\n          )\n          and \n          end of EDLocation.period is not null\n          and(EDLocation.period overlaps EDEncounter.period\n              or(EDLocation.period ends 120 minutes or less before start of EDEncounter.period\n                  and exists(\"ED Evaluation and Management\" E\n                      where E = EDEncounter\n                  )\n                  and exists(\"ED Triage\" T\n                      where exists(T.location TL\n                          with [Location] TriageLocation\n                            such that TL.location.references(TriageLocation)\n                              and exists(TriageLocation.type LocationType\n                                  where LocationType in \"Emergency Department Location\"\n                                    or LocationType ~ \"Emergency room\"\n                                    or LocationType ~ \"Emergency trauma unit\"\n                              )\n                          where TL.period = EDLocation.period\n                      )\n                  )\n              )\n          )\n      return \n      end of EDLocation.period\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "admitDecisionUsingAssessment"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"admitDecisionUsingAssessment\"(EDEncounterInpatient Encounter):\n  First(\"Assessment In ED\" EDEvaluation\n      where EDEvaluation.effective.toInterval() starts during EDEncounterInpatient.period\n        and EDEvaluation.status in { 'final', 'amended', 'corrected' }\n      return start of EDEvaluation.effective.toInterval()\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "admitInpatientOrBedAssignmentEncounterOrder"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function \"admitInpatientOrBedAssignmentEncounterOrder\"(Encounter Encounter):\n  First((\"Inpatient Or Bed Assignment Encounter Order\") AdmitInpatientOrder\n      where AdmitInpatientOrder.authoredOn during Encounter.period\n      return AdmitInpatientOrder.authoredOn\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "holdingInEDAfterAdmission"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function holdingInEDAfterAdmission(EDEncounterInpatient Encounter):\n  First(\"Inpatient Encounter\" AdmittedInpatient\n      where start of AdmittedInpatient.period during EDEncounterInpatient.period\n      return start of AdmittedInpatient.period\n      sort ascending\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1244FHIRECATHOQR"
+            },
+            {
+              "url": "name",
+              "valueString": "hasPrincipalDiagnosisOf"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function hasPrincipalDiagnosisOf(TheEncounter FHIR.Encounter, diagnosisValueSet System.ValueSet):\n  exists ( ClaimElements.\"Claim Item Diagnosis\" ClaimDiagnosis\n      where ( ClaimDiagnosis.encounter.references ( TheEncounter )\n          or ClaimDiagnosis.serviced during TheEncounter.period\n          or ClaimDiagnosis.claim.billablePeriod during TheEncounter.period\n      )\n        and ( ( ClaimDiagnosis.diagnosis as CodeableConcept ) in diagnosisValueSet\n            or exists ( [FHIR.Condition] DxCondition\n                where ( ClaimDiagnosis.diagnosis as Reference ).references ( DxCondition )\n                  and DxCondition.code in diagnosisValueSet\n            )\n        )\n        and ClaimDiagnosis.diagnosisType.isPrincipalDiagnosis ( )\n  )\n    or exists ( TheEncounter.diagnosis EncDx\n        with [FHIR.Condition] EncDxCondition\n          such that EncDx.condition.references ( EncDxCondition )\n            and EncDxCondition.code in diagnosisValueSet\n        where EncDx.use ~ FHIRCommon.\"Billing\"\n          and EncDx.rank = 1\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim status\n */\n\n/*\n@description: Returns true if the given claim has a status of active\n*/\ndefine fluent function isActive(claim FHIR.Claim):\n  claim.status ~ \"claim-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ClaimStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim use\n */\n\n/*\n@description: Returns true if the given claim has a use of claim, i.e. it is a request for adjudication\nrather than a preauthorization or predetermination\n*/\ndefine fluent function isClaim(claim FHIR.Claim):\n  claim.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value Use): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toServicedInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the given Claim.item.serviced value as an interval of DateTime\n@comment: Intended only for the serviced element of a claim item, whose possible types are FHIR.date and\nFHIR.Period. A date gives a day-precision interval that starts and ends on that date; a period gives the\nsame interval.\n\nThis covers a gap in FHIRCommon 2.0.0, whose toInterval() does not accept FHIR.date: it returns null for a\ndate. Once FHIRCommon 3.0.0 is available, with a toInterval() that covers FHIR.date, calls to this function\ncan be replaced with serviced.toInterval() and this function removed.\n\nIt has its own name, rather than being an overload of toInterval(), because a library that includes both\nFHIRCommon and ClaimCommon gets no ambiguity error for a toInterval() call on a serviced element. When\nthis function was an overload of toInterval(), ClaimElements (which includes both) got null for every\nserviced date, consistent with the call being resolved to the FHIRCommon definition.\n*/\ndefine fluent function toServicedInterval(choice Choice<FHIR.date, FHIR.Period>):\n  case\n    when choice is FHIR.date then\n      Interval[ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date)), ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date))]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    else \n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if any of the given references are to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of any of the given references.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(references List<FHIR.Reference>, resource FHIR.Resource):\n  exists (references R where R.references(resource))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isPrincipalDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim diagnosis and procedure type\n */\n\n/*\n@description: Returns true if the given claim Diagnosis Type Codes identifies a principal diagnosis\n@comment: Claim.diagnosis.type is a list, so this tests for the presence of the principal diagnosis\ncode rather than comparing the element directly.\n*/\ndefine fluent function isPrincipalDiagnosis(diagnosisType List<FHIR.CodeableConcept>):\n  exists (diagnosisType T where T ~ \"diagnosistype-principal\")"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToInteger(value integer): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library ClaimElements",
+          "resource": "https://madie.cms.gov/Library/ClaimElements|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library ClaimCommon",
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system RoleCode",
+          "resource": "http://terminology.hl7.org/CodeSystem/v3-RoleCode"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Status Codes",
+          "resource": "http://hl7.org/fhir/fm-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Use Codes",
+          "resource": "http://hl7.org/fhir/claim-use"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Diagnosis Type Codes",
+          "resource": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Diagnosis Role",
+          "resource": "http://terminology.hl7.org/CodeSystem/diagnosis-role"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Evaluation and Management Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1010"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Triage",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.279"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Location",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.284"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Treatment Location",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.278"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Decision to Admit to Hospital Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.294"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Evaluation",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.163"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Admit Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.164"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Mental Health Diagnosis without Substance Use Disorders",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.285"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "Stratification 4",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Stratification 3",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Stratification 2",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Stratification 1",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "location",
+            "hospitalization",
+            "hospitalization.dischargeDisposition"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1010"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "location",
+            "hospitalization",
+            "hospitalization.dischargeDisposition"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.279"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "location",
+            "hospitalization",
+            "hospitalization.dischargeDisposition"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "location",
+            "hospitalization",
+            "hospitalization.dischargeDisposition"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id"
+          ]
+        },
+        {
+          "type": "Location",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Location"
+          ],
+          "mustSupport": [
+            "type"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "mustSupport": [
+            "period",
+            "location",
+            "condition",
+            "use",
+            "rank"
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ServiceRequest"
+          ],
+          "mustSupport": [
+            "code",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.294"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ServiceRequest"
+          ],
+          "mustSupport": [
+            "code",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/ServiceRequest"
+          ],
+          "mustSupport": [
+            "code",
+            "authoredOn"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "5751000175101",
+                  "display": "Patient bed assigned (finding)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-clinical-result"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.163"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+          ],
+          "mustSupport": [
+            "code",
+            "value"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.163"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Claim"
+          ],
+          "mustSupport": [
+            "status",
+            "use"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+          ],
+          "mustSupport": [
+            "item",
+            "id",
+            "diagnosis",
+            "claimId",
+            "sequence",
+            "type",
+            "onAdmission",
+            "diagnosisSequence",
+            "claim",
+            "category",
+            "productOrService",
+            "modifier",
+            "programCode",
+            "serviced",
+            "location",
+            "bodySite",
+            "subSite",
+            "encounter",
+            "claim.billablePeriod",
+            "diagnosisType"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Boarding"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "Boarding: The practice of holding inpatients in the ED after admission to the hospital because no hospital inpatient bed is available. (American College of Emergency Physicians \\[ACEP\\], 2018)."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "ED Observation"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "ED Observation: Observation stays are inclusive of both ED observation care in which a patient initially evaluated in the ED is cared for under observation status for an extended period of time in the ED or in a care area dedicated to observation care, as well as hospital observation stays in which a patient initially evaluated in the ED is cared for in observation status often in a hospital bed used for both inpatient or observation status admissions. Because these two forms of observation stays cannot be easily distinguished in a standardized fashion in existing electronic health record data ontologies, for the purposes of this quality measure, all observation stays have been considered an exclusion from both numerator criteria 3 and 4."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Left Without Being Seen (LWBS)"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "Left Without Being Seen (LWBS): Patients arrive to the ED for evaluation and leave before seeing a physician, advanced practice nurse, or physician's assistant."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-definitionTerm",
+      "extension": [
+        {
+          "url": "term",
+          "valueString": "Mental Health"
+        },
+        {
+          "url": "definition",
+          "valueMarkdown": "Mental Health: Mental health generally refers to mental health diagnoses, life stressors and crises, and stress-related physical symptoms (American Medical Association \\[AMA\\], 2022). For this measure, mental health conditions will be defined separately from substance use disorders."
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS1244FHIRECATHOQR",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS1244FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:1d711504-ebec-41de-81b0-d1993115eac2"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:249440b6-bdce-4f80-abb2-77a8af564171"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "endorser",
+            "display": "Endorser"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cbeId",
+      "value": "4625e",
+      "assigner": {
+        "display": "CMS Consensus Based Entity"
+      }
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "1244FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.001",
+  "name": "CMS1244FHIRECATHOQR",
+  "title": "Emergency Care Access \\& Timeliness (HOQR)FHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-02T22:00:34+00:00",
+  "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.cms.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "This measure assesses the proportion of ED encounters for patients who experience at least one emergency care access or timeliness gap.\n\nEmergency care access and timeliness gaps are inclusive of several concepts pertaining to boarding and crowding in an ED, including significantly longer ED wait times, higher left without being seen rates, longer boarding times, and longer total length of stay in the ED.",
+  "usage": "Measure Score Calculation: The measure score is first calculated at the individual ED level as the proportion of ED visits where any one of the four outcomes occurred, as defined by the numerator. Scores will be standardized z-scores by ED case volume strata (defined in ED visit volume bands of 20,000 visits). For CMS Certification Numbers (CCNs) with more than one ED, volume-adjusted z-scores are then combined as a weighted average for that CCN. A z-score of greater than zero means worse performance and less than zero means better performance, compared to like EDs.\n\nFor the purposes of this measure, a decision to admit can be captured using any of the following:\n\n* an evaluation that results in a decision to admit\n\n* an order to admit to inpatient\n\n* an order for a bed assignment\n\n* start of inpatient admission\n\nThis dQM is an episode-based measure. An episode is defined as an ED visit that ends during the measurement period. This FHIR-based measure has been derived from the QDM-based measure: CMS1244v1. Please refer to the US Quality Core Implementation Guide (<https://fhir.org/guides/onc/us-quality-core/>) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 (<https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html>).\n\n<br />",
+  "copyright": "Limited proprietary coding is contained in these specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R) was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.\n\nCPT (TM) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (TM). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "Acumen, LLC",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.acumenllc.com/"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "American College of Emergency Physicians. (2018). *Definition of boarded patient.*https://www.acep.org/patient-care/policy-statements/definition-of-boarded-patient"
+    },
+    {
+      "type": "citation",
+      "citation": "American Medical Association. (2022). *What is behavioral health?* https://www.ama-assn.org/delivering-care/public-health/what-behavioral-health"
+    },
+    {
+      "type": "citation",
+      "citation": "Centers for Disease Control and Prevention. (2021). *Emergency department visits.* <https://www.cdc.gov/nchs/fastats/emergency-department.htm>"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS1244FHIRECATHOQR"
+  ],
+  "disclaimer": "These performance specifications are not clinical guidelines, do not establish a standard of medical care, and have not been tested for all potential applications.\n\nTHE MEASURES AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.\n\nDue to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "This measure aims to reduce patient harm and improve outcomes for patients requiring emergency care in an ED by addressing the variation in emergency care and measuring access and timeliness of emergency care. There are long-standing concerns about parameters that impact access and timeliness of care in the ED. Currently, there are no national metrics to assess the proportion of patients impacted by access and timeliness gaps of ED care.",
+  "clinicalRecommendationStatement": "The goal of the Emergency Care Access \\& Timeliness (ECAT) measure is to assess and improve the safety of the 140 million ED visits that patients experience each year (Centers for Disease Control and Prevention \\[CDC\\], 2021). Limitations in access and timeliness of emergency care have been shown to be associated with harm, such as increases in mortality, delays in care, preventable errors, poor patient experience, and staff burnout. These quality limitations are also associated with increased costs of care. This ECAT measure is intended for use in CMS's Hospital Outpatient Quality Reporting (HOQR) program. The numerator is comprised of all ED visits with a quality gap in access as defined in the numerator criteria. Challenges related to emergency care access and timeliness have been increasing and have prompted public calls for action. This measure improves upon previous efforts---as in the Median Admit Decision Time to ED Departure Time measure---as it measures the mean instead of the median to highlight the presence of extreme quality gaps and captures several indicators of quality gaps by using multiple numerator criteria. Implementation of this measure, which captures multiple components of access and timeliness, can help identify facilities where patients do not receive timely access to emergency care as defined in the numerator criteria. This measure, therefore, could positively impact millions of patients who seek treatment in the ED and help address long-standing disparities in emergency care, including for patients with mental health diagnoses.",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "None"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All ED visits that end during the measurement period for all patients",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "The numerator is comprised of ED visits meeting the denominator criteria and where the patient experiences any of the following quality gaps in access:\n\n1. The patient waited longer than 60 minutes (1 hour) after arrival to the ED to be placed in a treatment room or dedicated treatment area that allows for audiovisual privacy during history-taking and physical examination, or\n2. The patient left the ED without being evaluated, or\n3. The patient boarded (time from Decision to Admit order to ED departure for admitted patients) in the ED for longer than 240 minutes (4 hours), or\n4. The patient had an ED length of stay (LOS) (time from ED arrival to ED departure as defined by the ED departure timestamp indicating when the patient physically left the ED) of longer than 480 minutes (8 hours).\n\nED encounters with ED observation stays are excluded from criteria #3 (boarding) and #4 (ED LOS). To clarify, patients who have a 'decision to admit' after an ED observation stay remain excluded from criteria #3 (boarded) calculations.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        }
+      ],
+      "stratifier": [
+        {
+          "id": "Stratification_1_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "All patients aged less than 18 years seen in the ED who do not have an ED encounter principal diagnosis consistent with mental health diagnosis. Patients who have an ED encounter principal diagnosis consistent with substance use disorders will be included in this stratification.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Stratification 1"
+          }
+        },
+        {
+          "id": "Stratification_1_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "All patients aged 18 years and older seen in the ED who do not have an ED encounter principal diagnosis consistent with mental health diagnosis. Patients who have an ED encounter principal diagnosis consistent with substance use disorders will be included in this stratification.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Stratification 2"
+          }
+        },
+        {
+          "id": "Stratification_1_3",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "All patients aged less than 18 years seen in the ED who have an ED encounter principal diagnosis consistent with mental health diagnosis.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Stratification 3"
+          }
+        },
+        {
+          "id": "Stratification_1_4",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "initial-population",
+                    "display": "Initial Population"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "denominator",
+                    "display": "Denominator"
+                  }
+                ]
+              }
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-appliesTo",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                    "code": "numerator",
+                    "display": "Numerator"
+                  }
+                ]
+              }
+            }
+          ],
+          "description": "All patients aged 18 years and older seen in the ED who have an ED encounter principal diagnosis consistent with mental health diagnosis.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Stratification 4"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-race",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    }
+  ]
+}
