@@ -1,0 +1,226 @@
+library CMS506FHIRSafeUseofOpioids version '1.0.003'
+
+using USQualityCore version '0.5.0'
+using USCore version '6.1.0-derived'
+using FHIR version '4.0.1'
+
+include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
+include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
+include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
+include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
+include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMCommon version '5.2.000' called CQMCommon
+include CQMElements version '0.5.000' called CQMElements
+include CQMInferences version '0.5.000' called CQMInferences
+include CQMConcepts version '0.5.000' called CQMConcepts
+include ClaimCommon version '0.5.000' called ClaimCommon
+include ClaimElements version '0.5.000' called ClaimElements
+include MedicationCommon version '0.2.000' called MedicationCommon
+include SupplementalDataElements version '6.1.000' called SDE
+
+codesystem "SNOMEDCT": 'http://snomed.info/sct'
+
+valueset "Cancer Related Pain": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.180'
+valueset "Discharge To Acute Care Facility": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.87'
+valueset "Discharged to Health Care Facility for Hospice Care": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.207'
+valueset "Discharged to Home for Hospice Care": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.209'
+valueset "Left Against Medical Advice": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.308'
+valueset "Medications for Opioid Use Disorder (MOUD)": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.269'
+valueset "Opioid Medication Assisted Treatment (MAT)": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.177'
+valueset "Opioid Use Disorder": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.171'
+valueset "Palliative or Hospice Care": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.600.1.1579'
+valueset "Patient Expired": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.309'
+valueset "Schedule II, III and IV Opioid Medications": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1046.241'
+valueset "Schedule IV Benzodiazepines": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1125.1'
+valueset "Sickle Cell Disease with and without Crisis": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.175'
+valueset "Encounter Inpatient": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307'
+
+code "Discharge to healthcare facility for hospice care (procedure)": '428371000124100' from "SNOMEDCT" display 'Discharge to healthcare facility for hospice care (procedure)'
+code "Discharge to home for hospice care (procedure)": '428361000124107' from "SNOMEDCT" display 'Discharge to home for hospice care (procedure)'
+code "Patient deceased during stay (discharge status = dead) (finding)": '371828006' from "SNOMEDCT" display 'Patient deceased during stay (discharge status = dead) (finding)'
+code "Left against medical advice (finding)": '445060000' from "SNOMEDCT" display 'Left against medical advice (finding)'
+
+parameter "Measurement Period" Interval<DateTime>
+
+context Patient
+
+define "Initial Population":
+  "Inpatient Encounters With An Opioid Or Benzodiazepine At Discharge"
+
+define "Denominator":
+  "Initial Population"
+
+define "Inpatient Encounter With Age Greater Than Or Equal To 18":
+  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientHospitalEncounter
+    where InpatientHospitalEncounter.status = 'finished'
+      and InpatientHospitalEncounter.period ends during day of "Measurement Period"
+      and Patient.ageInYearsAt ( date from start of InpatientHospitalEncounter.period ) >= 18
+
+define "Inpatient Encounters With An Opioid Or Benzodiazepine At Discharge":
+  "Inpatient Encounter With Age Greater Than Or Equal To 18" InpatientEncounter
+    with ( "Opioid At Discharge"
+      union "Benzodiazepine At Discharge" ) OpioidOrBenzodiazepineAtDischarge
+      such that OpioidOrBenzodiazepineAtDischarge.authoredOn during InpatientEncounter.period
+
+define "Benzodiazepine At Discharge":
+  ["USQualityCore.MedicationRequest": "Schedule IV Benzodiazepines"] BenzoMedications
+    without ["USQualityCore.TaskRejected"] TaskReject
+      such that TaskReject.focus.references ( BenzoMedications )
+        and TaskReject.code ~ FHIRCommon."Fulfill"
+    where ( BenzoMedications.isCommunity ( )
+        or BenzoMedications.isDischarge ( )
+    )
+      and ( BenzoMedications.isActive ( )
+          or BenzoMedications.isCompleted ( )
+      )
+      and BenzoMedications.isOrder ( )
+
+define "Opioid At Discharge":
+  ["USQualityCore.MedicationRequest": "Schedule II, III and IV Opioid Medications"] OpioidMedications
+    without ["USQualityCore.TaskRejected"] TaskReject
+      such that TaskReject.focus.references ( OpioidMedications )
+        and TaskReject.code ~ FHIRCommon."Fulfill"
+    where ( OpioidMedications.isCommunity ( )
+        or OpioidMedications.isDischarge ( )
+    )
+      and ( OpioidMedications.isActive ( )
+          or OpioidMedications.isCompleted ( )
+      )
+      and OpioidMedications.isOrder ( )
+
+define "Numerator":
+  ( "Denominator" InpatientEncounter
+      where ( Count("Opioid At Discharge" OpioidMedications
+            where OpioidMedications.authoredOn during InpatientEncounter.period
+            return distinct OpioidMedications.medication
+        ) >= 2
+      )
+        or ( exists ( "Opioid At Discharge" OpioidDischargeMedications
+              where OpioidDischargeMedications.authoredOn during InpatientEncounter.period
+          )
+            and exists ( "Benzodiazepine At Discharge" BenzodiazepineDischargeMedication
+                where BenzodiazepineDischargeMedication.authoredOn during InpatientEncounter.period
+            )
+        )
+  )
+
+define "Denominator Exclusion":
+  "Denominator" InpatientEncounter
+    where exists ( ["USQualityCore.ConditionProblemsHealthConcerns": "Cancer Related Pain"] CancerPainProblem
+        where CancerPainProblem.prevalencePeriod ( ) overlaps InpatientEncounter.period
+          and CancerPainProblem.isVerified ( )
+    )
+      or ( InpatientEncounter.reasonCode in "Cancer Related Pain"
+          or exists ( ["USQualityCore.ConditionEncounterDiagnosis": "Cancer Related Pain"] D
+              where D.encounter.references ( InpatientEncounter )
+          )
+          or exists ( ClaimElements."Claim Item Diagnosis" C
+              where C.isRelatedTo ( InpatientEncounter )
+                and C.diagnosis in "Cancer Related Pain"
+          )
+      )
+      or exists ( ["USQualityCore.ConditionProblemsHealthConcerns": "Sickle Cell Disease with and without Crisis"] SickleCellDiseaseProblem
+          where SickleCellDiseaseProblem.prevalencePeriod ( ) overlaps InpatientEncounter.period
+            and SickleCellDiseaseProblem.isVerified ( )
+      )
+      or ( InpatientEncounter.reasonCode in "Sickle Cell Disease with and without Crisis"
+          or exists ( ["USQualityCore.ConditionEncounterDiagnosis": "Sickle Cell Disease with and without Crisis"] D
+              where D.encounter.references ( InpatientEncounter )
+          )
+          or exists ( ClaimElements."Claim Item Diagnosis" C
+              where C.isRelatedTo ( InpatientEncounter )
+                and C.diagnosis in "Sickle Cell Disease with and without Crisis"
+          )
+      )
+      or exists ( InpatientEncounter.treatmentForOpioidUseDisorders ( ) )
+      or exists ( "Intervention Palliative Or Hospice Care" PalliativeOrHospiceCare
+          where Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+      )
+      or ( InpatientEncounter.hospitalization.dischargeDisposition in "Discharge To Acute Care Facility"
+          or InpatientEncounter.hospitalization.dischargeDisposition ~ "Discharge to home for hospice care (procedure)"
+          or InpatientEncounter.hospitalization.dischargeDisposition ~ "Discharge to healthcare facility for hospice care (procedure)"
+          or InpatientEncounter.hospitalization.dischargeDisposition ~ "Patient deceased during stay (discharge status = dead) (finding)"
+          or InpatientEncounter.hospitalization.dischargeDisposition ~ "Left against medical advice (finding)"
+      )
+
+define fluent function treatmentForOpioidUseDisorders(encounter USQualityCore.Encounter):
+  ( "Active Medications For Opioid Use Disorder" MedicationActiveTreatment
+      let MedicationPeriod: MedicationActiveTreatment.medicationRequestPeriod ( )
+      with ["USQualityCore.Procedure": "Opioid Medication Assisted Treatment (MAT)"] MAT
+        such that MedicationPeriod is not null
+          and MedicationPeriod overlaps day of MAT.performed.toInterval ( )
+          and MedicationPeriod overlaps day of encounter.period
+          and MAT.performed.toInterval ( ) overlaps encounter.period
+          and MAT.status in { 'completed', 'in-progress' }
+  )
+    union ( "Ordered Medications For Opioid Use Disorder" MedicationOrderTreatment
+        with ["USQualityCore.Procedure": "Opioid Medication Assisted Treatment (MAT)"] MAT
+          such that MedicationOrderTreatment.authoredOn during day of MAT.performed.toInterval ( )
+            and MAT.performed.toInterval ( ) overlaps encounter.period
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            and MAT.status in { 'completed', 'in-progress' }
+    )
+    union ( "Active Medications For Opioid Use Disorder" MedicationActiveTreatment
+        let MedicationPeriod: MedicationActiveTreatment.medicationRequestPeriod ( )
+        with ["USQualityCore.ConditionProblemsHealthConcerns": "Opioid Use Disorder"] OUD
+          such that MedicationPeriod is not null
+            and MedicationPeriod overlaps day of OUD.prevalencePeriod ( )
+            and MedicationPeriod overlaps day of encounter.period
+            and OUD.prevalencePeriod ( ) overlaps encounter.period
+            and OUD.isVerified ( )
+    )
+    union ( "Ordered Medications For Opioid Use Disorder" MedicationOrderTreatment
+        with ["USQualityCore.ConditionProblemsHealthConcerns": "Opioid Use Disorder"] OUD
+          such that MedicationOrderTreatment.authoredOn during day of OUD.prevalencePeriod ( )
+            and OUD.prevalencePeriod ( ) overlaps encounter.period
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            and OUD.isVerified ( )
+    )
+
+define "Active Medications For Opioid Use Disorder":
+  ["USQualityCore.MedicationRequest": "Medications for Opioid Use Disorder (MOUD)"] MedicationTreatment
+    where MedicationTreatment.isActive ( )
+      and MedicationTreatment.isOrderIntent ( )
+
+define "Ordered Medications For Opioid Use Disorder":
+  ["USQualityCore.MedicationRequest": "Medications for Opioid Use Disorder (MOUD)"] MedicationTreatment
+    without ["USQualityCore.TaskRejected"] TaskReject
+      such that TaskReject.focus.references ( MedicationTreatment )
+        and TaskReject.code ~ FHIRCommon."Fulfill"
+    where ( MedicationTreatment.isActive ( )
+        or MedicationTreatment.isCompleted ( )
+    )
+      and MedicationTreatment.isOrder ( )
+
+define "Intervention Palliative Or Hospice Care":
+  ( ["USQualityCore.ServiceRequest": "Palliative or Hospice Care"] PalliativeOrHospiceCareOrder
+      where PalliativeOrHospiceCareOrder.status in { 'active', 'completed', 'on-hold' }
+  )
+    union ( ["USQualityCore.Procedure": "Palliative or Hospice Care"] PalliativeOrHospiceCarePerformed
+        where PalliativeOrHospiceCarePerformed.status in { 'completed', 'in-progress' }
+    )
+
+define "SDE Ethnicity":
+  SDE."SDE Ethnicity"
+
+define "SDE Payer":
+  SDE."SDE Payer"
+
+define "SDE Race":
+  SDE."SDE Race"
+
+define "SDE Sex":
+  SDE."SDE Sex"
+
+define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
+  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
+      union ( CQMElements."Observation Encounter" Obs
+          where start of Obs.period before start of InpatientEncounter.period
+      )
+      union ( CQMElements."Emergency Department Encounter" ED
+          where start of ED.period before start of InpatientEncounter.period
+      ) ) ) GroupedEncounter
+      where GroupedEncounter.id = InpatientEncounter.id
+  ) ) GroupedHospitalization
+    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
