@@ -1,0 +1,297 @@
+{
+  "resourceType": "Library",
+  "id": "PCMaternal",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-xml-library"
+    ]
+  },
+  "language": "en",
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "options",
+      "parameter": [
+        {
+          "name": "translatorVersion",
+          "valueString": "5.3.0"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableLocators"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListPromotion"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableResultTypes"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableDetailedErrors"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableAnnotations"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListDemotion"
+        },
+        {
+          "name": "signatureLevel",
+          "valueString": "Overloads"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+      "valueCoding": {
+        "system": "http://loinc.org",
+        "code": "93857-1",
+        "display": "Date and time of obstetric delivery"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+      "valueCoding": {
+        "system": "http://loinc.org",
+        "code": "11778-8",
+        "display": "Delivery date Estimated"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
+      "valueReference": {
+        "reference": "#options"
+      }
+    }
+  ],
+  "url": "https://madie.cms.gov/Library/PCMaternal",
+  "identifier": [
+    {
+      "use": "official",
+      "system": "https://madie.cms.gov/login",
+      "value": "6aeaa571420d45ce089c0e7a"
+    }
+  ],
+  "version": "5.33.000",
+  "name": "PCMaternal",
+  "title": "PCMaternal",
+  "status": "active",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-11-06T22:53:29+00:00",
+  "publisher": "Joint Commission",
+  "description": "This library specifies common data elements used by PC01, PC02, PC07.",
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "USQualityCore model information",
+      "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+    },
+    {
+      "type": "depends-on",
+      "display": "FHIR model information",
+      "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRHelpers",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMInferences",
+      "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system LOINC",
+      "resource": "http://loinc.org"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Estimated Gestational Age at Delivery",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.26"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Observation Services",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set ED Visit and OB Triage",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.369"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Delivery Procedures",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.59"
+    }
+  ],
+  "dataRequirement": [
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+      ],
+      "mustSupport": [
+        "code",
+        "effective",
+        "value",
+        "status"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.26"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+      ],
+      "mustSupport": [
+        "code",
+        "value",
+        "status",
+        "effective"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "code": [
+            {
+              "system": "http://loinc.org",
+              "code": "93857-1",
+              "display": "Date and time of obstetric delivery"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+      ],
+      "mustSupport": [
+        "code",
+        "value",
+        "status",
+        "effective"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "code": [
+            {
+              "system": "http://loinc.org",
+              "code": "11778-8",
+              "display": "Delivery date Estimated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+      ],
+      "mustSupport": [
+        "value"
+      ]
+    },
+    {
+      "type": "Patient",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ]
+    },
+    {
+      "type": "Procedure",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+      ],
+      "mustSupport": [
+        "code",
+        "status",
+        "performed"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.59"
+        }
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+      ],
+      "mustSupport": [
+        "type",
+        "period",
+        "status",
+        "id"
+      ],
+      "codeFilter": [
+        {
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        }
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+      ],
+      "mustSupport": [
+        "type",
+        "period",
+        "status",
+        "id"
+      ],
+      "codeFilter": [
+        {
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.369"
+        }
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-PCMaternal.cql"
+    }
+  ]
+}
