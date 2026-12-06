@@ -1,0 +1,311 @@
+{
+  "resourceType": "Library",
+  "id": "CMS71FHIRSTKAnticoagAFFlutter",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
+      "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-xml-library"
+    ]
+  },
+  "language": "en",
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "options",
+      "parameter": [
+        {
+          "name": "translatorVersion",
+          "valueString": "5.3.0"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableLocators"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListPromotion"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableResultTypes"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableDetailedErrors"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableAnnotations"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListDemotion"
+        },
+        {
+          "name": "signatureLevel",
+          "valueString": "Overloads"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
+      "valueReference": {
+        "reference": "#options"
+      }
+    }
+  ],
+  "url": "https://madie.cms.gov/Library/CMS71FHIRSTKAnticoagAFFlutter",
+  "identifier": [
+    {
+      "use": "official",
+      "system": "https://madie.cms.gov/login",
+      "value": "CMS71FHIRSTKAnticoagAFFlutter"
+    }
+  ],
+  "version": "1.0.002",
+  "name": "CMS71FHIRSTKAnticoagAFFlutter",
+  "title": "CMS71FHIRSTKAnticoagAFFlutter",
+  "status": "active",
+  "experimental": false,
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/library-type",
+        "code": "logic-library"
+      }
+    ]
+  },
+  "date": "2026-11-02T22:12:20+00:00",
+  "publisher": "Joint Commission",
+  "description": "CMS71FHIRSTKAnticoagAFFlutter",
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "USQualityCore model information",
+      "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+    },
+    {
+      "type": "depends-on",
+      "display": "FHIR model information",
+      "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library SDE",
+      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library JC",
+      "resource": "https://madie.cms.gov/Library/JCCommon|8.39.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMCommon",
+      "resource": "https://madie.cms.gov/Library/CQMCommon|5.2.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Atrial Ablation",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.203"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set History of Atrial Ablation",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.76"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Atrial Fibrillation or Flutter",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.202"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Anticoagulant Therapy",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.200"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Medical Reason For Not Providing Treatment",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.473"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Patient Refusal",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.93"
+    }
+  ],
+  "dataRequirement": [
+    {
+      "type": "Procedure",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+      ],
+      "mustSupport": [
+        "code",
+        "status",
+        "performed"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.203"
+        }
+      ]
+    },
+    {
+      "type": "Condition",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+      ],
+      "mustSupport": [
+        "code",
+        "verificationStatus",
+        "onset"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.76"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-simple-observation"
+      ],
+      "mustSupport": [
+        "code",
+        "status",
+        "effective"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.76"
+        }
+      ]
+    },
+    {
+      "type": "Condition",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Condition"
+      ],
+      "mustSupport": [
+        "code",
+        "verificationStatus",
+        "onset"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.76"
+        }
+      ]
+    },
+    {
+      "type": "Condition",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Condition"
+      ],
+      "mustSupport": [
+        "code",
+        "verificationStatus",
+        "onset"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.202"
+        }
+      ]
+    },
+    {
+      "type": "MedicationRequest",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+      ],
+      "mustSupport": [
+        "medication",
+        "status",
+        "intent",
+        "authoredOn"
+      ],
+      "codeFilter": [
+        {
+          "path": "medication",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.200"
+        }
+      ]
+    },
+    {
+      "type": "MedicationRequest",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+      ],
+      "mustSupport": [
+        "medication.reference",
+        "status",
+        "intent",
+        "authoredOn"
+      ]
+    },
+    {
+      "type": "Medication",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Medication"
+      ],
+      "mustSupport": [
+        "id",
+        "code"
+      ]
+    },
+    {
+      "type": "Task",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+      ],
+      "mustSupport": [
+        "focus",
+        "code",
+        "statusReason"
+      ]
+    },
+    {
+      "type": "MedicationRequest",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationnotrequested"
+      ],
+      "mustSupport": [
+        "medication",
+        "reasonCode",
+        "status",
+        "intent"
+      ],
+      "codeFilter": [
+        {
+          "path": "medication",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.200"
+        }
+      ]
+    }
+  ],
+  "content": [
+    {
+      "id": "ig-loader-CMS71FHIRSTKAnticoagAFFlutter.cql"
+    }
+  ]
+}
