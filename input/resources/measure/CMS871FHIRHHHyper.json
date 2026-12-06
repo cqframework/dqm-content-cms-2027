@@ -1,0 +1,2892 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS871FHIRHHHyper",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/ratio-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "confirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "unconfirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "provisional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "differential"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "completed",
+            "display": "Completed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-status",
+            "code": "in-progress",
+            "display": "In Progress"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "final",
+            "display": "Final"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "amended",
+            "display": "Amended"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/observation-status",
+            "code": "corrected",
+            "display": "Corrected"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "428361000124107",
+            "display": "Discharge to home for hospice care (procedure)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "428371000124100",
+            "display": "Discharge to healthcare facility for hospice care (procedure)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "2045404",
+            "display": "0.005 ML dexAMETHasone 103.4 MG/ML Injection"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounter\":\n  [USQualityCore.Encounter: \"Encounter Inpatient\"] InpatientEncounter\n    where InpatientEncounter.status.value = 'finished'\n      and InpatientEncounter.period.start.value is not null\n      and InpatientEncounter.period.end.value is not null\n      and InpatientEncounter.period.start.value <= InpatientEncounter.period.end.value\n      and InpatientEncounter.period.end.value during day of \"Measurement Period\"\n      and CalculateAgeInYearsAt(FHIRHelpers.ToDate(Patient.birthDate), date from InpatientEncounter.period.start.value) >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Hospitalization Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Hospitalization Period\":\n  \"Qualifying Encounter\" InpatientEncounter\n    let HospitalPeriod: InpatientEncounter.hospitalizationWithObservation ( )\n    where HospitalPeriod.hasStart ( )\n      and HospitalPeriod.hasEnd ( )\n      and start of HospitalPeriod <= end of HospitalPeriod\n    return Tuple {\n      encounter: InpatientEncounter,\n      hospitalizationPeriod: HospitalPeriod\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Existing Diabetes Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Existing Diabetes Diagnosis\":\n  \"Encounter With Hospitalization Period\" Hospitalization\n    where ( exists ( [USQualityCore.ConditionEncounterDiagnosis: \"Diabetes\"] DiabetesEncounter\n          let OnsetPeriod: DiabetesEncounter.onset.toInterval ( )\n          where DiabetesEncounter.isVerified ( )\n            and ( DiabetesEncounter.encounter.references ( Hospitalization.encounter )\n                or exists ( Hospitalization.encounter.diagnosis EncounterDiagnosis\n                    where EncounterDiagnosis.condition.references ( DiabetesEncounter )\n                )\n                or Hospitalization.encounter.reasonReference.references ( DiabetesEncounter )\n                or exists ( Hospitalization.encounter.reasonCode EncounterReason\n                    where FHIRHelpers.ToConcept ( EncounterReason ) in \"Diabetes\"\n                )\n            )\n            and OnsetPeriod.hasStart ( )\n            and OnsetPeriod starts before end of Hospitalization.hospitalizationPeriod\n      )\n        or exists ( [USQualityCore.ConditionProblemsHealthConcerns: \"Diabetes\"] DiabetesProblem\n            let OnsetPeriod: DiabetesProblem.onset.toInterval ( )\n            where DiabetesProblem.isVerified ( )\n              and OnsetPeriod.hasStart ( )\n              and OnsetPeriod starts before end of Hospitalization.hospitalizationPeriod\n        )\n    )\n    return Hospitalization.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Administered Medications"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Administered Medications\":\n  [USQualityCore.MedicationAdministration] Administration\n    where Administration.isCompleted ( )\n      or Administration.isInProgress ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Hypoglycemic Medication Administrations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Hypoglycemic Medication Administrations\":\n  \"Administered Medications\" HypoglycemicAdministration\n    where FHIRHelpers.ToConcept ( \"GetMedicationCodeForAdministration\"(HypoglycemicAdministration) ) in \"Hypoglycemics Treatment Medications\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Hypoglycemic Medication"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Hypoglycemic Medication\":\n  \"Encounter With Hospitalization Period\" Hospitalization\n    with \"Hypoglycemic Medication Administrations\" HypoglycemicAdministration\n      such that HypoglycemicAdministration.effective.toInterval ( ) starts during Hospitalization.hospitalizationPeriod\n    return Hospitalization.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Resulted Glucose Observations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Resulted Glucose Observations\":\n  [USQualityCore.LaboratoryResultObservation: \"Glucose Lab Test Mass Per Volume\"] GlucoseTest\n    where GlucoseTest.isResulted ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Elevated Glucose Greater Than Or Equal To 200"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Elevated Glucose Greater Than Or Equal To 200\":\n  \"Encounter With Hospitalization Period\" Hospitalization\n    with \"Resulted Glucose Observations\" GlucoseTest\n      such that GlucoseTest.glucoseObservationTime ( ) during Hospitalization.hospitalizationPeriod\n        and GlucoseTest.glucoseResult ( ).unit = 'mg/dL'\n        and GlucoseTest.glucoseResult ( ) >= 200 'mg/dL'\n    return Hospitalization.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"Encounter With Existing Diabetes Diagnosis\"\n    union \"Encounter With Hypoglycemic Medication\"\n    union \"Encounter With Elevated Glucose Greater Than Or Equal To 200\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Measurement Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Measurement Population\":\n  \"Denominator\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Days In Hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Days In Hospitalization\":\n  \"Encounter With Hospitalization Period\" Hospitalization\n    let RelevantPeriod: Hospitalization.hospitalizationPeriod.hospitalDaysMax10 ( )\n    with \"Measurement Population\" InpatientEncounter\n      such that Hospitalization.encounter.id.value = InpatientEncounter.id.value\n    return Tuple {\n      encounter: Hospitalization.encounter,\n      hospitalizationPeriod: Hospitalization.hospitalizationPeriod,\n      relevantPeriod: RelevantPeriod,\n      // Avoid calling toDayNumbers() with an upper bound of zero.\n      \n      relevantDays: if duration in hours of RelevantPeriod >= 24 then RelevantPeriod.safeDaysInPeriod ( ) \n        else List < Tuple {\n        dayIndex Integer,\n        dayPeriod Interval<DateTime>\n      } > { }\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Days With Glucose Results"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Days With Glucose Results\":\n  \"Days In Hospitalization\" InpatientHospitalDays\n    return Tuple {\n      encounter: InpatientHospitalDays.encounter,\n      relevantPeriod: InpatientHospitalDays.relevantPeriod,\n      relevantDays: ( InpatientHospitalDays.relevantDays EncounterDay\n          let DayGlucoseTests: ( \"Resulted Glucose Observations\" GlucoseTest\n              where GlucoseTest.glucoseObservationTime ( ) during EncounterDay.dayPeriod\n          )\n          return Tuple {\n            dayNumber: EncounterDay.dayIndex,\n            dayPeriod: EncounterDay.dayPeriod,\n            hasSevereResult: exists ( DayGlucoseTests GlucoseTest\n                let GlucoseResult: GlucoseTest.glucoseResult ( )\n                where GlucoseResult.unit = 'mg/dL'\n                  and GlucoseResult > 300 'mg/dL'\n            ),\n            hasElevatedResult: exists ( DayGlucoseTests GlucoseTest\n                let GlucoseResult: GlucoseTest.glucoseResult ( )\n                where GlucoseResult.unit = 'mg/dL'\n                  and GlucoseResult >= 200 'mg/dL'\n            ),\n            // Preserve \"any non-null result\", not \"any numeric mg/dL result\".\n            \n            hasNoGlucoseTest: not exists ( DayGlucoseTests GlucoseTest\n                where GlucoseTest.value is not null\n            )\n          }\n      )\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Days With Hyperglycemic Events"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Days With Hyperglycemic Events\":\n  \"Days With Glucose Results\" EncounterWithResultDays\n    let EligibleEventDays: ( EncounterWithResultDays.relevantDays EncounterDay\n        where EncounterDay.dayNumber > 1\n        return Tuple {\n          dayIndex: EncounterDay.dayNumber,\n          dayPeriod: EncounterDay.dayPeriod,\n          hasHyperglycemicEvent: EncounterDay.hasSevereResult\n            or ( EncounterDay.dayNumber > 2\n                and EncounterDay.hasNoGlucoseTest\n                and exists ( EncounterWithResultDays.relevantDays PreviousDay\n                    where PreviousDay.dayNumber = EncounterDay.dayNumber - 1\n                      and PreviousDay.hasElevatedResult\n                )\n                and exists ( EncounterWithResultDays.relevantDays TwoDaysPrevious\n                    where TwoDaysPrevious.dayNumber = EncounterDay.dayNumber - 2\n                      and TwoDaysPrevious.hasElevatedResult\n                )\n            )\n        }\n    )\n    return Tuple {\n      encounter: EncounterWithResultDays.encounter,\n      relevantPeriod: EncounterWithResultDays.relevantPeriod,\n      eligibleEventDays: EligibleEventDays\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population With Hospitalization Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population With Hospitalization Period\":\n  \"Encounter With Hospitalization Period\" Hospitalization\n    with \"Initial Population\" InpatientEncounter\n      such that Hospitalization.encounter.id.value = InpatientEncounter.id.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Glucose Greater Than 600 Within 1 Hour Prior To And 6 Hours After Encounter Start"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Glucose Greater Than 600 Within 1 Hour Prior To And 6 Hours After Encounter Start\":\n  \"Initial Population With Hospitalization Period\" Hospitalization\n    with \"Resulted Glucose Observations\" GlucoseTest\n      such that GlucoseTest.glucoseResult ( ).unit = 'mg/dL'\n        and GlucoseTest.glucoseResult ( ) > 600 'mg/dL'\n        and GlucoseTest.glucoseObservationTime ( ) during Interval[start of Hospitalization.hospitalizationPeriod - 1 hour, start of Hospitalization.hospitalizationPeriod + 6 hours]\n        and GlucoseTest.glucoseObservationTime ( ) before Hospitalization.encounter.period.end.value\n    return Hospitalization.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Comfort Measures Care"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Comfort Measures Care\":\n  ( [USQualityCore.Procedure: \"Comfort Measures\"] ComfortProcedure\n      where ComfortProcedure.status.value = 'completed'\n  )\n    union ( [USQualityCore.ServiceRequest: \"Comfort Measures\"] ComfortRequest\n        where ComfortRequest.status.value in { 'active', 'completed' }\n          and ComfortRequest.intent.value in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }\n          and ComfortRequest.doNotPerform.value is not true\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Comfort Measures During Hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Comfort Measures During Hospitalization\":\n  \"Initial Population With Hospitalization Period\" Hospitalization\n    with \"Comfort Measures Care\" ComfortCare\n      such that ( case\n          when ComfortCare is USQualityCore.Procedure then ( ComfortCare as USQualityCore.Procedure ).performed.toInterval ( )\n          when ComfortCare is USQualityCore.ServiceRequest then ( ComfortCare as USQualityCore.ServiceRequest ).authoredOn.toInterval ( ) \n          else null as Interval<DateTime>end\n      ) starts during Hospitalization.hospitalizationPeriod\n    return Hospitalization.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Discharge For Hospice Care"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Discharge For Hospice Care\":\n  \"Initial Population\" InpatientEncounter\n    let DischargeDisposition: FHIRHelpers.ToConcept ( InpatientEncounter.hospitalization.dischargeDisposition )\n    where DischargeDisposition ~ \"Discharge to home for hospice care (procedure)\"\n      or DischargeDisposition ~ \"Discharge to healthcare facility for hospice care (procedure)\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Early Glucose Greater Than 600 Or With Comfort Or Hospice Care"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Early Glucose Greater Than 600 Or With Comfort Or Hospice Care\":\n  \"Encounter With Glucose Greater Than 600 Within 1 Hour Prior To And 6 Hours After Encounter Start\"\n    union \"Encounter With Comfort Measures During Hospitalization\"\n    union \"Encounter With Discharge For Hospice Care\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator Exclusions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator Exclusions\":\n  \"Encounter With Early Glucose Greater Than 600 Or With Comfort Or Hospice Care\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE SOT Recipient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE SOT Recipient\":\n  ( \"Initial Population With Hospitalization Period\" Hospitalization\n      with [USQualityCore.Procedure: \"Solid Organ Transplant Procedures\"] TransplantProcedure\n        such that TransplantProcedure.status.value = 'completed'\n          and TransplantProcedure.performed.toInterval ( ) overlaps Interval[start of Hospitalization.hospitalizationPeriod - 1 year, end of Hospitalization.hospitalizationPeriod]\n      return Hospitalization.encounter\n  )\n    union ( \"Initial Population\" InpatientEncounter\n        where exists ( ( \"GetEncounterDiagnosisRows\"(InpatientEncounter) ) TransplantDiagnosis\n            where TransplantDiagnosis.diagnosis in \"Solid Organ Transplant Diagnosis Codes\"\n              and TransplantDiagnosis.POA in \"Present on Admission or Clinically Undetermined\"\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With Hyperglycemic Events"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With Hyperglycemic Events\":\n  \"Days With Hyperglycemic Events\" HyperglycemicEventDays\n    where exists ( HyperglycemicEventDays.eligibleEventDays EligibleEventDay\n        where EligibleEventDay.hasHyperglycemicEvent\n    )\n    return HyperglycemicEventDays.encounter"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Encounter With Hyperglycemic Events\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions\":\n  \"Encounter With Early Glucose Greater Than 600 Or With Comfort Or Hospice Care\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Pulse Methylprednisolone Administrations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Pulse Methylprednisolone Administrations\":\n  \"Administered Medications\" MethylprednisoloneAdministration\n    let MedicationCode: FHIRHelpers.ToConcept ( \"GetMedicationCodeForAdministration\"(MethylprednisoloneAdministration) ),\n    AdministeredDose: MethylprednisoloneAdministration.administrationDose ( )\n    where MedicationCode in \"Methylprednisolone\"\n      and AdministeredDose.unit = 'mg'\n      and AdministeredDose between 500 'mg' and 1000 'mg'\n      and FHIRHelpers.ToConcept ( MethylprednisoloneAdministration.dosage.route ) in \"Intravenous route\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Pulse Dexamethasone Administrations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Pulse Dexamethasone Administrations\":\n  \"Administered Medications\" DexamethasoneAdministration\n    let MedicationCode: FHIRHelpers.ToConcept ( \"GetMedicationCodeForAdministration\"(DexamethasoneAdministration) ),\n    AdministeredDose: DexamethasoneAdministration.administrationDose ( )\n    where MedicationCode ~ \"0.005 ML dexAMETHasone 103.4 MG/ML Injection\"\n      and AdministeredDose.unit = 'mg'\n      and AdministeredDose between 50 'mg' and 200 'mg'\n      and FHIRHelpers.ToConcept ( DexamethasoneAdministration.dosage.route ) in \"Intravenous route\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Pulse Glucocorticoid Therapy Recipient"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Pulse Glucocorticoid Therapy Recipient\":\n  ( \"Initial Population With Hospitalization Period\" Hospitalization\n      with \"Pulse Methylprednisolone Administrations\" MethylprednisoloneAdministration\n        such that MethylprednisoloneAdministration.effective.toInterval ( ) during Hospitalization.hospitalizationPeriod\n      return Hospitalization.encounter\n  )\n    union ( \"Initial Population With Hospitalization Period\" Hospitalization\n        with \"Pulse Dexamethasone Administrations\" DexamethasoneAdministration\n          such that DexamethasoneAdministration.effective.toInterval ( ) during Hospitalization.hospitalizationPeriod\n        return Hospitalization.encounter\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator Observations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Numerator Observations\"(qualifyingEncounter USQualityCore.Encounter):\n  singleton from ( \"Days With Hyperglycemic Events\" EncounterWithEventDays\n      where EncounterWithEventDays.encounter.id.value = qualifyingEncounter.id.value\n      return all if qualifyingEncounter.id.value in \"Numerator Exclusions\".id.value then 0 \n        else Count(EncounterWithEventDays.eligibleEventDays EligibleEventDay\n          where EligibleEventDay.hasHyperglycemicEvent\n      )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalizationWithObservation"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Hospitalization with Observation returns the total interval from the start of any immediately prior emergency department visit through the observation visit to the discharge of the given encounter\n*/\ndefine fluent function hospitalizationWithObservation(TheEncounter Encounter ):\n  TheEncounter Visit\n  \t\tlet ObsVisit: Last([Encounter: \"Observation Services\"] LastObs\n  \t\t\t\twhere LastObs.status = 'finished'\n            and LastObs.period ends 1 hour or less on or before start of Visit.period\n  \t\t\t\tsort by end of period\n  \t\t\t),\n  \t\t\tVisitStart: Coalesce(start of ObsVisit.period, start of Visit.period),\n  \t\t\tEDVisit: Last([Encounter: \"Emergency Department Visit\"] LastED\n  \t\t\t\twhere LastED.status = 'finished'\n            and LastED.period ends 1 hour or less on or before VisitStart\n  \t\t\t\tsort by end of period\n  \t\t\t)\n  \t\treturn Interval[Coalesce(start of EDVisit.period, VisitStart), end of Visit.period]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hasStart"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Given an interval, return true if the interval has a starting boundary specified\n(i.e. the start of the interval is not null and not the minimum DateTime value)\n*/\ndefine fluent function hasStart(period Interval<DateTime>):\n  not ( start of period is null\n      or start of period = minimum DateTime\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hasEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Given an interval, returns true if the interval has an ending boundary specified\n(i.e. the end of the interval is not null and not the maximum DateTime value)\n*/\ndefine fluent function hasEnd(period Interval<DateTime>):\n  not (\n    end of period is null\n      or end of period = maximum DateTime\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalDaysMax10"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function hospitalDaysMax10(period Interval<DateTime>):\n  if period.hasStart ( )\n    and period.hasEnd ( )\n    and start of period <= end of period then Interval[start of period, Min({ \n    end of period, start of period + 10 days }\n  )]\n    else null as Interval<DateTime>"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isVerified"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition either has no verification status or has a verification status of confirmed, unconfirmed, provisional, or differential\n*/\ndefine fluent function isVerified(condition FHIR.Condition):\n  condition.verificationStatus is not null implies\n    (condition.verificationStatus ~ \"confirmed\"\n      or condition.verificationStatus ~ \"unconfirmed\"\n      or condition.verificationStatus ~ \"provisional\"\n      or condition.verificationStatus ~ \"differential\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given reference is to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of the given reference.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(reference FHIR.Reference, resource FHIR.Resource):\n  resource.id = Last(Split(reference.reference, '/'))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if any of the given references are to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of any of the given references.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(references List<FHIR.Reference>, resource FHIR.Resource):\n  exists (references R where R.references(resource))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration status\n */\n\n/*\n@description: Returns true if the given medication administration has a status of completed\n*/\ndefine fluent function isCompleted(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationAdministrationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isInProgress"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given medication administration has a status of in-progress\n*/\ndefine fluent function isInProgress(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-in-progress\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "GetMedicationCodeForAdministration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"GetMedicationCodeForAdministration\"(administration USQualityCore.MedicationAdministration):\n  case\n    when administration.medication is FHIR.CodeableConcept then administration.medication as FHIR.CodeableConcept\n    when administration.medication is FHIR.Reference then \"ResolveReferencedMedicationCode\"(administration, administration.medication as FHIR.Reference) \n    else null as FHIR.CodeableConcept end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "ResolveReferencedMedicationCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"ResolveReferencedMedicationCode\"(administration USQualityCore.MedicationAdministration, medicationReference FHIR.Reference):\n  if medicationReference.reference.value is null then null as FHIR.CodeableConcept \n    else if StartsWith(medicationReference.reference.value, '#') then singleton from ( administration.contained ContainedResource\n      where ContainedResource is FHIR.Medication\n        and ( '#' & ContainedResource.id.value ) = medicationReference.reference.value\n      return all ( ContainedResource as FHIR.Medication ).code\n  ) \n    else singleton from ( [USQualityCore.Medication] ReferencedMedication\n      where \"MatchesResourceReference\"(medicationReference, 'Medication', ReferencedMedication.id.value)\n      return all ReferencedMedication.code\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "MatchesResourceReference"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"MatchesResourceReference\"(resourceReference FHIR.Reference, resourceType String, resourceId String):\n  resourceReference.reference.value is not null\n    and resourceId is not null\n    and ( resourceReference.reference.value = ( resourceType & '/' & resourceId )\n        or ( ( StartsWith(resourceReference.reference.value, 'http://')\n              or StartsWith(resourceReference.reference.value, 'https://')\n          )\n            and EndsWith(resourceReference.reference.value, '/' & resourceType & '/' & resourceId)\n        )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isResulted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given observation has status final, amended, or corrected\n*/\ndefine fluent function isResulted(observation FHIR.Observation):\n  observation.status ~ \"observation-final\".code\n    or observation.status ~ \"observation-amended\".code\n    or observation.status ~ \"observation-corrected\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "glucoseObservationTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function glucoseObservationTime(glucoseTest FHIR.Observation):\n  ( glucoseTest.effective.toInterval ( ) ) EffectivePeriod\n    return if EffectivePeriod.hasStart ( ) then start of EffectivePeriod \n      else if EffectivePeriod.hasEnd ( ) then end of EffectivePeriod \n      else null as DateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "glucoseResult"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function glucoseResult(glucoseTest FHIR.Observation):\n  FHIRHelpers.ToQuantity ( glucoseTest.value as FHIR.Quantity )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "safeDaysInPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function safeDaysInPeriod(period Interval<DateTime>):\n  ( expand { Interval[1, ( duration in days between start of period and end of period )]} ) DayNumber\n    let startPeriod: start of period + ( 24 hours * ( end of DayNumber - 1 ) ),\n    endPeriod: if hours between startPeriod and end of period < 24 then startPeriod \n      else start of period + ( 24 hours * end of DayNumber )\n    return Tuple {\n      dayIndex: end of DayNumber,\n      dayPeriod: Interval[startPeriod, endPeriod )\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "GetEncounterDiagnosisRows"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"GetEncounterDiagnosisRows\"(inpatientEncounter USQualityCore.Encounter):\n  inpatientEncounter.diagnosis EncounterDiagnosis\n    let DiagnosisCondition: \"ResolveConditionForEncounterDiagnosis\"(inpatientEncounter, EncounterDiagnosis.condition)\n    return all Tuple {\n      encounterId: inpatientEncounter.id.value,\n      diagnosis: FHIRHelpers.ToConcept ( DiagnosisCondition.code ),\n      POA: FHIRHelpers.ToConcept ( EncounterDiagnosis.presentOnAdmission ( ) )\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "ResolveConditionForEncounterDiagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"ResolveConditionForEncounterDiagnosis\"(inpatientEncounter USQualityCore.Encounter, diagnosisReference FHIR.Reference):\n  if diagnosisReference.reference.value is null then null as FHIR.Condition \n    else if StartsWith(diagnosisReference.reference.value, '#') then singleton from ( inpatientEncounter.contained ContainedResource\n      where ContainedResource is FHIR.Condition\n        and ( '#' & ContainedResource.id.value ) = diagnosisReference.reference.value\n      return all ContainedResource as FHIR.Condition\n  ) \n    else singleton from ( [FHIR.Condition] DiagnosisCondition\n      where \"MatchesResourceReference\"(diagnosisReference, 'Condition', DiagnosisCondition.id.value)\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "presentOnAdmission"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the presentOnAdmission extension\n*/\ndefine fluent function presentOnAdmission(diagnosis USQualityCore.\"Encounter.Diagnosis\"):\n  diagnosis.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter-diagnosisPresentOnAdmission').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Observations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Denominator Observations\"(qualifyingEncounter USQualityCore.Encounter):\n  singleton from ( \"Days With Hyperglycemic Events\" EncounterWithEventDays\n      where EncounterWithEventDays.encounter.id.value = qualifyingEncounter.id.value\n      return all if qualifyingEncounter.id.value in \"Denominator Exclusions\".id.value then 0 \n        else Count(EncounterWithEventDays.eligibleEventDays)\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS871FHIRHHHyper"
+            },
+            {
+              "url": "name",
+              "valueString": "administrationDose"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function administrationDose(administration USQualityCore.MedicationAdministration):\n  FHIRHelpers.ToQuantity ( administration.dosage.dose as FHIR.Quantity )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMCommon",
+          "resource": "https://madie.cms.gov/Library/CQMCommon|5.2.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library MedicationCommon",
+          "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USQualityCoreCommon",
+          "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionVerificationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system MedicationAdministrationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/medication-admin-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ObservationStatusCodes",
+          "resource": "http://hl7.org/fhir/observation-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system RXNORM",
+          "resource": "http://www.nlm.nih.gov/research/umls/rxnorm"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Diabetes",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Hypoglycemics Treatment Medications",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.394"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Glucose Lab Test Mass Per Volume",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.34"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Comfort Measures",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/1.3.6.1.4.1.33895.1.3.0.45"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Solid Organ Transplant Procedures",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.16"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Solid Organ Transplant Diagnosis Codes",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.23"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Present on Admission or Clinically Undetermined",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1147.197"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Methylprednisolone",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.25"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Intravenous route",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.222"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Numerator Exclusions",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "Denominator Exclusions",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE SOT Recipient",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Pulse Glucocorticoid Therapy Recipient",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "birthDate",
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "status.value",
+            "period",
+            "period.start",
+            "period.start.value",
+            "period.end",
+            "period.end.value",
+            "condition",
+            "id",
+            "id.value",
+            "hospitalization",
+            "hospitalization.dischargeDisposition",
+            "value"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "id",
+            "condition",
+            "id.value",
+            "hospitalization",
+            "hospitalization.dischargeDisposition",
+            "value"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "verificationStatus",
+            "id",
+            "id.value"
+          ]
+        },
+        {
+          "type": "Resource",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Resource"
+          ],
+          "mustSupport": [
+            "id"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code",
+            "onset",
+            "encounter"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.103.12.1001"
+            }
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
+          ],
+          "mustSupport": [
+            "status"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+          ],
+          "mustSupport": [
+            "id",
+            "id.value",
+            "effective",
+            "medication",
+            "dosage",
+            "dosage.dose",
+            "dosage.route"
+          ]
+        },
+        {
+          "type": "Medication",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Medication"
+          ],
+          "mustSupport": [
+            "code"
+          ]
+        },
+        {
+          "type": "Medication",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medication"
+          ],
+          "mustSupport": [
+            "id",
+            "id.value",
+            "code"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Observation"
+          ],
+          "mustSupport": [
+            "status",
+            "effective",
+            "value"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.34"
+            }
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "status.value"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/1.3.6.1.4.1.33895.1.3.0.45"
+            }
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "performed"
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "status.value",
+            "performed"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.16"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "status.value",
+            "intent",
+            "intent.value",
+            "doNotPerform",
+            "doNotPerform.value"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/1.3.6.1.4.1.33895.1.3.0.45"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "authoredOn"
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS871FHIRHHHyper",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS871FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:c44ca609-d795-4715-a8fc-1b0b30e46048"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:ac9680b2-e745-4297-8191-fadd4fbe275e"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "endorser",
+            "display": "Endorser"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cbeId",
+      "value": "3533e",
+      "assigner": {
+        "display": "CMS Consensus Based Entity"
+      }
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "0871FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.001",
+  "name": "CMS871FHIRHHHyper",
+  "title": "Hospital Harm - Severe HyperglycemiaFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-11-03T01:31:50+00:00",
+  "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.cms.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "This measure assesses the ratio of inpatient hospital days for patients age 18 years and older with a hyperglycemic event per the total qualifying inpatient hospital days for that encounter",
+  "usage": "For this measure, glucose test results must be reported using Unified Code for Units of Measure (UCUM) code milligrams per deciliter, written as \"mg/dL\"​. Variations such as \"mg/dl\", \"MG/dL\", \"MG/DL\", or \"mg/DL\" are not accepted​. If a glucose result is recorded in millimoles per liter (mmol/L), convert the result to \"mg/dL\" before submitting it​.\n\nThe specimen source for the glucose test is blood, serum, plasma, or interstitial fluid, and can be obtained by a laboratory test, a POC test, or a continuous glucose monitor. Glucose test results from urine specimens are not considered.\n\nThis measure includes two measure observations used to calculate the ratio of the number of inpatient hyperglycemic event days over the total number of eligible inpatient hospital days. This measure evaluates the first 10 days of an eligible inpatient hospitalization in determining eligible days for the measure observations (i.e., the length of stay is truncated to 10 days when the length exceeds 10 days). Patients admitted for longer length of stays are likely to have more complex medical conditions.\n\nIn determining eligible days for the measure observations, this measure does not evaluate the last day if it was less than a 24-hour period.\n\nThe \"Days In Hospitalization\" logic within measure observation 1 (associated with the denominator) and measure observation 2 (associated with the numerator), in conjunction with other logic, returns the day number (e.g., day 1 to day 10) for each day within the hospitalization period to determine the eligible hospital days and hyperglycemic event days, respectively (e.g., from day 2 to day 10).\n\nWhen evaluating for days with a glucose level \\>300 mg/dL, the first 24-hour period of the inpatient hospitalization is not evaluated to account for potentially poor glucose control outside of the hospital setting or that preceded the start of hospital care.\n\nSince the measure does not count any hyperglycemic events that occur in the first 24 hours, day 1 is not considered an eligible hospital day for the measure observations. Eligible days range from day 2 up to day 10. However, the measure does allow day 1 to be counted for the numerator as one of the preceding days for a day where no glucose result is found or a glucose result of a null value is returned. In this instance, the measure could evaluate day 1 as one of the two days preceding the day with no glucose result or glucose result of a null value to see if there was a glucose value \\>=200 mg/dL on day 1.\n\nMultiple hyperglycemic events can occur during a 'day,' but this is still considered one hyperglycemic event day.\n\nIn this ratio measure, both the denominator and numerator populations flow separately from the same initial population. Therefore, the same exclusion criteria must be applied to both the denominator and numerator to prevent excluded cases from being considered.\n\nThis dQM is an episode-based measure. An episode is defined as each inpatient hospitalization or encounter that ends during the measurement period.\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS871v6. Please refer to the US Quality Core Implementation Guide (<https://fhir.org/guides/onc/us-quality-core/>) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 (<https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality->core.html).",
+  "copyright": "Limited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets. Mathematica disclaims all liability for use or accuracy of any third-party codes contained in the specifications.\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "Mathematica",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.mathematica.org/"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "American Diabetes Association Professional Practice Committee. (2026). Diabetes Care in the Hospital: Standards of Medical Care in Diabetes-2026. Diabetes Care, 49(Supplement_1), S339-S335.https://doi.org/10.2337/dc26-S016"
+    },
+    {
+      "type": "citation",
+      "citation": "Centers for Disease Control and Prevention. (2024). National Diabetes Statistics Report. <https://www.cdc.gov/diabetes/php/data-research/index.html>"
+    },
+    {
+      "type": "citation",
+      "citation": "Dhatariya, K., \\& Umpierrez, G. E. (2024). Management of diabetes and hyperglycemia in hospitalized patients. *Endotext* . <https://www.ncbi.nlm.nih.gov/books/NBK279093/>"
+    },
+    {
+      "type": "citation",
+      "citation": "Donihi, A.C., Gibson, J.M., Noschese, M.L., et al. (2011). Effect of targeted glycemic management program on provider response to inpatient hyperglycemia. Endocr Pract. 2011; (4)552-557"
+    },
+    {
+      "type": "citation",
+      "citation": "Gosmanov, A.R., Gosmanova, E.O., Kitabchi, A.E. (2021). Hyperglycemic Crises: Diabetic Ketoacidosis and Hyperglycemic Hyperosmolar State. \\[Updated 2021 May 9\\]. In: Feingold KR, Anawalt B, Boyce A, et al., editors. Endotext \\[Internet\\]. South Dartmouth (MA): MDText.com, Inc.; 2000-. Available from: https://www.ncbi.nlm.nih.gov/books/NBK279052/"
+    },
+    {
+      "type": "citation",
+      "citation": "Huang, M., Li, D., Zhang, C., Yang, R., Bai, X., \\& Gan, X. (2025). Implementation of an evidence-based protocol for blood glucose management in critically ill adult patients: A pilot study. *Nursing in Critical Care, 30* (4), e70080. [++https://doi.org/10.1111/nicc.70080++](https://doi.org/10.1111/nicc.70080)"
+    },
+    {
+      "type": "citation",
+      "citation": "Jamesen, E., Nevalainen, P.L., Eskelinen, A., et al. (2015). Risk factors for perioperative hyperglycemia in primary hip and knee replacements. Acta Orthop. 2015; 86(2):175-182"
+    },
+    {
+      "type": "citation",
+      "citation": "Korytkowski, M.T., Muniyappa, R., Antinori-Lent, K., Donihi, A.C., Drincic, A.T, Hirsch, I.B., Luger, A., McDonnell, M.E., Murad, M.H., Nielsen, C., Pegg, C., Rushakoff, R.J., Santesso, N., Umpierrez, G.E. (2022). Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings: An Endocrine Society Clinical Practice Guideline, The Journal of Clinical Endocrinology \\& Metabolism, Volume 107, Issue 8, August 2022, Pages 2101-2128, https://doi.org/10.1210/clinem/dgac278"
+    },
+    {
+      "type": "citation",
+      "citation": "Levy, N., \\& Dhatariya, K. (2019). Pre-operative optimisation of the surgical patient with diagnosed and undiagnosed diabetes: a practical review. *Anaesthesia, 74* *Suppl 1* , 58--66. <https://doi.org/10.1111/anae.14510>"
+    },
+    {
+      "type": "citation",
+      "citation": "Mendez, C.E., Ata, A., Rourke, J.M., et al. (2015). Daily inpatient glycemic survey (DINGS): A process to remotely identify and assist in the management of hospitalized patients with diabetes and hyperglycemia. Endocr Pract. 2015;21(8):927-935"
+    },
+    {
+      "type": "citation",
+      "citation": "Mouri, M. I., \\& Badireddy, M. (2023). Hyperglycemia. *StatPearls* . <https://www.ncbi.nlm.nih.gov/books/NBK430900>"
+    },
+    {
+      "type": "citation",
+      "citation": "Sathya, B., Davis, R., Taveira, T., et al. (2013). Intensity of peri-operative glycemic control and postoperative outcomes in patients with diabetes: a meta-analysis. Diabetes Res Clin Pract. 2013;102(1):815.10.1016/j.diabres.2013.05.003"
+    },
+    {
+      "type": "citation",
+      "citation": "Swanson, C. M., Potter, D. J., Kongable, G. L., \\& Cook, C. B. (2011). Update on inpatient glycemic control in hospitals in the United States. Endocrine Practice: *Official Journal of the American College of Endocrinology and the American Association of Clinical Endocrinologists, 17* (6), 853--861. <https://doi.org/10.4158/EP11042.OR>"
+    },
+    {
+      "type": "citation",
+      "citation": "Umpierrez, G., Cardona, S., Pasquel, F., et al. (2015). Randomized controlled trial of intensive versus conservative glucose control in patients undergoing coronary artery bypass graft surgery: gluco-CABG trial. Diabetes Care. 2015;38(9):1665-1672"
+    },
+    {
+      "type": "citation",
+      "citation": "Umpierrez, G.E., Hellman, R., Korytkowski, M.T., et al. (2012). Management of Hyperglycemia in Hospitalized Patients in Non-critical Care Setting: An Endocrine Society Clinical Practice Guideline. J Clin Endocrinol Metab. 2012;97, 16-38"
+    },
+    {
+      "type": "citation",
+      "citation": "Wilson, L. M., Herzig, S. J., Marcantonio, E. R., Steinman, M. A., Schonberg, M. A., Wang, B. X., Hileman-Kaplan, E., \\& Anderson, T. S. (2025). Management of diabetes and hyperglycemia in the hospital: a systematic review of clinical practice guidelines. *Diabetes Care* , *48* (4), 655--664. [++https://doi.org/10.2337/dc24-2510++](https://doi.org/10.2337/dc24-2510)"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS871FHIRHHHyper"
+  ],
+  "disclaimer": "This performance measure is not a clinical guideline, does not establish a standard of medical care, and has not been tested for all potential applications.\n\nTHE MEASURES AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.\n\nDue to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "Hyperglycemia can be challenging to address in the inpatient setting because many factors influence blood glucose levels, including acute illness, nutritional intake, use of glucocorticoids, and presence of diabetes. Elevated blood glucose levels \\>200 mg/dL are associated with mortality, infections, and hospital complications (Dhatariya, 2024). As hyperglycemia worsens, patients may experience lethargy, focal neurologic deficits, or altered mental status, which could progress to coma (Mouri, 2023). However, strategies do exist for hospitals to prevent severe hyperglycemia. These include establishing protocols and computerized provider order entry to prevent medication-related errors, and performing consistent audits, monitoring, and staff education (American Diabetes Association, 2026).\n\nBlood glucose levels that constitute hyperglycemia vary among clinical guidelines and depend on individual patient factors, such severity of illness (Wilson, 2025; Huang, 2024). This measure provides a standardized, actionable definition of severe hyperglycemia for hospitals to monitor and respond to.\n\nMonitoring severe hyperglycemia to prevent adverse outcomes within the inpatient setting is an important feature of quality care. Diabetes prevalence, a major risk factor for severe hyperglycemia, is high among U.S. adults, with 14.7% estimated to have diabetes and 3.4% to have undiagnosed diabetes. People with diabetes have frequent interactions with the health care system, with approximately 7.86 million hospital encounters in 2020 (Centers for Disease Control and Prevention, 2024). Hyperglycemia occurs frequently among hospitalized patients, not just among patients with diabetes; the prevalence of elevated blood glucose \\>180 mg/dL is estimated to be 32.2% among intensive care unit (ICU) patients and 32.0% among non-ICU patients regardless of diabetes diagnosis (Swanson, 2011).\n\nA priority population for hyperglycemic management are surgical patients. Patients with peri- and postoperative hyperglycemia are at increased risk of poor outcomes and longer hospital stays (Levy, 2019; Mouri, 2023). Engaging multidisciplinary teams for surgical patients at risk for hyperglycemia has been shown to improve outcomes.\n\nAdvancements in glycemic control for patients with diabetes, such as continuous glucose monitoring and insulin pumps, have the potential to benefit inpatient care for patients with diabetes (American Diabetes Association, 2026). Professional societies continue to explore evidence for management of these processes in inpatient settings to strengthen guidelines.\n\nIt should be noted that this measure does not aim to measure overall glucose control in hospitalized patients; rather, its goal is to assess the occurrence and extent of severe hyperglycemia.",
+  "clinicalRecommendationStatement": "Multiple guidelines address recommended levels of glycemic control, though these do not define severe hyperglycemia:\n\n<br />\n\nFrom Section 16, Diabetes Care in the Hospital, in the Standards of Care in Diabetes by the American Diabetes Association (American Diabetes Association Professional Practice Committee, 2026):\n\n* 16.4a Insulin should be initiated or intensified for treatment of persistent hyperglycemia starting at a threshold of \\>=180 mg/dL (\\>=10.0 mmol/L) (confirmed on two occasions within 24 hours) for the majority of critically ill individuals (those in the ICU).\n\n* 16.4b Insulin and/or other glucose-lowering therapies should be initiated or intensified for treatment of persistent hyperglycemia starting at a threshold of \\>=180 mg/dL (\\>=10.0 mmol/L) (confirmed on two occasions within 24 hours) for the majority of noncritically ill individuals (those not in the ICU).\n\n* 16.5a Once therapy is initiated, a glycemic goal of 140--180 mg/dL (7.8--10.0 mmol/L) is recommended for most critically ill individuals (those in the ICU) with hyperglycemia. More stringent individualized glycemic goals may be appropriate for selected critically ill individuals if they can be achieved without significant hypoglycemia.\n\n* 16.5b For noncritically ill individuals (those not in the ICU), a glycemic goal of 100--180 mg/dL (5.6-10.0 mmol/L) is recommended if it can be achieved without significant hypoglycemia.\n\nFrom Management of Hyperglycemia in Hospitalized Adult Patients in Non-Critical Care Settings: An Endocrine Society Clinical Practice Guideline (Korytkowski et al., 2022):\n\n* Recommendation 1.1: In adults with insulin-treated diabetes hospitalized for noncritical illness who are at high risk of hypoglycemia, we suggest the use of real-time continuous glucose monitoring with confirmatory bedside point-of-care blood glucose (POC-BG) monitoring for adjustments in insulin dosing rather than POC-BG testing alone in hospital settings where resources and training are available.\n\n* Recommendation 10.1: In adults with no prior history of diabetes hospitalized for noncritical illness with hyperglycemia \\[defined as blood glucose \\>140 mg/dL (7.8 mmol/L)\\] during hospitalization, we suggest initial therapy with correctional insulin over scheduled insulin therapy (defined as basal or basal/bolus insulin) to maintain glucose targets in the range of 100-180 mg/dL (5.6-10.0 mmol/L). For patients with persistent hyperglycemia \\[\\>=2 POC-BG measurements \\>=180 mg/dL (\\>=10.0 mmol/L) in a 24-hour period on correctional insulin alone\\], we suggest the addition of scheduled insulin therapy.\n\n* Recommendation 10.2: In adults with diabetes treated with diet or noninsulin diabetes medications prior to admission, we suggest initial therapy with correctional insulin or scheduled insulin therapy to maintain glucose targets in the range of 100-180 mg/dL (5.6-10.0 mmol/L). For hospitalized adults started on correctional insulin alone and with persistent hyperglycemia \\[\\>=2 POC-BG measurements \\>=180 mg/dL in a 24-hour period (\\>=10.0 mmol/L)\\], we suggest addition of scheduled insulin therapy. We suggest initiation of scheduled insulin therapy for patients with confirmed admission blood glucose \\>=180 mg/dL (\\>=10.0 mmol/L).\n\n* Recommendation 10.3: In adults with insulin-treated diabetes prior to admission who are hospitalized for noncritical illness, we recommend continuation of the scheduled insulin regimen modified for nutritional status and severity of illness to maintain glucose targets in the range of 100-180 mg/dL (5.6-10.0 mmol/L).\n\n* Remarks: Reductions in the dose of basal insulin (by 10% to 20%) at time of hospitalization may be required for patients on basal heavy insulin regimens (defined as doses of basal insulin \\>=0.6 to 1.0 units/kg/day), in which basal insulin is being used inappropriately to cover meal-related excursions in blood glucose.\n\nThere is no clinically accepted cutoff for severe hyperglycemia. Studies have used thresholds of \\>140, \\>180, \\>300, \\>350, and \\>400 mg/dL, among other values (American Diabetes Association Professional Practice Committee, 2026; Umpierrez et al., 2012, 2015; Jamesen et al., 2015; Donihi et al., 2011; Mendez et al., 2015; Seisa et al., 2022). Blood glucose level \\<180 mg/dL is associated with lower rates of mortality and stroke compared with a target glucose \\<200 mg/dL (Sathya et al., 2013).\n\nGlycemic goals may also differ among hospitalized patients. For inpatient management of hyperglycemia in noncritical care, the expert consensus recommends a target range of 100--180 mg/dL (5.6--10.0 mmol/L) for noncritically ill patients with \"new\" hyperglycemia as well as for people with known diabetes prior to admission. Higher glycemic levels up to 250 mg/dL (13.9 mmol/L) may be acceptable in selected populations (e.g., terminally ill patients with short life expectancy, with advanced kidney failure \\[and/or on dialysis\\], at high risk for hypoglycemia, and/or with labile glycemic excursions). In these individuals, less aggressive treatment goals that would help avoid symptomatic hypoglycemia and/or hyperglycemia are often appropriate (American Diabetes Association Professional Practice Committee, 2026). In older patients with a prior history of severe hypoglycemia, some degree of hyperglycemia may be tolerated to maximize safety. Intensive insulin therapy to target glucose of 100--140 mg/dL in the ICU did not significantly reduce perioperative complications compared with target glucose of 141--180 mg/dL after coronary artery bypass surgery (Umpierrez et al., 2015). The current recommendation is to maintain a blood glucose level between 140-180 mg/dL (7.8-10.0 mmol/L) in both cardiac and non-cardiac ICU patients (Sreedharan et al., 2022).\n\n<br />\n\nFor patients who present with hyperglycemic crises, neurologic status must be monitored closely, with frequent re-examination. Care should be taken to prevent over-correction of hyperglycemia and hyperosmolarity following initial ﬂuid resuscitation of these patients to prevent cerebral edema, which carries a high mortality rate (Gosmanov et al., 2021).",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "ratio",
+                "display": "Ratio"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "Encounter"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "outcome",
+                "display": "Outcome"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "None"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "decrease",
+                "display": "Decreased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "Inpatient hospitalizations for patients age 18 years and older that end during the measurement period, as well as either:\n\n* A diagnosis of diabetes that starts before the end of the hospitalization; or\n\n* Administration of at least one dose of insulin or any hypoglycemic medication that starts during the hospitalization; or\n\n* Presence of at least one glucose value \\>=200 mg/dL at any time during the hospitalization.\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "* Inpatient hospitalizations for patients with a glucose result of \\>600 mg/dL anytime between 1 hour prior to the start of the hospitalization to 6 hours after the start of the hospitalization.\n\n* Inpatient hospitalizations for patients who have comfort care measures ordered or provided during the hospitalization.\n\n* Inpatient hospitalizations for patients who have a discharge disposition to hospice care at home or in a health care facility.\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Inpatient hospitalizations for patients with a hyperglycemic event day within the first 10 days of the hospitalization except during the first 24 hours and the last period before discharge from the hospital if that period is less than 24 hours.\n\nA hyperglycemic event day is defined as:\n\n* A day with at least one glucose value \\>300 mg/dL.\n\nOR\n\n* A day where a glucose test and result was not found or a glucose test returns a null value, and the day was immediately preceded by two contiguous, consecutive days where at least one glucose value during each of the two days was \\>=200 mg/dL.\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "description": "* Inpatient hospitalizations for patients with a glucose result of \\>600 mg/dL anytime between 1 hour prior to the start of the hospitalization to 6 hours after the start of the hospitalization.\n\n  <br />\n\n* Inpatient hospitalizations for patients who have comfort care measures ordered or provided during the hospitalization.\n\n  <br />\n\n* Inpatient hospitalizations for patients who have a discharge disposition to hospice care at home or in a health care facility.\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator Exclusions"
+          }
+        },
+        {
+          "id": "MeasureObservation_1_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-aggregateMethod",
+              "valueCode": "sum"
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-criteriaReference",
+              "valueString": "Denominator_1"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "description": "Measure observation 1, associated with the denominator of the ratio: The total number of eligible days of the inpatient hospitalizations that meet the initial population/denominator criteria and do not meet the denominator exclusion criteria.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Observations"
+          }
+        },
+        {
+          "id": "MeasureObservation_1_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-aggregateMethod",
+              "valueCode": "sum"
+            },
+            {
+              "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-criteriaReference",
+              "valueString": "Numerator_1"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "description": "Measure observation 2, associated with the numerator of the ratio: The total number of hyperglycemic event days during the inpatient hospitalizations that meet the numerator criteria and do not meet the numerator exclusion criteria.",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator Observations"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-race",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    },
+    {
+      "id": "sde-sot-recipient",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE SOT Recipient",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE SOT Recipient"
+      }
+    },
+    {
+      "id": "sde-pulse-glucocorticoid-therapy-recipient",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "valueCode": "data-collection"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Pulse Glucocorticoid Therapy Recipient",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Pulse Glucocorticoid Therapy Recipient"
+      }
+    }
+  ]
+}
