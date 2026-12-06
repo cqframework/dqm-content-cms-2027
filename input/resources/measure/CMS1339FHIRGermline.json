@@ -1,0 +1,2541 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS1339FHIRGermline",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "97656-3",
+            "display": "Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "258232002",
+            "display": "Cancer staging (tumor staging)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "306250006",
+            "display": "Referral to genetic counselor (procedure)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "1187332001",
+            "display": "Adenocarcinoma (morphologic abnormality)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "45410002",
+            "display": "Acinar cell carcinoma (morphologic abnormality)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Presence Of Germline Test Result"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Presence Of Germline Test Result\":\n  [USQualityCore.LaboratoryResultObservation: \"Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method\"] GermlineTesting\n    where GermlineTesting.value is not null\n      and GermlineTesting.status in { 'final', 'amended', 'corrected' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Female With Newly Diagnosed Breast Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Female With Newly Diagnosed Breast Cancer\":\n  ( [USQualityCore.ConditionProblemsHealthConcerns: \"Breast Cancer\"]\n    union [USQualityCore.ConditionEncounterDiagnosis: \"Breast Cancer\"] ) BreastCancerDx\n    where Count(([USQualityCore.ConditionProblemsHealthConcerns: \"Breast Cancer\"]\n        union [USQualityCore.ConditionEncounterDiagnosis: \"Breast Cancer\"]) PriorBreastCaDx\n        where start of PriorBreastCaDx.onset.toInterval() before(start of \"Measurement Period\" - 6 months)\n    ) = 0\n      and start of BreastCancerDx.onset.toInterval ( ) during Interval[start of \"Measurement Period\" - 6 months, start of \"Measurement Period\" + 6 months )\n      and Patient.gender = 'female'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Female Aged 18 Through 65 Newly Diagnosed With Breast Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Female Aged 18 Through 65 Newly Diagnosed With Breast Cancer\":\n  \"Female With Newly Diagnosed Breast Cancer\" FemaleNewBreastCaDx\n    where AgeInYearsAt(date from start of FemaleNewBreastCaDx.onset.toInterval()) in Interval[18, 65]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Female Aged 66 And Older Newly Diagnosed With Breast Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Female Aged 66 And Older Newly Diagnosed With Breast Cancer\":\n  \"Female With Newly Diagnosed Breast Cancer\" FemaleNewBreastCaDx\n    where AgeInYearsAt(date from start of FemaleNewBreastCaDx.onset.toInterval()) >= 66"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Female Aged 66 And Older With Triple-Negative Or Stage IV Or Family History Of Breast Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Female Aged 66 And Older With Triple-Negative Or Stage IV Or Family History Of Breast Cancer\":\n  \"Female Aged 66 And Older Newly Diagnosed With Breast Cancer\" FirstEverBreastCancer\n    where exists ( [USQualityCore.LaboratoryResultObservation: \"Estrogen_receptor_labtest\"] ERTest\n        where FHIRHelpers.ToConcept ( ERTest.value ) in \"Negative Result\"\n          and ERTest.issued 6 months or less on or after day of start of FirstEverBreastCancer.onset.toInterval ( )\n          and ERTest.status in { 'final', 'amended', 'corrected' }\n    )\n      and exists ( [USQualityCore.LaboratoryResultObservation: \"Progesterone_receptor_labtest\"] PRTest\n          where FHIRHelpers.ToConcept ( PRTest.value ) in \"Negative Result\"\n            and PRTest.issued 6 months or less on or after day of start of FirstEverBreastCancer.onset.toInterval ( )\n            and PRTest.status in { 'final', 'amended', 'corrected' }\n      )\n      and exists ( [USQualityCore.LaboratoryResultObservation: \"HER2 Presence in Tissue\"] HER2Test\n          where FHIRHelpers.ToConcept ( HER2Test.value ) in \"Negative Result\"\n            and HER2Test.issued 6 months or less on or after day of start of FirstEverBreastCancer.onset.toInterval ( )\n            and HER2Test.status in { 'final', 'amended', 'corrected' }\n      )\n      or exists ( [USQualityCore.Procedure: \"Cancer staging (tumor staging)\"] CancerStaging\n          where ( CancerStaging.outcome in \"Cancer Stage 4\"\n              or CancerStaging.outcome in \"Cancer Stage M1\"\n          )\n            and CancerStaging.performed.toInterval ( ) starts on or after day of start of FirstEverBreastCancer.onset.toInterval ( )\n            and CancerStaging.status = 'completed'\n      )\n      or exists ( ( [USQualityCore.ConditionEncounterDiagnosis: \"Secondary Cancer\"]\n          union [USQualityCore.ConditionProblemsHealthConcerns: \"Secondary Cancer\"] ) SecondaryCa\n          where SecondaryCa.onset.toInterval ( ) starts same day as start of FirstEverBreastCancer.onset.toInterval ( )\n      )\n      or exists ( ( [USQualityCore.ConditionEncounterDiagnosis: \"Family History of Selected Cancers\"]\n          union [USQualityCore.ConditionProblemsHealthConcerns: \"Family History of Selected Cancers\"] ) FamilyHxCancer\n          where FamilyHxCancer.recordedDate on or before end of FirstEverBreastCancer.onset.toInterval ( )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Male Aged 18 Or Older Newly Diagnosed With Breast Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Male Aged 18 Or Older Newly Diagnosed With Breast Cancer\":\n  ( [USQualityCore.ConditionProblemsHealthConcerns: \"Breast Cancer Male\"]\n    union [USQualityCore.ConditionEncounterDiagnosis: \"Breast Cancer Male\"] ) MaleBreastCa\n    where Count(([USQualityCore.ConditionProblemsHealthConcerns: \"Breast Cancer Male\"]\n        union [USQualityCore.ConditionEncounterDiagnosis: \"Breast Cancer Male\"]) PriorMaleBreastCa\n        where start of PriorMaleBreastCa.onset.toInterval() before(start of \"Measurement Period\" - 6 months)\n    ) = 0\n      and AgeInYearsAt(date from start of MaleBreastCa.onset.toInterval()) >= 18\n      and MaleBreastCa.onset.toInterval ( ) starts during Interval[start of \"Measurement Period\" - 6 months, start of \"Measurement Period\" + 6 months )\n      and Patient.gender = 'male'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Aged 18 Or Older Newly Diagnosed Prostate Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Aged 18 Or Older Newly Diagnosed Prostate Cancer\":\n  ( [USQualityCore.ConditionProblemsHealthConcerns: \"Prostate Cancer\"]\n    union [USQualityCore.ConditionProblemsHealthConcerns: \"Prostate Cancer\"] ) ProstateCa\n    where Count(([USQualityCore.ConditionProblemsHealthConcerns: \"Prostate Cancer\"]\n        union [USQualityCore.ConditionProblemsHealthConcerns: \"Prostate Cancer\"]) PriorProstateCa\n        where start of PriorProstateCa.onset.toInterval() before(start of \"Measurement Period\" - 6 months)\n    ) = 0\n      and AgeInYearsAt(date from start of ProstateCa.onset.toInterval()) >= 18\n      and ProstateCa.onset.toInterval ( ) starts during Interval[start of \"Measurement Period\" - 6 months, start of \"Measurement Period\" + 6 months )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Stage IV Prostate Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Stage IV Prostate Cancer\":\n  [USQualityCore.Procedure: \"Cancer staging (tumor staging)\"] CancerStaging\n    where ( CancerStaging.outcome in \"Cancer Stage 4\"\n        or CancerStaging.outcome in \"Cancer Stage M1\"\n    )\n      and CancerStaging.status = 'completed'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Aged 18 Or Older Newly Diagnosed Non Metastatic Prostate Cancer With Family History Of Prostate Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Aged 18 Or Older Newly Diagnosed Non Metastatic Prostate Cancer With Family History Of Prostate Cancer\":\n  \"Aged 18 Or Older Newly Diagnosed Prostate Cancer\" FirstEverProstateCancer\n    where exists ( ( [USQualityCore.ConditionEncounterDiagnosis: \"Family History of Selected Cancers\"]\n        union [USQualityCore.ConditionProblemsHealthConcerns: \"Family History of Selected Cancers\"] ) FamilyHxCancer\n        where FamilyHxCancer.recordedDate on or before end of FirstEverProstateCancer.onset.toInterval ( )\n    )\n      and not exists ( ( ( [USQualityCore.ConditionProblemsHealthConcerns: \"Secondary Cancer\"]\n            union [USQualityCore.ConditionEncounterDiagnosis: \"Secondary Cancer\"] ) MetastaticCancer\n            where MetastaticCancer.onset.toInterval ( ) starts same day as start of FirstEverProstateCancer.onset.toInterval ( )\n        )\n          union ( \"Stage IV Prostate Cancer\" Stage4ProstateCancer\n              where Stage4ProstateCancer.performed.toInterval ( ) starts on or after day of start of FirstEverProstateCancer.onset.toInterval ( )\n          )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Aged 18 Or Older Newly Diagnosed Metastatic Or Stage 4 Prostate Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Aged 18 Or Older Newly Diagnosed Metastatic Or Stage 4 Prostate Cancer\":\n  \"Aged 18 Or Older Newly Diagnosed Prostate Cancer\" FirstEverProstateCancer\n    where exists ( ( [USQualityCore.ConditionProblemsHealthConcerns: \"Secondary Cancer\"]\n        union [USQualityCore.ConditionEncounterDiagnosis: \"Secondary Cancer\"] ) MetastaticCancer\n        where MetastaticCancer.onset.toInterval ( ) starts same day as start of FirstEverProstateCancer.onset.toInterval ( )\n    )\n      or exists ( \"Stage IV Prostate Cancer\" Stage4ProstateCancer\n          where Stage4ProstateCancer.performed.toInterval ( ) starts on or after day of start of FirstEverProstateCancer.onset.toInterval ( )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Aged 18 Or Older Newly Diagnosed Ovarian Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Aged 18 Or Older Newly Diagnosed Ovarian Cancer\":\n  ( [USQualityCore.ConditionProblemsHealthConcerns: \"Ovarian Cancer\"]\n    union [USQualityCore.ConditionEncounterDiagnosis: \"Ovarian Cancer\"] ) OvarianCa\n    where Count(([USQualityCore.ConditionProblemsHealthConcerns: \"Ovarian Cancer\"]\n        union [USQualityCore.ConditionEncounterDiagnosis: \"Ovarian Cancer\"]) PriorOvarianCa\n        where start of PriorOvarianCa.onset.toInterval() before(start of \"Measurement Period\" - 6 months)\n    ) = 0\n      and AgeInYearsAt(date from start of OvarianCa.onset.toInterval()) >= 18\n      and OvarianCa.onset.toInterval ( ) starts during Interval[start of \"Measurement Period\" - 6 months, start of \"Measurement Period\" + 6 months]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "First Eligible New Primary Cancer Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"First Eligible New Primary Cancer Diagnosis\":\n  First((\"Female Aged 18 Through 65 Newly Diagnosed With Breast Cancer\"\n      union \"Female Aged 66 And Older With Triple-Negative Or Stage IV Or Family History Of Breast Cancer\"\n      union \"Male Aged 18 Or Older Newly Diagnosed With Breast Cancer\"\n      union \"Aged 18 Or Older Newly Diagnosed Non Metastatic Prostate Cancer With Family History Of Prostate Cancer\"\n      union \"Aged 18 Or Older Newly Diagnosed Metastatic Or Stage 4 Prostate Cancer\"\n      union \"Aged 18 Or Older Newly Diagnosed Ovarian Cancer\") AllCancers\n      sort by start of onset.toInterval()\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator 1\":\n  exists ( \"Presence Of Germline Test Result\" GermlineTesting\n      with \"First Eligible New Primary Cancer Diagnosis\" FirstCancerDx\n        such that GermlineTesting.issued 6 months or less on or after day of start of FirstCancerDx.onset.toInterval ( )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Order Of Germline Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Order Of Germline Testing\":\n  [USQualityCore.ServiceRequest: \"Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method\"] GermlineTestOrdered\n    where GermlineTestOrdered.intent = 'order'\n      and GermlineTestOrdered.status in { 'active', 'completed' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Visit With Genetic Counseling"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Visit With Genetic Counseling\":\n  [USQualityCore.Encounter: \"Genetic Counseling\"] GeneticCounselingVisit\n    where GeneticCounselingVisit.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Referral To Genetic Counseling"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Referral To Genetic Counseling\":\n  [USQualityCore.ServiceRequest: \"Referral to genetic counselor (procedure)\"] ReferGeneticCounseling\n    where ReferGeneticCounseling.intent = 'order'\n      and ReferGeneticCounseling.status in { 'active', 'completed' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Documentation Of Patient Decline Or Refusal Of Germline Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Documentation Of Patient Decline Or Refusal Of Germline Testing\":\n  ( [USQualityCore.ServiceNotRequested: \"Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method\"]\n    union [USQualityCore.ServiceNotRequested: \"Genetic Counseling\"]\n    union [USQualityCore.ServiceNotRequested: \"Referral to genetic counselor (procedure)\"] ) GermlineOrderNotDone\n    where GermlineOrderNotDone.reasonRefused ( ) in \"Patient Declined Or Refused Genetic Testing\"\n      and GermlineOrderNotDone.status = 'completed'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Germline Testing Order Or Visit With Genetic Counseling Or Referral To Genetic Counseling Or Decline Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Germline Testing Order Or Visit With Genetic Counseling Or Referral To Genetic Counseling Or Decline Testing\":\n  \"Order Of Germline Testing\"\n    union \"Visit With Genetic Counseling\"\n    union \"Referral To Genetic Counseling\"\n    union \"Documentation Of Patient Decline Or Refusal Of Germline Testing\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator 3"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator 3\":\n  not \"Numerator 1\"\n    and exists ( \"Germline Testing Order Or Visit With Genetic Counseling Or Referral To Genetic Counseling Or Decline Testing\" GerlimeOrderVisitReferDecline\n        with \"First Eligible New Primary Cancer Diagnosis\" FirstCancerDx\n          such that ( GerlimeOrderVisitReferDecline.authoredOn 6 months or less on or after day of start of FirstCancerDx.onset.toInterval ( )\n              or GerlimeOrderVisitReferDecline.period starts 6 months or less on or after day of start of FirstCancerDx.onset.toInterval ( )\n          )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Aged 18 Or Older Newly Diagnosed Pancreatic Cancer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\":\n  ( [USQualityCore.ConditionProblemsHealthConcerns: \"Pancreatic Cancer\"]\n    union [USQualityCore.ConditionEncounterDiagnosis: \"Pancreatic Cancer\"] ) PancreasCa\n    where Count(([USQualityCore.ConditionProblemsHealthConcerns: \"Pancreatic Cancer\"]\n        union [USQualityCore.ConditionEncounterDiagnosis: \"Pancreatic Cancer\"]) PriorPancreasCa\n        where start of PriorPancreasCa.onset.toInterval() before(start of \"Measurement Period\" - 6 months)\n    ) = 0\n      and AgeInYearsAt(date from start of PancreasCa.onset.toInterval()) >= 18\n      and PancreasCa.onset.toInterval ( ) starts during Interval[start of \"Measurement Period\" - 6 months, start of \"Measurement Period\" + 6 months]\n      and exists ( ( [USQualityCore.ConditionProblemsHealthConcerns: \"Adenocarcinoma (morphologic abnormality)\"]\n          union [USQualityCore.ConditionEncounterDiagnosis: \"Adenocarcinoma (morphologic abnormality)\"]\n          union [USQualityCore.ConditionProblemsHealthConcerns: \"Acinar cell carcinoma (morphologic abnormality)\"]\n          union [USQualityCore.ConditionEncounterDiagnosis: \"Acinar cell carcinoma (morphologic abnormality)\"] ) PancreasCaHistology\n          where PancreasCaHistology.onset.toInterval ( ) starts on or after day of start of PancreasCa.onset.toInterval ( )\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Has At Least Two Visits During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has At Least Two Visits During Measurement Period\":\n  Count(([USQualityCore.Encounter: \"Office Visit\"]) ValidEncounter\n      where ValidEncounter.period during \"Measurement Period\"\n        and ValidEncounter.status = 'finished'\n  ) >= 2"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Pancreatic Cancer Diagnosis Date"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Pancreatic Cancer Diagnosis Date\":\n  \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\" PancreasCancer\n    return start of PancreasCancer.onset.toInterval ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "First Eligible New Primary Cancer Diagnosis Date"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"First Eligible New Primary Cancer Diagnosis Date\":\n  \"First Eligible New Primary Cancer Diagnosis\" FirstEligibleCancer\n    return start of FirstEligibleCancer.onset.toInterval ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population 2"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population 2\":\n  \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\" is not null\n    and \"Has At Least Two Visits During Measurement Period\"\n    and exists ( \"Pancreatic Cancer Diagnosis Date\" PancreaticCaDate\n        where PancreaticCaDate before \"First Eligible New Primary Cancer Diagnosis Date\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator 2"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator 2\":\n  \"Initial Population 2\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator 2"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator 2\":\n  exists ( \"Presence Of Germline Test Result\" GermlineTesting\n      with \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\" FirstPancreaticCaDx\n        such that GermlineTesting.issued 3 months or less on or after day of start of FirstPancreaticCaDx.onset.toInterval ( )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator 4"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator 4\":\n  not \"Numerator 2\"\n    and exists ( \"Germline Testing Order Or Visit With Genetic Counseling Or Referral To Genetic Counseling Or Decline Testing\" GerlimeOrderVisitReferDecline\n        with \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\" FirstPancreaticCaDx\n          such that ( GerlimeOrderVisitReferDecline.authoredOn 3 months or less on or after day of start of FirstPancreaticCaDx.onset.toInterval ( )\n              or GerlimeOrderVisitReferDecline.period starts 3 months or less on or after day of start of FirstPancreaticCaDx.onset.toInterval ( )\n          )\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population 1\":\n  \"First Eligible New Primary Cancer Diagnosis\" is not null\n    and \"Has At Least Two Visits During Measurement Period\"\n    and not exists ( \"Pancreatic Cancer Diagnosis Date\" PancreaticCaDate\n        where PancreaticCaDate before \"First Eligible New Primary Cancer Diagnosis Date\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions 1\":\n  exists ( \"Presence Of Germline Test Result\" GermlineTesting\n      with \"First Eligible New Primary Cancer Diagnosis\" FirstCancerDx\n        such that GermlineTesting.issued before day of start of FirstCancerDx.onset.toInterval ( )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator Exclusions 2"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator Exclusions 2\":\n  exists ( \"Presence Of Germline Test Result\" GermlineTesting\n      with \"Aged 18 Or Older Newly Diagnosed Pancreatic Cancer\" FirstPancreaticCaDx\n        such that GermlineTesting.issued before day of start of FirstPancreaticCaDx.onset.toInterval ( )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1339FHIRGermline"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator 1\":\n  \"Initial Population 1\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value AdministrativeGender): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ProcedureStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestIntent): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ServiceRequestStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "reasonRefused"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Medication Administration Not Done\n*/\ndefine fluent function reasonRefused(serviceNotRequested ServiceNotRequested):\n  serviceNotRequested.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USQualityCoreCommon",
+          "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Breast Cancer",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.185"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Estrogen_receptor_labtest",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1260.356"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Negative Result",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Progesterone_receptor_labtest",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1260.354"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set HER2 Presence in Tissue",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.207"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Cancer Stage 4",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.240"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Cancer Stage M1",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.241"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Secondary Cancer",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.253"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Family History of Selected Cancers",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.272"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Breast Cancer Male",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.252"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Prostate Cancer",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.319"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Ovarian Cancer",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.536"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Genetic Counseling",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.254"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Patient Declined Or Refused Genetic Testing",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.3.269"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Pancreatic Cancer",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.214"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Office Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1001"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator 3",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator 2",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Numerator 4",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Numerator 1",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Numerator 2",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Initial Population 1",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator Exclusions 1",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Initial Population 2",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator Exclusions 2",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator 1",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "issued",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1260.356"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "issued",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1260.354"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "issued",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.207"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "issued"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "97656-3",
+                  "display": "Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "gender"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.185"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.252"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.319"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.272"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.253"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.536"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.214"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "1187332001",
+                  "display": "Adenocarcinoma (morphologic abnormality)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-problems-health-concerns"
+          ],
+          "mustSupport": [
+            "code",
+            "onset"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "45410002",
+                  "display": "Acinar cell carcinoma (morphologic abnormality)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.185"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.252"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.272"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.253"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1116.536"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.214"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "1187332001",
+                  "display": "Adenocarcinoma (morphologic abnormality)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-condition-encounter-diagnosis"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "45410002",
+                  "display": "Acinar cell carcinoma (morphologic abnormality)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "outcome",
+            "performed",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "258232002",
+                  "display": "Cancer staging (tumor staging)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "97656-3",
+                  "display": "Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicerequest"
+          ],
+          "mustSupport": [
+            "code",
+            "intent",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "306250006",
+                  "display": "Referral to genetic counselor (procedure)"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.254"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1001"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "97656-3",
+                  "display": "Hereditary cancer multigene analysis in Blood or Tissue by Molecular genetics method"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.1444.5.254"
+            }
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "code",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "code": [
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "306250006",
+                  "display": "Referral to genetic counselor (procedure)"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS1339FHIRGermline",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS1339FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:77033919-099a-4446-a458-4b054620a0d5"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:f17f61bb-882d-4545-a4b6-bf68d1d6b259"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "1339FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "0.0.002",
+  "name": "CMS1339FHIRGermline",
+  "title": "Appropriate Germline Testing for Cancer PatientsFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-10-14T15:00:40+00:00",
+  "publisher": "American Society of Clinical Oncology",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "www.asco.org"
+        }
+      ]
+    }
+  ],
+  "description": "Percentage of patients, aged 18 and older, diagnosed with breast, pancreas, prostate, or ovarian cancer who undergo germline testing within the appropriate timeframe following diagnosis",
+  "usage": "DENOMINATOR:\n\nThis measure assesses germline testing eligibility at the time of initial cancer diagnosis. Because clinical indications for testing may evolve with disease progression or recurrence, clinicians should periodically re-evaluate a patient's need for germline testing in accordance with current guidelines, particularly if testing was not originally indicated.\n\n<br />\n\nNUMERATOR:\n\nFor the purposes of the measure calculation, the following scenarios indicate pursuit of germline testing:\n\n* Presence of germline test results, or\n\n* Evidence of germline testing order, or\n\n* Evidence of patient referral to or visit with genetic counseling, or\n\n* Documentation of patient decline or refusal of germline testing\n\nN1 and N2 and N3 and N4 have mutually exclusive patient populations, such that the presence of germline test results within the appropriate timeframe will fall into N1 or N2 regardless of the additional presence of testing order, or patient referral to or visit with genetic counseling.",
+  "copyright": "Copyright 2026 American Society of Clinical Oncology. All Rights Reserved.\n\n<br />\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\n<br />\n\nThis material contains content from LOINC (http://loinc.org). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\n<br />\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\n<br />\n\nSome measures use RxNorm, a standardized nomenclature and coding for clinical drugs and drug delivery devices, which is made publicly available courtesy of the U.S. National Library of Medicine (NLM), National Institutes of Health, Department of Health and Human Services. NLM is not responsible for the measures and does not endorse or recommend this or any other product.\n\n<br />\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "American Society of Clinical Oncology",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "www.asco.org"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "American Cancer Society. (2026, January). *Key statistics for breast cancer* . ++https://www.cancer.org/cancer/types/breast-cancer/key-statistics.html++"
+    },
+    {
+      "type": "citation",
+      "citation": "Bedrosian, I., Somerfield, M. R., Achatz, M. I., Boughey, J. C., Curigliano, G., Friedman, S., Kohlmann, W. K., Kurian, A. W., Laronga, C., Lynce, F., Norquist, B. S., Plichta, J. K., Rodriguez, P., Shah, P. D., Tischkowitz, M., Wood, M., Yadav, S., Yao, K., \\& Robson, M. E. (2024). Germline testing in patients with breast cancer: ASCO--Society of Surgical Oncology guideline. *Journal of Clinical Oncology* , *42* (5), 584--604. ++https://doi.org/10.1200/JCO.23.02225++"
+    },
+    {
+      "type": "citation",
+      "citation": "Beidler, L. B., Zayhowski, K., Nahorniak, M., Loo, S., Gignac, G. A., Wang, C., \\& Gunn, C. M. (2025). Perceptions and use of germline genetic testing among patients with prostate cancer. *JCO Oncology Practice* , *21* (10), 1468--1474. ++https://ascopubs.org/doi/full/10.1200/OP-24-00624++"
+    },
+    {
+      "type": "citation",
+      "citation": "Grewal, U. S., Patel, R. R., Loeffler, B. T., Rathjens, S., Abdilleh, K., Zelada-Arenas, F., Hornstein, N. J., Brown, T. J., Concors, S. J., Fei, N. H., Sharif, S., \\& Chandrasekharan, C. (2026). Germline genetic testing among patients with pancreatic adenocarcinoma: A Pancreatic Cancer Action Network Patient Survey. *Cancer* , *132* (10), e70446. ++https://doi.org/10.1002/cncr.70446++"
+    },
+    {
+      "type": "citation",
+      "citation": "Karpel, H. C., Sasse, S., \\& Pothuri, B. (2025). Missed opportunities: Germline testing following tumor sequencing. *Gynecologic Oncology* , *199* , 51--56. ++https://doi.org/10.1016/j.ygyno.2025.06.011++"
+    },
+    {
+      "type": "citation",
+      "citation": "Konstantinopoulos, P. A., Norquist, B., Lacchetti, C., Armstrong, D., Grisham, R. N., Goodfellow, P. J., Kohn, E. C., Levine, D. A., Liu, J. F., Lu, K. H., Sparacio, D., \\& Annunziata, C. M. (2020). Germline and somatic tumor testing in epithelial ovarian cancer: ASCO guideline. *Journal of Clinical Oncology* , *38* (11), 1222--1245. ++https://doi.org/10.1200/JCO.19.02960++"
+    },
+    {
+      "type": "citation",
+      "citation": "Korn, S. M., Qian, Z., Zurl, H., Piccolini, A., Pohl, K. K., Lipsitz, S. R., Zhang, J., Kibel, A. S., Moore, C. M., Rana, H. Q., Kilbridge, K. L., Shariat, S. F., Giri, V. N., Loeb, S., Trinh, Q. D., \\& Cole, A. P. (2025). Geographic variability in germline genetic testing for prostate cancer: A nationwide Medicare claims study with evidence of low uptake. *Journal of the National Comprehensive Cancer Network* , *23* (12), e257074. ++https://doi.org/10.6004/jnccn.2025.7074++"
+    },
+    {
+      "type": "citation",
+      "citation": "Lustgarten Foundation. (2026, January 15). *New report: ACS Cancer Facts \\& Figures 2026 report five-year relative survival rate for pancreatic cancer remains at 13%* . ++https://lustgarten.org/new-report-acs-cancer-facts-figures-2026-report-five-year-relative-survival-rate-for-pancreatic-cancer-remains-at-13/++"
+    },
+    {
+      "type": "citation",
+      "citation": "National Comprehensive Cancer Network. (2026). *NCCN clinical practice guidelines in oncology (NCCN guidelines®): Breast cancer* (Version 6.2026)."
+    },
+    {
+      "type": "citation",
+      "citation": "National Comprehensive Cancer Network. (2026). *NCCN clinical practice guidelines in oncology (NCCN guidelines®): Genetic/familial high-risk assessment: Breast, ovarian, pancreatic, and prostate* (Version 1.2027)."
+    },
+    {
+      "type": "citation",
+      "citation": "National Comprehensive Cancer Network. (2026). *NCCN clinical practice guidelines in oncology (NCCN guidelines®): Ovarian cancer including fallopian tube cancer and primary peritoneal cancer* (Version 4.2026)."
+    },
+    {
+      "type": "citation",
+      "citation": "National Comprehensive Cancer Network. (2026). *NCCN clinical practice guidelines in oncology (NCCN guidelines®): Pancreatic adenocarcinoma* (Version 4.2026)."
+    },
+    {
+      "type": "citation",
+      "citation": "National Comprehensive Cancer Network. (2026). *NCCN clinical practice guidelines in oncology (NCCN guidelines®): Prostate cancer* (Version 7.2026)."
+    },
+    {
+      "type": "citation",
+      "citation": "National Ovarian Cancer Coalition. (2026). *About ovarian cancer* . ++https://ovarian.org/about-ovarian-cancer/++"
+    },
+    {
+      "type": "citation",
+      "citation": "Yadav, S., Couch, F. J., Hillman, S., Luo, L., Li, W., Li, Q., Hayes, J. F., Earla, J. R., \\& Xu, X. (2025). Real-world germline *BRCA* testing, poly (ADP-ribose) polymerase inhibitor utilization, and survival outcomes in human epidermal growth factor receptor 2--negative metastatic breast cancer. *JCO Precision Oncology* , *9* , Article e2400814. ++https://ascopubs.org/doi/10.1200/PO-24-00814++"
+    },
+    {
+      "type": "citation",
+      "citation": "Yu, E. Y., Rumble, R. B., Agarwal, N., Cheng, H. H., Eggener, S. E., Bitting, R. L., Beltran, H., Giri, V. N., Spratt, D., Mahal, B., Lu, K., Crispino, T., \\& Trabulsi, E. J. (2025). Germline and somatic genomic testing for metastatic prostate cancer: ASCO guideline. *Journal of Clinical Oncology* , *43* (6), 748--758. ++https://doi.org/10.1200/JCO-24-02608++"
+    },
+    {
+      "type": "citation",
+      "citation": "ZERO Prostate Cancer. (2026). *Prostate cancer facts \\& statistics* . ++https://zerocancer.org/about-prostate-cancer/facts-statistics++"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS1339FHIRGermline"
+  ],
+  "disclaimer": "The Measure is not a clinical guideline, does not establish a standard of medical care, and has not been tested for all potential applications.\n\n<br />\n\nThe Measure, while copyrighted, can be reproduced and distributed, without modification, for noncommercial purposes, e.g., use by health care providers in connection with their practices. Commercial use is defined as the sale, license, or distribution of the Measure for commercial gain, or incorporation of the Measure into a product or service that is sold, licensed or distributed for commercial gain. Commercial uses of the Measure require a license agreement between the user and American Society of Clinical Oncology (ASCO) and prior written approval of ASCO. Contact measurement@asco.org for licensing this measure. Neither ASCO nor its members shall be responsible for any use of the Measure. ASCO encourages use of the Measure by other health care professionals, where appropriate.\n\n<br />\n\nTHE MEASURE AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND.\n\n<br />\n\nLimited proprietary coding may be contained in the Measure specifications for convenience. A license agreement must be entered prior to a third party's use of Current Procedural Terminology (CPT\\[R\\]) or other proprietary code set contained in the Measures. Any other use of CPT or other coding by the third party is strictly prohibited. ASCO and its members disclaim all liability for use or accuracy of any CPT or other coding contained in the specifications.\n\n<br />\n\nDue to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "Hereditary cancer contributes significantly to the development of breast, prostate, pancreatic, and ovarian cancers. In the United States, breast and prostate cancers have a high disease burden; breast cancer accounts for over 320,000 new female diagnoses annually and is the most common non-skin cancer in women accounting for \\~1/3 of new cancers in women each year (American Cancer Society, 2026), while prostate cancer accounts for over 330,000 new diagnoses, representing the most common non-skin cancer in men (ZERO Prostate Cancer, 2026). Conversely, pancreatic and ovarian cancers, though less common, continue to be highly lethal. Pancreatic cancer is the third leading cause of cancer-related death in the United States (Lustgarten Foundation, 2026) and ovarian cancer is the deadliest gynecological cancer (National Ovarian Cancer Coalition, 2026), with the majority of patients diagnosed at late, advanced stages due to subtle symptomatology.\n\n<br />\n\nPer the clinical guideline recommendations section, germline testing is highly recommended for these diseases as the identification of actionable mutations (such as BRCA1 and BRCA2) informs treatment such as surgical decisions, systemic therapy selections, eligibility for targeted therapies, maintenance therapies, familial risk counseling, and enables cascade testing for at-risk family members (NCCN, 2027). Despite guideline-recommended germline testing, underutilization persists and is driven primarily by clinicians failing to offer testing or refer patients to a genetic counselor. For example, a survey found that among the \\~1000 pancreatic cancer patients included in the analysis \\~25 percent were not offered germline testing after diagnosis. Disparities were found as well with African Americans having a 47% decreased odds of being offered genetic testing compared with White patients (odds ratio \\[OR\\], 0.53; 95% CI, 0.29--0.96) and uninsured patients having an 83% decreased odds of being offered testing compared with Medicare beneficiaries (OR, 0.17; 95% CI, 0.04--0.66) (Grewal et al., 2026). Another study found that \\~70 percent of patients diagnosed with HER2- metastatic breast cancer between 2014-2022 did not receive the recommended germline BRCA1/2 testing to inform PARPi therapy (Yadav et al., 2025). A study evaluating Medicare claims data between 2019-2023 found that only 2.5 percent of \\~750,000 patients with prostate cancer underwent germline testing even though \\~36.5% met clinicopathologic criteria (Korn et al., 2025). A retrospective analysis showed that 58% of oncology patients who met criteria for potentially actionable mutations on tumor sequencing did not receive subsequent germline genetic testing and lack of referral accounted for over two-thirds of that group (Karpel et al., 2025). Concerns about cost, insurance coverage, and potential discrimination are significant deterrents for patients (Beidler et al., 2025).\n\n<br />\n\nThe purpose of this quality measure is to encourage and track timely germline testing following cancer diagnosis to inform therapeutic opportunities and improve overall oncology survival pathways.",
+  "clinicalRecommendationStatement": "This quality measure is supported by several clinical guideline recommendations from ASCO and NCCN:\n\n**Cross-Cutting Recommendations:**\n\n++NCCN Clinical Practice Guidelines: Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic, and Prostate (Version 1.2027)++\n\n(Genetic) Testing should be considered when it is likely to impact the risk management and/or treatment of the tested individuals and/or their family members. (Category 2A)\n\n<br />\n\n(Genetic) Testing is clinically indicated to aid in systemic therapy and/or surgical decision making (e.g., PARP inhibitors for breast cancer). (Category 2A)\n\n<br />\n\n**Prostate Cancer Recommendations:**\n\n++NCCN Clinical Practice Guidelines: Prostate Cancer (Version 7.2026)++\n\nGermline testing is recommended for patients with metastatic, regional (node positive), very-high-risk localized, or high-risk localized prostate cancer. (Category 2A)\n\n<br />\n\nGermline testing should be considered in appropriate individuals where it is likely to impact the prostate cancer treatment and clinical trial options, management of risk of other cancers, and/or potential risk of cancer in family members. (Category 2A)\n\n<br />\n\n++NCCN Clinical Practice Guidelines: Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic, and Prostate (Version 1.2027)++\n\nTesting is clinically indicated in the following scenarios:\n\n<br />\n\nPersonal history of prostate cancer at any age with:\n\n* Metastatic (Stage IVB) or node-positive (Stage IVA) prostate cancer\n\n* Very high-risk or high-risk disease\n\n* Ancestry: Ashkenazi Jewish\n\n* Family history\n\n  1.) ≥1 close blood relative with ANY:\n\n  -breast cancer at age ≤50 y\n\n  -male breast cancer\n\n  -ovarian cancer\n\n  -pancreatic cancer\n\n  -metastatic, node positive, or very high-risk or high-risk prostate cancer\n\n  2.) ≥3 close blood relatives with prostate cancer (any grade) and/or breast cancer on the same side of the family including the patient with prostate cancer\n\n++Germline and Somatic Genomic Testing for Metastatic Prostate Cancer: ASCO Guideline++\n\nAll patients with metastatic prostate cancer should undergo germline genetic testing with next-generation sequencing technologies (Evidence quality: High; Strength of recommendation: Strong)\n\n<br />\n\n**Breast Cancer Recommendations:**\n\n++NCCN Clinical Practice Guidelines in Oncology: Breast Cancer (Version 6.2026)++\n\nGermline BRCA1/2 mutations should be assessed in all patients with recurrent or metastatic breast cancer to identify candidates for PARP inhibitor therapy. (Category 2A)\n\n<br />\n\nThe NCCN Panel recommends consideration of genetic testing for all males with breast cancer. (Category 2A)\n\n<br />\n\nFor localized breast cancer, genetic counseling and testing is recommended if the patient is at risk for hereditary breast cancer, has triple-negative breast cancer (TNBC) at any age, or is a candidate for adjuvant olaparib. (Category 2A)\n\n<br />\n\n++Germline Testing in Patients With Breast Cancer: ASCO--Society of Surgical Oncology Guideline++\n\nAll patients newly diagnosed with breast cancer stage I-III or de novo stage IV/metastatic disease who are 65 years or younger at diagnosis should be offered *BRCA1* /*2* testing. (Type: Formal Consensus; Agreement: 87.50%)\n\n<br />\n\nAll patients newly diagnosed with breast cancer with stage I-III or de novo stage IV/metastatic disease who are older than age 65 should be offered *BRCA1* /*2* testing if:\n\n* They are candidates for poly (ADP--ribose) polymerase (PARP) inhibitor therapy for early-stage or metastatic disease,\n\n* They have triple-negative breast cancer\n\n* Their personal or family history suggests the possibility of a pathogenic variant,\n\n* They were assigned male sex at birth (Type: Formal Consensus; Agreement: 92.50%)\n\nTesting for high penetrance genes beyond *BRCA1* /*2* , including *PALB2* , *TP53* , *PTEN* , *STK11* , and *CDH1*, could inform medical therapy, influence surgical decision making, refine estimates of risks of second primary cancer, and inform family risk assessment, and thus should be offered to appropriate patients. (Type: Formal Consensus; Agreement: 92.31%)\n\n<br />\n\n**Ovarian Cancer Recommendations:**\n\n++NCCN Clinical Practice Guidelines in Oncology: Ovarian Cancer Including Fallopian Tube Cancer and Primary Peritoneal Cancer (Version 4.2026)++\n\nUpon pathologic confirmation of ovarian cancer, fallopian tube cancer, or primary peritoneal cancer, patients should be referred for a genetic risk evaluation and germline and somatic testing (if not previously done). This recommendation for germline and somatic testing is intentionally broad so that the genetic counselor and treating oncologist have the latitude to order whichever tests they consider necessary based on evaluation of the individual patient and their cancer family history...it is important to establish BRCA1/2 mutation status for patients who may be eligible for maintenance therapy following completion of platinum-based first-line chemotherapy. (Category 2A)\n\n<br />\n\n++Germline and Somatic Tumor Testing in Epithelial Ovarian Cancer: ASCO Guideline++\n\nRecommendation 1.1: All women diagnosed with epithelial ovarian cancer should be offered germline genetic testing for BRCA1, BRCA2, and other ovarian cancer susceptibility genes, irrespective of their clinical features or family cancer history. Somatic tumor testing for BRCA1 and BRCA2 pathogenic or likely pathogenic variants should be performed in women who do not carry a germline pathogenic or likely pathogenic BRCA1/2 variant (Type: evidence- based, benefits outweigh harms; Evidence quality: intermediate; Strength of recommendation: strong).\n\n<br />\n\nRecommendation 3.1 Women with epithelial ovarian cancer should be offered testing, as outlined in recommendation 1.1, at the time of diagnosis. This has implications for therapeutic decision making (Type: evidence-based, benefits outweigh harms; Evidence quality: high; Strength of recommendation: strong).\n\n<br />\n\n**Pancreatic Cancer Recommendations:**\n\n++NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma (Version 4.2026)++\n\nGenetic testing for inherited mutations is recommended for any patient with confirmed pancreatic cancer, using comprehensive gene panels for hereditary cancer syndromes. (Category 2A)\n\n<br />\n\n++NCCN Clinical Practice Guidelines: Genetic/Familial High-Risk Assessment: Breast, Ovarian, Pancreatic, and Prostate (Version 1.2027)++\n\nGiven that mortality rates for pancreatic cancer are high, it may be beneficial to family members to test patients near the time of diagnosis, since the option to test the patient may not be available for very long. (Category 2A)",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "For quality improvement purposes, this measure will be calculated with three performance rates. Only Performance Rate 3 will be reported in quality reporting programs.\n\n**Performance Rate 1 (P1):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing results within the appropriate timeframe following diagnosis.\n\n* Performance Rate 1 is calculated as (N1+N2)/((D1-E1)+(D2-E2))\n\n**Performance Rate 2 (P2):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing, within the appropriate timeframe following diagnosis.\n\n* Performance Rate 2 is calculated as (N3+N4)/((D3-E3)+(D4-E4))\n\n**Performance Rate 3 (P3):**Performance Rate 3 is calculated by combining Performance Rate 1 and Performance Rate 2.\n\n* Performance Rate 3 is calculated as (P1+P2)\n\n<br />"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-improvementNotationGuidance",
+          "valueMarkdown": "Better quality is associated with a higher score"
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patients, aged 18 and older, newly diagnosed with breast, prostate, or ovarian cancer between July of the previous calendar year through June of the measurement period with two encounters during the measurement period and meeting the following characteristics:\n\n**++Breast cancer++:**\n\n*Patients assigned female sex at birth, and*\n\n* Aged 18- 65 at diagnosis, or\n\n* Aged 66 and older at diagnosis with triple negative breast cancer (ER/PR-, HER2-); or stage IV cancer at diagnosis; or family history of breast, prostate, ovarian, pancreatic, gastric/gastroesophageal junction (GEJ) cancers, or sarcoma\n\n*Patients assigned male sex at birth*\n\n**++Prostate cancer++:**\n\n* Metastatic or stage IV cancer, or\n\n* Non-metastatic cancer and a family history of breast, prostate, ovarian, pancreatic, gastric/gastroesophageal junction (GEJ) cancers, or sarcoma\n\n**++Ovarian cancer++:**\n\n* Epithelial ovarian cancer\n\n* Fallopian tube cancer\n\n* Primary peritoneal cancer",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population 1"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population 1",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator 1"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Patients with germline testing results from germline testing performed prior to the initial cancer diagnosis",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions 1"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patients for whom germline testing was pursued within six months of the breast, prostate, or ovarian cancer diagnosis as evidenced by presence of germline test results",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator 1"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_2",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "For quality improvement purposes, this measure will be calculated with three performance rates. Only Performance Rate 3 will be reported in quality reporting programs.\n\n**Performance Rate 1 (P1):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing results within the appropriate timeframe following diagnosis.\n\n* Performance Rate 1 is calculated as (N1+N2)/((D1-E1)+(D2-E2))\n\n**Performance Rate 2 (P2):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing, within the appropriate timeframe following diagnosis.\n\n* Performance Rate 2 is calculated as (N3+N4)/((D3-E3)+(D4-E4))\n\n**Performance Rate 3 (P3):**Performance Rate 3 is calculated by combining Performance Rate 1 and Performance Rate 2.\n\n* Performance Rate 3 is calculated as (P1+P2)\n\n<br />"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-improvementNotationGuidance",
+          "valueMarkdown": "Better quality is associated with a higher score"
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patients, aged 18 and older, newly diagnosed with pancreas cancer between July of the previous calendar year through June of the measurement period with two encounters during the measurement period and meeting the following characteristics:\n\n* Adenocarcinoma histology, or\n\n* Acinar cell carcinoma histology",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population 2"
+          }
+        },
+        {
+          "id": "Denominator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population 2",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator 2"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Patients with germline testing results from germline testing performed prior to the initial cancer diagnosis",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions 2"
+          }
+        },
+        {
+          "id": "Numerator_2",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patients for whom germline testing was pursued within three months of the pancreas cancer diagnosis as evidenced by presence of germline test results",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator 2"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_3",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "For quality improvement purposes, this measure will be calculated with three performance rates. Only Performance Rate 3 will be reported in quality reporting programs.\n\n**Performance Rate 1 (P1):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing results within the appropriate timeframe following diagnosis.\n\n* Performance Rate 1 is calculated as (N1+N2)/((D1-E1)+(D2-E2))\n\n**Performance Rate 2 (P2):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing, within the appropriate timeframe following diagnosis.\n\n* Performance Rate 2 is calculated as (N3+N4)/((D3-E3)+(D4-E4))\n\n**Performance Rate 3 (P3):**Performance Rate 3 is calculated by combining Performance Rate 1 and Performance Rate 2.\n\n* Performance Rate 3 is calculated as (P1+P2)\n\n<br />"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-improvementNotationGuidance",
+          "valueMarkdown": "Better quality is associated with a higher score"
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patients, aged 18 and older, newly diagnosed with breast, prostate, or ovarian cancer between July of the previous calendar year through June of the measurement period with two encounters during the measurement period and meeting the following characteristics:\n\n**++Breast cancer++:**\n\n*Patients assigned female sex at birth, and*\n\n* Aged 18- 65 at diagnosis, or\n\n* Aged 66 and older at diagnosis with triple negative breast cancer (ER/PR-, HER2-); or stage IV cancer at diagnosis; or family history of breast, prostate, ovarian, pancreatic, gastric/gastroesophageal junction (GEJ) cancers, or sarcoma\n\n*Patients assigned male sex at birth*\n\n**++Prostate cancer++:**\n\n* Metastatic or stage IV cancer, or\n\n* Non-metastatic cancer and a family history of breast, prostate, ovarian, pancreatic, gastric/gastroesophageal junction (GEJ) cancers, or sarcoma\n\n**++Ovarian cancer++:**\n\n* Epithelial ovarian cancer\n\n* Fallopian tube cancer\n\n* Primary peritoneal cancer\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population 1"
+          }
+        },
+        {
+          "id": "Denominator_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population 3",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator 1"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Patients with germline testing results from germline testing performed prior to the initial cancer diagnosis",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions 1"
+          }
+        },
+        {
+          "id": "Numerator_3",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patients for whom germline testing was pursued within six months of the breast, prostate, or ovarian cancer diagnosis as evidenced by presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator 3"
+          }
+        }
+      ]
+    },
+    {
+      "id": "Group_4",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "valueString": "For quality improvement purposes, this measure will be calculated with three performance rates. Only Performance Rate 3 will be reported in quality reporting programs.\n\n**Performance Rate 1 (P1):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing results within the appropriate timeframe following diagnosis.\n\n* Performance Rate 1 is calculated as (N1+N2)/((D1-E1)+(D2-E2))\n\n**Performance Rate 2 (P2):**Percentage of patients diagnosed with breast, prostate, ovarian, or pancreas cancer who have the presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing, within the appropriate timeframe following diagnosis.\n\n* Performance Rate 2 is calculated as (N3+N4)/((D3-E3)+(D4-E4))\n\n**Performance Rate 3 (P3):**Performance Rate 3 is calculated by combining Performance Rate 1 and Performance Rate 2.\n\n* Performance Rate 3 is calculated as (P1+P2)\n\n<br />"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-improvementNotationGuidance",
+          "valueMarkdown": "Better quality is associated with a higher score"
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patients, aged 18 and older, newly diagnosed with pancreas cancer between July of the previous calendar year through June of the measurement period with two encounters during the measurement period and meeting the following characteristics:\n\n* Adenocarcinoma histology, or\n\n* Acinar cell carcinoma histology\n\n<br />",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population 2"
+          }
+        },
+        {
+          "id": "Denominator_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population 4",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator 2"
+          }
+        },
+        {
+          "id": "DenominatorExclusion_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "description": "Patients with germline testing results from germline testing performed prior to the initial cancer diagnosis",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator Exclusions 2"
+          }
+        },
+        {
+          "id": "Numerator_4",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patients for whom germline testing was pursued within three months of the pancreas cancer diagnosis as evidenced by presence of germline testing order, or evidence of patient referral to or visit with genetic counseling, or documentation of patient decline or refusal of germline testing",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator 4"
+          }
+        }
+      ]
+    }
+  ]
+}
