@@ -1,0 +1,1840 @@
+{
+  "resourceType": "Measure",
+  "id": "CMS1188FHIRHIVSTITesting",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248153007",
+            "display": "Male (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "248152002",
+            "display": "Female (finding)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "recurrence"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "relapse"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "confirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "unconfirmed"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "provisional"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-ver-status",
+            "code": "differential"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  case\n    when Patient.sex() = '248153007' then \"Male (finding)\"\n    when Patient.sex() = '248152002' then \"Female (finding)\"\n    else null\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Sex\":\n  SDE.\"SDE Sex\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Has Chlamydia Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has Chlamydia Testing\":\n  exists [USQualityCore.LaboratoryResultObservation: \"Chlamydia Screening\"] ChlamydiaTest\n    where ChlamydiaTest.value is not null\n      and ChlamydiaTest.status in { 'final', 'amended', 'corrected' }\n      and ChlamydiaTest.effective.latest ( ) during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Has Gonorrhea Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has Gonorrhea Testing\":\n  exists [USQualityCore.LaboratoryResultObservation: \"Gonorrhea Screening\"] GonorrheaTest\n    where GonorrheaTest.value is not null\n      and GonorrheaTest.status in { 'final', 'amended', 'corrected' }\n      and GonorrheaTest.effective.latest ( ) during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Has Syphilis Testing"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has Syphilis Testing\":\n  exists [USQualityCore.LaboratoryResultObservation: \"Syphilis Tests\"] SyphilisTest\n    where SyphilisTest.value is not null\n      and SyphilisTest.status in { 'final', 'amended', 'corrected' }\n      and SyphilisTest.effective.latest ( ) during day of \"Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Numerator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Numerator\":\n  \"Has Chlamydia Testing\"\n    and \"Has Gonorrhea Testing\"\n    and \"Has Syphilis Testing\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Has Qualifying Encounter During Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has Qualifying Encounter During Measurement Period\":\n  exists ( ( [USQualityCore.Encounter: \"Office Visit\"]\n      union [USQualityCore.Encounter: \"Outpatient Consultation\"]\n      union [USQualityCore.Encounter: \"Annual Wellness Visit\"]\n      union [USQualityCore.Encounter: \"Face-to-Face Interaction\"]\n      union [USQualityCore.Encounter: \"Home Healthcare Services\"]\n      union [USQualityCore.Encounter: \"Preventive Care Services Established Office Visit, 18 and Up\"]\n      union [USQualityCore.Encounter: \"Preventive Care Services Initial Office Visit, 18 and Up\"]\n      union [USQualityCore.Encounter: \"Preventive Care Services, Initial Office Visit, 0 to 17\"]\n      union [USQualityCore.Encounter: \"Preventive Care, Established Office Visit, 0 to 17\"]\n      union [USQualityCore.Encounter: \"Telephone Visits\"]\n      union [USQualityCore.Encounter: \"Preventive Care Services Other\"] ) QualifyingEncounter\n      where QualifyingEncounter.period during day of \"Measurement Period\"\n        and QualifyingEncounter.status = 'finished'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Has HIV Diagnosis Before End of Measurement Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Has HIV Diagnosis Before End of Measurement Period\":\n  // Original:\n  //   ( [\"ConditionProblemsHealthConcerns\": \"HIV\"]\n  //     union [\"ConditionEncounterDiagnosis\": \"HIV\"] )\n  \n  \n  \n  exists ( [FHIR.Condition: \"HIV\"] ) HIVDx\n    where HIVDx.prevalencePeriod ( ) starts on or before day of end of \"Measurement Period\"\n      and HIVDx.isVerified ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  AgeInYearsAt(date from start of \"Measurement Period\") >= 13\n    and \"Has Qualifying Encounter During Measurement Period\"\n    and \"Has HIV Diagnosis Before End of Measurement Period\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "Denominator"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Denominator\":\n  \"Initial Population\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  [USQualityCore.Coverage: type in \"Payer Type\"] Payer\n    return {\n      code: Payer.type,\n      period: Payer.period\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Payer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Payer\":\n  SDE.\"SDE Payer\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  (Patient.ethnicity()) E\n    return Tuple {\n      codes: { E.ombCategory } union E.detailed,\n      display: E.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Ethnicity\":\n  SDE.\"SDE Ethnicity\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "SupplementalDataElements"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  (Patient.race()) R\n    return Tuple {\n      codes: R.ombCategory union R.detailed,\n      display: R.text\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS1188FHIRHIVSTITesting"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Race\":\n  SDE.\"SDE Race\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "sex"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@deprecated\n@description: Returns the [sex](https://hl7.org/fhir/us/core/STU6.1/StructureDefinition-us-core-patient-definitions.html#diff_Patient.extension:sex) element as defined for the USCore patient profile\n@comment: NOTE: This element has been deprecated in future versions of US Core. The `.individualSex()` function should be used instead.\n*/\ndefine fluent function sex(patient FHIR.Patient):\n  patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-sex').value as FHIR.code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ObservationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "latest"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Given an interval, returns the ending point if the interval has an ending boundary specified,\notherwise, returns the starting point\n*/\ndefine fluent function latest(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Age, FHIR.Range>):\n  (choice.toInterval()) period\n    return\n      if (period.hasEnd()) then end of period\n      else start of period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "hasEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Given an interval, returns true if the interval has an ending boundary specified\n(i.e. the end of the interval is not null and not the maximum DateTime value)\n*/\ndefine fluent function hasEnd(period Interval<DateTime>):\n  not (\n    end of period is null\n      or end of period = maximum DateTime\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "prevalencePeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized prevalence period of a given Condition resource.\n@comment: Uses the toInterval and toAbatementInterval functions to determine the widest potential interval from\nonset to abatement as specified in the given Condition.\n\nNOTE: The prevalenceInterval function in FHIRCommon 2.0.0 has a known issue (https://jira.hl7.org/browse/FHIR-59708). \nThis function addresses that issue. The correction to prevalenceInterval is being added to FHIRCommon 3.0.0.\n*/\ndefine fluent function prevalencePeriod(condition Condition):\n  Period(\n    start of condition.onset.toInterval(),\n    end of condition.abatementInterval(),\n    condition.isActive()\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns a DateTime interval from start to end, with active (i.e. ongoing) semantics \nas determined by the active parameter.\n@comment: The interval returned will be closed unless isActive is false and the end date is null.\nThese semantics ensure that an unknown ending boundary is preserved. Note that this is not possible\nto represent in FHIR so conversion of an interval with an unknown ending boundary (i.e. null and \nopen) to a FHIR.Period should raise an error, not silently fail.\n\nAs well, if isActive is true, the end date is ignored, as an \"active\" period is one that is ongoing.\n\nNOTE: This function is being promoted to FHIRCommon in 3.0.0\n*/\ndefine function Period(start System.DateTime, end System.DateTime, isActive System.Boolean):\n  if isActive or end is not null then\n    Interval[start, if isActive then null else end]\n  else\n    Interval[start, if isActive then null else end)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "abatementInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized Abatement of a given Condition resource.\n@comment: @comment: If the abatement element of the Condition is represented as a DateTime, the result\nis an interval beginning and ending on that DateTime.\nIf the abatement is represented as a Quantity, the quantity is expected to be a calendar-duration and is interpreted as the age of the patient. The\nresult is an interval from the date the patient turned that age to immediately before one year later.\nIf the abatement is represented as a Quantity Interval, the quantities are expected to be calendar-durations and are interpreted as an age range during\nwhich the abatement occurred. The result is an interval from the date the patient turned the starting age of the quantity interval, and ending immediately\nbefore one year later than the date the patient turned the ending age of the quantity interval.\n\nNOTE: Due to the complexity of determining an interval from a String, this function will throw\na run-time exception if used with a Condition instance that has a String as the abatement value.\n*/\ndefine fluent function abatementInterval(condition Condition):\n  if condition.abatement is FHIR.dateTime then\n    Interval[FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime), FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime)]\n  else if condition.abatement is FHIR.Period then\n    FHIRHelpers.ToInterval(condition.abatement as FHIR.Period)\n  else if condition.abatement is FHIR.string then\n    Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n  else if condition.abatement is FHIR.Age then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age) + 1 year)\n  else if condition.abatement is FHIR.Range then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).low),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).high) + 1 year)\n  else if condition.abatement is FHIR.boolean then\n    Interval[end of condition.onset.toInterval(), condition.recordedDate)\n  else \n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition has a clinical status of active, recurrence, or relapse\n*/\ndefine fluent function isActive(condition FHIR.Condition):\n  condition.clinicalStatus ~ \"active\"\n    or condition.clinicalStatus ~ \"recurrence\"\n    or condition.clinicalStatus ~ \"relapse\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isVerified"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition either has no verification status or has a verification status of confirmed, unconfirmed, provisional, or differential\n*/\ndefine fluent function isVerified(condition FHIR.Condition):\n  condition.verificationStatus is not null implies\n    (condition.verificationStatus ~ \"confirmed\"\n      or condition.verificationStatus ~ \"unconfirmed\"\n      or condition.verificationStatus ~ \"provisional\"\n      or condition.verificationStatus ~ \"differential\"\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ethnicity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function ethnicity(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-ethnicity')) E\n    return {\n      ombCategory: E.ext('ombCategory').value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "race"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function race(patient FHIR.Patient):\n  (patient.ext('http://hl7.org/fhir/us/core/StructureDefinition/us-core-race')) E\n    return {\n      ombCategory: (E.exts('ombCategory')) o return o.value as FHIR.Coding,\n      detailed: (E.exts('detailed')) d return d.value as FHIR.Coding,\n      text: E.ext('text').value as FHIR.string\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library SDE",
+          "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library USCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.4.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionClinicalStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system ConditionVerificationStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-ver-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Chlamydia Screening",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.110.12.1052"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Gonorrhea Screening",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.478"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Syphilis Tests",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.389"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Office Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1001"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Outpatient Consultation",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1008"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Annual Wellness Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1240"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Face-to-Face Interaction",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.375"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Home Healthcare Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1016"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Preventive Care Services Established Office Visit, 18 and Up",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1025"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Preventive Care Services Initial Office Visit, 18 and Up",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1023"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Preventive Care Services, Initial Office Visit, 0 to 17",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1022"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Preventive Care, Established Office Visit, 0 to 17",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1024"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Telephone Visits",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1080"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Preventive Care Services Other",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.11.1150"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set HIV",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.120.12.1003"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Payer Type",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "Measurement Period",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "Period"
+        },
+        {
+          "name": "Numerator",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Denominator",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "Initial Population",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        },
+        {
+          "name": "SDE Sex",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Coding"
+        },
+        {
+          "name": "SDE Payer",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Ethnicity",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE Race",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "Resource"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "ombCategory",
+            "detailed",
+            "text"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "effective"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.110.12.1052"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "effective"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.478"
+            }
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+          ],
+          "mustSupport": [
+            "code",
+            "value",
+            "status",
+            "effective"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.389"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1001"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1008"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1240"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.375"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1016"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1025"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1023"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1022"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1024"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.12.1080"
+            }
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "type",
+            "period",
+            "status"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.101.11.1150"
+            }
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "abatement",
+            "abatement.low",
+            "abatement.high",
+            "onset",
+            "recordedDate",
+            "clinicalStatus",
+            "verificationStatus"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.120.12.1003"
+            }
+          ]
+        },
+        {
+          "type": "Coverage",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-coverage"
+          ],
+          "mustSupport": [
+            "type",
+            "period"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "id": "supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "extension": [
+        {
+          "url": "guidance",
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+        },
+        {
+          "url": "usage",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+                "code": "supplemental-data",
+                "display": "Supplemental Data"
+              }
+            ],
+            "text": "Supplemental Data Guidance"
+          }
+        }
+      ]
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CMS1188FHIRHIVSTITesting",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CMS1188FHIR"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:6f66ca77-1a2c-489c-b0d8-730da6e5a763"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:3948e2e2-f42a-478d-9531-fc8f3159484c"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "publisher",
+            "display": "Publisher"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/cmsId",
+      "value": "1188FHIR",
+      "assigner": {
+        "display": "CMS"
+      }
+    }
+  ],
+  "version": "1.0.002",
+  "name": "CMS1188FHIRHIVSTITesting",
+  "title": "Sexually Transmitted Infection (STI) Testing for People with HIVFHIR",
+  "status": "active",
+  "experimental": false,
+  "date": "2026-10-30T13:31:04+00:00",
+  "publisher": "Health Resources &amp; Services Administration",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": " https://www.hrsa.gov/"
+        }
+      ]
+    }
+  ],
+  "description": "Percentage of patients 13 years of age and older with a diagnosis of Human Immunodeficiency Virus (HIV) who had tests for syphilis, gonorrhea, and chlamydia performed within the measurement period",
+  "usage": "This eCQM is a patient-based measure.\n\nThis FHIR-based digital quality measure (dQM) was derived from the QDM-based electronic clinical quality measure (eCQM), CMS1188v4.\n\nRefer to the US Quality Core (USQC) v0.5.0 Implementation Guide(<https://fhir.org/guides/onc/us-quality-core/0.5.0/en/>) for requirements and guidance on representing United States Core Data for Interoperability Plus Quality (USCDI+ Quality) data elements using FHIR.",
+  "copyright": "This measure was developed by the Health Resources \\& Services Administration (HRSA) of the U.S. Department of Health \\& Human Services (HHS). It is in the public domain. Citation of HRSA as the source of the original measure is appreciated. Any modified versions may not be represented as approved, endorsed, or authorized by HRSA or HHS. 42 U.S.C. Section 1320b-10. Users of modified versions should clearly explain how they deviate from HRSA's original measure.\n\nLimited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets.\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC ([++http://loinc.org++](http://loinc.org)). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at [++http://loinc.org/license++](http://loinc.org/license). LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
+  "effectivePeriod": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "author": [
+    {
+      "name": "Health Resources &amp; Services Administration",
+      "telecom": [
+        {
+          "system": "url",
+          "value": " https://www.hrsa.gov/"
+        }
+      ]
+    }
+  ],
+  "relatedArtifact": [
+    {
+      "type": "citation",
+      "citation": "Centers for Disease Control and Prevention, Health Resources and Services Administration, National Institutes of Health, HIV Medicine Association of the Infectious Diseases Society of America, \\& HIV Prevention in Clinical Care Working Group. (2004). Recommendations for incorporating Human Immunodeficiency Virus (HIV) prevention into the medical care of persons living with HIV. *Clinical Infectious Diseases* : an official publication of the Infectious Diseases Society of America, *38* (1), 104-121. [++https://doi.org/10.1086/380131++](https://doi.org/10.1086/380131)\n\n<br />"
+    },
+    {
+      "type": "citation",
+      "citation": "Flagg, E. W., Weinstock, H. S., Frazier, E. L., Valverde, E. E., Heffelfinger, J. D., \\& Skarbinski, J. (2015). Bacterial sexually transmitted infections among HIV-infected patients in the United States: Estimates from the Medical Monitoring Project. *Sexually Transmitted Diseases, 42* (4), 171-179. [++https://doi.org/10.1097/OLQ.0000000000000260++](https://doi.org/10.1097/OLQ.0000000000000260)"
+    },
+    {
+      "type": "citation",
+      "citation": "National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention (U.S.). Division of STD Prevention. (2021). Sexually Transmitted Disease Surveillance 2019: National Overview -- Sexually Transmitted Disease Surveillance, 2019. [++https://www.cdc.gov/sti-statistics/media/pdfs/2024/07/std-surveillance-2019.pdf++](https://www.cdc.gov/sti-statistics/media/pdfs/2024/07/std-surveillance-2019.pdf)"
+    },
+    {
+      "type": "citation",
+      "citation": "Panel on Opportunistic Infections in Adults and Adolescents with HIV. (2022, July). Guidelines for the prevention and treatment of opportunistic infections in adults and adolescents with HIV: Recommendations from the Centers for Disease Controls and Prevention, the National Institutes of Health, and the HIV Medicine Association of the Infectious Diseases Society of America. [++https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/syphilis?view=full++](https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/syphilis?view=full)"
+    },
+    {
+      "type": "citation",
+      "citation": "Patel, P., Bush, T., Mayer, K., Milam, J., Richardson, J., Hammer, J., Henry, K., Overton, T., Conley, L., Marks, G., \\& Brooks, J. SUN Study Investigators. (2012). Routine brief risk-reduction counseling with biannual STD testing reduces STD incidence among HIV-infected men who have sex with men in care. *Sexually Transmitted Diseases, 39* (6), 470-474. [++https://doi.org/10.1097/OLQ.0b013e31824b3110++](https://doi.org/10.1097/OLQ.0b013e31824b3110)"
+    },
+    {
+      "type": "citation",
+      "citation": "US Preventive Services Task Force, Mangione, C. M., Barry, M. J., Nicholson, W. K., Cabana, M., Chelmow, D., Coker, T.R., Davis, E., Donahue, K., Jaen, C.R., Kubik, M., Li, L., Ogedegbe, G., Pbert, L., Ruiz, J., Stevermer, J., \\& Wong, J. B. (2022). Screening for syphilis infection in nonpregnant adolescents and adults: US Preventive Services Task Force reaffirmation recommendation statement. *JAMA, 328* (12), 1243-1249. [++https://doi.org/10.1001/jama.2022.15322++](https://doi.org/10.1001/jama.2022.15322)"
+    },
+    {
+      "type": "citation",
+      "citation": "Workowski, K. A., Bachmann, L. H., Chan, P. A., Johnston, C. M., Muzny, C. A., Park, I., Reno, H., Zenilman, J.M., \\& Bolan, G. A. (2021). Sexually transmitted infections treatment guidelines, 2021. *MMWR. Recommendations and Reports* , *70* (4), 1-187. [++https://doi.org/10.15585/mmwr.rr7004a1++](https://doi.org/10.15585/mmwr.rr7004a1)"
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CMS1188FHIRHIVSTITesting"
+  ],
+  "disclaimer": "These performance measures are not clinical guidelines and do not establish a standard of medical care, and have not been tested for all potential applications. THE MEASURES AND SPECIFICATIONS ARE PROVIDED \"AS IS\" WITHOUT WARRANTY OF ANY KIND. Due to technical limitations, registered trademarks are indicated by (R) or \\[R\\] and unregistered trademarks are indicated by (TM) or \\[TM\\].",
+  "rationale": "The rates of syphilis, gonorrhea, and chlamydia cases per 100,000 in the United States have steadily risen over the last decade and increased 11.2 percent, 5.9 percent, and 2.8 percent, respectively, from 2018 to 2019 (National Center for HIV/AIDS, Viral Hepatitis, STD, and TB Prevention \\[NCHHSTP\\], 2021). People with HIV are at an increased risk of bacterial sexually transmitted infections (STIs), including chlamydia, gonorrhea, and syphilis (Centers for Disease Control and Prevention \\[CDC\\], 2004). Early detection and treatment of bacterial STIs in people with HIV can lead to a reduction in HIV transmission (CDC, 2004). Despite guidelines for at least annual screening among sexually active people with HIV, only an estimated 55 percent received a syphilis test in the past year, 23 percent received a gonorrhea test in the past year, and 24 percent received a chlamydia test in the past year based on a nationally-representative survey of adults with HIV receiving medical care in the United States (Flagg et al., 2015\\[MO1\\] ). This measure will help providers focus their attention and quality improvement efforts towards testing and treating sexually transmitted infections in patients with HIV, thus reducing the complications to long-term syphilis infection and reducing STI incidence (Patel et al., 2012).",
+  "clinicalRecommendationStatement": "\"Routine serologic screening for syphilis is recommended at least annually for all people with HIV infection who are sexually active, with more frequent screening (i.e., every 3-6 months) for those with risk factors, such as multiple or anonymous sexual partners or new partners\" (Panel on Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV, 2026, p. AA-5). \"People undergoing screening or treatment for syphilis also should be evaluated for other sexually transmitted infections as clinically indicated \" (Panel on Guidelines for the Prevention and Treatment of Opportunistic Infections in Adults and Adolescents with HIV, 2026, p. AA-5). \"The (United States Preventive Services Task Force \\[USPSTF\\]) recommends screening for syphilis in people who are at increased risk for infection. When deciding which people to screen for syphilis, clinicians should consider the prevalence of infection in the communities they serve, as well as other sociodemographic and behavioral factors that may be associated with increased risk of syphilis infection. For example, prevalence of syphilis is higher in men, men who have sex with men, people with HIV, young adults, and people with a history of incarceration, sex work, or military service. Optimal screening frequency for people who are at increased risk for syphilis infection is not well established. Men who have sex with men or people with HIV may benefit from screening at least annually or more frequently (e.g., every 3 to 6 months) if they continue to be at high risk\" (USPSTF, 2022, p. 1244-1246). \"At the initial HIV care visit, providers should screen all sexually active people for syphilis, gonorrhea, and chlamydia, and perform screening for these infections at least annually during the course of HIV care. Specific testing includes syphilis serology and \\[a nucleic acid amplification test\\] NAAT for N. gonorrhoeae and C. trachomatis at the anatomic site of exposure. ... More frequent screening for syphilis, gonorrhea, and chlamydia (e.g., every 3 or 6 months) should be tailored to individual risk and the local prevalence of specific STIs. Certain STIs can be asymptomatic.\" (Workowski et al., 2021, p. 26).",
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "proportion",
+                "display": "Proportion"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-improvement-notation",
+                "code": "increase",
+                "display": "Increased score indicates improvement"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "description": "All patients 13 years of age and older at the start of the measurement period with an eligible encounter during the measurement period with a diagnosis of HIV before the end of the measurement period",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Initial Population"
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "description": "Equals Initial Population",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Denominator"
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "description": "Patients who were tested for each of the following at least once during the measurement period: chlamydia, gonorrhea, and syphilis",
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "Numerator"
+          }
+        }
+      ]
+    }
+  ],
+  "supplementalData": [
+    {
+      "id": "sde-ethnicity",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Ethnicity",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Ethnicity"
+      }
+    },
+    {
+      "id": "sde-payer",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Payer",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Payer"
+      }
+    },
+    {
+      "id": "sde-sex",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Sex",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Sex"
+      }
+    },
+    {
+      "id": "sde-race",
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Race",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Race"
+      }
+    }
+  ]
+}
