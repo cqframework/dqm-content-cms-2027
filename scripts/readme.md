@@ -63,3 +63,17 @@ results against its test cases' expected counts the way MADiE does:
 ```
 python scripts/cqf_skill.py madie check_results input/tests/HOB input/tests/results/HOB.txt --populations input/tests/HOB/populations.json
 ```
+
+# Measures and Libraries page indexes
+
+`build_indexes.py` writes the index tables that `input/pagecontent/measures.md` and `libraries.md`
+include, into `input/includes/index-*.xhtml`: the measures by CMS ID, the test measures, and the
+Common, Shared (by publisher), Measure and Test libraries. The Common libraries are listed in the
+script's `COMMON`; a library that is no measure's primary library and isn't Common is Shared.
+`extract_madie_export.py` runs it at the end of each extraction. To run it by hand, or to check
+that the indexes are current:
+
+```
+python scripts/build_indexes.py
+python scripts/build_indexes.py --check
+```

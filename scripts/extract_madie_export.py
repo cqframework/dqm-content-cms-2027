@@ -44,6 +44,8 @@ with the cqf-skills madie skill's madie_to_vscode.py, where <library> is the Mea
 --no-test-cases skips this; --force replaces existing test case folders.
 
 Unlike -ExtractMatBundle, nothing is written next to the export: the zip is read in memory.
+
+At the end it runs build_indexes.py, which regenerates the Measures and Libraries page indexes.
 """
 import argparse
 import base64
@@ -52,6 +54,7 @@ import json
 import os
 import re
 import sys
+import subprocess
 import xml.etree.ElementTree as ET
 import zipfile
 
@@ -339,6 +342,7 @@ def main():
         if export.endswith('-TestCases.zip'):
             continue
         rc |= extract(export, base, args) or 0
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_indexes.py')])
     if UPGRADES:
         print(f'\n{len(UPGRADES)} include(s) updated to the version this IG keeps '
               '(record them on the "Library version issues" issue):')
