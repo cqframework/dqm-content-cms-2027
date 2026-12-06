@@ -22,7 +22,8 @@ from the IG's dependency packages and are skipped; --include-external extracts t
 A shared library (CQMConcepts, FHIRBuilders...) is in every package that uses it. If input/cql already
 has different CQL for it (apart from line endings), at a different version or the same one, it is left
 alone and reported; --force replaces it. A Library or Measure whose only change is `date` (MADiE's export
-time) is not rewritten.
+time) is not rewritten, and a Library whose CQL is unchanged keeps the JSON already in the IG (another
+package may carry the same shared library with other metadata); --force replaces it.
 
 The IG keeps one version of each library: the shared library baseline (tag shared-libraries-baseline), or
 for a library outside it, the highest version any measure package carries. A measure that includes another
@@ -195,11 +196,16 @@ def extract_library(lib, zf, force, log, export, base):
     loose = f'cql/{name}-{version}.cql'
     if loose in zf.namelist() and not same_text(zf.read(loose), data):
         warn(log, export, f'Library {name}: the bundle CQL differs from {loose} in the zip; used the bundle')
+    # A shared library is in every package that uses it. An older version than the one input/cql keeps is
+    # left alone (before its includes are looked at, so they aren't reported as updated).
+    cql_path = os.path.join(CQL_DIR, name + '.cql')
+    existing = cql_version(cql_path) if os.path.exists(cql_path) else None
+    if not force and existing and version and version_key(version) < version_key(existing):
+        log.append(f'    Library {name} {version}: input/cql keeps the newer {existing}; left alone')
+        return
     data = update_includes(lib, data, base, log, export)
 
-    # A shared library is in every package that uses it. Keep what input/cql has unless the export's
-    # CQL is the same (apart from line endings), or --force.
-    cql_path = os.path.join(CQL_DIR, name + '.cql')
+    # Keep what input/cql has unless the export's CQL is the same (apart from line endings), or --force.
     cql_status = 'new'
     if os.path.exists(cql_path):
         with open(cql_path, 'rb') as f:
@@ -207,10 +213,7 @@ def extract_library(lib, zf, force, log, export, base):
         if same_text(existing_data, data):
             cql_status = 'unchanged'
         elif not force:
-            existing = cql_version(cql_path)
-            if existing and version and version_key(version) < version_key(existing):
-                log.append(f'    Library {name} {version}: input/cql keeps the newer {existing}; left alone')
-            elif existing != version:
+            if existing != version:
                 warn(log, export, f'Library {name}: input/cql has version {existing}, the export has '
                      f'{version}; left alone (use --force to replace)')
             else:
@@ -230,7 +233,13 @@ def extract_library(lib, zf, force, log, export, base):
         os.makedirs(CQL_DIR, exist_ok=True)
         with open(cql_path, 'wb') as f:
             f.write(data)
-    lib_status = write_json(os.path.join(LIBRARY_DIR, name + '.json'), out)
+    lib_path = os.path.join(LIBRARY_DIR, name + '.json')
+    if cql_status == 'unchanged' and os.path.exists(lib_path) and not force:
+        # The same CQL in another package (a shared library) may come with other Library metadata; keep the
+        # Library already in the IG.
+        lib_status = 'kept'
+    else:
+        lib_status = write_json(lib_path, out)
     log.append(f'    Library {name} {version}: library/{name}.json ({lib_status}), cql/{name}.cql ({cql_status})')
 
 
