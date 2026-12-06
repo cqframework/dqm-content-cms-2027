@@ -24,6 +24,16 @@ has different CQL for it (apart from line endings), at a different version or th
 alone and reported; --force replaces it. A Library or Measure whose only change is `date` (MADiE's export
 time) is not rewritten.
 
+The IG keeps one version of each library: the shared library baseline (tag shared-libraries-baseline), or
+for a library outside it, the highest version any measure package carries. A measure that includes another
+version older than the kept one has its `include` updated to the kept version (in its CQL and its
+Library's depends-on canonicals), and the update is listed at the end of the run, to be recorded on the
+"Library version issues" issue. An include of a newer version than the kept one is left alone and reported
+(it won't compile in the IG). To take a library at the kept version from a package that has it, use --only,
+for example:
+
+    python scripts/extract_madie_export.py bundles/mat/measures-clinician/CMS0050FHIR-R1-MADiE.zip --only CQMCommon
+
 Problems are marked `!` as they happen and listed again at the end, and the exit status is then 1.
 
 The test case export next to it (<export stem>-TestCases.zip) is unpacked into input/tests/<library>/
@@ -76,6 +86,8 @@ def read_bundle(zf):
 
 
 WARNINGS = []  # (export, message), listed again at the end of the run
+UPGRADES = []  # (export, library, included library, from version, to version), listed at the end of the run
+INCLUDE = re.compile(r"^(\s*include\s+)([A-Za-z_]\w*)(\s+version\s+')([^']+)(')", re.M)
 
 
 def warn(log, export, message):
@@ -112,6 +124,40 @@ def cql_version(path):
     return m.group(1) if m else None
 
 
+def version_key(version):
+    return tuple(int(p) if p.isdigit() else p for p in re.split(r'[.-]', version))
+
+
+def update_includes(lib, data, base, log, export):
+    """Point includes of an older version of a library this IG keeps (in input/cql) at the kept version,
+    in the CQL and in the Library's depends-on canonicals. Returns the CQL."""
+    name = lib['name']
+    text = data.decode('utf-8')
+    changed = {}
+
+    def sub(m):
+        included, version = m.group(2), m.group(4)
+        kept_path = os.path.join(CQL_DIR, included + '.cql')
+        kept = cql_version(kept_path) if included != name and os.path.exists(kept_path) else None
+        if kept is None or kept == version:
+            return m.group(0)
+        if version_key(version) > version_key(kept):
+            warn(log, export, f'Library {name}: includes {included} {version}, newer than the {kept} this IG '
+                 "keeps; left alone (it won't compile)")
+            return m.group(0)
+        changed[included] = (version, kept)
+        UPGRADES.append((os.path.relpath(export, ROOT), name, included, version, kept))
+        log.append(f'      Library {name}: include {included} {version} updated to {kept}')
+        return m.group(1) + included + m.group(3) + kept + m.group(5)
+
+    text = INCLUDE.sub(sub, text)
+    for ra in lib.get('relatedArtifact', []):
+        for included, (old, new) in changed.items():
+            if ra.get('resource') == f'{base}/Library/{included}|{old}':
+                ra['resource'] = f'{base}/Library/{included}|{new}'
+    return text.encode('utf-8')
+
+
 def drop_valueless_copyright(resource, log):
     """MADiE writes a copyright it doesn't have as `_copyright` with a data-absent-reason extension and no
     value. IG Publisher 3.0.9 then fails on the null copyright (NullPointerException in
@@ -122,7 +168,8 @@ def drop_valueless_copyright(resource, log):
                    'the publisher fails on it)')
 
 
-def extract_library(lib, zf, force, log, export):
+def extract_library(lib, zf, force, log, export, base):
+    lib = copy.deepcopy(lib)
     name, version = lib['name'], lib.get('version')
     cql = [c for c in lib.get('content', []) if c.get('contentType', '').split(';')[0].strip() == 'text/cql']
     if not cql or 'data' not in cql[0]:
@@ -134,6 +181,7 @@ def extract_library(lib, zf, force, log, export):
     loose = f'cql/{name}-{version}.cql'
     if loose in zf.namelist() and not same_text(zf.read(loose), data):
         warn(log, export, f'Library {name}: the bundle CQL differs from {loose} in the zip; used the bundle')
+    data = update_includes(lib, data, base, log, export)
 
     # A shared library is in every package that uses it. Keep what input/cql has unless the export's
     # CQL is the same (apart from line endings), or --force.
@@ -146,7 +194,9 @@ def extract_library(lib, zf, force, log, export):
             cql_status = 'unchanged'
         elif not force:
             existing = cql_version(cql_path)
-            if existing != version:
+            if existing and version and version_key(version) < version_key(existing):
+                log.append(f'    Library {name} {version}: input/cql keeps the newer {existing}; left alone')
+            elif existing != version:
                 warn(log, export, f'Library {name}: input/cql has version {existing}, the export has '
                      f'{version}; left alone (use --force to replace)')
             else:
@@ -195,6 +245,12 @@ def extract(export, base, args):
         for entry in bundle.get('entry', []):
             r = entry.get('resource', {})
             rtype = r.get('resourceType')
+            if args.only is not None:
+                # Only the named libraries: no Measure and no test cases.
+                if rtype == 'Library' and r.get('name') in args.only and r.get('name') not in seen:
+                    seen.add(r.get('name'))
+                    extract_library(r, zf, args.force, log, export, base)
+                continue
             if rtype == 'Library':
                 key = (r.get('url'), r.get('version'))
                 if key in seen:
@@ -204,15 +260,18 @@ def extract(export, base, args):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): '
                                'from a dependency package')
                     continue
-                extract_library(r, zf, args.force, log, export)
+                extract_library(r, zf, args.force, log, export, base)
             elif rtype == 'Measure':
                 measures.append(r)
             else:
                 warn(log, export, f'{rtype}/{r.get("id")}: not a Library or Measure, skipped')
         primary = [extract_measure(m, log) for m in measures]
+        if args.only is not None:
+            for missing in sorted(set(args.only) - seen):
+                warn(log, export, f'Library {missing}: not in this export')
     print('\n'.join(log), flush=True)
 
-    if args.no_test_cases:
+    if args.no_test_cases or args.only is not None:
         return 0
     stem = os.path.splitext(export)[0]
     cases = stem + '-TestCases.zip'
@@ -239,6 +298,10 @@ def main():
     ap.add_argument('--include-external', action='store_true',
                     help='also extract libraries from outside this IG (FHIRHelpers, FHIRCommon...)')
     ap.add_argument('--no-test-cases', action='store_true', help="don't unpack the -TestCases zip")
+    ap.add_argument('--only', metavar='NAME[,NAME...]',
+                    type=lambda s: {n.strip() for n in s.split(',') if n.strip()},
+                    help='extract only these libraries (by name), not the Measure or its test cases; '
+                         'used to take a shared library at the version the IG keeps from a package that has it')
     args = ap.parse_args()
 
     base = ig_base()
@@ -248,6 +311,11 @@ def main():
         if export.endswith('-TestCases.zip'):
             continue
         rc |= extract(export, base, args) or 0
+    if UPGRADES:
+        print(f'\n{len(UPGRADES)} include(s) updated to the version this IG keeps '
+              '(record them on the "Library version issues" issue):')
+        for export, name, included, old, new in UPGRADES:
+            print(f'  {export}: {name} includes {included} {old} -> {new}')
     if WARNINGS:
         print(f'\n{len(WARNINGS)} warning(s):')
         for export, message in WARNINGS:

@@ -101,7 +101,11 @@ fixtures for element-level functions), and `input/tests/HOB/` (a measure).
   `-TestCases.zip` to `input/tests/<library>/`. HL7 libraries (FHIRHelpers, FHIRCommon, USCoreCommon)
   come from dependency packages and are skipped. A shared library whose CQL differs from the one in
   `input/cql` (at a different version or the same one) is left alone unless `--force`; problems are
-  listed at the end of the run and the exit status is then 1. A Measure titled with its bare name (as in the test
+  listed at the end of the run and the exit status is then 1. The IG keeps one version of each
+  library (the `shared-libraries-baseline` tag, or the highest version a measure package carries;
+  `--only NAME` takes just that library from a package). An include of an older version is updated to
+  the kept one, and the run lists each update: record them on the "Library version issues" issue
+  (cqframework/dqm-content-cms-2027#21). A Measure titled with its bare name (as in the test
   packages) is retitled `<name> Measure`, since its Library has the same title.
 - **FHIRBuilders** (`include FHIRBuilders version '0.1.000' called Build`) builds FHIR values for
   inline fixtures: `Build.id`, `Build.string`, `Build.uri`, `Build.code`, `Build.Period`,

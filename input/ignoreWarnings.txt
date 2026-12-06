@@ -89,6 +89,7 @@ Wrong Display Name 'medicationrequest-unknown' for http://hl7.org/fhir/CodeSyste
 # MADiE exports identifiers with made-up naming systems; to be raised with the MADiE team; see https://github.com/cqframework/dqm-content-cms-2027/issues/8
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/login'%
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%
+%.system: No definition could be found for URL value 'https://madie.cms.gov/measure/cmsId'%
 
 # ClaimCommon declares made-up displays for the Present on Admission codes; see https://github.com/cqframework/dqm-content-cms-2027/issues/14
 Wrong Display Name 'POA-%
@@ -96,3 +97,17 @@ Wrong Display Name 'POA-%
 # ClaimCommon: 'Retrospetive Diagnosis' typo, and an operand hiding the claims() function; see https://github.com/cqframework/dqm-content-cms-2027/issues/15
 Wrong Display Name 'Retrospetive Diagnosis' for http://terminology.hl7.org/CodeSystem/ex-diagnosistype#retrospective%
 An operand identifier claims is hiding another identifier of the same name%
+
+# Measures include older shared library versions; scripts/extract_madie_export.py updates the includes to the versions this IG keeps; see https://github.com/cqframework/dqm-content-cms-2027/issues/21 (no QA message to suppress)
+
+# MADiE exports measures with US CQFMeasures profiles and extensions rather than cqm 2.0.0; see https://github.com/cqframework/dqm-content-cms-2027/issues/20
+%Profile reference 'http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/%
+%A definition could not be found for Canonical URL 'http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/%
+%The extension http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/%
+%No definition could be found for URL value 'http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/%
+
+# MADiE already advises that CQL library names be 30 characters or less; measure library names follow the CMS naming convention
+%Constraint failed: clb-4: 'CQL library names SHOULD be 30 characters or less (name.length() <= 30)'%
+
+# USQualityCoreCommon 0.5.0 declares the wrong display for task-code fulfill; see https://github.com/cqframework/dqm-content-cms-2027/issues/22
+Wrong Display Name 'Fulfill' for http://hl7.org/fhir/CodeSystem/task-code#fulfill%
