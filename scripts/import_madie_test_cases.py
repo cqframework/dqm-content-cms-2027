@@ -16,8 +16,14 @@ For each MADiE test case export zip:
   the folder, with an artifact-testArtifact extension naming the Measure. Each member's display is the
   patient's name (MADiE sets it from the test case's series and title).
 
+* input/tests/config.jsonc gets a `parameters` entry for each library under input/tests/measure: the
+  Measurement Period its test cases' MeasureReports have (the period MADiE ran them with), as
+  Interval[@<start>T00:00:00.000, @<end>T23:59:59.999]. Other entries in the file are kept, but its
+  comments are not. A library whose test cases have different periods gets none, and is reported.
+
 The test cases are brought in as exported: nothing is validated or corrected. --force replaces test
 case folders that already exist (the Group is always rewritten from the folders present).
+--config-only rewrites only the config.jsonc entries, from the test cases already unpacked.
 """
 import argparse
 import glob
@@ -33,7 +39,8 @@ from cqf_skill import run  # noqa: E402
 
 MEASURES_DIR = os.path.join(ROOT, 'input', 'resources', 'measure')
 TESTS_DIR = os.path.join(ROOT, 'input', 'tests', 'measure')
-TEST_ARTIFACT = 'http://hl7.org/fhir/StructureDefinition/artifact-testArtifact'
+CONFIG = os.path.join(ROOT, 'input', 'tests', 'config.jsonc')
+TEST_ARTIFACT ='http://hl7.org/fhir/StructureDefinition/artifact-testArtifact'
 UUID_RE = re.compile(r'^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$')
 
 
@@ -103,14 +110,61 @@ def write_group(measure, library):
     return len(members)
 
 
+def strip_jsonc(text):
+    """JSONC to JSON: drop // and /* */ comments outside strings, and trailing commas."""
+    text = re.sub(r'("(?:[^"\\]|\\.)*")|//[^\n]*|/\*.*?\*/', lambda m: m.group(1) or '', text, flags=re.S)
+    return re.sub(r',(\s*[}\]])', r'\1', text)
+
+
+def measurement_periods(library):
+    """{(start, end)} of the library's test case MeasureReports."""
+    periods = set()
+    for path in glob.glob(os.path.join(TESTS_DIR, library, '*', 'MeasureReport-*.json')):
+        with open(path, encoding='utf-8') as f:
+            p = json.load(f).get('period') or {}
+        periods.add((p.get('start'), p.get('end')))
+    return periods
+
+
+def write_config(problems):
+    config = {}
+    if os.path.isfile(CONFIG):
+        with open(CONFIG, encoding='utf-8') as f:
+            config = json.loads(strip_jsonc(f.read()) or '{}')
+    entries = {e.get('library'): e for e in config.get('parameters', [])}
+    for library in sorted(os.listdir(TESTS_DIR)):
+        if not os.path.isdir(os.path.join(TESTS_DIR, library)):
+            continue
+        periods = measurement_periods(library)
+        if len(periods) != 1 or None in next(iter(periods), (None,)):
+            problems.append(f'{library}: test case MeasureReport periods {sorted(map(str, periods))}; '
+                            'no Measurement Period written to config.jsonc')
+            continue
+        start, end = next(iter(periods))
+        value = f'Interval[@{start[:10]}T00:00:00.000, @{end[:10]}T23:59:59.999]'
+        entry = entries.setdefault(library, {'library': library})
+        others = [p for p in entry.get('parameters', []) if p.get('name') != 'Measurement Period']
+        entry['parameters'] = [{'name': 'Measurement Period', 'type': 'Interval<DateTime>', 'value': value}] + others
+    config['parameters'] = sorted(entries.values(), key=lambda e: e.get('library') or '')
+    with open(CONFIG, 'w', encoding='utf-8', newline='\n') as f:
+        f.write('// The Measurement Period entries are written by scripts/import_madie_test_cases.py from the\n'
+                "// test cases' MeasureReports: the period MADiE ran each measure's test cases with.\n")
+        json.dump(config, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    print(f'{os.path.relpath(CONFIG, ROOT)}: Measurement Period for {len(entries)} libraries', flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
-    ap.add_argument('exports', nargs='+', help='MADiE test case export zip(s)')
+    ap.add_argument('exports', nargs='*', help='MADiE test case export zip(s)')
     ap.add_argument('--force', action='store_true', help='replace test case folders that already exist')
+    ap.add_argument('--config-only', action='store_true', help='only rewrite the config.jsonc entries')
     args = ap.parse_args()
 
     measures = measures_by_url()
     problems = []
+    if args.config_only:
+        args.exports = []
     for export in args.exports:
         name = os.path.basename(export)
         urls = measure_urls(export)
@@ -130,6 +184,7 @@ def main():
             print(f'! {problems[-1]}', flush=True)
         count = write_group(measure, library)
         print(f'  Group-{library}.json: {count} patients', flush=True)
+    write_config(problems)
 
     if problems:
         print('\nProblems:')

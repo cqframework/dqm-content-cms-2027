@@ -48,7 +48,9 @@ clone named by the `CQF_SKILLS` environment variable (see `cqf_skill.py`).
 `import_madie_test_cases.py` unpacks MADiE measure test case exports into
 `input/tests/measure/<library>/`, one folder per test case with one FHIR resource per file, and
 writes `Group-<library>.json` there with each test case patient as a member. It finds the measure
-from the test cases' MeasureReports. The test cases are brought in as exported, not checked:
+from the test cases' MeasureReports. It also sets each measure's Measurement Period in
+`input/tests/config.jsonc` to the period its test cases were run with in MADiE (`--config-only` rewrites
+just that). The test cases are brought in as exported, not checked:
 
 ```
 python scripts/import_madie_test_cases.py bundles/mat/test-cases-clinician/*.zip bundles/mat/test-cases-hospital/*.zip
