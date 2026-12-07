@@ -71,6 +71,7 @@ COLUMNS = [
     (61, 'HTML in markdown fields', [MADIE]),
     (63, 'Inconsistent measurement periods in the test data', [DEV]),
     (64, "v3-RoleCode versions VSAC lists that THO doesn't publish", [VSAC]),
+    (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
 ]
 
 # Issues found from translator messages or by reading the logic: library or measure name -> issues.
@@ -125,6 +126,10 @@ MISSING_VALUE_SETS = ['2.16.840.1.113762.1.4.1248.492', '2.16.840.1.113762.1.4.1
                       '2.16.840.1.113762.1.4.1248.493', '2.16.840.1.113762.1.4.1248.495',
                       '2.16.840.1.113762.1.4.1248.478', '2.16.840.1.113762.1.4.1029.396',
                       '2.16.840.1.113762.1.4.1190.63']
+# 65: code systems pinned to a version VSAC has and tx.fhir.org doesn't yet (direct-reference codes warn)
+TX_LAGGING = {'http://hl7.org/fhir/sid/icd-10-cm', 'http://www.cms.gov/Medicare/Coding/ICD10',
+              'http://www.ama-assn.org/go/cpt', 'http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets',
+              'http://hl7.org/fhir/sid/cvx', 'urn:oid:2.16.840.1.113883.6.238'}
 # 48: SNOMED CT codes inactive in the terminology server's release
 INACTIVE_SNOMED = ['169331000', '258232002']
 
@@ -156,6 +161,12 @@ def cql_text(name):
                   flags=re.S)
 
 
+def lagging_codes(resource):
+    """Whether a resource has a direct-reference code from a TX_LAGGING code system."""
+    return any(x.get('url', '').endswith('cqf-directReferenceCode')
+               and x.get('valueCoding', {}).get('system') in TX_LAGGING for x in resource.get('extension', []))
+
+
 def code_declarations(cql):
     """(name, code, declared display) for each code declaration."""
     return re.findall(r'^\s*code\s+"([^"]+)"\s*:\s*\'([^\']+)\'\s+from\s+(?:"[^"]+"|\w+)(?:\s+display\s+\'([^\']*)\')?',
@@ -181,6 +192,8 @@ def library_issues(lib, cql):
                     found.add(13)  # the display is the CQL name, which differs from the declared display
         if any(s != s.strip() for p, s in strings(lib) if not p.startswith('.content')):
             found.add(9)
+        if lagging_codes(lib):
+            found.add(65)
     if re.search(r'^\s*using\s+USQualityCore\b', cql, re.M):
         found.add(5)
     if re.search(r'display\s+\'POA-', cql):
@@ -200,6 +213,8 @@ def measure_issues(m):
     if any(r.get('resource', '').find('madie.cms.gov/http') >= 0
            for c in m.get('contained', []) for r in c.get('relatedArtifact', [])):
         found.add(4)
+    if any(lagging_codes(c) for c in m.get('contained', [])):
+        found.add(65)
     groups = m.get('group', [])
     link = lambda e: any(x.get('url', '').endswith('linkId') for x in e.get('extension', []))
     if any(not link(g) or any(not link(p) for p in g.get('population', [])) for g in groups):
