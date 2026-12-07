@@ -57,7 +57,7 @@ MADiE also exports a measure without copyright text as a `copyright` with only a
 
 These are in the content of particular measures, and their developers fix them in MADiE.
 
-* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 53 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0136 and CMS0334 still don't compile after the update:
+* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 54 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0136 and CMS0334 still don't compile after the update:
   * CMS0136 uses functions that CQMCommon 5.2.000 removed.
   * CMS0334 calls PCMaternal 5.33.000's fluent functions on FHIR Encounters, but those functions now take US Quality Core Encounters.
 

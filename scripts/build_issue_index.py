@@ -81,7 +81,7 @@ LISTED = {
          'CMS0122FHIRDiabetesAssessGT9Pct', 'CMS0128FHIRAntidepressantMgmt', 'CMS0129FHIRProstCaBoneScanUse',
          'CMS0131FHIRDiabetesEyeExam', 'CMS0133FHIRCataracts2040BCVA90Days', 'CMS0135FHIRACEIorARBorARNIforHF',
          'AHAOverall', 'CMS0136FHIRChildADHDMedFollowUp', 'CMS0137FHIRSUDTxInitEngagement',
-         'CMS0139FHIRFallRiskScreening', 'CMS0143FHIRPOAGOpticNerveEval', 'CMS0144FHIRHFBetaBlockerForLVSD',
+         'CMS0139FHIRFallRiskScreening', 'CMS0142FHIRCommWithDrManagingDiab', 'CMS0143FHIRPOAGOpticNerveEval', 'CMS0144FHIRHFBetaBlockerForLVSD',
          'CMS0146FHIRApproTestPharyngitis', 'Antibiotic', 'CMS0149FHIRDementiaCognitiveAssess',
          'CMS0154FHIRAppropriateTxforURI', 'CMS0159FHIRDepRemissionat12Months', 'CMS0165FHIRControllingHighBP',
          'CMS0177FHIRChildMDDSuicideAssmt', 'CMS0314FHIRHIVViralSuppression', 'CMS0347FHIRStatinPreventionTxCVD',
