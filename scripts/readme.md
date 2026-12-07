@@ -107,3 +107,19 @@ python scripts/build_issue_index.py
 python scripts/build_issue_index.py --check
 python scripts/build_issue_index.py --list
 ```
+
+# Value set definitions and their code systems
+
+`fetch_vsac_definitions.py` downloads VSAC's latest definition (its `compose`, not an expansion) of every
+value set the libraries and measures reference, and of every value set those include, into
+`input/vocabulary/valueset-definitions/`. That folder is not in the repository, because VSAC content
+needs a UMLS licence. The script reads a VSAC API key from `VSAC_API_KEY` or `~/.vsac-api-key`. It needs
+a Python with a working certificate store, such as python.org's (`py -3`).
+
+`valueset_code_systems.py` lists the code systems those definitions use, and which of them have no
+`system-version` entry in `output/Parameters-manifest.json`:
+
+```
+py -3 scripts/fetch_vsac_definitions.py
+python scripts/valueset_code_systems.py
+```
