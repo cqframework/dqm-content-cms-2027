@@ -1,0 +1,152 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "64b6d7bc-9829-46f4-bc2a-f91845206997",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0500908a-1e89-4bf3-b4dc-c850886637cc-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b998e967-eb53-426b-a3a9-8226939efdb6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0500908a-1e89-4bf3-b4dc-c850886637cc-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "This patient has diabetes and both labs, plus end stage renal disease and all possible hospice encounters. This case tests the denominator exclusions."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn",
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/b998e967-eb53-426b-a3a9-8226939efdb6"
+    },
+    {
+      "reference": "Condition/44e3bf9f-5fac-4b32-a3ca-4b1c5b59612e"
+    },
+    {
+      "reference": "Encounter/94affb38-178e-4293-8be8-fbe24d3689b3"
+    },
+    {
+      "reference": "Observation/4a11ad5f-4b05-4113-9778-cbd019bb5103"
+    },
+    {
+      "reference": "Observation/d2d3b27d-4d04-4910-8c44-aa668b59b76b"
+    },
+    {
+      "reference": "Condition/3087af32-d668-4f8c-898e-c6fa4f78c0f1"
+    },
+    {
+      "reference": "Encounter/eddcb114-7733-4798-9a05-1158836f7fee"
+    },
+    {
+      "reference": "Encounter/5a1e9ce2-24b9-4d4e-b896-fce0ff38b437"
+    },
+    {
+      "reference": "Encounter/875a7cb9-5e8e-42e7-97b9-fcca112ef4ec"
+    },
+    {
+      "reference": "Encounter/ce3afc81-7217-4a2e-b73b-3cea2b63e902"
+    },
+    {
+      "reference": "Encounter/47d82a37-fd58-42e4-baff-35e3baaa42c0"
+    },
+    {
+      "reference": "Encounter/247cec55-6519-40d5-9ec2-885376089ec6"
+    },
+    {
+      "reference": "Encounter/1f2a8339-ca93-480c-8d34-0c27cda0f646"
+    },
+    {
+      "reference": "Encounter/b134ee87-459c-413c-a746-f9094572138c"
+    }
+  ]
+}

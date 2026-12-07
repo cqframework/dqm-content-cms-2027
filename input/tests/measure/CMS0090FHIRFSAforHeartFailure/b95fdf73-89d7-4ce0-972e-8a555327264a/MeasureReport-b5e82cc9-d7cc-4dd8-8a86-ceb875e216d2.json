@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b5e82cc9-d7cc-4dd8-8a86-ceb875e216d2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d95b274c-1601-4864-878b-99db0d13cbdf-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b95fdf73-89d7-4ce0-972e-8a555327264a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d95b274c-1601-4864-878b-99db0d13cbdf-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient is correct age"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0090FHIRFSAforHeartFailure",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/b95fdf73-89d7-4ce0-972e-8a555327264a"
+    },
+    {
+      "reference": "Coverage/72300cf0-a8fa-4b23-a0de-06ced4e75345"
+    },
+    {
+      "reference": "Organization/17e1d2f2-0be5-4f49-b03d-c3123e7ca47b"
+    },
+    {
+      "reference": "Encounter/a4eedebd-0119-4f34-a3b4-429f4601acfa"
+    },
+    {
+      "reference": "Encounter/74aa3321-d65e-4e6e-801f-23f029c6c68f"
+    },
+    {
+      "reference": "Condition/685cfd8f-89c0-4df9-ba1b-3e4397e98a5c"
+    }
+  ]
+}

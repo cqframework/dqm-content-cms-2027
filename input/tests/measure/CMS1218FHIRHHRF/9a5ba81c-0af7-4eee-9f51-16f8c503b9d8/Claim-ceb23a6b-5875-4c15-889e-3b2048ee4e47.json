@@ -1,0 +1,123 @@
+{
+  "resourceType": "Claim",
+  "id": "ceb23a6b-5875-4c15-889e-3b2048ee4e47",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/9a5ba81c-0af7-4eee-9f51-16f8c503b9d8"
+  },
+  "created": "2028-06-15",
+  "provider": {
+    "reference": "Practitioner/c31a79f0-092e-4fc1-bfcf-5da2498f65d6"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.41"
+              }
+            ],
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "I27.89",
+            "display": "Other specified pulmonary heart diseases"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "W"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/cb2c5de8-0855-4c53-a083-87034d97b2e1"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555",
+            "display": "Expense"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-06-10",
+        "end": "2028-06-15"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/8e1c231b-e444-4bcb-9e05-1a3b80d8f234"
+        }
+      ]
+    }
+  ]
+}

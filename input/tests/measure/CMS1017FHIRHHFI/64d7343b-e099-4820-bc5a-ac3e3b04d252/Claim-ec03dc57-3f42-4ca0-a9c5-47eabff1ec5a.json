@@ -1,0 +1,123 @@
+{
+  "resourceType": "Claim",
+  "id": "ec03dc57-3f42-4ca0-a9c5-47eabff1ec5a",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/64d7343b-e099-4820-bc5a-ac3e3b04d252"
+  },
+  "created": "2028-06-15",
+  "provider": {
+    "reference": "Practitioner/3a56b014-bfd8-49d9-9055-68a561b85159"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.256"
+              }
+            ],
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "M80.012K",
+            "display": "Age-related osteoporosis with current pathological fracture, left shoulder, subsequent encounter for fracture with nonunion"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/db94b2be-2f23-45a2-bbad-19c33c1663e2"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-uscls"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555",
+            "display": "Expense"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-06-10",
+        "end": "2028-06-15"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/803c95a5-126b-450c-9b98-9099282ce635"
+        }
+      ]
+    }
+  ]
+}

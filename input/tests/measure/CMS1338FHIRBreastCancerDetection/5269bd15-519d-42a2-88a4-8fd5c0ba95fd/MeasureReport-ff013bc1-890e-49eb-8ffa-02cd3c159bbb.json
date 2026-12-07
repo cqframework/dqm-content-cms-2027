@@ -1,0 +1,109 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ff013bc1-890e-49eb-8ffa-02cd3c159bbb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a0b46989-b070-40c5-b00c-4baca98d6826-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5269bd15-519d-42a2-88a4-8fd5c0ba95fd"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a0b46989-b070-40c5-b00c-4baca98d6826-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with 2 uninclusive screening and only the one occured before Oct 31 is chosen"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1338FHIRBreastCancerDetection",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5269bd15-519d-42a2-88a4-8fd5c0ba95fd"
+    },
+    {
+      "reference": "Observation/43c97c0d-9ea6-4432-a9d5-a6a5c9f81ed8"
+    },
+    {
+      "reference": "Practitioner/9826b41d-7bc0-4a14-93e6-99b6f2167b48"
+    },
+    {
+      "reference": "Observation/9c12c4c7-2039-41e9-ad57-0209f1f31690"
+    }
+  ]
+}

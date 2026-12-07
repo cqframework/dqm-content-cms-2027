@@ -1,0 +1,130 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "080931fa-61d8-4c4d-a5ee-a08c3e804483",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a58addd6-a003-406c-8ad4-02f2507a5dc0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b665a9cd-7bde-444c-9da4-ae646a7c733e"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a58addd6-a003-406c-8ad4-02f2507a5dc0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Female IP Encounter with an eGFR calculation of less than 60, based on SCr = 1.13. SCr is within first 24 hours. eGFR must be <60 so does meet denominator exclusion. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS832FHIRHHAKI",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/b665a9cd-7bde-444c-9da4-ae646a7c733e"
+    },
+    {
+      "reference": "Encounter/b4cd7730-d302-4a54-b470-319eb4690d4d"
+    },
+    {
+      "reference": "Encounter/803f2e99-37bd-4b51-8145-3dca0d72a172"
+    },
+    {
+      "reference": "Observation/e447a26d-314e-4ca8-baf6-4dced285df43"
+    },
+    {
+      "reference": "Observation/69de3211-3df7-4300-b3db-e05d221ab6eb"
+    },
+    {
+      "reference": "Observation/126ebab8-6cd2-4fc1-bd36-1452faa3f1b8"
+    },
+    {
+      "reference": "Observation/20c0a1ad-602f-42fa-92fd-6a038b139a82"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "c0ef90f2-cdd7-40be-983e-cad54af38b60",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "3e7bb3fc-3db6-45b0-9262-4e7a3aa476b8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "2e8da2d1-f38b-4c84-af43-51378f5af1c5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#3e7bb3fc-3db6-45b0-9262-4e7a3aa476b8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Medical Reason for not performing required Optic Exam is 1 minute before Encounter"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0143FHIRPOAGOpticNerveEval",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/2e8da2d1-f38b-4c84-af43-51378f5af1c5"
+    },
+    {
+      "reference": "Condition/8fd6063e-ff8a-47eb-83ce-9de4dfed9df8"
+    },
+    {
+      "reference": "Observation/76fbb378-7abe-4500-91e0-cc50b759723b"
+    },
+    {
+      "reference": "Encounter/a0bd1938-26fb-4687-9b1a-0d66b5867849"
+    },
+    {
+      "reference": "ServiceRequest/f9ea4d93-70ff-4f10-97fd-e0324b49005f"
+    },
+    {
+      "reference": "Task/fe5c6426-d9cf-4588-a734-55a74dbfeb59"
+    }
+  ]
+}

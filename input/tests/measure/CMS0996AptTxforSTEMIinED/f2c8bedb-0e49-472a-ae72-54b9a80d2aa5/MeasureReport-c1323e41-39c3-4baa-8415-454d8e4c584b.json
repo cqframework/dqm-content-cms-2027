@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "c1323e41-39c3-4baa-8415-454d8e4c584b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4f4f3406-12c0-486c-b031-b1ec128ad797-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f2c8bedb-0e49-472a-ae72-54b9a80d2aa5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4f4f3406-12c0-486c-b031-b1ec128ad797-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient was given thrombolytics exactly 24 hours before ED."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0996AptTxforSTEMIinED",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f2c8bedb-0e49-472a-ae72-54b9a80d2aa5"
+    },
+    {
+      "reference": "Encounter/5a003a70-7321-4dda-8e55-6a20029dc338"
+    },
+    {
+      "reference": "Condition/1b4e79b1-c526-48b4-8ea1-07ad85be4b96"
+    },
+    {
+      "reference": "Condition/d8b38d33-6b6a-4399-8f73-1d94fd0dc3ed"
+    },
+    {
+      "reference": "MedicationAdministration/592139dc-6347-4c30-8215-b59e48a2c965"
+    },
+    {
+      "reference": "Coverage/570dd961-9379-4d1d-8b4a-e0e3ea99c8c4"
+    },
+    {
+      "reference": "Organization/211fb3cd-2275-4ec9-972d-62397e5121fe"
+    },
+    {
+      "reference": "Practitioner/898d06a7-c839-448d-8548-11df09f6362c"
+    }
+  ]
+}

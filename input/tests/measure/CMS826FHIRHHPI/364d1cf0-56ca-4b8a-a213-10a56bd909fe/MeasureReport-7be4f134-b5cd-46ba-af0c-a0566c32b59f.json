@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7be4f134-b5cd-46ba-af0c-a0566c32b59f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "91fa760e-b778-44ad-8147-89d26f6ccb04-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "364d1cf0-56ca-4b8a-a213-10a56bd909fe"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#91fa760e-b778-44ad-8147-89d26f6ccb04-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Adult inpatient hospitalization where patient diagnosed with a DPTI not present on admission - N, harm event, but patient had PI identified during skin exam."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS826FHIRHHPI",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/364d1cf0-56ca-4b8a-a213-10a56bd909fe"
+    },
+    {
+      "reference": "Encounter/889567f8-89bb-43cb-9e78-b0657ef055d0"
+    },
+    {
+      "reference": "Coverage/565f3bd4-4b85-48ec-bb5e-d8c589edaa4b"
+    },
+    {
+      "reference": "Condition/e3698ccc-4f96-4792-8595-6b8011d3c014"
+    },
+    {
+      "reference": "Observation/36eef873-7553-4ee0-961a-5e989f531ab6"
+    }
+  ]
+}

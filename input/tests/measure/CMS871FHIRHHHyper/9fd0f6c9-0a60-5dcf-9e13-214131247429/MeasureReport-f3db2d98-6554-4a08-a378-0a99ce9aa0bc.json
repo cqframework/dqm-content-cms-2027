@@ -1,0 +1,167 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f3db2d98-6554-4a08-a378-0a99ce9aa0bc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "146ab7e0-ee57-4dc2-a8e8-895a97b1b465-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9fd0f6c9-0a60-5dcf-9e13-214131247429"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#146ab7e0-ee57-4dc2-a8e8-895a97b1b465-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Glucose is exactly 200 mg/dL on days 1 and 2. Day 3 has a final observation with no value and an unknown dataAbsentReason. No severe result is present; the missing-test pathway is isolated. Expected IPP=1, DENOM=1, DENEX=0, NUMER=1, NUMEX=0; denominator observation rows=[3]; numerator observation rows=[1]. Supplemental assertions: {\"SDE Sex\": \"248153007\"}."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS871FHIRHHHyper",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "MeasureObservation_1_1_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "count": 3
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "MeasureObservation_1_2_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9fd0f6c9-0a60-5dcf-9e13-214131247429"
+    },
+    {
+      "reference": "Encounter/5927fadf-55c7-4d78-b93e-5634f89b3d3c"
+    },
+    {
+      "reference": "Condition/b945eed3-9214-46be-98c9-1081590a3f52"
+    },
+    {
+      "reference": "Observation/8afcd3b5-030a-4397-93f3-820d0d06cc0d"
+    },
+    {
+      "reference": "Observation/a8ab7d79-8f3a-4936-ae70-d912c079e324"
+    },
+    {
+      "reference": "Observation/4e201011-426a-4702-a060-d77a01c3850b"
+    }
+  ]
+}

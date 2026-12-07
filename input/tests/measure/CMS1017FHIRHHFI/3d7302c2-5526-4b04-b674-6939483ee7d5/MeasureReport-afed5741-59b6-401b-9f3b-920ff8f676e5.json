@@ -1,0 +1,141 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "afed5741-59b6-401b-9f3b-920ff8f676e5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "924c32fe-b578-4692-9eff-cff3e9e2e9a6-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "3d7302c2-5526-4b04-b674-6939483ee7d5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#924c32fe-b578-4692-9eff-cff3e9e2e9a6-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Same encounter includes fall diagnosis on the Claim marked POA plus major injury Claim diagnosis marked not POA."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1017FHIRHHFI",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/3d7302c2-5526-4b04-b674-6939483ee7d5"
+    },
+    {
+      "reference": "Encounter/7d23d76d-6b38-43d3-b81b-ffdffd16d68d"
+    },
+    {
+      "reference": "Practitioner/e268cf50-4ee4-4e0a-b920-4393bcf8ce1d"
+    },
+    {
+      "reference": "Coverage/20f6bb3c-85b2-47a0-8304-f902db7c42c3"
+    },
+    {
+      "reference": "Claim/60dac450-928c-44c8-a273-70016717baa7"
+    },
+    {
+      "reference": "Condition/e6ccbb28-3528-4869-8b89-1f3749a859ac"
+    }
+  ]
+}

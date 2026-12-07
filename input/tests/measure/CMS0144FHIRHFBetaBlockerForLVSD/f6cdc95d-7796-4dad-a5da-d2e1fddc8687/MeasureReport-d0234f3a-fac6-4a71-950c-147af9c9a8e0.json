@@ -1,0 +1,141 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d0234f3a-fac6-4a71-950c-147af9c9a8e0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "73a078a6-5e0c-4738-aa19-2f9ab3a6a0ad-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f6cdc95d-7796-4dad-a5da-d2e1fddc8687"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#73a078a6-5e0c-4738-aa19-2f9ab3a6a0ad-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Meeting denominator exclusions for active history of Left Ventricular Device Complication"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0144FHIRHFBetaBlockerForLVSD",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f6cdc95d-7796-4dad-a5da-d2e1fddc8687"
+    },
+    {
+      "reference": "Encounter/177fa1dd-06d9-4cd3-9011-aee075f0da72"
+    },
+    {
+      "reference": "Condition/13cfdd7c-ce4a-4286-9fde-da9eeee72a6e"
+    },
+    {
+      "reference": "Encounter/8b0f9f79-adfb-4531-80b5-c6b3fc0a3162"
+    },
+    {
+      "reference": "Condition/b6d28c13-ad20-4d31-8664-50d45694b656"
+    },
+    {
+      "reference": "Condition/2649b367-4331-4ff2-9fdc-afb3fe1358c7"
+    }
+  ]
+}

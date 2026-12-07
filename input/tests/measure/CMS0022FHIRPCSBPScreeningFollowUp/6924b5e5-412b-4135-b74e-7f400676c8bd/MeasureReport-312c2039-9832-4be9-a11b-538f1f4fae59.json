@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "312c2039-9832-4be9-a11b-538f1f4fae59",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ae29db06-ad60-45b1-8923-db74a60c4e4d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "6924b5e5-412b-4135-b74e-7f400676c8bd"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ae29db06-ad60-45b1-8923-db74a60c4e4d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc last day of MP, age 20, BP 120/79, f/u in 4-6 months not ordered due to a medical reason (procedure contraindicated), fails because the reason is not patient declined. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/6924b5e5-412b-4135-b74e-7f400676c8bd"
+    },
+    {
+      "reference": "Encounter/da5c9edf-c839-4e8c-8440-348f0e89b400"
+    },
+    {
+      "reference": "Observation/61841fac-4d11-4985-890f-82ce56198525"
+    },
+    {
+      "reference": "ServiceRequest/3a000093-00c9-4649-ad9d-d093e35828d3"
+    },
+    {
+      "reference": "Coverage/5f62b138-dfd9-4e9c-9ae1-948db22719aa"
+    },
+    {
+      "reference": "Organization/f6814a5e-4920-491c-84dc-6e9757acd367"
+    },
+    {
+      "reference": "Practitioner/e9e51064-47d4-4ca7-9793-2affd33d952e"
+    }
+  ]
+}

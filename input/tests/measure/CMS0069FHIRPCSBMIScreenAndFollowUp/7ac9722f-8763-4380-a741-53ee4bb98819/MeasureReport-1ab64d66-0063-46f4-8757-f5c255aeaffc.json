@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "1ab64d66-0063-46f4-8757-f5c255aeaffc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d0d23bb6-19e9-4b5b-b3a1-9ad974b0254c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "7ac9722f-8763-4380-a741-53ee4bb98819"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d0d23bb6-19e9-4b5b-b3a1-9ad974b0254c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc first day of MP, BMI 25.1 kg/m2, service not request for referral where weight assessment may occur, contraindicated"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0069FHIRPCSBMIScreenAndFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/7ac9722f-8763-4380-a741-53ee4bb98819"
+    },
+    {
+      "reference": "Encounter/86fea69a-0cf9-4820-99f9-ded3a4a5dbc6"
+    },
+    {
+      "reference": "Observation/2d424c1d-8528-4c88-9f73-6635c22e4ef0"
+    },
+    {
+      "reference": "ServiceRequest/4e0747bc-8da7-475e-88f1-93257caa2bbf"
+    },
+    {
+      "reference": "Coverage/a7dd6b6e-7e16-4cd1-91ea-0497d2bc96af"
+    },
+    {
+      "reference": "Organization/eba63f8d-355d-462e-a749-31d850f6950d"
+    },
+    {
+      "reference": "Practitioner/c745fd07-f7cb-4525-ad9e-0b2faafd8fd1"
+    }
+  ]
+}

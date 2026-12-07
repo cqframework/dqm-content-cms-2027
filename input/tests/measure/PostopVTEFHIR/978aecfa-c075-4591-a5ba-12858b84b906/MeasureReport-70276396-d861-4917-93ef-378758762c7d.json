@@ -1,0 +1,145 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "70276396-d861-4917-93ef-378758762c7d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "7b7fea38-9001-462f-8c16-d415ee8a05f7-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "978aecfa-c075-4591-a5ba-12858b84b906"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#7b7fea38-9001-462f-8c16-d415ee8a05f7-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies pt has brain/spinal injury dx POA. Surgery during encounter followed by imaging study and anticoag."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/978aecfa-c075-4591-a5ba-12858b84b906"
+    },
+    {
+      "reference": "Encounter/3025ba81-a56d-4386-8bde-e000908c7f1a"
+    },
+    {
+      "reference": "Observation/04dfef53-1828-4593-bb3b-e94251f2da9e"
+    },
+    {
+      "reference": "Procedure/7322d2d0-eba8-428b-832e-d35ebc1b67df"
+    },
+    {
+      "reference": "Condition/93c9c7b5-ebd5-4cd8-b22f-3e82133a8c84"
+    },
+    {
+      "reference": "MedicationRequest/03ef9cf1-d233-4b87-89df-9d12b798a1bf"
+    },
+    {
+      "reference": "MedicationAdministration/3f38de88-c5fd-4f58-8e55-55e20359de50"
+    },
+    {
+      "reference": "Claim/2b793c05-7d29-454a-9061-6630160dc847"
+    },
+    {
+      "reference": "Practitioner/3ecff8be-003d-4dd5-b4a7-21183a399c01"
+    },
+    {
+      "reference": "Organization/d743428e-93b6-4baf-984e-ef6c97c06ddd"
+    },
+    {
+      "reference": "Coverage/42c3b8fe-6ad5-45d7-b560-e9daf147da56"
+    },
+    {
+      "reference": "Location/87fa4a93-da9e-4796-82b3-85a07840f18d"
+    }
+  ]
+}

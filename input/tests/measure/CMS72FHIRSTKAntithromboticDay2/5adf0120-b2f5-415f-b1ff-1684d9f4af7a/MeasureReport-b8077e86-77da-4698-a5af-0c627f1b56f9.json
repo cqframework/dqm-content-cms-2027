@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b8077e86-77da-4698-a5af-0c627f1b56f9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e1939772-b8e1-45bc-9a9b-18731f9d8260-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5adf0120-b2f5-415f-b1ff-1684d9f4af7a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e1939772-b8e1-45bc-9a9b-18731f9d8260-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives comfort measures order > 1 day after start of ED visit (long ED stay)\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5adf0120-b2f5-415f-b1ff-1684d9f4af7a"
+    },
+    {
+      "reference": "Encounter/b81b1235-1041-4ece-9d23-575aec947c5e"
+    },
+    {
+      "reference": "Encounter/26fbecab-364f-4aa0-889f-ef5785889970"
+    },
+    {
+      "reference": "Procedure/b904c69e-fe29-49c5-8771-1df6f63d1aa3"
+    },
+    {
+      "reference": "Condition/e9dbffcc-a622-4653-b9d2-0f7c00fc17b2"
+    },
+    {
+      "reference": "Claim/4ac9612a-3170-4f77-988b-cacb7470d92a"
+    },
+    {
+      "reference": "Coverage/d7c7c5a1-d8cd-452a-83e4-225c12dec578"
+    },
+    {
+      "reference": "Organization/c3694cf0-ceec-42a4-b9e1-c70219ee9837"
+    },
+    {
+      "reference": "Practitioner/83a0b618-4918-4918-9f98-ed38dd3565b9"
+    }
+  ]
+}

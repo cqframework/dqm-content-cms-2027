@@ -1,0 +1,118 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7f75cff8-2bf8-4cb3-9aae-1d9e49311a9a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d0e153c5-c739-43cf-83e1-98720e1df660-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "728e5e56-8230-4cab-9808-c0c4139836f4"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d0e153c5-c739-43cf-83e1-98720e1df660-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with a diagnosis of HIV years before start of the MP and a qualifying encounter on inside 240 day edge of the MP AND a viral load test during the MP with a result under 200 "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0314FHIRHIVViralSuppression",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/728e5e56-8230-4cab-9808-c0c4139836f4"
+    },
+    {
+      "reference": "Condition/fb8160c7-a2df-4001-8e9f-83e7cabfed41"
+    },
+    {
+      "reference": "Encounter/0c426135-222b-4360-9bde-89bdb2df2f63"
+    },
+    {
+      "reference": "Observation/e30873f4-49f7-440c-8b81-278e52442198"
+    },
+    {
+      "reference": "Coverage/c2f8a04a-44c8-4cf9-a588-2355f646b304"
+    },
+    {
+      "reference": "Organization/9211370a-763c-4850-ae64-44ab58701a4a"
+    },
+    {
+      "reference": "Practitioner/8a8f1c4a-c172-4015-8ade-d7ad97c2fa6a"
+    }
+  ]
+}

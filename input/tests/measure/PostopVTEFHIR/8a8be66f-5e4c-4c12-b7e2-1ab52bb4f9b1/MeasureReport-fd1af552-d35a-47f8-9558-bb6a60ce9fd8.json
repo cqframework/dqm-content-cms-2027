@@ -1,0 +1,137 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "fd1af552-d35a-47f8-9558-bb6a60ce9fd8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a3d6f9fc-2141-4f23-800d-9512f0d0c52c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "8a8be66f-5e4c-4c12-b7e2-1ab52bb4f9b1"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a3d6f9fc-2141-4f23-800d-9512f0d0c52c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies patient meets the initial population and has a Immobility as a POA diagnosis on the qualifying encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/8a8be66f-5e4c-4c12-b7e2-1ab52bb4f9b1"
+    },
+    {
+      "reference": "Encounter/a101352f-7703-4b9c-a3bf-7c9338602b99"
+    },
+    {
+      "reference": "Condition/d31bfdb2-6fb2-4731-8f05-45e98d18b951"
+    },
+    {
+      "reference": "Procedure/34936eb9-ae5d-404c-915c-9c4a6209fe6e"
+    },
+    {
+      "reference": "Claim/8ae439e7-51a1-45c0-a4cb-5a02e2ad2c37"
+    },
+    {
+      "reference": "Practitioner/e6bce638-f555-4c54-b1c8-5a841026d9e1"
+    },
+    {
+      "reference": "Organization/e4af4e47-3b0c-4bc8-b428-53dd6234e248"
+    },
+    {
+      "reference": "Coverage/fcb04b95-fa87-4387-b574-0f4103109891"
+    },
+    {
+      "reference": "Location/d3362296-17a6-419a-84a6-9e70a6733104"
+    }
+  ]
+}

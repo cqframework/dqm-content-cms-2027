@@ -1,0 +1,158 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7c53fa08-ecfd-4810-869a-b63bf2519228",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "022b0190-d1cb-4a2c-b754-9bfb954806e6-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c5190add-367b-4202-abeb-cf9ff28032e6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#022b0190-d1cb-4a2c-b754-9bfb954806e6-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies a  patient who underwent spinal surgery under general anesthesia, then has a VTE in subsequent encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c5190add-367b-4202-abeb-cf9ff28032e6"
+    },
+    {
+      "reference": "Encounter/28ee4efb-9d84-4050-8a62-7d457f2d53fe"
+    },
+    {
+      "reference": "Encounter/519a4026-c296-4261-9c69-4d3cfce2cd6b"
+    },
+    {
+      "reference": "Procedure/e77974ac-cad3-4c0b-81ff-1db2c54e9782"
+    },
+    {
+      "reference": "Procedure/a6e2b563-dc04-44a8-8110-b73d23880cf4"
+    },
+    {
+      "reference": "Procedure/2a68d63d-0368-4cdc-9579-6612680f0ddb"
+    },
+    {
+      "reference": "Observation/df23dcc7-3fb5-409e-865f-5bb85ff46640"
+    },
+    {
+      "reference": "Condition/0347317f-9b03-459c-83fa-aaf372b02d9c"
+    },
+    {
+      "reference": "Condition/3f1f2aef-0f2a-494a-91d8-24bfdba96fde"
+    },
+    {
+      "reference": "MedicationRequest/aa72574c-bdc6-4fc4-9352-266ae58e67f3"
+    },
+    {
+      "reference": "Claim/ed696ffe-e129-4e69-a028-bf135182efdf"
+    },
+    {
+      "reference": "Claim/81821e7a-e7c5-44a3-86ff-103ede4833e3"
+    },
+    {
+      "reference": "Practitioner/a2376ec0-55c8-43d9-acf0-5966851c2214"
+    },
+    {
+      "reference": "Organization/04d266b3-4460-4b33-bebf-dfe24297da0b"
+    },
+    {
+      "reference": "Coverage/84f722ed-fd3f-4d7e-b49f-f3df777af3f3"
+    },
+    {
+      "reference": "Location/9980ab64-5c8b-47a6-ab5c-25863e1a6588"
+    }
+  ]
+}

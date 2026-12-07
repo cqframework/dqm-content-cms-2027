@@ -1,0 +1,127 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "935604ba-df05-4789-a6f2-d7da921420b0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0b736018-385f-4deb-ac10-25c3a30792f8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9d1ff579-602d-4615-b7a7-f479584eadad"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0b736018-385f-4deb-ac10-25c3a30792f8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Finished ED ends during an immediately preceding observation service, before inpatient admission; it does not end before observation start."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          }
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9d1ff579-602d-4615-b7a7-f479584eadad"
+    },
+    {
+      "reference": "Encounter/bab8df7f-6374-44cf-8e5a-3a8ec5ae789a"
+    },
+    {
+      "reference": "Procedure/dc88a290-ebf7-4c92-9588-440de81dffe6"
+    },
+    {
+      "reference": "Coverage/0e19d5a4-5b61-44fb-b759-5f0701faed21"
+    },
+    {
+      "reference": "Location/ba74cd27-f72d-4528-b606-f26d13984988"
+    },
+    {
+      "reference": "Encounter/a753ce80-1b34-425f-a6ea-9cfe591e0f29"
+    },
+    {
+      "reference": "Encounter/4d54082a-4c41-42ef-a13d-78efb98a5039"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "54d928c3-0854-468a-8acf-8dc0bae72da0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e06e803a-9839-469f-9a90-9540dd915a9b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cb4c472c-420d-4449-9407-7aaa71402307"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e06e803a-9839-469f-9a90-9540dd915a9b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Oxygen therapy order has no authoredOn and uses occurrenceDateTime on arrival to the ED, admitted to inpatient."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cb4c472c-420d-4449-9407-7aaa71402307"
+    },
+    {
+      "reference": "Encounter/e96bfaae-1a5a-4c0f-b990-b7c2fb60d53e"
+    },
+    {
+      "reference": "Encounter/b668090a-ab62-4b0d-a570-3fb2d2bc77aa"
+    },
+    {
+      "reference": "ServiceRequest/f62399cf-84c6-491e-b570-25378548d015"
+    },
+    {
+      "reference": "Coverage/881ee4df-768d-4acf-ab4e-900a6e9b2ec4"
+    },
+    {
+      "reference": "Organization/f696746d-e78d-4be7-93e8-9f738276012d"
+    },
+    {
+      "reference": "Practitioner/e9100ca8-8fe9-43ec-81ad-509c7a485cb1"
+    }
+  ]
+}

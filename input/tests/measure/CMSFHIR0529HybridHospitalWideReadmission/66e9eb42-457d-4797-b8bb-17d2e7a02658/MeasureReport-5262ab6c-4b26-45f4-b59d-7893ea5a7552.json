@@ -1,0 +1,110 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "5262ab6c-4b26-45f4-b59d-7893ea5a7552",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "01a40340-5589-41e0-b75d-96f46b54cd72-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "66e9eb42-457d-4797-b8bb-17d2e7a02658"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#01a40340-5589-41e0-b75d-96f46b54cd72-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc. 1: starts 1st day of MP (7/1), has Medicare and is 65 today, systolic BP\nEnc. 2: resp rate\nEnc. 3: heart rate\nEnc. 4: Surg then inpatient, ends last day of MP (6/30),  temperature\n "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 4
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/66e9eb42-457d-4797-b8bb-17d2e7a02658"
+    },
+    {
+      "reference": "Encounter/ad6d0d74-8ccb-4ab5-9c08-eb9774458b2c"
+    },
+    {
+      "reference": "Encounter/ad6d0d74-8ccb-4ab5-9c08-eb9774458b2c1"
+    },
+    {
+      "reference": "Encounter/ad6d0d74-8ccb-4ab5-9c08-eb9774458b2c2"
+    },
+    {
+      "reference": "Encounter/ad6d0d74-8ccb-4ab5-9c08-eb9774458b2c3"
+    },
+    {
+      "reference": "Encounter/ad6d0d74-8ccb-4ab5-9c08-eb9774458b2c4"
+    },
+    {
+      "reference": "Observation/f8d7dcbe-e041-4ef8-97ff-a790f5364c89"
+    },
+    {
+      "reference": "Observation/c9373eb4-73c1-4782-8664-ffb5f3c4fd2f"
+    },
+    {
+      "reference": "Observation/f54aa4ed-a319-4565-91af-b95dead94955"
+    },
+    {
+      "reference": "Observation/6db571c1-40ca-4213-a23d-d3d01c8670d7"
+    },
+    {
+      "reference": "Coverage/2643db51-96f9-4643-8d4e-a9e45e0c0ba3"
+    },
+    {
+      "reference": "Organization/0abc4982-f5ca-4962-bf26-2c85f3543d9c"
+    },
+    {
+      "reference": "Practitioner/e7e7ce0a-0310-45e9-8915-37622a8f7e25"
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "resourceType": "Claim",
+  "id": "2dd11e8e-0417-4b06-92ab-e40a7478b98c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/7a207c94-8838-4ec2-bbcf-30dbc29c82fb"
+  },
+  "billablePeriod": {
+    "start": "2028-03-01T08:01:00.000+00:00",
+    "end": "2028-03-05T11:00:00.000+00:00"
+  },
+  "created": "2028-03-05",
+  "provider": {
+    "reference": "Practitioner/a5a1dad0-74eb-4c58-a082-86f76bc98992"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.180"
+              }
+            ],
+            "system": "http://snomed.info/sct",
+            "code": "416214006",
+            "display": "Sickle cell-hemoglobin D disease without crisis (disorder)"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/4bc13f7a-e654-448a-ab61-ca836c7ee78d"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "32485007",
+            "display": "Hospital admission (procedure)"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-03-03T09:00:00.000+00:00",
+        "end": "2028-03-03T10:00:00.000+00:00"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/bfd8d1d7-f938-4ea3-9c64-deba3eae0218"
+        }
+      ]
+    }
+  ]
+}

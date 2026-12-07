@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "8d7ba674-68cb-4751-9af3-b6d174f70d0c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "748dfb5f-4c8b-4dc9-b8d5-a68b2fcefb88-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9f3b1077-d99c-4714-a88d-8aecc667fe57"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#748dfb5f-4c8b-4dc9-b8d5-a68b2fcefb88-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "This patient is 67 years old with a qualifying home healthcare encounter and active diabetes starting before the MP, with both qualifying lab tests. This case tests the numerator criteria. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn",
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9f3b1077-d99c-4714-a88d-8aecc667fe57"
+    },
+    {
+      "reference": "Condition/cfc0d974-a764-4afa-8f1c-9db7e2fb9317"
+    },
+    {
+      "reference": "Observation/8586261e-a778-4700-94a0-462065e972fa"
+    },
+    {
+      "reference": "Encounter/7d3ca042-f957-47ac-963f-2eb116158151"
+    },
+    {
+      "reference": "Observation/f99a86bd-511f-4853-a8b9-426fd7173776"
+    },
+    {
+      "reference": "Observation/f68d9d61-2a96-451c-a69b-664ff30b03fe"
+    }
+  ]
+}

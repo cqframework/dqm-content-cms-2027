@@ -1,0 +1,64 @@
+{
+  "resourceType": "Encounter",
+  "id": "a786f22b-7fda-4698-a0ac-b559a4c02b3c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "IMP",
+    "display": "inpatient encounter"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "183452005",
+          "display": "Emergency hospital admission (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/199813bd-c794-413d-a5f1-4b0cd8c1d4f0"
+  },
+  "period": {
+    "start": "2028-09-29T08:00:00.000Z",
+    "end": "2028-10-03T20:00:00.000Z"
+  },
+  "diagnosis": [
+    {
+      "extension": [
+        {
+          "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter-diagnosisPresentOnAdmission",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+                "code": "Y",
+                "display": "Yes"
+              }
+            ]
+          }
+        }
+      ],
+      "condition": {
+        "reference": "Condition/22a9601d-0736-41b7-bb3b-89e08a5ce009"
+      },
+      "use": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/diagnosis-role",
+            "code": "billing",
+            "display": "Billing"
+          }
+        ]
+      },
+      "rank": 1
+    }
+  ]
+}

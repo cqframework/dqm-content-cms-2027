@@ -39,9 +39,13 @@ for example:
 
 Problems are marked `!` as they happen and listed again at the end, and the exit status is then 1.
 
-The test case export next to it (<export stem>-TestCases.zip) is unpacked into input/tests/<library>/
-with the cqf-skills madie skill's madie_to_vscode.py, where <library> is the Measure's primary library.
---no-test-cases skips this; --force replaces existing test case folders.
+The test case export next to it (<export stem>-TestCases.zip, as for the shared library test packages) is
+unpacked into input/tests/<library>/ with the cqf-skills madie skill's madie_to_vscode.py, where <library>
+is the Measure's primary library. Failing that, a measure's test case export in the sibling test-cases
+folder (bundles/mat/test-cases-clinician/CMS0002FHIR-R1-TestCaseExport.zip for
+bundles/mat/measures-clinician/CMS0002FHIR-R1-MADiE.zip) is unpacked by import_madie_test_cases.py into
+input/tests/measure/<library>/, with a Group of its patients. --no-test-cases skips this; --force
+replaces existing test case folders.
 
 Unlike -ExtractMatBundle, nothing is written next to the export: the zip is read in memory.
 
@@ -51,6 +55,7 @@ build_issue_index.py, which regenerates the tables on the Content Issues page.
 import argparse
 import base64
 import copy
+import glob
 import json
 import os
 import re
@@ -309,8 +314,17 @@ def extract(export, base, args):
     cases = stem + '-TestCases.zip'
     library = next((p for p in primary if p), None)
     if not os.path.exists(cases):
-        print(f'  no test case export ({os.path.basename(cases)})')
-        return 0
+        folder, base = os.path.split(stem)
+        measure_stem = re.sub(r'-MADiE.*$', '', base)
+        kind = os.path.basename(folder)
+        found = sorted(glob.glob(os.path.join(os.path.dirname(folder), kind.replace('measures-', 'test-cases-', 1),
+                                              glob.escape(measure_stem) + '-TestCaseExport*.zip')))
+        if not kind.startswith('measures-') or not found:
+            print(f'  no test case export ({os.path.basename(cases)} or {measure_stem}-TestCaseExport.zip)')
+            return 0
+        print(f'  test cases: {os.path.basename(found[-1])} -> input/tests/measure/', flush=True)
+        return subprocess.call([sys.executable, os.path.join(ROOT, 'scripts', 'import_madie_test_cases.py'),
+                                found[-1]] + (['--force'] if args.force else []))
     if not library:
         msg = 'no Measure with a library, so the test cases were not unpacked'
         print(f'  ! {msg}')

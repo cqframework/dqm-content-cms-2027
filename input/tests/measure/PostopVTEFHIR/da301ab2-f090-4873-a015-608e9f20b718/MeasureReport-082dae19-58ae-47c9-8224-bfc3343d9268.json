@@ -1,0 +1,163 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "082dae19-58ae-47c9-8224-bfc3343d9268",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "881c8bc8-ee59-404a-9973-238ba300d828-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "da301ab2-f090-4873-a015-608e9f20b718"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#881c8bc8-ee59-404a-9973-238ba300d828-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies inpatient encounter, pt >18 had procedure during encounter followed by imaging study, heparin, and two AntiFXa monitoring tests within 35 hours of heparin but has brain injury POA. Denom Exclusion met."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/da301ab2-f090-4873-a015-608e9f20b718"
+    },
+    {
+      "reference": "Encounter/ac9ac10b-a2f9-4ce2-8a25-855ef4a0792c"
+    },
+    {
+      "reference": "Observation/7eb295dd-cf67-401e-9b16-c29772d3c751"
+    },
+    {
+      "reference": "Observation/1a08a552-159c-403b-909a-73920731149b"
+    },
+    {
+      "reference": "Observation/75174ffa-5290-47e5-976a-7d591b0f285d"
+    },
+    {
+      "reference": "Observation/29adf179-f6a1-4977-9bb1-6be5a386535b"
+    },
+    {
+      "reference": "Procedure/b736266c-3750-4bd2-8ab2-2b71583fb2dc"
+    },
+    {
+      "reference": "Procedure/fc9a73a4-5776-4b3d-b024-f25871a80d16"
+    },
+    {
+      "reference": "Condition/a6e28979-1be2-4332-9070-480da05d424c"
+    },
+    {
+      "reference": "MedicationRequest/304a1cd2-ea3e-4025-adaf-8bcef53972c7"
+    },
+    {
+      "reference": "MedicationAdministration/cd73f86c-3ae1-468b-b0f6-433f5aa01f2f"
+    },
+    {
+      "reference": "MedicationRequest/c8bea748-174b-412c-9406-67ff235f3daa"
+    },
+    {
+      "reference": "MedicationAdministration/68e6e9c3-dcca-4610-8ed1-52151ee51b29"
+    },
+    {
+      "reference": "Claim/d6686b33-90ea-4b67-aedd-1ad2948c40e3"
+    },
+    {
+      "reference": "Practitioner/6ffbc40f-aad6-4b33-9e60-8c2e343560c1"
+    },
+    {
+      "reference": "Organization/0ab9e66e-ce6c-443f-837d-4babfb0cfa92"
+    },
+    {
+      "reference": "Coverage/e1c8be1d-ec71-47f9-acef-0c8224ccaa55"
+    },
+    {
+      "reference": "Location/dbdccf66-9f3b-4ecf-8740-b8597dad4ae9"
+    }
+  ]
+}

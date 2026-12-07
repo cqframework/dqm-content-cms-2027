@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ec9657f5-84d9-46d4-bf28-8b28c199fa41",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "913d0584-0a10-4810-b4fd-e927bc2ad5c8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a7935229-6eb1-45c1-ad08-4fcba8ebbde6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#913d0584-0a10-4810-b4fd-e927bc2ad5c8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Meets exception for Assessment not performed d/t documented patient refusal"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0149FHIRDementiaCognitiveAssess",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a7935229-6eb1-45c1-ad08-4fcba8ebbde6"
+    },
+    {
+      "reference": "Encounter/84550838-3e9e-4782-841d-29bdbd617eb6"
+    },
+    {
+      "reference": "Condition/492c41b7-0c60-40e7-9438-ff7ca2a7c97c"
+    },
+    {
+      "reference": "Encounter/cd7aa595-da6e-4b37-9160-2ff48b205e47"
+    },
+    {
+      "reference": "Procedure/ac4b556c-f281-4256-9840-db74e7e1de70"
+    },
+    {
+      "reference": "ServiceRequest/f417bc6f-71b3-43cf-9bce-da41004af633"
+    },
+    {
+      "reference": "Task/2d2bfd7c-75c4-4972-b0b2-a84c7b65863b"
+    }
+  ]
+}

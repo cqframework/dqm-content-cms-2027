@@ -1,0 +1,127 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d3f4dbf9-b390-4c56-bd5b-d901ae40a1c0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "378f3936-6c9a-4848-8b90-2cf825383586-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "8844891f-05e1-403f-b998-c9ce8b1fe621"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#378f3936-6c9a-4848-8b90-2cf825383586-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "IP encounter where Male Pt had SCr of 1 within 1st 24 hrs. Subsequent SCr = 1.3. Increase of 0.3 Meets denominator exclusion"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS832FHIRHHAKI",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Observation/b4f6ffdb-75e2-4027-adfc-28bda3e2e7ba"
+    },
+    {
+      "reference": "Patient/8844891f-05e1-403f-b998-c9ce8b1fe621"
+    },
+    {
+      "reference": "Encounter/39d5a8b7-5db9-4fdd-9b19-1c63ab37f857"
+    },
+    {
+      "reference": "Observation/76b06130-cfa6-4bb1-83f0-3ce2c4fdffd2"
+    },
+    {
+      "reference": "Observation/cb0929f0-c356-4d3c-acff-2bfdf1f6593b"
+    },
+    {
+      "reference": "Observation/345ccb6b-266c-416a-a476-357006d5b4b0"
+    }
+  ]
+}

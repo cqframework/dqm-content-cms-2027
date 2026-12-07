@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d86772b9-ac64-43fe-be91-15d715ebf7f4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4e2b854e-a17c-4a24-ac92-71084fcf5ad9-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "67779bc6-07ee-42cf-8ca7-e71302915dba"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4e2b854e-a17c-4a24-ac92-71084fcf5ad9-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "BetaBlocker Not orderd for LVSD Patient for Medical Reasons. Note: Denominator Exception deselected for now due to negation issue."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0144FHIRHFBetaBlockerForLVSD",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/67779bc6-07ee-42cf-8ca7-e71302915dba"
+    },
+    {
+      "reference": "Encounter/93c8ffb0-adfc-41f7-9d36-6212898c716e"
+    },
+    {
+      "reference": "Encounter/8205d332-2fec-4220-827b-3ecf6abac5a1"
+    },
+    {
+      "reference": "MedicationRequest/3e2fae21-5f76-4cb8-b620-27aa767ff1f4"
+    },
+    {
+      "reference": "Practitioner/706ef472-29cf-4af5-a1bd-265646905ebc"
+    },
+    {
+      "reference": "Condition/964a2403-ca68-4a53-9cb7-6b0cef4e1133"
+    },
+    {
+      "reference": "Condition/564ccb31-2438-44f9-840c-7c7ef2e57293"
+    }
+  ]
+}

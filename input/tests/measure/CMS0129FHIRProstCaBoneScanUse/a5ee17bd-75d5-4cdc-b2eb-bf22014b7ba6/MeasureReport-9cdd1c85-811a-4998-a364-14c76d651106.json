@@ -1,0 +1,143 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9cdd1c85-811a-4998-a364-14c76d651106",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d525ffcd-0a6f-42d5-91a8-677ae1252b58-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a5ee17bd-75d5-4cdc-b2eb-bf22014b7ba6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d525ffcd-0a6f-42d5-91a8-677ae1252b58-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Active Prostate Ca Diagnosis and meets all other denominator criteria (first treatment, tumor staging, PSA test, Gleason). Testing multiple PSA results with most recent  less than 10."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0129FHIRProstCaBoneScanUse",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a5ee17bd-75d5-4cdc-b2eb-bf22014b7ba6"
+    },
+    {
+      "reference": "Condition/8f4a7d33-9875-47aa-8bd9-f7f604409481"
+    },
+    {
+      "reference": "Procedure/52c6a9e5-9e65-4b62-bf41-736b710e6ffd"
+    },
+    {
+      "reference": "Observation/e1c5bde2-8550-4346-8077-61e1fb6d3ef0"
+    },
+    {
+      "reference": "Observation/dab22f07-7cf6-4a3e-ad05-d6f8533d1444"
+    },
+    {
+      "reference": "Observation/63115d4c-bea7-4fc3-861f-abfd6d048e2a"
+    },
+    {
+      "reference": "DiagnosticReport/0850c273-6f38-4afa-9e7a-5d0de690679b"
+    },
+    {
+      "reference": "Observation/1ddbdff2-6bfa-420a-8af2-3b48c014c179"
+    },
+    {
+      "reference": "Coverage/077f0800-3746-4875-8019-df594a554815"
+    },
+    {
+      "reference": "Organization/a595fb13-a679-46c1-bfdd-1d8c1958514b"
+    },
+    {
+      "reference": "Practitioner/5941f379-252c-4f27-a6a5-5c613322160d"
+    }
+  ]
+}

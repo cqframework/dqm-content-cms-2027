@@ -1,0 +1,141 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "4c48c999-d93f-412d-80c9-0a4f83fa383f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "390552dc-d4d7-4c4f-a0c8-efe27cf399ff-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "631fbecb-2bdc-4e1e-a9e1-52357222474a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#390552dc-d4d7-4c4f-a0c8-efe27cf399ff-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Age 18 or older, encounter first day of MP, Normal BP reading but systolic status \"entered in error\". "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/631fbecb-2bdc-4e1e-a9e1-52357222474a"
+    },
+    {
+      "reference": "Encounter/bf83b399-52b1-4099-b8b8-32be01347fdc"
+    },
+    {
+      "reference": "Observation/8f9e0cb9-0949-46db-b89c-36bce10a48a1"
+    },
+    {
+      "reference": "Coverage/5de511a6-f852-42b0-9e9a-fc2e83513a0a"
+    },
+    {
+      "reference": "Organization/7a04b036-edbe-4629-8d8c-9f63126bba2d"
+    },
+    {
+      "reference": "Practitioner/eb9b4a7c-056a-4b80-94ed-5e831244d911"
+    }
+  ]
+}

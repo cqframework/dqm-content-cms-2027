@@ -16,7 +16,6 @@ Most of the issues affect validation, rendering or metadata. These affect what a
 * **CMS0074's three stratifiers all select the whole initial population** ([#32](https://github.com/cqframework/dqm-content-cms-2027/issues/32)).
 * **CMS0125 identifies right mastectomies by the SNOMED code for "Right"** ([#38](https://github.com/cqframework/dqm-content-cms-2027/issues/38)), so it misses those recorded with the right breast as their body site.
 * **CMS0646 and CMS1339 use inactive SNOMED CT codes** ([#48](https://github.com/cqframework/dqm-content-cms-2027/issues/48)), which current data won't contain.
-* **No measure has test cases** ([#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59)), so none of these problems, and no fix for them, can be checked against expected results.
 
 #### All issues
 
@@ -72,7 +71,6 @@ These are in the content of particular measures, and their developers fix them i
 * **[#53](https://github.com/cqframework/dqm-content-cms-2027/issues/53) Code displays that differ from the code system.** Some declarations have a display that isn't the code system's, for example `'8480-6'` with `display 'Systolic BP'`. In CMS0877 and CMS1061 the code itself is wrong: `473010000` is declared as "Not applicable (qualifier value)", but 473010000 is "Hypersensitivity condition". Neither measure uses that code.
 * **[#57](https://github.com/cqframework/dqm-content-cms-2027/issues/57) Draft version.** NHSNHOB was exported from a draft, with the version `Draft based on 0.0.000`. It should be versioned in MADiE and exported again.
 * **[#58](https://github.com/cqframework/dqm-content-cms-2027/issues/58) Names that don't follow CMS####FHIR.** Measure and library names should start with the zero-padded CMS number followed by `FHIR`, for example `CMS0071FHIRSTKAnticoagAFFlutter`, not `CMS71FHIRSTKAnticoagAFFlutter`. 19 measures don't follow this convention. CMS1317's name also disagrees with its CMS ID (1340FHIR), and this guide lists it as CMS1340FHIR.
-* **[#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59) No test cases.** The measure packages were exported without their test cases, so no measure in this guide can be checked against expected results. The test cases should be exported from MADiE alongside each package. The CMS0142 file in the exports holds its test cases rather than its measure package, so CMS0142 isn't in this guide.
 
 ### Issues for shared library developers
 
@@ -105,6 +103,7 @@ These were found while building this guide and have since been fixed or merged i
 * [#19](https://github.com/cqframework/dqm-content-cms-2027/issues/19): measures that didn't compile because they included other library versions. The extraction script now updates the includes; this became [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21).
 * [#54](https://github.com/cqframework/dqm-content-cms-2027/issues/54) and [#55](https://github.com/cqframework/dqm-content-cms-2027/issues/55): links from measure pages to logic definitions that didn't resolve. These were fixed in the page templates, upstream in [sample-content-ig](https://github.com/cqframework/sample-content-ig/pull/154).
 * The CMS0149 effective data requirements page used to show "Exception parsing generated Narrative" instead of its content. The page templates wrote the value set display "Value set Dementia & Mental Degenerations" without escaping the `&`. This was fixed upstream in the page templates ([sample-content-ig#145](https://github.com/cqframework/sample-content-ig/issues/145), [#166](https://github.com/cqframework/sample-content-ig/pull/166)). It wasn't logged as an issue in this repository.
+* [#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59): measures without test cases, and the CMS0142 measure package missing. CMS0142's package and every measure's test case export have since been received. The test cases are in `input/tests/measure/<library>/`, as exported and not yet checked against their expected results.
 * [#62](https://github.com/cqframework/dqm-content-cms-2027/issues/62): the HTML-escaped publisher. This is now item 7 of [#60](https://github.com/cqframework/dqm-content-cms-2027/issues/60).
 
 ### Method

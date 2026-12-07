@@ -1,0 +1,96 @@
+{
+  "resourceType": "Claim",
+  "id": "c8601ef5-6301-4c88-83e2-c1a68a2420b2",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/67d9b627-d654-40c5-8645-1a146c4d0da4"
+  },
+  "billablePeriod": {
+    "start": "2028-01-22T02:55:00Z",
+    "end": "2028-01-27T07:00:00Z"
+  },
+  "created": "2028-01-27",
+  "provider": {
+    "reference": "Organization/3512859c-87e3-4039-9ffa-3d144bc1b2ef"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "E08.9",
+            "display": "Diabetes mellitus due to underlying condition without complications"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y",
+            "display": "Yes"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/686a2dcf-c7bc-4ff0-be61-0135e173c131"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "1101"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-01-22T02:55:00Z",
+        "end": "2028-01-27T07:00:00Z"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/c0b26e73-1469-4248-86e5-5b1a87d9f953"
+        }
+      ]
+    }
+  ]
+}

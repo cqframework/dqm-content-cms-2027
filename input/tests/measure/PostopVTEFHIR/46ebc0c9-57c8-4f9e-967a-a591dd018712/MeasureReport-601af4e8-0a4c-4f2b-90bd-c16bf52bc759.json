@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "601af4e8-0a4c-4f2b-90bd-c16bf52bc759",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "dd2e23a1-bc86-48d0-b0e5-3073c93d5efe-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "46ebc0c9-57c8-4f9e-967a-a591dd018712"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#dd2e23a1-bc86-48d0-b0e5-3073c93d5efe-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies patient who underwent orthopedic knee surgery under general anesthesia develops a VTE 10 days post-op, confirmed by a Ultrasound."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/46ebc0c9-57c8-4f9e-967a-a591dd018712"
+    },
+    {
+      "reference": "Encounter/8e2aa73c-920d-45c0-aa49-7c09181efcb6"
+    },
+    {
+      "reference": "Procedure/644fd867-5b47-4cfb-bca3-c43a6ce10256"
+    },
+    {
+      "reference": "Procedure/34b69624-4ef4-4732-aa8b-e57882fcdb7e"
+    },
+    {
+      "reference": "Observation/990fae9c-7b27-43f1-b84a-4ffcb77d9796"
+    },
+    {
+      "reference": "Condition/5c0cd372-35c0-40bf-a95d-90fe7d2154f2"
+    },
+    {
+      "reference": "MedicationRequest/4f52046d-8939-49b3-9ea3-e66efb2f7577"
+    },
+    {
+      "reference": "Claim/c9008312-feee-445c-a3a5-7e254cdd432c"
+    },
+    {
+      "reference": "Practitioner/3af6fb00-de06-4ed5-915c-fa4b7a564732"
+    },
+    {
+      "reference": "Organization/97e13ce8-0ed5-4063-9a07-d56a28f7526f"
+    },
+    {
+      "reference": "Coverage/9d9f60bc-c474-417b-af41-64ef3cc7a862"
+    },
+    {
+      "reference": "Location/5b5017ea-28b5-4ace-b04a-db30acaec498"
+    }
+  ]
+}

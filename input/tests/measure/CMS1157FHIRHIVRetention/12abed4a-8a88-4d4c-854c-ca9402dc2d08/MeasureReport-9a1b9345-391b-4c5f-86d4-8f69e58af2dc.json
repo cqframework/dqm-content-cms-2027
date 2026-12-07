@@ -1,0 +1,118 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9a1b9345-391b-4c5f-86d4-8f69e58af2dc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ff7ddf79-502d-4349-89a2-49db853075be-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "12abed4a-8a88-4d4c-854c-ca9402dc2d08"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ff7ddf79-502d-4349-89a2-49db853075be-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has an encounter and VL within 90 day period."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1157FHIRHIVRetention",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/12abed4a-8a88-4d4c-854c-ca9402dc2d08"
+    },
+    {
+      "reference": "Condition/c6b92279-9a90-467b-ab5d-a5770a43fe69"
+    },
+    {
+      "reference": "Observation/ff5e7337-71bf-4c5d-9b31-a60540b3195a"
+    },
+    {
+      "reference": "Encounter/ed2d1da7-52e5-453b-9fb1-3a1ddbb80b07"
+    },
+    {
+      "reference": "Coverage/c5e925b9-cc73-4cb8-9a6a-3e8089fdf339"
+    },
+    {
+      "reference": "Organization/57781f85-15d5-4576-b6da-f0ca7e44f60b"
+    },
+    {
+      "reference": "Practitioner/0fcb4a50-eb1f-4ef9-bf5d-8fd4e0f55653"
+    }
+  ]
+}

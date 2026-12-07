@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b2616bc6-8b3d-4871-9e12-ffd906bc4bc3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "fe9249f6-4ded-4b84-930e-cce4d0a786f0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "3e42d89a-425c-4a96-8604-74aaafcca8f8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#fe9249f6-4ded-4b84-930e-cce4d0a786f0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "\"Preterm Births is null, relevant date/time before Asse delivery datetime\nTerm Newborn=0, authored < 42weeks prior to Asse delivery\"\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/3e42d89a-425c-4a96-8604-74aaafcca8f8"
+    },
+    {
+      "reference": "Observation/48c67cab-7a8f-4786-a1fa-45183c579086"
+    },
+    {
+      "reference": "Observation/7fe7d6cf-7eb5-453d-8ded-55c7db93a128"
+    },
+    {
+      "reference": "Observation/49f90aa5-d357-41f6-be92-d4915938d455"
+    },
+    {
+      "reference": "Observation/576a8e3e-3a70-41ae-900e-3d24bb1d5901"
+    },
+    {
+      "reference": "Observation/61cebafd-f2ea-40a7-9461-a2c472ecf135"
+    },
+    {
+      "reference": "Encounter/23c6169f-9e38-4301-9f51-6e02238ad3a7"
+    },
+    {
+      "reference": "Procedure/164724b5-447f-4b1b-af0a-089851a48748"
+    },
+    {
+      "reference": "Condition/d5745408-79f4-40f2-b3ad-82c3057cba8d"
+    },
+    {
+      "reference": "Coverage/52934fb7-e0e7-42d5-a6f8-a0747271ce7e"
+    },
+    {
+      "reference": "Organization/c1cb7baf-d12c-4735-9799-984e17688d3a"
+    },
+    {
+      "reference": "Practitioner/62bdf17e-b501-4da9-9517-f2c69d472c2c"
+    }
+  ]
+}

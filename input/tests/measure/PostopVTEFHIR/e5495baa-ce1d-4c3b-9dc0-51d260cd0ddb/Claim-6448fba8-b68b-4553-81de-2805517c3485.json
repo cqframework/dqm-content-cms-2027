@@ -1,0 +1,81 @@
+{
+  "resourceType": "Claim",
+  "id": "6448fba8-b68b-4553-81de-2805517c3485",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/e5495baa-ce1d-4c3b-9dc0-51d260cd0ddb"
+  },
+  "created": "2028-04-10",
+  "provider": {
+    "reference": "Practitioner/9efe0551-d395-4321-9454-2410909edaac"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisReference": {
+        "reference": "Condition/46d32c14-b57d-4c87-aa25-26d32bc5485d"
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/0044d16d-e97b-4f8a-b175-0bed09a41714"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "1101"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/9688582e-0fda-4644-ab24-85f3b5bedb64"
+        }
+      ]
+    }
+  ]
+}

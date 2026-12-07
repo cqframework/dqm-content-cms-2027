@@ -1,0 +1,95 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7dc8787e-ede7-429a-87a1-8c3b436f46bc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "bb672283-2207-4c22-8b98-31daf6d2422a-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cae21936-62ee-468a-abf4-18232d993576"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#bb672283-2207-4c22-8b98-31daf6d2422a-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Systolic blood pressure before encounter\nBoth body weight exams occur during encounter\n "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cae21936-62ee-468a-abf4-18232d993576"
+    },
+    {
+      "reference": "Encounter/342bc136-e5de-4047-813c-b01ed4bcff4a"
+    },
+    {
+      "reference": "Observation/056d3bbb-e816-43d4-8847-b00ed0fb781f"
+    },
+    {
+      "reference": "Observation/dc87ee14-631f-40a5-b3f7-63e362b14ae8"
+    },
+    {
+      "reference": "Observation/349ae5ea-2791-47a9-89ae-ab94b5e17677"
+    },
+    {
+      "reference": "Coverage/a7033327-c1d5-48d6-b199-c5be0718ff2c"
+    },
+    {
+      "reference": "Organization/66900ffa-e41a-4554-8e96-ed4f09071ae5"
+    },
+    {
+      "reference": "Practitioner/d6525cbb-8cbc-4fdf-833f-fec0c894a839"
+    }
+  ]
+}

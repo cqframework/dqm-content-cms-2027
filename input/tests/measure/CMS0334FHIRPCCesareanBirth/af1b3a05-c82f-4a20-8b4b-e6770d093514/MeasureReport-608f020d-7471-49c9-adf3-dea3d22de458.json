@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "608f020d-7471-49c9-adf3-dea3d22de458",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "64bdf2c6-2f89-4aec-9783-7082c553c8c0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "af1b3a05-c82f-4a20-8b4b-e6770d093514"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#64bdf2c6-2f89-4aec-9783-7082c553c8c0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Passes IP, DENOM fails because no Assessment Performed template\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/af1b3a05-c82f-4a20-8b4b-e6770d093514"
+    },
+    {
+      "reference": "Encounter/c99a8ebc-0331-473f-8274-9817ee021772"
+    },
+    {
+      "reference": "Procedure/03ed6cfb-1b2b-4cbe-bb7a-2f97671ecaff"
+    },
+    {
+      "reference": "Condition/23243c9e-a3e6-4ab6-9e8e-6e771b173def"
+    },
+    {
+      "reference": "Coverage/55aa98bb-813c-4922-aee2-795d77c15633"
+    },
+    {
+      "reference": "Organization/c5cf3e7d-57a2-40ca-9102-cb5e86ccfc8d"
+    },
+    {
+      "reference": "Practitioner/caec3ab9-ba70-400b-8647-6f4d87c2e61d"
+    }
+  ]
+}

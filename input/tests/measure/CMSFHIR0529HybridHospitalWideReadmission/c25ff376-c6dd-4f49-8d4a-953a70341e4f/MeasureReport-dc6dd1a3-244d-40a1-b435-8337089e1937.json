@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "dc6dd1a3-244d-40a1-b435-8337089e1937",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a973ddf8-ad11-4a80-9203-5402526f0345-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c25ff376-c6dd-4f49-8d4a-953a70341e4f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a973ddf8-ad11-4a80-9203-5402526f0345-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "In MP. Sodium test given with no result present."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c25ff376-c6dd-4f49-8d4a-953a70341e4f"
+    },
+    {
+      "reference": "Encounter/3ee994e7-a5a8-407c-afe5-dac0780157f7"
+    },
+    {
+      "reference": "Coverage/42734448-b668-40e9-9446-7a75c84f6cbb"
+    },
+    {
+      "reference": "Observation/e5e8c590-8c9a-4cb1-a922-4de9069d9b0a"
+    },
+    {
+      "reference": "Organization/76b20191-6bb6-4e7d-ac03-903f574bdca2"
+    },
+    {
+      "reference": "Practitioner/ccfd1066-9a17-495b-bfb3-c9a21e6b0f7c"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "71b90341-e4fb-4c98-b574-07dd29e5ab82",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ca82e15a-64ca-428a-b02b-efa296759fad-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "82c0859b-c5f4-4ae9-b314-12eba7bc5aa3"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ca82e15a-64ca-428a-b02b-efa296759fad-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "A second completed major surgery Jun 11 10:00 in hospitalization has a code from Major Surgical Procedure."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/82c0859b-c5f4-4ae9-b314-12eba7bc5aa3"
+    },
+    {
+      "reference": "Encounter/b9c8d148-47d9-4d7a-8ceb-943681b14f4d"
+    },
+    {
+      "reference": "Procedure/e19e2e90-0de1-4e25-9262-a2244ee951ce"
+    },
+    {
+      "reference": "Coverage/89c78593-6654-4b13-aae2-e4434a27f30f"
+    },
+    {
+      "reference": "Location/bfd593a1-8948-4b9f-9e20-a1f84492cd0b"
+    },
+    {
+      "reference": "Procedure/7e683ae3-eed8-4d74-95de-fe41da3837d4"
+    }
+  ]
+}

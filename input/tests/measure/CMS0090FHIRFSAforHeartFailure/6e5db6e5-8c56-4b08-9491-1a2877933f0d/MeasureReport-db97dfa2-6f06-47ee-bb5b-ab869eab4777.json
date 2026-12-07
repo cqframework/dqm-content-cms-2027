@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "db97dfa2-6f06-47ee-bb5b-ab869eab4777",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a8102312-e99e-4e8e-a4f0-0aed61a466d5-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "6e5db6e5-8c56-4b08-9491-1a2877933f0d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a8102312-e99e-4e8e-a4f0-0aed61a466d5-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has a hospice diagnosis that overlaps the measurement period during encounter"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0090FHIRFSAforHeartFailure",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/6e5db6e5-8c56-4b08-9491-1a2877933f0d"
+    },
+    {
+      "reference": "Encounter/0e753770-9092-43f1-b7b2-34510e0df5a8"
+    },
+    {
+      "reference": "Encounter/39c47227-271b-49a9-b303-e05b33838f92"
+    },
+    {
+      "reference": "Condition/65348afc-93d1-4e77-a0f0-127dbca52380"
+    },
+    {
+      "reference": "Condition/ad420283-0b5f-432b-a8ed-6f154ab248fa"
+    },
+    {
+      "reference": "Coverage/4d1c4f69-371f-4408-bad2-9fc98fa6f98b"
+    }
+  ]
+}

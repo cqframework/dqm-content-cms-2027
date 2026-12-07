@@ -1,0 +1,86 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "60bea9f9-f4c2-4605-965d-3752c8ba77f3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f6da1a44-6571-4b7f-9113-59d7c59d9aab-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cac6a3c8-edb3-416d-a057-4c966d970902"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f6da1a44-6571-4b7f-9113-59d7c59d9aab-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter starts last day of MP (6/30) but does not end until next MP (7/5)"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cac6a3c8-edb3-416d-a057-4c966d970902"
+    },
+    {
+      "reference": "Encounter/39783e9d-f5f9-43a7-bc80-542188cf2d80"
+    },
+    {
+      "reference": "Coverage/c79dfbe3-a0cc-4713-8b24-bf7977fea3f1"
+    },
+    {
+      "reference": "Organization/27866d02-8541-405e-afee-95c9c14e883f"
+    },
+    {
+      "reference": "Practitioner/55150764-9847-4548-9412-22db6c866e4c"
+    }
+  ]
+}

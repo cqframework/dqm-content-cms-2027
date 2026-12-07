@@ -1,0 +1,152 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b4c9a961-b2d9-4608-bb0e-dab5a5ce90a3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2fd30fba-2335-445a-ac82-9e3e902d7571-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cb8a328c-bbd9-450d-a5eb-7645315e837b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2fd30fba-2335-445a-ac82-9e3e902d7571-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies pt has pulmonary arterial thrombectomy (using relevant datetime) before first procedure. Thrombectomy should count towards the denom. Meets denom."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cb8a328c-bbd9-450d-a5eb-7645315e837b"
+    },
+    {
+      "reference": "Encounter/33f1921c-de6e-4e33-90a9-c8a1fc989b89"
+    },
+    {
+      "reference": "Observation/04ec2099-e226-4b60-9064-f1f17af5e5d7"
+    },
+    {
+      "reference": "Procedure/b6a48173-ba26-47b2-ae80-9a4993467571"
+    },
+    {
+      "reference": "Procedure/8f9c515b-acf5-42d9-8a0c-72637e76e27e"
+    },
+    {
+      "reference": "Procedure/803fc4f2-a489-4861-8cfe-3fb91c6e3005"
+    },
+    {
+      "reference": "Condition/f8f71128-e844-4e3b-a6c1-6447262251f5"
+    },
+    {
+      "reference": "MedicationRequest/cdf0e5b8-fd78-4665-90f7-aa400f4db170"
+    },
+    {
+      "reference": "MedicationAdministration/06f75e53-b52d-45bc-95b0-f04c3c5674cf"
+    },
+    {
+      "reference": "Claim/eb07e0db-37fa-43bc-968d-31d51c03501d"
+    },
+    {
+      "reference": "Practitioner/783fbfd2-17e3-4f63-9f2b-adde7d440f37"
+    },
+    {
+      "reference": "Organization/3e715c80-4c53-4d37-a3ca-7d8c6e2b6848"
+    },
+    {
+      "reference": "Coverage/bad43405-0eb3-4a44-b975-4a34f2b5be62"
+    },
+    {
+      "reference": "Location/3cfb7c88-8fcd-4b3e-ab7f-77c19deb38a8"
+    }
+  ]
+}

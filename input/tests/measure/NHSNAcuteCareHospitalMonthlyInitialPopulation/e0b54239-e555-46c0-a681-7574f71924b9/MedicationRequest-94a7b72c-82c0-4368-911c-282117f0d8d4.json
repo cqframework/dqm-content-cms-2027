@@ -1,0 +1,94 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "94a7b72c-82c0-4368-911c-282117f0d8d4",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "statusReason": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "373066001",
+        "display": "Yes"
+      }
+    ]
+  },
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "inpatient"
+        }
+      ]
+    }
+  ],
+  "priority": "urgent",
+  "reportedReference": {
+    "reference": "Practitioner/17b52c62-4ba4-44cb-a4e5-8d5518b650f1"
+  },
+  "medicationReference": {
+    "reference": "Medication/6832c36c-2797-4640-b7ea-c7520f814c4f"
+  },
+  "subject": {
+    "reference": "Patient/e0b54239-e555-46c0-a681-7574f71924b9"
+  },
+  "encounter": {
+    "reference": "Encounter/44a54a06-a927-42a0-9fc8-ce5fe2829c5d"
+  },
+  "authoredOn": "2025-01-09T07:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/17b52c62-4ba4-44cb-a4e5-8d5518b650f1"
+  },
+  "recorder": {
+    "reference": "Practitioner/17b52c62-4ba4-44cb-a4e5-8d5518b650f1"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "386661006",
+          "display": "Fever"
+        }
+      ]
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/574cbead-2dd5-4ac1-b481-0daa1115d771"
+    }
+  ],
+  "instantiatesCanonical": [
+    "http://example.org/fhir/PlanDefinition/vanc-protocol"
+  ],
+  "instantiatesUri": [
+    "http://example.org/protocols/vancomycin"
+  ],
+  "courseOfTherapyType": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-course-of-therapy",
+        "code": "acute",
+        "display": "Short course (acute) therapy"
+      }
+    ]
+  },
+  "dosageInstruction": [
+    {
+      "sequence": 1,
+      "text": "1g IV every 12 hours",
+      "timing": {
+        "repeat": {
+          "frequency": 2,
+          "period": 1,
+          "periodUnit": "d"
+        }
+      }
+    }
+  ]
+}

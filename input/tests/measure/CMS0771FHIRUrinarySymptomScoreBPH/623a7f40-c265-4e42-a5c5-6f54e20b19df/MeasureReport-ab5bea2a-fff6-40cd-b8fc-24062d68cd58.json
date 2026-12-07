@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ab5bea2a-fff6-40cd-b8fc-24062d68cd58",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b95b586e-c40a-4920-888c-72130fcb1a3d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "623a7f40-c265-4e42-a5c5-6f54e20b19df"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b95b586e-c40a-4920-888c-72130fcb1a3d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient meeting initial population and denominator criteria fails denominator exclusion despite having Urinary Retention Diagnosis because it is of unconfirmed status"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0771FHIRUrinarySymptomScoreBPH",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/623a7f40-c265-4e42-a5c5-6f54e20b19df"
+    },
+    {
+      "reference": "Encounter/175486ca-2c8e-4fdb-bb1f-0ef7a14337f9"
+    },
+    {
+      "reference": "Condition/8f69dd85-1156-40cc-b6ee-2a5a125fd112"
+    },
+    {
+      "reference": "Condition/f8ee6f87-e2ea-485a-8b48-60414be3c5e2"
+    },
+    {
+      "reference": "Observation/a9c4b689-7a94-4a80-9db1-6896d55b1945"
+    },
+    {
+      "reference": "Observation/23efd639-5782-41b2-b816-de236beee754"
+    }
+  ]
+}

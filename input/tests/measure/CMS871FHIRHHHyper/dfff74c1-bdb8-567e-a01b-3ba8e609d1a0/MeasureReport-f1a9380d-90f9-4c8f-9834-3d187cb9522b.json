@@ -1,0 +1,167 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f1a9380d-90f9-4c8f-9834-3d187cb9522b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "574599e8-c827-455d-a90e-0384542b2cd2-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "dfff74c1-bdb8-567e-a01b-3ba8e609d1a0"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#574599e8-c827-455d-a90e-0384542b2cd2-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Adult with diabetes receives 500 mg IV methylprednisolone during hospitalization. Adds Medicare Coverage and the coded US Core sex extension. The SDE does not exclude the encounter. Expected IPP=1, DENOM=1, DENEX=0, NUMER=0, NUMEX=0; denominator observation rows=[3]; numerator observation rows=[0]. Supplemental assertions: {\"Pulse Methylprednisolone Administrations\": 1, \"SDE Payer\": \"one Coverage; type https://nahdo.org/sopt | 1\", \"SDE Pulse Glucocorticoid Therapy Recipient\": 1, \"SDE Sex\": \"248153007\"}."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS871FHIRHHHyper",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "MeasureObservation_1_1_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "count": 3
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "MeasureObservation_1_2_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "measure-observation",
+                "display": "Measure Observation"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "NumeratorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator-exclusion",
+                "display": "Numerator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/dfff74c1-bdb8-567e-a01b-3ba8e609d1a0"
+    },
+    {
+      "reference": "Encounter/9ae9c223-07e1-4b49-bb35-6b21a6a6f0c1"
+    },
+    {
+      "reference": "Condition/f0daeb01-6adb-4b88-abb0-95241b51a6ad"
+    },
+    {
+      "reference": "MedicationAdministration/2d4c70bd-7fa7-4a81-8511-980c4e00a084"
+    },
+    {
+      "reference": "Organization/0093b214-99af-4007-9002-f7d75f9ece7c"
+    },
+    {
+      "reference": "Coverage/4f77e861-ff9d-452c-bb9e-621fdebde150"
+    }
+  ]
+}

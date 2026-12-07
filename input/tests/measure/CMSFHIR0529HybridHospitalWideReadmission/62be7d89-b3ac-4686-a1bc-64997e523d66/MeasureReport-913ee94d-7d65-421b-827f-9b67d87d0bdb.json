@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "913ee94d-7d65-421b-827f-9b67d87d0bdb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "c7819155-2c92-497d-9a0c-e7928735c39e-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "62be7d89-b3ac-4686-a1bc-64997e523d66"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#c7819155-2c92-497d-9a0c-e7928735c39e-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc. first day of MP (7/1), age 65, had Medicare, temperature taken 1 min after end admission"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/62be7d89-b3ac-4686-a1bc-64997e523d66"
+    },
+    {
+      "reference": "Encounter/9588bd37-1992-4b5d-ab9e-df0e9d09cde7"
+    },
+    {
+      "reference": "Coverage/dab1db89-88ae-44a2-baf1-4c1ed439eb47"
+    },
+    {
+      "reference": "Observation/29a08a6b-b303-43cf-811b-55ace0760ddf"
+    },
+    {
+      "reference": "Organization/89182cb6-4172-4a32-bc12-a2a2673cbe16"
+    },
+    {
+      "reference": "Practitioner/aaedb6a8-c29e-4af7-a108-84c70a0a0f48"
+    }
+  ]
+}

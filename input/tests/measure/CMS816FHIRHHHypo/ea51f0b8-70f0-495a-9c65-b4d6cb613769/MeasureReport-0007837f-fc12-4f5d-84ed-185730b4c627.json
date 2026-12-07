@@ -1,0 +1,109 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0007837f-fc12-4f5d-84ed-185730b4c627",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "26214ec0-1d3c-476f-95bf-d7fb11f466d6-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ea51f0b8-70f0-495a-9c65-b4d6cb613769"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#26214ec0-1d3c-476f-95bf-d7fb11f466d6-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Inpatient hospitalization where patient aged 17 turns 18 years old at exact date as start of IP encounter, hypoglycemic meds administered during IP. Edge case. Denominator pass."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS816FHIRHHHypo",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ea51f0b8-70f0-495a-9c65-b4d6cb613769"
+    },
+    {
+      "reference": "Coverage/3a267b55-592b-43eb-9191-0b007304dd70"
+    },
+    {
+      "reference": "Encounter/9e526120-9e3c-472f-8dfb-5129958153e4"
+    },
+    {
+      "reference": "MedicationAdministration/001c9a7e-3b22-492f-a5e4-f8a029286237"
+    }
+  ]
+}

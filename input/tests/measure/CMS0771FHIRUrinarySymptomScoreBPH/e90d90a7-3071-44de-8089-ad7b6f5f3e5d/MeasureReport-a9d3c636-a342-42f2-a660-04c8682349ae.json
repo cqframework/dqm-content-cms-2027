@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a9d3c636-a342-42f2-a660-04c8682349ae",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e201c5de-e861-4c2b-bb37-5a700af5a4e0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e90d90a7-3071-44de-8089-ad7b6f5f3e5d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e201c5de-e861-4c2b-bb37-5a700af5a4e0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with Morbid Obesity Dx which would qualify them for denominator exclusion except that the criteria that the diagnosis occur before the followup urinary assessment is not met."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0771FHIRUrinarySymptomScoreBPH",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e90d90a7-3071-44de-8089-ad7b6f5f3e5d"
+    },
+    {
+      "reference": "Encounter/22351ee2-f672-443c-a727-af386123e91c"
+    },
+    {
+      "reference": "Condition/8ebd0c84-d705-4b35-85b4-b90ef113a3ba"
+    },
+    {
+      "reference": "Condition/c10f8f78-113d-4059-a242-0b2ed016813f"
+    },
+    {
+      "reference": "Observation/4b76c7a3-2e1b-4684-9e8b-f863cc94c05c"
+    },
+    {
+      "reference": "Observation/17fa5fb0-c282-42e9-bda9-59767ab0cd36"
+    }
+  ]
+}

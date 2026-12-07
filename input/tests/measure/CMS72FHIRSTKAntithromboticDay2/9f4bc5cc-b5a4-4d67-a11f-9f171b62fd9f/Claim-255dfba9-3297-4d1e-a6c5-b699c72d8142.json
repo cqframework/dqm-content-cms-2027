@@ -1,0 +1,91 @@
+{
+  "resourceType": "Claim",
+  "id": "255dfba9-3297-4d1e-a6c5-b699c72d8142",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/9f4bc5cc-b5a4-4d67-a11f-9f171b62fd9f"
+  },
+  "created": "2028-12-01",
+  "provider": {
+    "reference": "Practitioner/0ac24150-9cca-41b2-89c0-d49171aad6e1"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "I63.00"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "principal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/30c226f0-2752-488c-9104-41fadc8ebd01"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-10-10T06:15:00.000Z",
+        "end": "2028-10-24T11:30:00.000Z"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/8424f68b-27e8-4cc0-b41b-490e242163fd"
+        }
+      ]
+    }
+  ]
+}

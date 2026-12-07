@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "611c76e4-114c-48c1-86d1-9617036e937b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "dc5c6b19-1254-42a5-b2f0-ce52c0d5a78c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "7c46ee00-603b-4b64-a46b-2cb613f9446d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#dc5c6b19-1254-42a5-b2f0-ce52c0d5a78c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient 18yo w/ an Office Visit Encounter, Diabetes Condition ending 1/1 during the MP, and Retinopathy Condition 12/31 of the year before the MP, with an Eye Exam Observation 12/31 of the MP."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0131FHIRDiabetesEyeExam",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/7c46ee00-603b-4b64-a46b-2cb613f9446d"
+    },
+    {
+      "reference": "Encounter/ef71fca7-4412-40d6-8cf3-cb27199c4b78"
+    },
+    {
+      "reference": "Condition/c563a3c5-0f7a-4270-948f-d732703a0080"
+    },
+    {
+      "reference": "Condition/c563a3c5-0f7a-4270-948f-d732703a0080.1"
+    },
+    {
+      "reference": "Observation/df1ecc6b-407b-4dda-b9ae-1311ce3419f3"
+    }
+  ]
+}

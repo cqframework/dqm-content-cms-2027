@@ -1,0 +1,159 @@
+{
+  "resourceType": "ServiceRequest",
+  "id": "282b807a-5811-486e-8526-b388bd8142a9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+    ]
+  },
+  "extension": [
+    {
+      "url": "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason",
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "105480006",
+            "display": "Procedure declined by patient (situation)"
+          }
+        ]
+      }
+    }
+  ],
+  "instantiatesCanonical": [
+    "http://example.org/fhir/PlanDefinition/cmp-protocol"
+  ],
+  "instantiatesUri": [
+    "http://example.org/protocols/lab-standing-orders"
+  ],
+  "basedOn": [
+    {
+      "reference": "ServiceRequest/8ae2bf5e-cd96-4f95-a591-4b5383c469dc"
+    }
+  ],
+  "replaces": [
+    {
+      "reference": "ServiceRequest/8ae2bf5e-cd96-4f95-a591-4b5383c469dc"
+    }
+  ],
+  "requisition": {
+    "system": "http://example.org/requisition",
+    "value": "REQ-2025-001"
+  },
+  "status": "completed",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "108252007",
+          "display": "Laboratory procedure"
+        }
+      ]
+    }
+  ],
+  "priority": "routine",
+  "doNotPerform": true,
+  "code": {
+    "coding": [
+      {
+        "system": "http://loinc.org",
+        "code": "24323-8",
+        "display": "Comprehensive metabolic 2000 panel - Serum or Plasma"
+      }
+    ]
+  },
+  "orderDetail": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "243144002",
+          "display": "Patient in fasting state"
+        }
+      ]
+    }
+  ],
+  "quantityQuantity": {
+    "value": 1,
+    "unit": "panel",
+    "system": "http://unitsofmeasure.org",
+    "code": "{panel}"
+  },
+  "subject": {
+    "reference": "Patient/aaab60cb-036e-421f-b0eb-6affd3bdc24e"
+  },
+  "encounter": {
+    "reference": "Encounter/71956da0-d80e-4d17-ba06-448c3bcee1b9"
+  },
+  "occurrenceDateTime": "2025-01-07T12:00:00.000+00:00",
+  "asNeededBoolean": true,
+  "authoredOn": "2025-01-07T11:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/97b1fb69-96b0-4323-8255-0e17af39c6dc"
+  },
+  "performerType": {
+    "coding": [
+      {
+        "system": "http://snomed.info/sct",
+        "code": "61246008",
+        "display": "Laboratory medicine specialist"
+      }
+    ]
+  },
+  "performer": [
+    {
+      "reference": "Practitioner/97b1fb69-96b0-4323-8255-0e17af39c6dc"
+    }
+  ],
+  "locationCode": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-RoleCode",
+          "code": "HLAB",
+          "display": "Hospital Laboratory"
+        }
+      ]
+    }
+  ],
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "431855005",
+          "display": "Chronic kidney disease stage 1"
+        }
+      ]
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/68f1e611-c9de-4f76-bc9c-d7af6ad166a6"
+    }
+  ],
+  "insurance": [
+    {
+      "reference": "Coverage/c8bb1015-f240-42b1-95a4-757665a35b5c"
+    }
+  ],
+  "bodySite": [
+    {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "368209003",
+          "display": "Right upper arm structure"
+        }
+      ]
+    }
+  ],
+  "note": [
+    {
+      "text": "Patient declined lab draw due to needle phobia"
+    }
+  ],
+  "patientInstruction": "Lab panel cancelled per patient request. Reschedule when patient is ready."
+}

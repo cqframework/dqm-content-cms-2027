@@ -1,0 +1,141 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "1e63bc4d-580f-47ea-bd10-d1c8e705921a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "98ec335a-7dd2-4ecf-aea4-2bc47fdf075e-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "00cd231f-4460-4d84-8e04-d8b0a04d8afd"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#98ec335a-7dd2-4ecf-aea4-2bc47fdf075e-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient falls into denominator exception due to intolerance to metoprolol diagnosed before last encounter. Nursing home patient during part of the year."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0144FHIRHFBetaBlockerForLVSD",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/00cd231f-4460-4d84-8e04-d8b0a04d8afd"
+    },
+    {
+      "reference": "Encounter/cd8c9365-f84d-48d8-97d1-e3afd1ae0ed0"
+    },
+    {
+      "reference": "Encounter/e9da99bd-b6ab-4288-9f63-46a30706d70d"
+    },
+    {
+      "reference": "Condition/80cf6137-1265-4a70-95c2-ec82125c042d"
+    },
+    {
+      "reference": "Condition/65f5a81f-1e77-4649-ab26-7cba5527489b"
+    },
+    {
+      "reference": "Condition/08796116-930b-48dc-9c9a-e8a90d9603b8"
+    }
+  ]
+}

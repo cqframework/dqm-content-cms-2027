@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ecb9eed0-2d4a-4bfa-a3c7-7923c77c0e35",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "658e4efa-e430-44c1-bfe6-cbcce14b4c25-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "26b12d5b-823a-4a45-9f1d-d52aa26d27a7"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#658e4efa-e430-44c1-bfe6-cbcce14b4c25-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Inpatient enc first day of MP. Opioid category \"inpatient\" (consumed in inpatient setting) for MedicationRequest-1 and Benzo prescribed at discharge MedicationRequest-2. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS506FHIRSafeUseofOpioids",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/26b12d5b-823a-4a45-9f1d-d52aa26d27a7"
+    },
+    {
+      "reference": "Encounter/90a5aaaa-7b4c-43e2-888c-66bf4b6231d9"
+    },
+    {
+      "reference": "MedicationRequest/be9f8513-70ce-43f3-9305-e43b26a6388e"
+    },
+    {
+      "reference": "Practitioner/8071d759-ca03-43a8-9406-4eee01645f90"
+    },
+    {
+      "reference": "MedicationRequest/9a34c414-c7c4-4e71-a56b-fca2ee66ff74"
+    },
+    {
+      "reference": "Coverage/cd9e4b52-7647-42a7-9d1f-b085b391fbd4"
+    },
+    {
+      "reference": "Organization/48fa6249-5f5d-445a-8383-3d8767240cdb"
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a1bad0e6-e7d6-4545-94e4-198715a55e68",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "3e3323d1-7db0-4821-89f6-9b3239cd4873-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "0faa0c5e-a542-4646-b0de-a059c01dbcf6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#3e3323d1-7db0-4821-89f6-9b3239cd4873-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has a qualified VTE encounter (i.e., index PCP's reason code is included in VTE symptom and encounter diagnosis with verification status is not verified)"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1173FHIRDiagnosticDelayVTE",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/0faa0c5e-a542-4646-b0de-a059c01dbcf6"
+    },
+    {
+      "reference": "Condition/26c0ee74-5717-48c0-96dd-7b79e13b4c72"
+    },
+    {
+      "reference": "Encounter/0f5f5262-b26f-43f3-a709-d4484383726e"
+    },
+    {
+      "reference": "Encounter/5c6c4c31-2eb1-4bb8-ac98-3c2b2181c2f6"
+    },
+    {
+      "reference": "Condition/4d2884c4-5850-46a3-9af9-05257b5c3dbc"
+    },
+    {
+      "reference": "DiagnosticReport/d5601586-0e34-485c-b7ec-952515f787bd"
+    },
+    {
+      "reference": "MedicationRequest/e965f48a-7239-4e95-af11-2fe04162aeb9"
+    },
+    {
+      "reference": "Practitioner/d8f0bae7-58f6-408f-9a6a-e22e1ca90c4d"
+    },
+    {
+      "reference": "Coverage/d915658b-3137-43fb-bd4c-86f0311d397f"
+    }
+  ]
+}

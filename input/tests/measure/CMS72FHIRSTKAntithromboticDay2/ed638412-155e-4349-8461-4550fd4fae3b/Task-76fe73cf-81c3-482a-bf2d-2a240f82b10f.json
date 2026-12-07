@@ -1,0 +1,72 @@
+{
+  "resourceType": "Task",
+  "id": "76fe73cf-81c3-482a-bf2d-2a240f82b10f",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+    ]
+  },
+  "identifier": [
+    {
+      "system": "http://www.acme.org/tasks",
+      "value": "19009"
+    }
+  ],
+  "status": "rejected",
+  "statusReason": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.93"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "443390004",
+        "display": "Declined (qualifier value)"
+      },
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://fhir.org/guides/onc/us-quality-core/ValueSet/us-quality-core-negation-reason"
+          }
+        ],
+        "system": "http://snomed.info/sct",
+        "code": "182896008",
+        "display": "Drug declined by patient - dislikes taste"
+      }
+    ]
+  },
+  "intent": "proposal",
+  "code": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/task-code"
+          }
+        ],
+        "system": "http://hl7.org/fhir/CodeSystem/task-code",
+        "code": "fulfill",
+        "display": "Fulfill the focal request"
+      }
+    ]
+  },
+  "focus": {
+    "reference": "MedicationRequest/7f0cedd1-6491-4b08-84ca-2abc538907b9"
+  },
+  "for": {
+    "reference": "Patient/ed638412-155e-4349-8461-4550fd4fae3b"
+  },
+  "encounter": {
+    "reference": "Encounter/1e93e4a5-3cc2-43d5-90c0-30208323450d"
+  },
+  "executionPeriod": {
+    "start": "2028-10-10",
+    "end": "2028-10-12"
+  },
+  "authoredOn": "2028-10-11T10:00:00Z"
+}

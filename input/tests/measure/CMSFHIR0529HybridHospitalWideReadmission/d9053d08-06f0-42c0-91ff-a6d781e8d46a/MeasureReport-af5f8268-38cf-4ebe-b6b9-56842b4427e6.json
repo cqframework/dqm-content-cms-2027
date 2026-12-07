@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "af5f8268-38cf-4ebe-b6b9-56842b4427e6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ff16837f-1586-4a15-9188-8dfe19e5b5ac-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "d9053d08-06f0-42c0-91ff-a6d781e8d46a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ff16837f-1586-4a15-9188-8dfe19e5b5ac-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc starts first day of MP, patient is age 65 and has Medicare. Potassium result occurs 1 minute after encounter start using effectiveDateTime only; issued is absent."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/d9053d08-06f0-42c0-91ff-a6d781e8d46a"
+    },
+    {
+      "reference": "Encounter/1b5fa7b6-7dbd-4442-bea4-bf2cee73b38c"
+    },
+    {
+      "reference": "Coverage/ef7d3df7-b96b-4cf1-85ff-ad45525cf9a5"
+    },
+    {
+      "reference": "Observation/341d8930-c7c6-431e-9082-27fb91f89862"
+    },
+    {
+      "reference": "Organization/027921d6-bd27-40a3-a1c4-d96b79fdb6f1"
+    },
+    {
+      "reference": "Practitioner/298bfe09-0c59-41c7-b79a-620b4132a86b"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+{
+  "resourceType": "Claim",
+  "id": "d76c27fa-7832-4269-a5c2-19d39fbf39e9",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/1b0eb7b9-ce99-4119-b298-405f32aa30d6"
+  },
+  "created": "2028-11-08",
+  "provider": {
+    "reference": "Practitioner/b857e669-842b-4892-97a0-1e4851d2bea8"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "Z3A.20",
+            "display": "20 weeks gestation of pregnancy"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "discharge",
+              "display": "Discharge Diagnosis"
+            }
+          ]
+        }
+      ],
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/Coverage-1"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "99232"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/bf260cf7-582b-49b2-a060-0be5a32a57c0"
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        2
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://www.ama-assn.org/go/cpt",
+            "code": "99233"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/bf260cf7-582b-49b2-a060-0be5a32a57c0"
+        }
+      ]
+    }
+  ],
+  "total": {
+    "value": 3800,
+    "currency": "USD"
+  }
+}

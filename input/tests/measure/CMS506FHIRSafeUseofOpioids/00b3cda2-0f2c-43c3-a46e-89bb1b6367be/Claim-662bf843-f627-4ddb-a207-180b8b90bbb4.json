@@ -1,0 +1,104 @@
+{
+  "resourceType": "Claim",
+  "id": "662bf843-f627-4ddb-a207-180b8b90bbb4",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/claim-type"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/00b3cda2-0f2c-43c3-a46e-89bb1b6367be"
+  },
+  "billablePeriod": {
+    "start": "2028-03-01T08:01:00.000+00:00",
+    "end": "2028-03-05T11:00:00.000+00:00"
+  },
+  "created": "2028-03-05",
+  "provider": {
+    "reference": "Practitioner/446552e6-bf2e-4fc5-97ec-038b6e903bd1"
+  },
+  "priority": {
+    "coding": [
+      {
+        "extension": [
+          {
+            "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+            "valueUri": "http://hl7.org/fhir/ValueSet/process-priority"
+          }
+        ],
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal",
+        "display": "Normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.180"
+              }
+            ],
+            "system": "http://snomed.info/sct",
+            "code": "762594002",
+            "display": "Chronic pain following surgical procedure for cancer (disorder)"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/94cdf778-a990-4ea6-8b81-f4ab1b2a5edc"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "32485007",
+            "display": "Hospital admission (procedure)"
+          }
+        ]
+      },
+      "servicedDate": "2028-03-03",
+      "encounter": [
+        {
+          "reference": "Encounter/c7bd262e-bac9-4f0d-9dc6-790aae037146"
+        }
+      ]
+    }
+  ]
+}

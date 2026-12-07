@@ -1,0 +1,118 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "667969af-b83b-4c9b-9abb-ec920f2381bb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4433e3b0-cd2d-4f3c-ba91-1686131e85bb-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "2d6301a0-e846-4f98-a5a7-4ea2609a06f9"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4433e3b0-cd2d-4f3c-ba91-1686131e85bb-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Tests ACP document timing fallbacks. A stopped Procedure uses recorded but does not qualify; the Observation uses issued with no effective time and satisfies the numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1317AdvancedCarePlanningFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/2d6301a0-e846-4f98-a5a7-4ea2609a06f9"
+    },
+    {
+      "reference": "Encounter/5e09702c-136c-4f9a-be41-b9c40f703d1e"
+    },
+    {
+      "reference": "Organization/bdad115e-6063-4bd8-9830-486ebc869146"
+    },
+    {
+      "reference": "Procedure/a9507b81-18b6-40e0-b1f4-c41374434652"
+    },
+    {
+      "reference": "Procedure/b7a8181c-330a-49f9-8197-b8511514be32"
+    },
+    {
+      "reference": "Coverage/ba9191ab-5950-4728-b9f0-af95af661cff"
+    },
+    {
+      "reference": "Practitioner/82d947b6-0e75-40b9-bde5-6ab75a14df32"
+    }
+  ]
+}

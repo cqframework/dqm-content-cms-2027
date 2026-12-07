@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "68508339-8bb7-41e5-af8c-5a9cddfd1cec",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4062641b-65a2-4a6f-b2de-6e4407fc77b7-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b203d4af-3937-4fb3-a7c0-6014d18f433d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4062641b-65a2-4a6f-b2de-6e4407fc77b7-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc 1: Elective hosp with trach proc during anesthesia period. No other proc occurs. Meets exclusion.\nEnc 2: Intubated during first proc, extubated >48 hrs after end of first proc. Meets Num 3.  Denex from 1st enc does not impact 2nd encounter.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Procedure/f20ac2d9-8f61-4b16-b3ec-596d82d7b7c6"
+    },
+    {
+      "reference": "Procedure/cbbd1fe7-e452-4991-b980-9a979d5fd12a"
+    },
+    {
+      "reference": "Procedure/18f960b6-fec7-4859-b058-1a7f00d6d6fe"
+    },
+    {
+      "reference": "Procedure/bc27f4df-198b-4182-85cf-4774add91323"
+    },
+    {
+      "reference": "Patient/b203d4af-3937-4fb3-a7c0-6014d18f433d"
+    },
+    {
+      "reference": "Encounter/39f3c3db-64a0-4280-b756-be3d97f5973f"
+    },
+    {
+      "reference": "Encounter/8ab2ac39-dac1-4b86-a046-2808dd7ef353"
+    }
+  ]
+}

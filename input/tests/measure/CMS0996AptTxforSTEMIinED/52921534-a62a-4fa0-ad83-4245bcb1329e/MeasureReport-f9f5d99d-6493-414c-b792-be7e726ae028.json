@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f9f5d99d-6493-414c-b792-be7e726ae028",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "9d092e2e-a711-43e3-a980-f57462a3693f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "52921534-a62a-4fa0-ad83-4245bcb1329e"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#9d092e2e-a711-43e3-a980-f57462a3693f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has diagnosis exception of tPA at another facility within 24 hours of emergency department visit. Using condition encounter diagnosis."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0996AptTxforSTEMIinED",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/52921534-a62a-4fa0-ad83-4245bcb1329e"
+    },
+    {
+      "reference": "Encounter/79a7c537-787a-4664-9cb2-4e0982397294"
+    },
+    {
+      "reference": "Condition/9abb36e4-10a5-4ff1-b807-4531bb8ceb4a"
+    },
+    {
+      "reference": "Condition/b8abd112-33b8-440d-a781-cfdff56847f1"
+    },
+    {
+      "reference": "Condition/de6a09cc-0d4f-49fe-8cde-a8f78285b103"
+    },
+    {
+      "reference": "Coverage/23367c07-578c-4d49-a26b-475357667e90"
+    },
+    {
+      "reference": "Organization/b66f9182-7ba5-49d7-b8b2-6ed37bab0610"
+    },
+    {
+      "reference": "Practitioner/dd2bb514-2c91-4960-bdcf-8caa2189cdb1"
+    }
+  ]
+}

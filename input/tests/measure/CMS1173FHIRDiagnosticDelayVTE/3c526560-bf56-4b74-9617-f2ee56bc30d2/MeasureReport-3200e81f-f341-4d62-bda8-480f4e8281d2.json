@@ -1,0 +1,137 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3200e81f-f341-4d62-bda8-480f4e8281d2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4531a295-ec0c-467e-b478-aa3fda33068b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "3c526560-bf56-4b74-9617-f2ee56bc30d2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4531a295-ec0c-467e-b478-aa3fda33068b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has hospice service request completed after the qualified VTE encounter"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1173FHIRDiagnosticDelayVTE",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/3c526560-bf56-4b74-9617-f2ee56bc30d2"
+    },
+    {
+      "reference": "Condition/a2314ad9-1475-4a38-8ff7-da2ec70e896d"
+    },
+    {
+      "reference": "Encounter/2124e62c-73ce-4ab2-a5f4-6f6d67346d61"
+    },
+    {
+      "reference": "Encounter/2366d5f0-2345-4090-b932-4f887a674489"
+    },
+    {
+      "reference": "Condition/8e050957-9dd0-4a41-bec2-78dc39a44ab8"
+    },
+    {
+      "reference": "DiagnosticReport/2e7fed50-3e7c-499f-b564-f791ac9c4103"
+    },
+    {
+      "reference": "MedicationRequest/59043061-d958-4d59-92d9-30b898e4bca7"
+    },
+    {
+      "reference": "Practitioner/24667b79-9c6e-4a22-babe-d801d72def76"
+    },
+    {
+      "reference": "ServiceRequest/ff9cb039-eb55-45ce-8330-12f85b9a48ab"
+    }
+  ]
+}

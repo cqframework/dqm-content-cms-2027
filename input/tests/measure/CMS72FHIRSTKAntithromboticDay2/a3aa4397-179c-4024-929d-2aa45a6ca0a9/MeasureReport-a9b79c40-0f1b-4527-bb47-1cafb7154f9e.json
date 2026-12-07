@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a9b79c40-0f1b-4527-bb47-1cafb7154f9e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b01eb743-1d8b-4ff4-8364-006fe55fab76-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a3aa4397-179c-4024-929d-2aa45a6ca0a9"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b01eb743-1d8b-4ff4-8364-006fe55fab76-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has  Proc IV or IA TPA concurrent with start of IP encounter\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a3aa4397-179c-4024-929d-2aa45a6ca0a9"
+    },
+    {
+      "reference": "Encounter/ec738c33-9dc6-48b1-b762-66face974cf5"
+    },
+    {
+      "reference": "Encounter/e7568f9f-6158-4a6b-a993-b70b3a6bae8e"
+    },
+    {
+      "reference": "Procedure/347d2e95-5118-4b84-acf2-44dee236ef94"
+    },
+    {
+      "reference": "Condition/5b084c40-6bc5-4044-8b34-017014d73357"
+    },
+    {
+      "reference": "Claim/58d0df8e-5b91-4897-a04e-6ac4748f54f5"
+    },
+    {
+      "reference": "Coverage/fb896959-c4de-4513-8e2d-cd919b310d68"
+    },
+    {
+      "reference": "Organization/5e951202-e888-4a96-85ce-af8501f1ae77"
+    },
+    {
+      "reference": "Practitioner/f23f4f6c-29e3-4988-b90b-f3fb386f4c58"
+    }
+  ]
+}

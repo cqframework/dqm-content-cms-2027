@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "337c4fbf-d50b-4e77-86c4-0384f1674584",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "01a8f0e7-632e-4e8b-92da-270c892fa3db-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "2838d082-1c2e-4e5e-a812-c45aabc9a367"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#01a8f0e7-632e-4e8b-92da-270c892fa3db-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with burns of eye or adnexa overlapping cataract surgery during encounter. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0133FHIRCataracts2040BCVA90Days",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/2838d082-1c2e-4e5e-a812-c45aabc9a367"
+    },
+    {
+      "reference": "Observation/a2d4cc04-1722-4f40-b8bd-ddf230f5cbef"
+    },
+    {
+      "reference": "Procedure/bc3000cc-70d2-4989-b5a4-b03dad1156c1"
+    },
+    {
+      "reference": "Condition/85b3e4e9-801d-4f74-90f9-e0f50e920492"
+    },
+    {
+      "reference": "Coverage/879757fa-1173-42f9-ad50-3240114be3e8"
+    },
+    {
+      "reference": "Organization/ca7bcc98-ae63-4207-af6d-a7b885072cad"
+    },
+    {
+      "reference": "Practitioner/45361f6e-ae85-4735-8b4f-1afe8603639b"
+    }
+  ]
+}

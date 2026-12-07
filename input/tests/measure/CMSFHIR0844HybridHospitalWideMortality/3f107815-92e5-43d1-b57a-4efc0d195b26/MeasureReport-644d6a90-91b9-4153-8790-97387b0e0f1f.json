@@ -1,0 +1,92 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "644d6a90-91b9-4153-8790-97387b0e0f1f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "467a8610-357a-4f62-b386-bcb079611350-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "3f107815-92e5-43d1-b57a-4efc0d195b26"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#467a8610-357a-4f62-b386-bcb079611350-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Oxygen procedure after ED encounter, admitted to inpatient"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/3f107815-92e5-43d1-b57a-4efc0d195b26"
+    },
+    {
+      "reference": "Encounter/9fd8e989-a3f8-478f-bcbd-a68db131e509"
+    },
+    {
+      "reference": "Encounter/24edeb57-996c-4b2d-9954-2110ff7b6a19"
+    },
+    {
+      "reference": "ServiceRequest/327a6a2b-4351-4c7b-90d8-7fee4de1b2ca"
+    },
+    {
+      "reference": "Organization/d7360815-1160-4b90-9be6-e3875239202c"
+    },
+    {
+      "reference": "Coverage/ed004794-93c0-4ca4-bada-26048cb76b27"
+    },
+    {
+      "reference": "Practitioner/b43d7410-3df6-484c-a3cb-cb56f1f0a4ae"
+    }
+  ]
+}

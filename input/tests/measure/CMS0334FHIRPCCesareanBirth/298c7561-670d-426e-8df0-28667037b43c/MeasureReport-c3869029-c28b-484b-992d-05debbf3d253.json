@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "c3869029-c28b-484b-992d-05debbf3d253",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a6eb0f67-f06d-4988-a295-412bd817969a-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "298c7561-670d-426e-8df0-28667037b43c"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a6eb0f67-f06d-4988-a295-412bd817969a-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Pt is 27 years of age,  encounter dx delivery of singleton, gravida=1red dt/time less than 42 weeks prior to delivery.  Both the LAST Est Deliv and the LAST Time of Deliv are NULL. However, previous EDD and Time of Del meet."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/298c7561-670d-426e-8df0-28667037b43c"
+    },
+    {
+      "reference": "Observation/5207fba3-2e4e-419d-835a-e98aabdd135c"
+    },
+    {
+      "reference": "Observation/e9efd2d3-2340-4cf2-a322-2835f02577dd"
+    },
+    {
+      "reference": "Observation/9c77513e-3845-430b-8f66-27c54d2ed2cf"
+    },
+    {
+      "reference": "Observation/fe472204-59ff-4848-b11b-b451d128962a"
+    },
+    {
+      "reference": "Observation/e1509568-1d1f-468b-a4a0-5b29d896f1ff"
+    },
+    {
+      "reference": "Encounter/894ebc94-823b-4226-b330-bad24e5e504a"
+    },
+    {
+      "reference": "Procedure/19bb7da3-e32b-4b68-bad8-b73bddfa5012"
+    },
+    {
+      "reference": "Condition/bbac3e07-0083-4e71-94e1-5afc6ff75598"
+    },
+    {
+      "reference": "Coverage/836f7d3a-013f-47f6-9921-2eedbfa29da0"
+    },
+    {
+      "reference": "Organization/fa0cf200-c883-411f-8b97-8235feff7732"
+    },
+    {
+      "reference": "Practitioner/5a55f16e-6222-4f11-b68e-f8efea6663e0"
+    }
+  ]
+}

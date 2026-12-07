@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "dba9d245-3db1-4dc7-97d8-4353b92173cf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "3736474b-8ca9-4837-986c-784943a4c4a9-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f0c276f8-af7b-4c0b-b413-6b9730bcabbb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#3736474b-8ca9-4837-986c-784943a4c4a9-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with OV in MP. Bladder cancer diagnosis and cancer staging in MP.  Pt has Mixed histology 2 mo after staging and should not be excluded. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0646FHIRIntravesicalBCGTherapy",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f0c276f8-af7b-4c0b-b413-6b9730bcabbb"
+    },
+    {
+      "reference": "Encounter/45ded80e-30c6-4bc2-a462-cd16baf7f4e2"
+    },
+    {
+      "reference": "Condition/f6c88dc4-a92c-4117-b155-c36daca7bd9b"
+    },
+    {
+      "reference": "Condition/88907895-1b69-415c-9b46-fa7f0701eb9e"
+    },
+    {
+      "reference": "Condition/5ee2ce8a-536f-42d2-9fcf-03fbefb13365"
+    },
+    {
+      "reference": "Procedure/d01f9e7f-0085-4fde-81da-772a29790824"
+    },
+    {
+      "reference": "Observation/b72fccf7-1984-49b3-a8ce-e33c8fc8c8d5"
+    }
+  ]
+}

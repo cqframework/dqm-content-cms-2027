@@ -1,0 +1,95 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ae9a7148-a8b4-4139-b9de-259ff9e02846",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "8f3db9c5-69c4-4e50-9e35-d61b9c496f0d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "37526b3c-564e-4e1f-910a-3a41f06d9c24"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#8f3db9c5-69c4-4e50-9e35-d61b9c496f0d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "ED encounter first day of MP (7/1) has Medicare, BP evaluated in ED 30 mins after ED start, and at inpatient admit 15:00, only the BP taken in ED counts.  ED encounter ends 59 minutes before inpatient start."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/37526b3c-564e-4e1f-910a-3a41f06d9c24"
+    },
+    {
+      "reference": "Encounter/3f0c4df3-f39b-4086-90dc-d1f806cec820"
+    },
+    {
+      "reference": "Encounter/8acc7871-bba6-4242-a637-5d5a13c5aff3"
+    },
+    {
+      "reference": "Coverage/011d0dd1-13d3-45ad-828f-60b980f44471"
+    },
+    {
+      "reference": "Observation/994baff7-124e-4d7a-98e7-f8b0ca1e038d"
+    },
+    {
+      "reference": "Observation/283a2f88-5723-40c2-b7a4-624992431021"
+    },
+    {
+      "reference": "Organization/621a34a5-e0aa-4dd0-a859-bb507627981e"
+    },
+    {
+      "reference": "Practitioner/c0c63a32-0864-438e-b040-662e820f0f37"
+    }
+  ]
+}

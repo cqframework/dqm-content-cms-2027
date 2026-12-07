@@ -1,0 +1,95 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "91118db2-fa42-40ab-9438-5fa3bbd8a8cc",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "378c764a-dcab-4888-9a46-1f09f4e394bd-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "931bd37a-4aed-48b1-a2ab-b6d73c0b07f0"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#378c764a-dcab-4888-9a46-1f09f4e394bd-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Multiple encounters, O2 sat performed on 07/01 admission"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 3
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/931bd37a-4aed-48b1-a2ab-b6d73c0b07f0"
+    },
+    {
+      "reference": "Encounter/bf5972b4-12e8-4120-a0c7-3ecc3676fae2"
+    },
+    {
+      "reference": "Encounter/bf5972b4-12e8-4120-a0c7-3ecc3676fae21"
+    },
+    {
+      "reference": "Encounter/bf5972b4-12e8-4120-a0c7-3ecc3676fae22"
+    },
+    {
+      "reference": "Observation/db909c2a-fd05-4af7-8cab-08a407667944"
+    },
+    {
+      "reference": "Coverage/9d271b13-c93b-4af6-a985-94dc7f99af32"
+    },
+    {
+      "reference": "Organization/40aa447b-095e-4b4a-9500-fef86364d22e"
+    },
+    {
+      "reference": "Practitioner/9d6d3657-ce66-4082-836b-6ed6c4add877"
+    }
+  ]
+}

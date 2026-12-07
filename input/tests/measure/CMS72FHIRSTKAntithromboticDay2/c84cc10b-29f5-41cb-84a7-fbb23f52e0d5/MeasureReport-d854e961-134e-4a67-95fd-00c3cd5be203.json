@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d854e961-134e-4a67-95fd-00c3cd5be203",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ec34c280-f16f-4189-b8cf-3ec99890a39a-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c84cc10b-29f5-41cb-84a7-fbb23f52e0d5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ec34c280-f16f-4189-b8cf-3ec99890a39a-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient is greater than 18 with Non-Elective Inpatient Encounter (LOS 119 days) with principal diagnosis of ischemic stroke ends during MP and gender is unknown, ethnicity/race def updated, period and meta profile is included in coverage. \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c84cc10b-29f5-41cb-84a7-fbb23f52e0d5"
+    },
+    {
+      "reference": "Encounter/8c7ed362-9f10-4a5f-9cce-dc82b0b149fd"
+    },
+    {
+      "reference": "Claim/63f82b82-5652-4d0e-8957-67d6b41fe447"
+    },
+    {
+      "reference": "Condition/b431ea74-a493-4bcb-aef3-57d18b279a99"
+    },
+    {
+      "reference": "Coverage/eb3246c3-7133-4294-a4b9-30e808e4267c"
+    },
+    {
+      "reference": "Organization/4c0cc1d4-bec6-4d0c-b6d5-73bd15abb95a"
+    },
+    {
+      "reference": "Practitioner/535a28e2-9514-48a2-a889-20839fa635ed"
+    }
+  ]
+}

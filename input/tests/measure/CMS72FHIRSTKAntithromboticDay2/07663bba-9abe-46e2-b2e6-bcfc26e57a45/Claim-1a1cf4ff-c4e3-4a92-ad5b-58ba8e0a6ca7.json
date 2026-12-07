@@ -1,0 +1,207 @@
+{
+  "resourceType": "Claim",
+  "id": "1a1cf4ff-c4e3-4a92-ad5b-58ba8e0a6ca7",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/07663bba-9abe-46e2-b2e6-bcfc26e57a45"
+  },
+  "created": "2028-12-01",
+  "provider": {
+    "reference": "Practitioner/95cd1068-66f9-42d7-af5d-a4a753486c30"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "I63.00"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "principal"
+            }
+          ]
+        }
+      ],
+      "onAdmission": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://terminology.hl7.org/ValueSet/POAIndicators"
+              }
+            ],
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "Y"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/597ecc2b-621f-4340-94fa-9ed6bb88a222"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "careTeamSequence": [
+        1
+      ],
+      "diagnosisSequence": [
+        1
+      ],
+      "procedureSequence": [
+        1
+      ],
+      "category": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/ex-benefitcategory"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-benefitcategory",
+            "code": "1",
+            "display": "Medical Care"
+          }
+        ]
+      },
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "99555"
+          }
+        ]
+      },
+      "modifier": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/claim-modifiers"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/modifiers",
+              "code": "x",
+              "display": "None"
+            }
+          ]
+        }
+      ],
+      "programCode": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/ex-program-code"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/ex-programcode",
+              "code": "none",
+              "display": "None"
+            }
+          ]
+        }
+      ],
+      "servicedPeriod": {
+        "start": "2028-10-10T06:15:00.000Z",
+        "end": "2028-10-24T11:30:00.000Z"
+      },
+      "locationCodeableConcept": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/service-place"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-serviceplace",
+            "code": "03",
+            "display": "School"
+          }
+        ]
+      },
+      "bodySite": {
+        "coding": [
+          {
+            "extension": [
+              {
+                "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                "valueUri": "http://hl7.org/fhir/ValueSet/tooth"
+              }
+            ],
+            "system": "http://terminology.hl7.org/CodeSystem/ex-tooth",
+            "code": "0",
+            "display": "Oral cavity"
+          }
+        ]
+      },
+      "subSite": [
+        {
+          "coding": [
+            {
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+                  "valueUri": "http://hl7.org/fhir/ValueSet/surface"
+                }
+              ],
+              "system": "http://terminology.hl7.org/CodeSystem/FDI-surface",
+              "code": "B",
+              "display": "Buccal"
+            }
+          ]
+        }
+      ],
+      "encounter": [
+        {
+          "reference": "Encounter/767f4b1b-3abb-4934-8231-b30718d9cb0e"
+        }
+      ]
+    }
+  ]
+}

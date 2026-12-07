@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "2213b989-dce5-44b3-8762-b9ce4d27a6e4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2febc1f8-f7ab-47ff-b198-bedc7d7c09d8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ff6f7416-7e1d-4712-b4f5-aab79b2a7c01"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2febc1f8-f7ab-47ff-b198-bedc7d7c09d8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "17yo with previous positive adolescent depression screening and medication active"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0002FHIRPCSDepScreenAndFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ff6f7416-7e1d-4712-b4f5-aab79b2a7c01"
+    },
+    {
+      "reference": "Encounter/2b559333-96eb-4004-8f4d-193adb240bbd"
+    },
+    {
+      "reference": "Observation/4436954c-b7ed-466c-a1db-998366b35558"
+    },
+    {
+      "reference": "MedicationRequest/45c39e2d-6b8b-40dd-9e64-999c16136535"
+    },
+    {
+      "reference": "Coverage/522d58f7-60a1-4135-846f-c19ae5840f96"
+    },
+    {
+      "reference": "Organization/ae6627f4-2796-450b-95f7-f3449766d21f"
+    },
+    {
+      "reference": "Practitioner/6f6ebb00-e4d7-4c11-815f-f54b4e89cc1a"
+    }
+  ]
+}

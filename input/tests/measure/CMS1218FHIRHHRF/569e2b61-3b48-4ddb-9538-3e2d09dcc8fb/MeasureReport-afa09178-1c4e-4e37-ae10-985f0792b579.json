@@ -1,0 +1,130 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "afa09178-1c4e-4e37-ae10-985f0792b579",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "5e0ddd98-48b5-4706-89f9-ee75491f0dd2-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "569e2b61-3b48-4ddb-9538-3e2d09dcc8fb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#5e0ddd98-48b5-4706-89f9-ee75491f0dd2-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Nonprincipal acute respiratory failure claim diagnosis has an in-value-set present-on-admission indicator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/569e2b61-3b48-4ddb-9538-3e2d09dcc8fb"
+    },
+    {
+      "reference": "Encounter/36b21c9b-7e29-468a-a793-ce27b6264ed8"
+    },
+    {
+      "reference": "Procedure/bef4d8e0-e4a4-4fef-accd-20918a77aeb7"
+    },
+    {
+      "reference": "Coverage/004cba74-d39f-4738-b9ba-4f959bfa354e"
+    },
+    {
+      "reference": "Location/c83cb54d-3b20-47a4-8f08-90fbb40039a6"
+    },
+    {
+      "reference": "Claim/5754ec16-68d6-43d9-af16-7dd575fed83d"
+    },
+    {
+      "reference": "Practitioner/cce2bd35-e365-45d7-84f7-03adb7fdc39f"
+    }
+  ]
+}

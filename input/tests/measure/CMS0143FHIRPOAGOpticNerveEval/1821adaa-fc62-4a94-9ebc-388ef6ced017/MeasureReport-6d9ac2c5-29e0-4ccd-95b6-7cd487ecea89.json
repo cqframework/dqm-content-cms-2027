@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "6d9ac2c5-29e0-4ccd-95b6-7cd487ecea89",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "642d4368-6a21-4429-b37b-e5c802a2e83c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "1821adaa-fc62-4a94-9ebc-388ef6ced017"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#642d4368-6a21-4429-b37b-e5c802a2e83c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with glaucoma, nursing home visit, cup to disc ratio  not performed for medical reason. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0143FHIRPOAGOpticNerveEval",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/1821adaa-fc62-4a94-9ebc-388ef6ced017"
+    },
+    {
+      "reference": "Condition/8403bf00-b27c-466b-a257-d148f2a70921"
+    },
+    {
+      "reference": "Encounter/8941d9e0-dffa-4470-ab2e-2acb96c668cc"
+    },
+    {
+      "reference": "ServiceRequest/854f07d6-9832-4640-95f7-3342164bd7d9"
+    },
+    {
+      "reference": "Task/165d7236-a44c-41d5-8665-4451fe4cf597"
+    }
+  ]
+}

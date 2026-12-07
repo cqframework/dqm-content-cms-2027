@@ -1,0 +1,92 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "6378f8ee-e687-446d-8887-0ed79b6755ec",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "c35d9a12-0160-495f-b8f6-721f378d480b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ba657e72-464b-4413-9e67-acdd38cfe68f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#c35d9a12-0160-495f-b8f6-721f378d480b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Oxygen therapy order starts after the ED encounter and does not qualify."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ba657e72-464b-4413-9e67-acdd38cfe68f"
+    },
+    {
+      "reference": "Encounter/ee4c74fc-362b-4f12-a5ba-3f22de63d676"
+    },
+    {
+      "reference": "Encounter/f237d657-64b4-48c4-b3bc-b8da25064f7f"
+    },
+    {
+      "reference": "Coverage/33f3e9fe-7e8b-4c95-a0ad-baf19e3073c1"
+    },
+    {
+      "reference": "Organization/f79964ae-1f41-4bd8-b8c2-2f8ea7ad6262"
+    },
+    {
+      "reference": "Practitioner/f5bfa01c-31a3-48ab-bf81-5537c7c0d0ea"
+    },
+    {
+      "reference": "ServiceRequest/8463b5c4-622a-4dc1-ac5e-5eba2533a3af"
+    }
+  ]
+}

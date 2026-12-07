@@ -1,0 +1,141 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "6391182e-3bbc-43b1-997d-59032fffb72f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ac553b02-bd57-4d9d-bd09-c51717be8424-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5b7e720f-e2fc-4779-9b1c-3f34a0241482"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ac553b02-bd57-4d9d-bd09-c51717be8424-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient Falls under Denominator Exception due to diagnosis of Renal Failure"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0135FHIRACEIorARBorARNIforHF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5b7e720f-e2fc-4779-9b1c-3f34a0241482"
+    },
+    {
+      "reference": "Encounter/2481f0d3-b8dd-42a2-9aa6-7f064dda96e8"
+    },
+    {
+      "reference": "Encounter/0092b4d0-1591-49dc-9398-71ca4d2a7513"
+    },
+    {
+      "reference": "Condition/cbc01cbf-8397-4b7e-bf9e-3e535eb92082"
+    },
+    {
+      "reference": "Observation/14fe3488-3480-48bb-879e-56d2e4868b5c"
+    },
+    {
+      "reference": "Condition/da77be22-d11b-4d53-852d-1cd0d3f8b9c5"
+    }
+  ]
+}

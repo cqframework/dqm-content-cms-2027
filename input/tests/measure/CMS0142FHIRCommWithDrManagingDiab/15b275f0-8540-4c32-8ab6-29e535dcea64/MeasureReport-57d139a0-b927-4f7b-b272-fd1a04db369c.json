@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "57d139a0-b927-4f7b-b272-fd1a04db369c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "7cb80555-9a09-41fb-9c1a-ff8e6b0cd3c5-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "15b275f0-8540-4c32-8ab6-29e535dcea64"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#7cb80555-9a09-41fb-9c1a-ff8e6b0cd3c5-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with communications done 1hr before start of encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0142FHIRCommWithDrManagingDiab",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/15b275f0-8540-4c32-8ab6-29e535dcea64"
+    },
+    {
+      "reference": "Communication/0fed6397-cda1-4d9e-babb-0775aaef8fde"
+    },
+    {
+      "reference": "Condition/57cc3e77-4719-4549-bae2-5a2271b9972d"
+    },
+    {
+      "reference": "Observation/f1b971ee-f1e1-48fa-9abf-3807aad5b49a"
+    },
+    {
+      "reference": "Encounter/45503e24-6238-475c-a27c-9143a10877e6"
+    },
+    {
+      "reference": "Coverage/4eec74c3-7409-4963-99fe-7328168ed5fa"
+    },
+    {
+      "reference": "Organization/97be5286-c168-466b-bc06-34014d1ba507"
+    }
+  ]
+}

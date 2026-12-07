@@ -1,0 +1,126 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "259dd309-e702-4b68-82dc-bec1493f2f5d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "02263d23-9efa-4c83-bd53-1b60e17b3d9c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ec35af30-492a-4586-a04c-ada483eaa695"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#02263d23-9efa-4c83-bd53-1b60e17b3d9c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Resulted USCore.BloodPressureProfile Observation Jun 10 09:00 has value 126 mm[Hg] and the required coded profile/component."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ec35af30-492a-4586-a04c-ada483eaa695"
+    },
+    {
+      "reference": "Encounter/cd3f72c8-e303-4564-8a31-4c050523911c"
+    },
+    {
+      "reference": "Procedure/0d368675-3d8a-410a-96b4-feea09ed9c68"
+    },
+    {
+      "reference": "Coverage/77e1bc3b-6cbb-4db5-a174-7bc021e5fb9e"
+    },
+    {
+      "reference": "Location/c2465212-84f6-42bd-baa6-a91c337c15b8"
+    },
+    {
+      "reference": "Observation/b830ab2a-c569-4a74-a7ca-161143cd63ad"
+    }
+  ]
+}

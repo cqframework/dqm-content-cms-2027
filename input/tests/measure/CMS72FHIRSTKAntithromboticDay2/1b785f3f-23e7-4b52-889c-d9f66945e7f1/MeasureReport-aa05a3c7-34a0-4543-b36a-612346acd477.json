@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "aa05a3c7-34a0-4543-b36a-612346acd477",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "bade9b6f-588e-40e1-b4c6-300f3328cd96-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "1b785f3f-23e7-4b52-889c-d9f66945e7f1"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#bade9b6f-588e-40e1-b4c6-300f3328cd96-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives comfort measures order CMP<1day (=0 day)   during Enc IP   global.\"Hospitalization\" =(Ed+IP)\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/1b785f3f-23e7-4b52-889c-d9f66945e7f1"
+    },
+    {
+      "reference": "Encounter/40641ed2-367e-45c3-ae4f-280228f3de8a"
+    },
+    {
+      "reference": "Encounter/c1e73d39-b6a9-446f-bbf1-2da7922c9b25"
+    },
+    {
+      "reference": "Claim/5bed02dd-21d8-4dea-b342-56f6b9c12036"
+    },
+    {
+      "reference": "ServiceRequest/124922e4-1c56-4c49-bc7b-b952e906905f"
+    },
+    {
+      "reference": "Condition/538b3401-783b-4335-a0d3-c778092d2e95"
+    },
+    {
+      "reference": "Coverage/5f5c9d74-e547-4f5e-9b46-baf39ad608c2"
+    },
+    {
+      "reference": "Organization/6bb49c60-e90d-4032-9782-661f2bfa3fd7"
+    },
+    {
+      "reference": "Practitioner/96d62eda-8bd9-44a5-8d1d-40b3735a8036"
+    }
+  ]
+}

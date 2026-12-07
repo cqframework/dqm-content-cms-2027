@@ -1,0 +1,115 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "4ecb2585-4080-4b3c-8bb4-39a2a6115962",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b6c3a847-5422-45bd-bd86-671584d5be61-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "65d214fa-db56-4076-9ecc-485c31229b0f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b6c3a847-5422-45bd-bd86-671584d5be61-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter first hour of MP, referral made at this time. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0050FHIRReceiptofSpecialistReport",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/65d214fa-db56-4076-9ecc-485c31229b0f"
+    },
+    {
+      "reference": "ServiceRequest/a9844415-1383-4281-8b12-0f4a37bccc9e"
+    },
+    {
+      "reference": "Procedure/73234d09-9c12-411a-a184-54d8aeed73df"
+    },
+    {
+      "reference": "Coverage/efca7593-b5cf-45a9-a33f-7dc4572b4ab2"
+    },
+    {
+      "reference": "Organization/6c81133e-e8ac-405a-a14a-d03a6f4cf725"
+    },
+    {
+      "reference": "Practitioner/ef1b301f-ced6-4047-b898-dfbef8375366"
+    }
+  ]
+}

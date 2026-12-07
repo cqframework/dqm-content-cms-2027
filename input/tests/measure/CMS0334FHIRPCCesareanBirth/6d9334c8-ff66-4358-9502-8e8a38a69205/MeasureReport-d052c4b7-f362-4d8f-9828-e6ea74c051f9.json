@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d052c4b7-f362-4d8f-9828-e6ea74c051f9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "567848f9-3890-4851-86d9-9403cf6cb84f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "6d9334c8-ff66-4358-9502-8e8a38a69205"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#567848f9-3890-4851-86d9-9403cf6cb84f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Fails IPP because Proc Delivery starts before Inpatient Encounter. Parity result 0 (auth at 42 weeks) EGA 40 weeks;   Tests \"DeliveryProcedures.relevantPeriod starts during QualifyingEncounters.relevantPeriod\".\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/6d9334c8-ff66-4358-9502-8e8a38a69205"
+    },
+    {
+      "reference": "Encounter/f302271e-86f3-4a5c-ad8b-3a8014928358"
+    },
+    {
+      "reference": "Procedure/14ad7a62-05ea-49a4-8a33-e22e04e140e9"
+    },
+    {
+      "reference": "Coverage/4fc95c21-951e-4f89-95ae-3cb65ace3f1e"
+    },
+    {
+      "reference": "Organization/2d8750a9-95ae-42a5-ac34-9bab62c0bef2"
+    },
+    {
+      "reference": "Practitioner/68051853-d063-4931-8af4-c22eaae29e06"
+    }
+  ]
+}

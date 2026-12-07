@@ -1,0 +1,131 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "301ad735-672a-4e2f-8b60-f32f10bce721",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "5db18965-c742-475a-92ca-e658dad3c27c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e8772fb9-e5b2-4960-aa20-40fdde26f2c0"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#5db18965-c742-475a-92ca-e658dad3c27c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with visual acuity 20/40 or better more than 90 days after cataract surgery."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0133FHIRCataracts2040BCVA90Days",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e8772fb9-e5b2-4960-aa20-40fdde26f2c0"
+    },
+    {
+      "reference": "Observation/881e4c79-525c-4938-a671-216658165cb0"
+    },
+    {
+      "reference": "Observation/1d575122-9fb9-4d26-a4ae-d451e3541fb6"
+    },
+    {
+      "reference": "Procedure/af6792b8-501b-4dd9-a7e2-49697d63dfdd"
+    },
+    {
+      "reference": "Coverage/7e2058f2-8496-48af-b88c-ba312e3cfce5"
+    },
+    {
+      "reference": "Organization/70290c21-0c24-4876-a804-1ee781f7d5b6"
+    },
+    {
+      "reference": "Practitioner/f2497c34-c7e9-4ade-8419-9e0de8417cc0"
+    }
+  ]
+}

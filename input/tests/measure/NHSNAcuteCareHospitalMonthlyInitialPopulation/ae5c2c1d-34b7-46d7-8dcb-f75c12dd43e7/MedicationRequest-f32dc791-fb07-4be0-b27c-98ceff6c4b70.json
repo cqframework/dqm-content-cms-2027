@@ -1,0 +1,70 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "f32dc791-fb07-4be0-b27c-98ceff6c4b70",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "inpatient",
+          "display": "Inpatient"
+        }
+      ]
+    }
+  ],
+  "priority": "routine",
+  "medicationReference": {
+    "reference": "Medication/ace1912a-bbdc-40be-9351-be8fbd4b982d"
+  },
+  "subject": {
+    "reference": "Patient/ae5c2c1d-34b7-46d7-8dcb-f75c12dd43e7"
+  },
+  "encounter": {
+    "reference": "Encounter/db46b23e-1fa1-4bab-b125-f0b0d0843576"
+  },
+  "authoredOn": "2025-01-06T07:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/fa7b8dd3-9b5b-40cc-9a49-ded139881f57"
+  },
+  "dosageInstruction": [
+    {
+      "sequence": 1,
+      "text": "metronidazole 500 MG Oral Tablet daily",
+      "route": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "26643006",
+            "display": "Oral route"
+          }
+        ]
+      },
+      "doseAndRate": [
+        {
+          "type": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/dose-rate-type",
+                "code": "ordered",
+                "display": "Ordered"
+              }
+            ]
+          },
+          "doseQuantity": {
+            "value": 500,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      ]
+    }
+  ]
+}

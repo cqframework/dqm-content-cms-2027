@@ -1,0 +1,83 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "590692f0-96a4-402a-a3c4-9d829b8c0399",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "95dac2e2-e500-46bd-a629-b73bcf51850b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "d899eebd-1919-4fd6-aad4-8fb2fd07b243"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#95dac2e2-e500-46bd-a629-b73bcf51850b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "No encounter but has Medicare; gender = unknown\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/d899eebd-1919-4fd6-aad4-8fb2fd07b243"
+    },
+    {
+      "reference": "Coverage/f8b5ffb6-a274-429d-a2b2-32e266fe46cc"
+    },
+    {
+      "reference": "Organization/f3a02200-0d8d-45ba-8590-b3331ab61470"
+    },
+    {
+      "reference": "Practitioner/22ddcaaa-7219-46e8-874d-c9b949bcb6f0"
+    }
+  ]
+}

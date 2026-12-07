@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0c46d3f7-1108-437d-9484-df50782b8268",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "68043602-997c-4089-939b-b82a037696b3-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "8873f644-9b17-4ee1-9152-8c77c7374bd1"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#68043602-997c-4089-939b-b82a037696b3-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives comfort measures performed <= 1 (=1 day) day during IP encounter\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/8873f644-9b17-4ee1-9152-8c77c7374bd1"
+    },
+    {
+      "reference": "Encounter/e2cf1d86-520a-448c-a944-395ac079984a"
+    },
+    {
+      "reference": "Encounter/dd500666-6dba-43c6-96d4-205765865338"
+    },
+    {
+      "reference": "Claim/3851bdbd-1f92-4c2b-9d59-3741e8cba75e"
+    },
+    {
+      "reference": "Procedure/13cd5fc8-0aef-41c0-811f-14db9a79b715"
+    },
+    {
+      "reference": "Condition/794888e6-57d8-4580-b747-0bf082ca16b6"
+    },
+    {
+      "reference": "Coverage/e22dfdcf-2a61-4aad-9041-156a818a6ebd"
+    },
+    {
+      "reference": "Organization/1ee9b576-5b9f-4bb3-8ae5-0413e3646bde"
+    },
+    {
+      "reference": "Practitioner/60cb17bf-4476-469f-b372-e5c85fadd345"
+    }
+  ]
+}

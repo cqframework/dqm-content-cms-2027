@@ -1,0 +1,171 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3e329c38-8c60-4044-a8e6-202667de3e9a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "8d57bb92-c1dd-4b00-a933-82a9b87945cc-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cb7c95fc-6d6b-4e07-81e8-a79385142b94"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#8d57bb92-c1dd-4b00-a933-82a9b87945cc-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives tPA in first encounter and antithrombotics in last 2 encounters. Testing to ensure medications without end dates do not interfere with encounters that follow. Executes as expected. \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 3
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 3
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cb7c95fc-6d6b-4e07-81e8-a79385142b94"
+    },
+    {
+      "reference": "Encounter/8ed89bfc-006f-4a4a-b97c-4909d45077a6"
+    },
+    {
+      "reference": "Claim/99d84ca7-4a20-4b55-8543-a6304f7aa48e"
+    },
+    {
+      "reference": "Encounter/cbcfb8e6-9f4d-411e-9eec-0c1be407ecf6"
+    },
+    {
+      "reference": "Claim/2ca393ac-2580-462f-9b2c-f40a709c6254"
+    },
+    {
+      "reference": "Encounter/d89c0287-abcd-4f20-915c-5777dbfe0e90"
+    },
+    {
+      "reference": "Claim/d4c99331-2046-40d3-8fa2-8701e9890128"
+    },
+    {
+      "reference": "MedicationAdministration/f3a02124-b6e7-49a5-8d8e-e3c20d318875"
+    },
+    {
+      "reference": "MedicationAdministration/58fb6ec6-4937-4afb-96de-c9695bad43bd"
+    },
+    {
+      "reference": "Procedure/94c6adf8-27bf-4053-83d3-0111310b7bd2"
+    },
+    {
+      "reference": "Condition/4cff1c06-074c-40e1-b3e0-4997780906be"
+    },
+    {
+      "reference": "Condition/e7fd2e9e-41fd-4da4-969a-5a3891fecef2"
+    },
+    {
+      "reference": "Condition/8d8320db-7e2e-472c-a684-9344169a1bce"
+    },
+    {
+      "reference": "Coverage/ac5a094f-7d18-4f0f-a1ae-4ef235f8d9e2"
+    },
+    {
+      "reference": "Organization/d523ae96-4dc2-412a-a02b-c5861fbd88ec"
+    },
+    {
+      "reference": "Practitioner/d0b04fbe-f656-423b-9ce2-c7cb095e8507"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ead25706-2f85-40d4-aad2-aebd98adb81d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "da59d519-e600-410f-91fa-5ffeb7d2ce8c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "56d14d39-e1d9-4bfa-8c97-0578669f75a8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#da59d519-e600-410f-91fa-5ffeb7d2ce8c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc first day of MP (7/1), has Medicare, bicarbonate test performed 1 min before start of inpatient encounter. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/56d14d39-e1d9-4bfa-8c97-0578669f75a8"
+    },
+    {
+      "reference": "Encounter/73b44947-2462-41db-96c7-b042674c2064"
+    },
+    {
+      "reference": "Coverage/5e3fa7bc-6490-4a84-9df5-5de039dcc54a"
+    },
+    {
+      "reference": "Observation/83a85da2-74ed-4474-b91a-740a457dd24b"
+    },
+    {
+      "reference": "Organization/034753ee-c2ac-466e-9586-a1fd5472b611"
+    },
+    {
+      "reference": "Practitioner/05feb8a3-a5aa-48e1-986b-f24a83eb5f20"
+    }
+  ]
+}

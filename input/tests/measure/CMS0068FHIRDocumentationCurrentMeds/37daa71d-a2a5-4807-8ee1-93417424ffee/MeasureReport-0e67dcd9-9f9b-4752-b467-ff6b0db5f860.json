@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0e67dcd9-9f9b-4752-b467-ff6b0db5f860",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e7f8e93a-9820-41f1-99bc-e1c570e8777e-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "37daa71d-a2a5-4807-8ee1-93417424ffee"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e7f8e93a-9820-41f1-99bc-e1c570e8777e-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter ends the last day of the measurement period.  Medication documentation occurs first minute of encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0068FHIRDocumentationCurrentMeds",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/37daa71d-a2a5-4807-8ee1-93417424ffee"
+    },
+    {
+      "reference": "Encounter/2bae9f3d-49b6-484f-8243-bb97791dcabd"
+    },
+    {
+      "reference": "Procedure/799d440f-0be7-4418-aaf9-385cf01a8031"
+    },
+    {
+      "reference": "Coverage/3e5bd094-3a75-487e-b45d-a0bfb1db355f"
+    },
+    {
+      "reference": "Organization/372dffbf-57a2-428d-97dd-a3d9ebf007fc"
+    },
+    {
+      "reference": "Practitioner/d2db26c9-3bff-46bd-a1ed-fda833159cc1"
+    }
+  ]
+}

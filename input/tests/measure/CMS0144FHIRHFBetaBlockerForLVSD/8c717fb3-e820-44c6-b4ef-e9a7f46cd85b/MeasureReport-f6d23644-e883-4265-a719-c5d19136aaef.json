@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f6d23644-e883-4265-a719-c5d19136aaef",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "39e7fe32-2c4b-495f-8ff5-fbbf5533e364-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "8c717fb3-e820-44c6-b4ef-e9a7f46cd85b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#39e7fe32-2c4b-495f-8ff5-fbbf5533e364-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with arrhythmia starting before last encounter in measurement period. Patient excepted due to arrhythmia diagnosis before last encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0144FHIRHFBetaBlockerForLVSD",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/8c717fb3-e820-44c6-b4ef-e9a7f46cd85b"
+    },
+    {
+      "reference": "Encounter/1284d78f-3224-4192-8c87-95f6ea3a30cc"
+    },
+    {
+      "reference": "Encounter/a9b7afbd-ccd8-47bf-bc77-48b51642809b"
+    },
+    {
+      "reference": "Condition/d7758e56-bc0c-4d65-8198-025642821fc7"
+    },
+    {
+      "reference": "Condition/cea7f652-0bfd-4c38-8574-13435604d107"
+    },
+    {
+      "reference": "Observation/653c8e34-c621-437e-8c1d-01dd2ffaf6c5"
+    },
+    {
+      "reference": "Condition/4272d0c8-b393-4c92-a80c-62b55418cdbf"
+    },
+    {
+      "reference": "Observation/dc56e942-5e36-4c7e-a797-3bc7a2aed7c2"
+    }
+  ]
+}

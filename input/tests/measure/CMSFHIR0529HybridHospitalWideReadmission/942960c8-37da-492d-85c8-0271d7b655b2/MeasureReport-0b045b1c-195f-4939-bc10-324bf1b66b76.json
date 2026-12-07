@@ -1,0 +1,92 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0b045b1c-195f-4939-bc10-324bf1b66b76",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "20376158-ec98-4e5f-b082-2fe59d677285-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "942960c8-37da-492d-85c8-0271d7b655b2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#20376158-ec98-4e5f-b082-2fe59d677285-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has 2 weight exams.\nOne exam occurred 1 minute before encounter, one exam occurred 1 minute after encounter started. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/942960c8-37da-492d-85c8-0271d7b655b2"
+    },
+    {
+      "reference": "Encounter/7102b430-36a4-4f42-ae93-c0f0bd40670d"
+    },
+    {
+      "reference": "Coverage/e3f1b5e0-c4fc-46c9-885c-7ac36202406c"
+    },
+    {
+      "reference": "Observation/aa5bf67c-60cb-4379-8ed5-ff0a5b3a5af8"
+    },
+    {
+      "reference": "Observation/7a667fef-ff4a-4801-bcd4-14aca9dbbe9e"
+    },
+    {
+      "reference": "Organization/af0846fa-ff2b-455b-9ed6-7be90da8ada3"
+    },
+    {
+      "reference": "Practitioner/4ad14062-491c-4206-ac04-f6659514c1a9"
+    }
+  ]
+}

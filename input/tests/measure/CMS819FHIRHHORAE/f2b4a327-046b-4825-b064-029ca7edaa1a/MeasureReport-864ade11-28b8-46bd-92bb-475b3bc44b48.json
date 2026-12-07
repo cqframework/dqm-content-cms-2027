@@ -1,0 +1,115 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "864ade11-28b8-46bd-92bb-475b3bc44b48",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a3c8b45b-8673-4131-9c2a-46bbc173ce46-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f2b4a327-046b-4825-b064-029ca7edaa1a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a3c8b45b-8673-4131-9c2a-46bbc173ce46-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Adult inpatient hospitalization where the patient was given opioid outside of the operating room during ED encounter with a end time within 1 hour from inpatient admission and 12 hours prior to when opioid antagonist given. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS819FHIRHHORAE",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f2b4a327-046b-4825-b064-029ca7edaa1a"
+    },
+    {
+      "reference": "Coverage/03d3b1db-01ea-4c39-bff0-f75672923573"
+    },
+    {
+      "reference": "Encounter/eeb7e4f8-60e5-4404-9952-3bee1a47176d"
+    },
+    {
+      "reference": "MedicationAdministration/71fe17aa-2db0-491f-80b3-31cb8fba9783"
+    },
+    {
+      "reference": "MedicationAdministration/029f124f-0b29-4d99-b81e-69332bae81a6"
+    },
+    {
+      "reference": "Encounter/d48e1c33-f265-447f-a79c-57b72b146c7a"
+    }
+  ]
+}

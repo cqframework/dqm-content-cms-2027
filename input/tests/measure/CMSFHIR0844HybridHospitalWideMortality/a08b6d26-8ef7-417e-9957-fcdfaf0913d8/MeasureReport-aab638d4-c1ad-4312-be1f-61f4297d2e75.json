@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "aab638d4-c1ad-4312-be1f-61f4297d2e75",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d614729e-9fe1-463b-9532-e5c10f433126-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a08b6d26-8ef7-417e-9957-fcdfaf0913d8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d614729e-9fe1-463b-9532-e5c10f433126-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has heart rate exam on admittance.  \n "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a08b6d26-8ef7-417e-9957-fcdfaf0913d8"
+    },
+    {
+      "reference": "Encounter/c13f6449-ee64-466a-9595-beaea130078f"
+    },
+    {
+      "reference": "Coverage/2bd5e9ca-4694-4fef-a5ee-0d1da9c37b13"
+    },
+    {
+      "reference": "Observation/f241612b-88f3-438f-abe1-efa2e3f2ff1a"
+    },
+    {
+      "reference": "Organization/baf890a9-35c7-41ac-bfcd-c71c6f88054b"
+    },
+    {
+      "reference": "Practitioner/93b00d07-dc22-4be6-aa4a-dc37ba29b7a5"
+    }
+  ]
+}

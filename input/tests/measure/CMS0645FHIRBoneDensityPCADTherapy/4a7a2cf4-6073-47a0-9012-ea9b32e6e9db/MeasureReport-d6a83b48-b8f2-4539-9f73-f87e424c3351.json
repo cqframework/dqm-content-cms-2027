@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d6a83b48-b8f2-4539-9f73-f87e424c3351",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f0a12915-8cd6-47d9-87f6-547b0235fbaf-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "4a7a2cf4-6073-47a0-9012-ea9b32e6e9db"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f0a12915-8cd6-47d9-87f6-547b0235fbaf-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Dx of Prostate Cancer with qualifying encounter(s) in MP. No DEXA ordered or done. Fails NUMER Criteria"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0645FHIRBoneDensityPCADTherapy",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/4a7a2cf4-6073-47a0-9012-ea9b32e6e9db"
+    },
+    {
+      "reference": "Encounter/d7d1b9ec-1841-4d74-a20f-bd979c2899b3"
+    },
+    {
+      "reference": "Condition/cfa38038-cac6-48ec-9a7f-cdfef145e0f0"
+    },
+    {
+      "reference": "Practitioner/f196a729-851b-4ade-baa4-d082b52f19d3"
+    },
+    {
+      "reference": "MedicationRequest/bb14604a-f76b-4ccd-bca7-8e9f65dd56a7"
+    },
+    {
+      "reference": "ServiceRequest/143da680-2311-4357-96db-53f0bbea6c8a"
+    }
+  ]
+}

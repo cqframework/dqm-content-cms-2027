@@ -1,0 +1,124 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cc4730cc-0e4c-4d84-9a88-e85d6442ca08",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "322151ad-7d1c-4c42-8a20-ee5439e2fc5d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "3ffb92ef-e745-4a3a-be24-67f4ffbdbfe4"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#322151ad-7d1c-4c42-8a20-ee5439e2fc5d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with Psych Visit, Family Psychotherapy and Psych Visit, and Psychotherapy encounters and Suicide Risk assessment.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0177FHIRChildMDDSuicideAssmt",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/3ffb92ef-e745-4a3a-be24-67f4ffbdbfe4"
+    },
+    {
+      "reference": "Encounter/cbfe1faf-742a-492b-9e06-5ef683792a87"
+    },
+    {
+      "reference": "Encounter/fed2c855-551d-45b6-a753-38ad2379f66e"
+    },
+    {
+      "reference": "Procedure/af70accc-57b0-438c-ad09-991e75bbd03e"
+    },
+    {
+      "reference": "Condition/703f8e95-6287-4da8-aaaf-f2ef96219617"
+    },
+    {
+      "reference": "Condition/538a44a3-24cd-4628-8a61-e1998daf0e8e"
+    },
+    {
+      "reference": "Coverage/d749060c-6208-4438-b4cf-198a28948256"
+    },
+    {
+      "reference": "Organization/4f5ff088-fb3b-4863-8161-549360101d73"
+    },
+    {
+      "reference": "Practitioner/b90cb0c7-464a-48f8-8ab8-91818c813a7b"
+    }
+  ]
+}

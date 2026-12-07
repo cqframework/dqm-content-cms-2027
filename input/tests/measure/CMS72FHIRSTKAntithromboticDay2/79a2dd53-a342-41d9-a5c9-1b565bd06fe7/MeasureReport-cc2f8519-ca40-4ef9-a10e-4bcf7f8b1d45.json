@@ -1,0 +1,153 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cc2f8519-ca40-4ef9-a10e-4bcf7f8b1d45",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "33852098-4636-4648-a7b8-4ea35869a26b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "79a2dd53-a342-41d9-a5c9-1b565bd06fe7"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#33852098-4636-4648-a7b8-4ea35869a26b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Testing Interval function to determine if the timing of the TPA has an affect of passing the denominator exclusion. Based on 2020 AU issue ticket 2161. Any time before hospitalization starts does not meet the exclusion. \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/79a2dd53-a342-41d9-a5c9-1b565bd06fe7"
+    },
+    {
+      "reference": "Encounter/3de5b316-535d-4be7-ba42-46e44ea481a1"
+    },
+    {
+      "reference": "Encounter/e682e46b-beac-45b3-9c7d-12e6cb5c8415"
+    },
+    {
+      "reference": "MedicationAdministration/6ae2bb85-83e9-4bb8-997d-91a2eff05199"
+    },
+    {
+      "reference": "MedicationRequest/589ce4dd-6cab-4840-9554-dd71dfb2c7c5"
+    },
+    {
+      "reference": "Condition/1cd9b6f0-0cd6-4672-a27a-6f51e1d4116a"
+    },
+    {
+      "reference": "Claim/262c525b-4a55-40e3-8bf9-7546a1cf1db7"
+    },
+    {
+      "reference": "Coverage/bfffaf54-3df2-4e1d-9b82-1e1cee9da936"
+    },
+    {
+      "reference": "Organization/dcaa0830-73a9-446e-a918-7009d5474754"
+    },
+    {
+      "reference": "Practitioner/2491bb4d-4a04-42fc-8e06-589d92e068d4"
+    }
+  ]
+}

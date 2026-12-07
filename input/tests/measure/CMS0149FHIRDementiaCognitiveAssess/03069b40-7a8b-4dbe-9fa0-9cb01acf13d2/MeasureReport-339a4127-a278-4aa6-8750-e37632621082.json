@@ -1,0 +1,134 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "339a4127-a278-4aa6-8750-e37632621082",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4736b17b-1430-4e1f-b43a-ab1ae30934dd-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "03069b40-7a8b-4dbe-9fa0-9cb01acf13d2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4736b17b-1430-4e1f-b43a-ab1ae30934dd-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Dementia Diagnosis begins exactly at start of MP with Home Visit and Patient Provider Interaction"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0149FHIRDementiaCognitiveAssess",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/03069b40-7a8b-4dbe-9fa0-9cb01acf13d2"
+    },
+    {
+      "reference": "Encounter/990e4b23-36aa-4b3a-bbc2-070486b67188"
+    },
+    {
+      "reference": "Condition/54c70008-3b3b-44df-ba89-4c11c89c84c2"
+    },
+    {
+      "reference": "Encounter/56debf2f-e280-4194-8614-7bce18b0ee71"
+    },
+    {
+      "reference": "Condition/f722a2ab-d715-41e7-9f5d-dd08d597af9f"
+    },
+    {
+      "reference": "Coverage/431e4650-c888-4110-a0c5-202313b48aaf"
+    },
+    {
+      "reference": "Organization/c87a7138-668f-4448-b351-80dd3a0ae711"
+    },
+    {
+      "reference": "Practitioner/0603a646-47d4-4230-9657-a707b2558d92"
+    }
+  ]
+}

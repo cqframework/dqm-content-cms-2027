@@ -1,0 +1,109 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7092cd3c-3e90-43df-8e17-38c46b308f08",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6ce1d892-faf5-423e-aafa-9f59a2896251-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5e7aeb83-a711-4643-a70e-7faeeddfee89"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6ce1d892-faf5-423e-aafa-9f59a2896251-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Inpatient encounter ends one minute before the start of the Measurement Period and does not meet Initial Population criteria."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1317AdvancedCarePlanningFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5e7aeb83-a711-4643-a70e-7faeeddfee89"
+    },
+    {
+      "reference": "Encounter/c717d29f-0de9-4907-929c-45e8af752fde"
+    },
+    {
+      "reference": "Coverage/b7cc9914-0bde-4442-9ffc-37c4032ca648"
+    },
+    {
+      "reference": "Practitioner/f72710e5-e102-4623-ade2-62314072351b"
+    }
+  ]
+}

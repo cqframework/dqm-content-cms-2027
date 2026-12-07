@@ -1,0 +1,124 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7702fca8-8a79-416f-a715-7b42e6abb996",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "debe3540-d5fe-4e15-8481-f4c6cd94f026-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "929d656d-006c-46c3-81c5-6ca1c82146d2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#debe3540-d5fe-4e15-8481-f4c6cd94f026-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with Preventive Care Services encounter with 2nd referral closed.  First referral not closed,  status of failed. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0050FHIRReceiptofSpecialistReport",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/929d656d-006c-46c3-81c5-6ca1c82146d2"
+    },
+    {
+      "reference": "Task/7dbe2cfd-d83b-4280-985e-7b96a3f54198"
+    },
+    {
+      "reference": "ServiceRequest/eb9472c4-0a34-4992-8ca0-24b5394f9f4b"
+    },
+    {
+      "reference": "Task/1d284bb1-331b-4db0-827e-b3610d3b4c56"
+    },
+    {
+      "reference": "ServiceRequest/036e173f-cb3d-4f7f-9216-75112d8d6a07"
+    },
+    {
+      "reference": "Encounter/e90ed2f1-c693-4011-a397-07a53f7d73bd"
+    },
+    {
+      "reference": "Coverage/e306154c-1066-430b-be2c-852603b451ab"
+    },
+    {
+      "reference": "Organization/184d49d5-83a1-4b90-9655-298962e054f2"
+    },
+    {
+      "reference": "Practitioner/33ed7906-32ee-479e-893b-3d76471e8ecc"
+    }
+  ]
+}

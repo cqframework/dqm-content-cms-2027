@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "eb6f5efe-3105-4036-bc89-fbda41aa73b4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "14e0a909-d7e7-4189-9d3f-eec5b014e147-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e126cdec-dbc8-4ee8-964f-e88e46c04f88"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#14e0a909-d7e7-4189-9d3f-eec5b014e147-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "LOS<2 (=1 day),   Ed gt 1hr before EncIp,  global.Hospitalization (=Enc IP only), Patient receives antithrombotic in the ED.      \n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e126cdec-dbc8-4ee8-964f-e88e46c04f88"
+    },
+    {
+      "reference": "Encounter/db7225c2-0a7d-4e71-9f87-54800aed5aa9"
+    },
+    {
+      "reference": "Encounter/15fa0086-30ee-4bd3-b2bf-f6e652444190"
+    },
+    {
+      "reference": "Condition/c347e95a-337d-452b-aefa-5aaaefe25185"
+    },
+    {
+      "reference": "Claim/3dd46709-9554-439f-a965-414c8fef1ca2"
+    },
+    {
+      "reference": "Coverage/1f5017ed-99ab-4ac6-becc-68ad44c12fdf"
+    },
+    {
+      "reference": "Organization/5593145f-6591-4d6e-bba9-1a540922b02f"
+    },
+    {
+      "reference": "Practitioner/4512c858-d31b-4ed5-a1d2-5e1005ae8427"
+    }
+  ]
+}

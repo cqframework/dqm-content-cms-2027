@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a925ad05-adb2-4f7e-ad8c-f025d22519e4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "10962011-96c8-4f23-8d3d-9f7606e8f9ea-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "74d09027-649b-4a96-9933-6bf4be627407"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#10962011-96c8-4f23-8d3d-9f7606e8f9ea-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "DENEX-limitedlifeexpectancy-diagnosis-dayoftest"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1154ScreeningPrediabetesFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/74d09027-649b-4a96-9933-6bf4be627407"
+    },
+    {
+      "reference": "Encounter/21e3ee84-dfd7-4ae4-9569-fd29fc3a652a"
+    },
+    {
+      "reference": "Encounter/255cfbea-3f01-4d6d-a0ea-f4e0acace849"
+    },
+    {
+      "reference": "Condition/913cea35-b794-419f-a751-1b8f45559f3f"
+    },
+    {
+      "reference": "Observation/7a97e5fe-fae1-4466-b16b-0dc975ae4d91"
+    }
+  ]
+}

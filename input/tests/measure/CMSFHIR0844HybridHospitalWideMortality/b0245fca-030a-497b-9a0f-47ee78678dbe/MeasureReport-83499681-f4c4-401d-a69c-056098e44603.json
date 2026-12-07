@@ -1,0 +1,89 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "83499681-f4c4-401d-a69c-056098e44603",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f42bdf35-dd32-49cd-b9be-e8b7be53022e-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b0245fca-030a-497b-9a0f-47ee78678dbe"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f42bdf35-dd32-49cd-b9be-e8b7be53022e-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc first day of  MP (7/1). Platelet lab occurred after start of inpatient encounter\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/b0245fca-030a-497b-9a0f-47ee78678dbe"
+    },
+    {
+      "reference": "Encounter/e6b65b2f-03de-478d-bfb4-76bcdee23a32"
+    },
+    {
+      "reference": "Coverage/50ada831-8a52-4971-b7eb-5d076f047044"
+    },
+    {
+      "reference": "Observation/f35a4f28-9562-4a3c-8a5c-bd181bc6d986"
+    },
+    {
+      "reference": "Organization/528f66a0-ecc8-484d-9b0b-6bb7e9c2441b"
+    },
+    {
+      "reference": "Practitioner/ffa3318d-5c54-4445-ae45-4fb54a640320"
+    }
+  ]
+}

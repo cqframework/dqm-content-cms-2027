@@ -1,0 +1,86 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "42c60e62-343d-4d39-ad2d-1c0068a0f547",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ecb993b0-bcbd-453e-a138-87d143408f89-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "73e88efb-563b-43b8-b201-250ccd1ec40b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ecb993b0-bcbd-453e-a138-87d143408f89-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc first day of MP July 1 - 3rd, Coverage is SOP code 119 which is included in the Medicare Advantage payer value set so meets insurance expectation; "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/73e88efb-563b-43b8-b201-250ccd1ec40b"
+    },
+    {
+      "reference": "Encounter/6346bd42-0033-4a8f-9a95-61c5fedfa444"
+    },
+    {
+      "reference": "Coverage/25102142-ac70-4ca9-8b9a-d5d480c17e83"
+    },
+    {
+      "reference": "Organization/fa0fb4c1-2d9b-477a-91b5-ba4c8c38f1d6"
+    },
+    {
+      "reference": "Practitioner/13bd0b2c-2839-47c9-adb0-e135e5f99ca6"
+    }
+  ]
+}

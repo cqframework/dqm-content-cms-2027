@@ -1,0 +1,153 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "aa405e99-8716-4916-9df3-f0eff7eab62c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "22fe5997-43c5-4661-bc8b-a997c4ffb9dd-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "342d2bec-0acc-43e5-aaf7-3c9a65b09f91"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#22fe5997-43c5-4661-bc8b-a997c4ffb9dd-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient's most recent bladder cancer tumor staging is Tis. Patient has Medication Request for prednisone before BCS which qualifies for denominator exclusion. Uses Event timing."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0646FHIRIntravesicalBCGTherapy",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/342d2bec-0acc-43e5-aaf7-3c9a65b09f91"
+    },
+    {
+      "reference": "Encounter/ce7dac6b-889e-4cd8-a8c6-255013fc8265"
+    },
+    {
+      "reference": "Condition/f32993e2-fb05-4c0f-aa01-824aa578c092"
+    },
+    {
+      "reference": "MedicationRequest/9b9f054b-bcbc-4091-a8b0-d6cefe5590b0"
+    },
+    {
+      "reference": "Procedure/c59fec05-9196-4d0f-bb3b-bab1994dad16"
+    },
+    {
+      "reference": "Coverage/403fbab7-8a40-4988-981f-3c81d8da2f60"
+    },
+    {
+      "reference": "Organization/b8f36865-d198-45e5-8609-9ec98c308a35"
+    },
+    {
+      "reference": "Practitioner/483689d6-d0d8-4ffc-909b-c64cc0fbd88f"
+    },
+    {
+      "reference": "Observation/79a8b56d-6a3f-4256-9c51-9d3605b3b4c4"
+    },
+    {
+      "reference": "Procedure/29bdd742-be50-4472-b3d9-b3e5d5c3652f"
+    }
+  ]
+}

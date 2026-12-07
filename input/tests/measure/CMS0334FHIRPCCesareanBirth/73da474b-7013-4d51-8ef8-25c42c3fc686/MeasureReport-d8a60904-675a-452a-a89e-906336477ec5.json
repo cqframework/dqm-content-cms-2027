@@ -1,0 +1,164 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d8a60904-675a-452a-a89e-906336477ec5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "45ebcf46-11a4-4399-a257-b181e6eda115-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "73da474b-7013-4d51-8ef8-25c42c3fc686"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#45ebcf46-11a4-4399-a257-b181e6eda115-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Pregnancy 1 delivery documented 2/1/2012, Gravida 1\nPregnancy 2  delivery documented 11/10/2012, Gravida 1 (note, unrealistic for pregnancy 2 to be Gravida 1 (again) but goal was to test if denominator would pass twice)"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 2
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/73da474b-7013-4d51-8ef8-25c42c3fc686"
+    },
+    {
+      "reference": "Observation/08a18c69-05bc-447e-ab6e-d4ac0c3e3879"
+    },
+    {
+      "reference": "Observation/abe1944f-13c3-4ddc-8c86-b3fc3c0fa831"
+    },
+    {
+      "reference": "Observation/7bcea384-cdcb-435b-9ee6-c65903943ecc"
+    },
+    {
+      "reference": "Observation/b2af744c-771b-4ee9-9130-417dfc871218"
+    },
+    {
+      "reference": "Observation/b47e1c85-dea2-428e-b554-16e7698b88e8"
+    },
+    {
+      "reference": "Observation/4c10706a-ef9f-431f-a2f0-57f0c9ba5a86"
+    },
+    {
+      "reference": "Encounter/cc13b678-8193-4a1d-bdf0-3f23d80ca31e"
+    },
+    {
+      "reference": "Encounter/3da6703d-9c56-45bc-86be-298998ec9066"
+    },
+    {
+      "reference": "Procedure/8658db0b-e614-4179-8a96-613913582d4c"
+    },
+    {
+      "reference": "Procedure/aadbe6f5-9015-4d83-96e4-67c9b4165586"
+    },
+    {
+      "reference": "Condition/897f99d1-c68b-4cc3-bbb0-fea9f99317d1"
+    },
+    {
+      "reference": "Condition/b85c3397-6293-415d-8950-8f9eedfdea5c"
+    },
+    {
+      "reference": "Coverage/1b95ef9a-cab5-4f25-992e-a4c4c9fdadf4"
+    },
+    {
+      "reference": "Organization/6ee3e421-9815-4f06-8443-365d27b1e353"
+    },
+    {
+      "reference": "Condition/4c2a2095-2882-425d-a8ba-be61a7a39b44"
+    },
+    {
+      "reference": "Condition/2a6faf25-163b-49b4-a86d-2e9821902cda"
+    },
+    {
+      "reference": "Practitioner/4c681498-6852-4bb1-8424-50b2fba13386"
+    }
+  ]
+}

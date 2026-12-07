@@ -1,0 +1,115 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "5ee8dd97-7413-438c-958d-c85a743ba8db",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e2d05df1-0a9f-4a5d-970a-0b29bcffd834-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "415d5f3c-a640-4abe-92b8-0506818bf62f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e2d05df1-0a9f-4a5d-970a-0b29bcffd834-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Adult inpatient hospitalization with ED and IP encounters where hypoglycemic meds administered during IP and glucose test with a result LT 40 mg/dL (harm event)."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS816FHIRHHHypo",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/415d5f3c-a640-4abe-92b8-0506818bf62f"
+    },
+    {
+      "reference": "Coverage/9493383f-db5d-462e-98dc-8b26ff9102f0"
+    },
+    {
+      "reference": "Encounter/3c322c74-86e3-4fa7-ab96-4e76ca1ec915"
+    },
+    {
+      "reference": "Encounter/e53df9de-b8ab-46ec-91e0-db430a2f4a10"
+    },
+    {
+      "reference": "MedicationAdministration/cb8f9df4-8c77-460a-ab9a-8b71984e2558"
+    },
+    {
+      "reference": "Observation/8a41322b-34a4-41d5-b4da-20b68f528218"
+    }
+  ]
+}

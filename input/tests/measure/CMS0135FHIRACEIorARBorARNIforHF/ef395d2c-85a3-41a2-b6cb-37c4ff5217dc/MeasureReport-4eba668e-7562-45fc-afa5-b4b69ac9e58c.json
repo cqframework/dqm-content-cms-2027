@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "4eba668e-7562-45fc-afa5-b4b69ac9e58c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "61c55653-fa07-45c0-af1b-b3616999c15d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ef395d2c-85a3-41a2-b6cb-37c4ff5217dc"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#61c55653-fa07-45c0-af1b-b3616999c15d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has 2 ambulatory encounters, HF diagnosis and LVSD and meets denominator exclusion with history of LVAD complications using prevalence interval"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0135FHIRACEIorARBorARNIforHF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ef395d2c-85a3-41a2-b6cb-37c4ff5217dc"
+    },
+    {
+      "reference": "Encounter/4a8dbedd-d32f-47d6-a616-2bb2be21c3ec"
+    },
+    {
+      "reference": "Encounter/4ac50610-32c1-4173-8c60-ec48e1e06125"
+    },
+    {
+      "reference": "Condition/85378518-39e9-4c19-ab6f-7ccd54d289a5"
+    },
+    {
+      "reference": "Condition/63a7353f-b9c5-4d92-964a-80c066321a29"
+    },
+    {
+      "reference": "Procedure/bf4b65da-0b53-4a33-956f-7194243d9c2b"
+    },
+    {
+      "reference": "Condition/918325c7-c06b-4b48-9882-5939e4ed80d3"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "resourceType": "Encounter",
+  "id": "8cffd67e-07b1-4727-a917-4681ffb1b0c3",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+    ]
+  },
+  "status": "finished",
+  "class": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+        "valueUri": "http://terminology.hl7.org/ValueSet/v3-ActEncounterCode"
+      }
+    ],
+    "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+    "code": "EMER",
+    "display": "emergency"
+  },
+  "type": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+            }
+          ],
+          "system": "http://snomed.info/sct",
+          "code": "183452005",
+          "display": "Emergency hospital admission (procedure)"
+        }
+      ]
+    }
+  ],
+  "subject": {
+    "reference": "Patient/baa7ec9c-8f7b-4b9c-bbd6-3ab979a3340e"
+  },
+  "period": {
+    "start": "2026-05-28T04:00:00Z",
+    "end": "2026-05-29T10:00:00Z"
+  },
+  "reasonCode": [
+    {
+      "coding": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/valueset-reference",
+              "valueUri": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1206.51"
+            }
+          ],
+          "system": "http://snomed.info/sct",
+          "code": "10601006",
+          "display": "Pain in lower limb (finding)"
+        }
+      ]
+    }
+  ],
+  "reasonReference": [
+    {
+      "reference": "Condition/1ec031a8-f06c-4dee-8ac3-97c7a51fb283"
+    }
+  ],
+  "hospitalization": {
+    "preAdmissionIdentifier": {
+      "period": {
+        "start": "2026-01-29T04:00:00Z",
+        "end": "2026-01-29T05:00:00Z"
+      }
+    },
+    "dischargeDisposition": {
+      "coding": [
+        {
+          "system": "http://snomed.info/sct",
+          "code": "428371000124100",
+          "display": "Discharge to healthcare facility for hospice care (procedure)"
+        }
+      ]
+    }
+  }
+}

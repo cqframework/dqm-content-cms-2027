@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3c9b1a9c-594b-4775-b38b-e3206f8b6e7c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0f87575d-6c23-4096-99e2-d75147304f18-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "d2a44b64-1c9e-4e36-855b-8451803afcf2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0f87575d-6c23-4096-99e2-d75147304f18-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter during the MP but status is \"in-progress\", opioid prescribed day of encounter\n\nSDE Sex included"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS506FHIRSafeUseofOpioids",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/d2a44b64-1c9e-4e36-855b-8451803afcf2"
+    },
+    {
+      "reference": "Encounter/50abf441-c099-4ad6-9272-309e8e55b624"
+    },
+    {
+      "reference": "MedicationRequest/6d48a873-8d19-4f77-bf85-68aa0f45b172"
+    },
+    {
+      "reference": "Practitioner/25051491-fda5-40ee-81e3-41c40cf32570"
+    },
+    {
+      "reference": "Coverage/b85b9c2f-07c5-432b-8107-f17844716e07"
+    },
+    {
+      "reference": "Organization/5d828794-c65a-4e3b-b671-40d202b5aa54"
+    }
+  ]
+}

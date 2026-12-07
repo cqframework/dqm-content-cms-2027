@@ -1,0 +1,140 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ad79abd6-748a-4830-a1a5-25c0e5edf47d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a8255506-121d-4cf5-ac09-595fcc07a3a9-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "82f21ead-f571-4c37-9f50-805db63f44c6"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a8255506-121d-4cf5-ac09-595fcc07a3a9-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "CGA and EGA are not present.  Diagnosis code of 37 weeks will pass Denom."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/82f21ead-f571-4c37-9f50-805db63f44c6"
+    },
+    {
+      "reference": "Observation/3e476bae-54ad-43fe-9633-5c3a61869523"
+    },
+    {
+      "reference": "Observation/34ef655e-88f7-4bd5-9cca-6ef18d929b18"
+    },
+    {
+      "reference": "Encounter/99c4b84a-b466-423a-89f3-582e12461307"
+    },
+    {
+      "reference": "Procedure/79474432-03d6-4108-83fa-42a775cbfb84"
+    },
+    {
+      "reference": "Condition/edc6b9b6-1de6-4309-968d-7265e4c41152"
+    },
+    {
+      "reference": "Condition/a81cb47a-36b9-47f8-ac58-3aa4f52d1e60"
+    },
+    {
+      "reference": "Coverage/88aea95f-1027-4e91-8c47-7a0289e064ac"
+    },
+    {
+      "reference": "Organization/3880ae74-362c-4810-a2e3-00ac1a5a05eb"
+    },
+    {
+      "reference": "Practitioner/34ec9dad-3950-49a9-8b3d-255b4c3e1820"
+    }
+  ]
+}

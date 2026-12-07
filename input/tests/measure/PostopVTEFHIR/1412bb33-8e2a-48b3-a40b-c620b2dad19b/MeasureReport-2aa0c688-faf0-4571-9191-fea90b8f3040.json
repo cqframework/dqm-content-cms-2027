@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "2aa0c688-faf0-4571-9191-fea90b8f3040",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2d462f62-9392-470a-8ac2-0c0ca9d77f7a-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "1412bb33-8e2a-48b3-a40b-c620b2dad19b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2d462f62-9392-470a-8ac2-0c0ca9d77f7a-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies patient had encounter with Fluoroscopy of Spinal Cord with Postoperative Imaging Study and Intravenous Heparin Administration, Including a Minimum of Two aPTT Tests, Meets Numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/1412bb33-8e2a-48b3-a40b-c620b2dad19b"
+    },
+    {
+      "reference": "Encounter/7bd38ce2-3e62-4c33-97b0-e6fa039abe9b"
+    },
+    {
+      "reference": "Location/d04724fc-195a-4612-8e93-08c0f6a97b7a"
+    },
+    {
+      "reference": "Procedure/b47f77cf-3c03-42cc-8146-cb11af2b8aac"
+    },
+    {
+      "reference": "Procedure/f1bace00-0dc0-41cf-bcd5-afdc554de7c7"
+    },
+    {
+      "reference": "Procedure/0c9c5d9c-aa13-40d4-8a8d-0b3b8146e793"
+    },
+    {
+      "reference": "Observation/41caef77-a22c-4ceb-af37-9592b1e10235"
+    },
+    {
+      "reference": "MedicationRequest/c50367c3-2a4c-4432-909c-aa767a2f3f88"
+    },
+    {
+      "reference": "MedicationAdministration/71c64976-4619-4dd9-8f67-061dba48e4d2"
+    },
+    {
+      "reference": "Observation/28549b44-214a-4c81-b0c2-5c9cd7b37d96"
+    },
+    {
+      "reference": "Observation/74879af9-3f33-48db-9ae4-56ca143ddc55"
+    },
+    {
+      "reference": "Practitioner/a9e6a174-3edb-4fc0-9088-b14714babf37"
+    }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "58cb2e7b-615a-40cd-90cb-321ad8d804d4",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b04f3863-20e2-400f-9160-7d1ad4bd35c1-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a800d0dd-2ded-404b-9489-43ecafbe8529"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b04f3863-20e2-400f-9160-7d1ad4bd35c1-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Female with OV in MP. Has Bladder Cancer and Bladder Cancer staging with  Active TB ends 1 day before bladder Ca staging ends.. TB prevalencePeriod ends before staging and DENEX should fail."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0646FHIRIntravesicalBCGTherapy",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a800d0dd-2ded-404b-9489-43ecafbe8529"
+    },
+    {
+      "reference": "Encounter/c3c66b81-1289-4e57-9e8e-f0bacd956577"
+    },
+    {
+      "reference": "Condition/dcc8a66b-7433-4471-9d3b-1cd5a88c0e5e"
+    },
+    {
+      "reference": "Condition/c7d8a352-fb8c-4886-a768-cfd18d41b157"
+    },
+    {
+      "reference": "Condition/daee476a-c965-4ab5-bb00-b331ddeda2c2"
+    },
+    {
+      "reference": "Procedure/44338b5d-5133-459c-8bab-9db54fa96a3b"
+    },
+    {
+      "reference": "Observation/f2941290-afa2-491b-82a7-73b397d57de9"
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7743dc6b-e43d-49c0-8a0e-8da29e7af888",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6e02e2a4-32e5-4849-bdff-ed12edacda85-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a9b49d19-feec-4c2e-b736-b720fc601a83"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6e02e2a4-32e5-4849-bdff-ed12edacda85-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with follow-up biopsy of the breast within 60 days following the index mammogram screening"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1338FHIRBreastCancerDetection",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a9b49d19-feec-4c2e-b736-b720fc601a83"
+    },
+    {
+      "reference": "Observation/bb97ea0f-85fd-4faa-93f2-3bc069d05fd7"
+    },
+    {
+      "reference": "Practitioner/3d2bc444-15e2-47ad-8219-fdf88bdffb07"
+    },
+    {
+      "reference": "Procedure/4bb804fc-a92d-484b-8ea6-a9f954e186e8"
+    }
+  ]
+}

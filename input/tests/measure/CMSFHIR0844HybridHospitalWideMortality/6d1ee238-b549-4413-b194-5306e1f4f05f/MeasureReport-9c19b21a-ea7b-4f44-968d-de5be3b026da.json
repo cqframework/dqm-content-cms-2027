@@ -1,0 +1,95 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9c19b21a-ea7b-4f44-968d-de5be3b026da",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2d1c211a-b99e-4a3b-ac10-1088fa489767-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "6d1ee238-b549-4413-b194-5306e1f4f05f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2d1c211a-b99e-4a3b-ac10-1088fa489767-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Multiple encounters, age 65 today, has Medicare, O2 sats performed on admission   "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 3
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/6d1ee238-b549-4413-b194-5306e1f4f05f"
+    },
+    {
+      "reference": "Encounter/ce314993-efcc-485e-8a04-4c07f52fc1cd"
+    },
+    {
+      "reference": "Encounter/ce314993-efcc-485e-8a04-4c07f52fc1cd1"
+    },
+    {
+      "reference": "Encounter/ce314993-efcc-485e-8a04-4c07f52fc1cd2"
+    },
+    {
+      "reference": "Observation/709b8f69-555d-4b30-b65d-63665e260725"
+    },
+    {
+      "reference": "Coverage/e2dadeab-28ed-4237-b39c-88c64a78109a"
+    },
+    {
+      "reference": "Organization/a11bfefd-0e0e-4d01-804e-9283618a8e97"
+    },
+    {
+      "reference": "Practitioner/e68cf2a7-a397-4b8b-8c26-75e9b7a41bae"
+    }
+  ]
+}

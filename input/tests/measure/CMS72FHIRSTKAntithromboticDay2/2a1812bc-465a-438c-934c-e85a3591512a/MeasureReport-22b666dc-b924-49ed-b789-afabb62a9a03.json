@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "22b666dc-b924-49ed-b789-afabb62a9a03",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "60375977-ccfb-4cdc-95c3-e6dd172c9d2d-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "2a1812bc-465a-438c-934c-e85a3591512a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#60375977-ccfb-4cdc-95c3-e6dd172c9d2d-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives Ticagrelor day of IP start. No ED. No Obs. Testing Day of operator with HospitalizationWithObservation function.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/2a1812bc-465a-438c-934c-e85a3591512a"
+    },
+    {
+      "reference": "Encounter/ff087206-1fd9-43ea-95f9-631d28e7f5e8"
+    },
+    {
+      "reference": "Claim/c41db34d-1701-4e3f-b256-6ecff302b66f"
+    },
+    {
+      "reference": "MedicationAdministration/e033ef39-6a51-4a98-80ef-ca9496d72290"
+    },
+    {
+      "reference": "Condition/b85f72fe-1948-45b9-92ac-6ce12bd24092"
+    },
+    {
+      "reference": "Coverage/e639d423-ceb5-4799-b703-839e7c30797d"
+    },
+    {
+      "reference": "Organization/e0577f6a-9f32-4992-a3ed-111b16faeada"
+    },
+    {
+      "reference": "Practitioner/70f1cc3f-018d-4113-a421-ab264fc5e8d2"
+    }
+  ]
+}

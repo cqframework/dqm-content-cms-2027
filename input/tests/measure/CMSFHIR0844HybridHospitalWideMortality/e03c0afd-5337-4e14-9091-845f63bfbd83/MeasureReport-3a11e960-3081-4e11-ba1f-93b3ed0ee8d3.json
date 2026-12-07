@@ -1,0 +1,95 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3a11e960-3081-4e11-ba1f-93b3ed0ee8d3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "806b0ae9-31fc-4ccf-ae52-8c66f7156288-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e03c0afd-5337-4e14-9091-845f63bfbd83"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#806b0ae9-31fc-4ccf-ae52-8c66f7156288-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc. ends last day of MP (6/30), Systolic BP and HR taken 5 mins after admit and heart rate taken at discharge (36 hrs after admit)"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0844HybridHospitalWideMortality",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e03c0afd-5337-4e14-9091-845f63bfbd83"
+    },
+    {
+      "reference": "Encounter/a173eaa8-8b6d-418b-9f49-e3e3e9df6ff9"
+    },
+    {
+      "reference": "Coverage/13942115-4f6b-428b-80ee-fdf4f9db4d5c"
+    },
+    {
+      "reference": "Observation/0779aa72-ecfd-4a81-a5ac-1f69bd570868"
+    },
+    {
+      "reference": "Observation/eb6093ad-1082-4439-817b-83e6c713e6fe"
+    },
+    {
+      "reference": "Organization/32d98937-be8d-4191-88dd-b4d157df5b1c"
+    },
+    {
+      "reference": "Observation/00665769-660d-456b-8062-d5ddf7214a07"
+    },
+    {
+      "reference": "Practitioner/a5e8c164-554b-4dde-8694-f99dfa12c981"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "d920c58d-f96c-4f5f-9292-435115ca969c",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "inpatient",
+          "display": "Inpatient"
+        }
+      ]
+    }
+  ],
+  "priority": "routine",
+  "medicationReference": {
+    "reference": "Medication/cd633fd8-f804-4312-b6bd-1cf32dcb5012"
+  },
+  "subject": {
+    "reference": "Patient/3f56e19b-aa5a-4ea0-8b16-f1b8732136bf"
+  },
+  "encounter": {
+    "reference": "Encounter/8869857c-0c47-4f0a-a5e8-ece129684167"
+  },
+  "authoredOn": "2025-01-06T07:00:00.000+00:00",
+  "requester": {
+    "reference": "Practitioner/1075ad05-32c7-45af-b3c3-c004334bd48b"
+  },
+  "dosageInstruction": [
+    {
+      "sequence": 1,
+      "text": "vancomycin 125 MG Oral Capsule daily",
+      "route": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "26643006",
+            "display": "Oral route"
+          }
+        ]
+      },
+      "doseAndRate": [
+        {
+          "type": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/dose-rate-type",
+                "code": "ordered",
+                "display": "Ordered"
+              }
+            ]
+          },
+          "doseQuantity": {
+            "value": 125,
+            "unit": "mg",
+            "system": "http://unitsofmeasure.org",
+            "code": "mg"
+          }
+        }
+      ]
+    }
+  ]
+}

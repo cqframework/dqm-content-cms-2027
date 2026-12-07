@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ffb907b3-a305-4799-b09f-c6933b759825",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "85e7a5e3-5942-4ff1-ad15-59e1f999f37f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e0bae301-79a4-48b0-a174-5eb1bd6cf19e"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#85e7a5e3-5942-4ff1-ad15-59e1f999f37f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives TPA 23 hours and 59 minutes before ED Visit, ED ends on enc start time.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e0bae301-79a4-48b0-a174-5eb1bd6cf19e"
+    },
+    {
+      "reference": "Encounter/5eb5ac5c-3a86-46fe-9483-e760c2c838fe"
+    },
+    {
+      "reference": "Encounter/2f3b9bdc-aff6-4ec6-892c-5e5e99bbb5fa"
+    },
+    {
+      "reference": "MedicationAdministration/e978ddd9-4705-4dc0-8268-dab3a945ceca"
+    },
+    {
+      "reference": "Condition/f3b60adb-d389-41a1-9311-2420b3a9a572"
+    },
+    {
+      "reference": "Claim/65d93b29-6a56-4f6e-bc54-ab141c8fb653"
+    },
+    {
+      "reference": "Coverage/9f4cce04-c198-44d1-b203-a74bff67c964"
+    },
+    {
+      "reference": "Organization/6bfc6cb6-4d15-475f-a6b5-bd48f2743435"
+    },
+    {
+      "reference": "Practitioner/efe47dc6-01e2-4d53-b693-34f57603769f"
+    }
+  ]
+}

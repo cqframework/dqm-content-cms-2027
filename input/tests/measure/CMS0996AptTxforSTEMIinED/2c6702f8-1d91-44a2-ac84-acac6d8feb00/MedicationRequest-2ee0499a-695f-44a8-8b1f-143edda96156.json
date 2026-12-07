@@ -1,0 +1,57 @@
+{
+  "resourceType": "MedicationRequest",
+  "id": "2ee0499a-695f-44a8-8b1f-143edda96156",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationrequest"
+    ]
+  },
+  "status": "active",
+  "intent": "order",
+  "category": [
+    {
+      "coding": [
+        {
+          "system": "http://terminology.hl7.org/CodeSystem/medicationrequest-category",
+          "code": "inpatient",
+          "display": "Inpatient"
+        }
+      ]
+    }
+  ],
+  "medicationCodeableConcept": {
+    "coding": [
+      {
+        "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+        "code": "1037045",
+        "display": "dabigatran etexilate 150 MG Oral Capsule"
+      }
+    ]
+  },
+  "subject": {
+    "reference": "Patient/2c6702f8-1d91-44a2-ac84-acac6d8feb00"
+  },
+  "requester": {
+    "reference": "Practitioner/56505c9d-7597-4b28-8c50-fd56cba30342"
+  },
+  "dosageInstruction": [
+    {
+      "timing": {
+        "repeat": {
+          "boundsPeriod": {
+            "start": "2028-03-15T08:05:00.000Z"
+          }
+        }
+      }
+    }
+  ],
+  "dispenseRequest": {
+    "numberOfRepeatsAllowed": 6,
+    "expectedSupplyDuration": {
+      "value": 30,
+      "unit": "days",
+      "system": "http://unitsofmeasure.org",
+      "code": "d"
+    }
+  }
+}

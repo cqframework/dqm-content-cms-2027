@@ -1,0 +1,124 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cd916e4f-0686-468e-906e-4c6443221b64",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4a28c015-5974-4267-b7c4-b7ce8d8ece60-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "6e5d5e93-aaf8-440f-9f99-7fbb105dce3c"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4a28c015-5974-4267-b7c4-b7ce8d8ece60-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient is over 13 years old with an encounter - 2 STI screen before MP, 1 STI screen during MP with Unlisted preventive medicine service encounter"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1188FHIRHIVSTITesting",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/6e5d5e93-aaf8-440f-9f99-7fbb105dce3c"
+    },
+    {
+      "reference": "Condition/fdfb1cfd-43f1-4242-947c-0fca16be6ead"
+    },
+    {
+      "reference": "Encounter/fd45a85d-372f-4770-a3d2-bc073a5aee82"
+    },
+    {
+      "reference": "Observation/12bd2b87-49f5-4531-b078-f931f2158460"
+    },
+    {
+      "reference": "Observation/b0ba05bb-8234-40a7-a8c9-933783d3ccec"
+    },
+    {
+      "reference": "Observation/ec343d78-3592-4e02-a772-aca6514b39f4"
+    },
+    {
+      "reference": "Coverage/ef678401-0de4-473c-abd6-7ce497ed5cdb"
+    },
+    {
+      "reference": "Organization/f73e1cda-f0e9-485c-9b0a-cb3880ba2552"
+    },
+    {
+      "reference": "Practitioner/f60551a6-fcc1-4483-a964-8fcbae49e37b"
+    }
+  ]
+}

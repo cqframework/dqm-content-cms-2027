@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "89144aa2-51c5-41a3-84f3-8cc8729e06b2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6121f059-62c9-44e2-af30-7ea1cf05c44f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "5762f5c0-fe63-42fc-84ea-afadee165895"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6121f059-62c9-44e2-af30-7ea1cf05c44f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with OV in MP. Bladder cancer diagnosis and cancer staging in MP.  Pt had chemotherapy agent 6 months prior to bladder cancer staging and should be excluded. Gender unknown."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0646FHIRIntravesicalBCGTherapy",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/5762f5c0-fe63-42fc-84ea-afadee165895"
+    },
+    {
+      "reference": "Encounter/41b7eb8b-c61b-4299-9374-1b395873b386"
+    },
+    {
+      "reference": "MedicationRequest/de8eb311-8846-45b7-850e-5cf299c05896"
+    },
+    {
+      "reference": "Condition/081a318e-04e8-44e3-a5e5-f0392f870908"
+    },
+    {
+      "reference": "Observation/651cb967-84b5-42f4-bfbc-1eb300762542"
+    },
+    {
+      "reference": "Practitioner/a04ab336-d0f2-4954-9c07-c6b317893932"
+    },
+    {
+      "reference": "Procedure/7863a797-378a-4aeb-8bd1-52fd21740c57"
+    }
+  ]
+}

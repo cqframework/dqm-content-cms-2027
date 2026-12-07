@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "46125cdf-8691-47d0-9ff6-92f4daef1262",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "e1d1f1bb-953b-4359-9cdd-aef42a78ed55-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "66689ac1-ca34-4d89-8bc9-f7bad65bbdac"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#e1d1f1bb-953b-4359-9cdd-aef42a78ed55-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies that 40 mg enoxaparin administered twice on one day totals exactly 80 mg and does not satisfy the measure requirement of more than 80 mg/day, absent other qualifying VTE evidence."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/66689ac1-ca34-4d89-8bc9-f7bad65bbdac"
+    },
+    {
+      "reference": "Encounter/c81260b6-4a87-44c8-9083-7f630409a3b1"
+    },
+    {
+      "reference": "Location/af93044a-ea38-475d-9a1d-9dc339af2892"
+    },
+    {
+      "reference": "Procedure/22877890-2124-430d-a7ca-d1e044378a9d"
+    },
+    {
+      "reference": "Procedure/12a31a00-c3ee-460f-acbe-f8dee1e22e4c"
+    },
+    {
+      "reference": "Observation/88dfc2d4-c78c-4e40-8a69-9a5b90c5775d"
+    },
+    {
+      "reference": "MedicationRequest/eb6870dc-dfbb-4ee2-ad8b-4e010e34bc4a"
+    },
+    {
+      "reference": "Practitioner/fbaf9f58-9e09-4b12-afeb-742b3429beb0"
+    },
+    {
+      "reference": "Organization/3fe61d99-f812-4edb-8153-dfa4fc551e98"
+    },
+    {
+      "reference": "Coverage/948a6ae8-ad4b-4f62-86ab-64dc3f859172"
+    },
+    {
+      "reference": "MedicationAdministration/028c3563-e794-46f6-926a-deaef238baf1"
+    },
+    {
+      "reference": "MedicationAdministration/a13c2a85-8a64-4891-bbc9-ca1090a68071"
+    }
+  ]
+}

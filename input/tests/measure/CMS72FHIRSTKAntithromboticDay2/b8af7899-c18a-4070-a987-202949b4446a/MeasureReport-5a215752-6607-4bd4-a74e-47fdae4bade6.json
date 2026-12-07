@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "5a215752-6607-4bd4-a74e-47fdae4bade6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0310fd1f-4240-40a2-9442-d4ec365d6bb0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "b8af7899-c18a-4070-a987-202949b4446a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0310fd1f-4240-40a2-9442-d4ec365d6bb0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives IV or IA TPA  procedure = 24 hours before IP encounter starts\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/b8af7899-c18a-4070-a987-202949b4446a"
+    },
+    {
+      "reference": "Encounter/6c1ba8ca-7ec3-4e87-8fd4-1ed90e853585"
+    },
+    {
+      "reference": "Procedure/dbcbff8b-af09-4d43-9055-e37ec17f61bb"
+    },
+    {
+      "reference": "Condition/8070bc31-f012-41de-a8c3-98fbc2d56420"
+    },
+    {
+      "reference": "Claim/ab054769-8a4d-4d9b-9f8e-112438a66cd8"
+    },
+    {
+      "reference": "Coverage/ee0d675e-2731-4aea-bbea-05d6a8ecd73b"
+    },
+    {
+      "reference": "Organization/a9a492da-7938-42fa-a47f-d15b7c309208"
+    },
+    {
+      "reference": "Practitioner/541e87bb-eb55-4cf2-bb6c-db975b9c49de"
+    }
+  ]
+}

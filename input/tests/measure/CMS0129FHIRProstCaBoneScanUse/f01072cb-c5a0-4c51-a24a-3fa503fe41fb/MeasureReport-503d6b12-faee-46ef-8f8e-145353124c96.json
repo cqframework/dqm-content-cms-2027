@@ -1,0 +1,140 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "503d6b12-faee-46ef-8f8e-145353124c96",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "82952d71-09a8-4c17-93eb-4f09234ada69-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f01072cb-c5a0-4c51-a24a-3fa503fe41fb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#82952d71-09a8-4c17-93eb-4f09234ada69-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with bone scan performed after start date/time of prostate cancer diagnosis."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0129FHIRProstCaBoneScanUse",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f01072cb-c5a0-4c51-a24a-3fa503fe41fb"
+    },
+    {
+      "reference": "Condition/19c3d127-10e7-4bcf-880b-904e766a4566"
+    },
+    {
+      "reference": "Procedure/4ad1441e-093a-483b-bf3c-bcc998a7d7e3"
+    },
+    {
+      "reference": "Observation/1a57f2e1-2b2b-4621-98cb-cfb1c57dea26"
+    },
+    {
+      "reference": "Observation/2407e679-ffe5-45cd-85d5-5151e12b7f1e"
+    },
+    {
+      "reference": "Observation/89ce68e5-0bf9-4111-a360-e6532ddc76e8"
+    },
+    {
+      "reference": "DiagnosticReport/7fff570b-7938-42d7-9439-4500aba9559b"
+    },
+    {
+      "reference": "Coverage/ce91a895-26e0-4a3f-90dd-2dd10ce1fad0"
+    },
+    {
+      "reference": "Organization/39fd8e86-ab42-471d-90bb-ab376da3e2a6"
+    },
+    {
+      "reference": "Practitioner/7867d8b1-08cc-4a69-bf56-e0226d6230c0"
+    }
+  ]
+}

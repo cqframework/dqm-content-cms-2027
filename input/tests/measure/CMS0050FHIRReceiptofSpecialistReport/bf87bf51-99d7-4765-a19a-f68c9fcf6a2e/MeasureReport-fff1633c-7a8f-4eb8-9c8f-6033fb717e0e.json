@@ -1,0 +1,118 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "fff1633c-7a8f-4eb8-9c8f-6033fb717e0e",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "13322803-dcb1-4af0-ab63-dea633cdc2c5-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "bf87bf51-99d7-4765-a19a-f68c9fcf6a2e"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#13322803-dcb1-4af0-ab63-dea633cdc2c5-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with Preventive Care Services encounter with Referral during MP, and Consultant Report on the last day of MP.  SDE details added to the JSON.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0050FHIRReceiptofSpecialistReport",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/bf87bf51-99d7-4765-a19a-f68c9fcf6a2e"
+    },
+    {
+      "reference": "Encounter/4e9d40b1-70e8-4751-8600-92e0e9365e52"
+    },
+    {
+      "reference": "Communication/dbce39a9-e785-450c-8c12-bc505e2ec34f"
+    },
+    {
+      "reference": "ServiceRequest/3eeba3c5-3afc-4f63-ac49-a464417370b4"
+    },
+    {
+      "reference": "Coverage/ec388335-f4ff-4ef8-877d-f3df8040928d"
+    },
+    {
+      "reference": "Organization/c9b49fea-71ae-41e5-a685-f894a1452d3d"
+    },
+    {
+      "reference": "Practitioner/79c04677-8105-43ed-9de0-a22e5f54475f"
+    }
+  ]
+}

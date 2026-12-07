@@ -1,0 +1,112 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f7b74e9c-09af-4c3a-b2f1-20e60a94df08",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "3f0c6bfc-6b33-441e-a020-8b292c73829f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "0822101f-1b73-4d12-bed9-4cbb386b0d30"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#3f0c6bfc-6b33-441e-a020-8b292c73829f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "A completed POA ServiceRequest with intent order is authored during the inpatient encounter and satisfies the numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1317AdvancedCarePlanningFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/0822101f-1b73-4d12-bed9-4cbb386b0d30"
+    },
+    {
+      "reference": "Encounter/1c88c377-dd24-4349-9f7b-af15fc7b59ea"
+    },
+    {
+      "reference": "ServiceRequest/fe754154-c48a-49fd-baa6-af9e83a66b0d"
+    },
+    {
+      "reference": "Coverage/4fda3c78-cc79-4f5f-9690-7d924cb7c5db"
+    },
+    {
+      "reference": "Practitioner/2a244e19-b6d9-4c4d-97fc-0f9a6e219265"
+    }
+  ]
+}

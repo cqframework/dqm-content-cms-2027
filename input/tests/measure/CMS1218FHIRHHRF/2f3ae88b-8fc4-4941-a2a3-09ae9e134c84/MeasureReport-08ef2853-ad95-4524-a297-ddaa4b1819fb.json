@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "08ef2853-ad95-4524-a297-ddaa4b1819fb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "fef13baf-c563-46bc-8429-3e33e070fb9f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "2f3ae88b-8fc4-4941-a2a3-09ae9e134c84"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#fef13baf-c563-46bc-8429-3e33e070fb9f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter with O2 therapy after end of general anesthesia, but before mechanical ventilation.  Satisfies Num2"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/2f3ae88b-8fc4-4941-a2a3-09ae9e134c84"
+    },
+    {
+      "reference": "Procedure/c33ab58b-04d9-4f15-b74c-9e1fe07eb8d3"
+    },
+    {
+      "reference": "Encounter/c4e98b9f-6a66-49b2-a387-733f0ac1dc36"
+    },
+    {
+      "reference": "Procedure/8550a8e0-f27a-402b-b95f-dff414189d01"
+    },
+    {
+      "reference": "Procedure/976e4bd6-b14b-4aa9-bab4-a0b43cbb4831"
+    }
+  ]
+}

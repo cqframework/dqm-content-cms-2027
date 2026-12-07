@@ -1,0 +1,118 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0e6ff603-156e-4f4d-8f7b-7efd53041fdb",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "db962658-375f-4e86-9e90-54eacd34f94b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "25ee3a72-0873-4164-add6-18a83a1bc9a8"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#db962658-375f-4e86-9e90-54eacd34f94b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "ED encounter followed by surgery and inpatient admission. Advance Directive documentation is represented as a Observation during surgery and satisfies the numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1317AdvancedCarePlanningFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/25ee3a72-0873-4164-add6-18a83a1bc9a8"
+    },
+    {
+      "reference": "Encounter/2dade7c1-f91f-4d6d-9d72-5c5073168ce5"
+    },
+    {
+      "reference": "Encounter/2dade7c1-f91f-4d6d-9d72-5c5073168ce51"
+    },
+    {
+      "reference": "Encounter/2dade7c1-f91f-4d6d-9d72-5c5073168ce52"
+    },
+    {
+      "reference": "Procedure/b604eb39-cd46-408b-9d14-e7c6e84f7950"
+    },
+    {
+      "reference": "Coverage/b167d1cc-f859-4ada-8ea6-4357936af52e"
+    },
+    {
+      "reference": "Practitioner/8fde38e8-59cb-4263-a0db-c88be3d725f1"
+    }
+  ]
+}

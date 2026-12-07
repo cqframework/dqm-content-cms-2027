@@ -1,0 +1,162 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "e9109d06-3f3e-4684-978a-98389551bfd8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "07c65550-d250-4449-9538-4ce034c62d00-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "72f1be2a-2742-4310-a96b-37a0f5af3e7f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#07c65550-d250-4449-9538-4ce034c62d00-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Age 49, type 2 diabetes since 03/2027. 1st enc 01/01 BP 130/80 (first reading, no interventions). 2nd enc 06/01 BP 145/85 with additional risk factor: DBP is 80-89 but SBP >= 140, so it does not meet the 130-139/80-89 with risk factors criteria and is evaluated as a second reading >= 140/90. Ordered f/u 1 wk, 12 lead EKG, lifestyle education and medication, 2nd enc expected to pass numer."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/72f1be2a-2742-4310-a96b-37a0f5af3e7f"
+    },
+    {
+      "reference": "Encounter/fdd00269-b9cd-4ee2-a6f0-737caaba3cc6"
+    },
+    {
+      "reference": "Observation/bdf116eb-004b-4e1a-b1f4-dd211c03b3ec"
+    },
+    {
+      "reference": "Encounter/aa807e50-65bf-42e8-8e04-6cf535266384"
+    },
+    {
+      "reference": "Observation/c00d5315-5fbe-4f59-8ccd-b0afe15cd358"
+    },
+    {
+      "reference": "Condition/bf944bce-ea7c-4216-b2b8-a4fec76060ab"
+    },
+    {
+      "reference": "ServiceRequest/ddf00902-a2f1-4df7-83d2-bc929397973d"
+    },
+    {
+      "reference": "ServiceRequest/a47a4942-3f5f-46dc-b22c-18b3779a534c"
+    },
+    {
+      "reference": "ServiceRequest/8edb9130-5978-4b28-81b8-77dd1c1f30f6"
+    },
+    {
+      "reference": "MedicationRequest/33541052-034d-43a2-924a-9b6ac94322d1"
+    },
+    {
+      "reference": "Coverage/5630e16f-8a8f-4bca-bce4-f01403dc678d"
+    },
+    {
+      "reference": "Organization/110bc8fa-7651-48de-bcf0-44cab63634a6"
+    },
+    {
+      "reference": "Practitioner/20934adc-72a7-444b-bdfb-07dedddb7172"
+    }
+  ]
+}

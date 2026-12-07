@@ -1,0 +1,112 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "c7b2bbaa-2f94-4fc4-b3b8-323a20d6094d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6dc838dd-2cfa-4f99-90e7-7a27321cb676-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "4dd924de-33ba-43dd-b37d-bb2221a1234d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6dc838dd-2cfa-4f99-90e7-7a27321cb676-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "HCPOA Procedure occurs after encounter ends. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1317AdvancedCarePlanningFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/4dd924de-33ba-43dd-b37d-bb2221a1234d"
+    },
+    {
+      "reference": "Encounter/0a2b8aad-8fdc-402e-afa9-2d91dd393bed"
+    },
+    {
+      "reference": "Procedure/296333ab-4f29-425c-a6ab-04b1c33eb056"
+    },
+    {
+      "reference": "Coverage/619ca248-6f13-4a3b-b425-ff52151969ee"
+    },
+    {
+      "reference": "Practitioner/8d8cd891-ff5f-458a-a016-48488208225f"
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d577a008-7ba3-4e72-8911-ba9d9aaf4f79",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "70f3d4e7-1336-4386-9cd6-9e0a3c55fc39-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "933dce03-06ac-41e1-ba4f-0de3776046ee"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#70f3d4e7-1336-4386-9cd6-9e0a3c55fc39-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Prostate Ca Diagnosis onset before MP. Clinical status is not active (resolved)."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0129FHIRProstCaBoneScanUse",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/933dce03-06ac-41e1-ba4f-0de3776046ee"
+    },
+    {
+      "reference": "Condition/81533a3c-2099-4ac9-8a98-cde602ef2b90"
+    },
+    {
+      "reference": "Coverage/696752bb-6fc9-4175-ba2c-566281e4805e"
+    },
+    {
+      "reference": "Organization/222d7a7d-c4dc-4f94-96c8-c05b5588166f"
+    },
+    {
+      "reference": "Practitioner/427446b2-e499-433f-a9e8-6ffa8efa4c3e"
+    }
+  ]
+}

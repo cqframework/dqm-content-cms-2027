@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "53237e14-050c-477f-873f-c536e95bf5a0",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "162bd7d0-4278-4548-afb7-d3494d18af22-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "05f1e2a6-b317-42bb-827f-993ca3995f5b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#162bd7d0-4278-4548-afb7-d3494d18af22-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Communication of Edema Present Not performed for Medical Reason"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0142FHIRCommWithDrManagingDiab",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/05f1e2a6-b317-42bb-827f-993ca3995f5b"
+    },
+    {
+      "reference": "Communication/e1a92a72-ea1b-447a-a4d1-a88de799c4ea"
+    },
+    {
+      "reference": "Condition/43e2d8b3-f070-4894-8297-7ea97c61c197"
+    },
+    {
+      "reference": "Observation/0f201be3-5627-438e-87a1-81836d84cd67"
+    },
+    {
+      "reference": "Encounter/120ae42c-8f60-461f-bc4d-a1f201864279"
+    },
+    {
+      "reference": "Communication/176b1a62-4c44-4d04-bd44-1fe7608db115"
+    }
+  ]
+}

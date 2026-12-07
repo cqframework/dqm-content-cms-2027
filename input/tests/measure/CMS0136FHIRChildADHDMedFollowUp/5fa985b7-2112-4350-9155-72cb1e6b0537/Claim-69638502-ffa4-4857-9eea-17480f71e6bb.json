@@ -1,0 +1,89 @@
+{
+  "resourceType": "Claim",
+  "id": "69638502-ffa4-4857-9eea-17480f71e6bb",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/5fa985b7-2112-4350-9155-72cb1e6b0537"
+  },
+  "created": "2030-01-01",
+  "provider": {
+    "reference": "Practitioner/8c1a69f8-3898-424a-a43a-8e8f6e3afc5f"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://snomed.info/sct",
+            "code": "105421000119105",
+            "display": "Early onset Alzheimer's disease with behavioral disturbance (disorder)"
+          }
+        ]
+      },
+      "type": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/ex-diagnosistype",
+              "code": "principal"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/2ba1942b-d14f-4660-9e5f-5a5f37ba3ea0"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "1205",
+            "display": "Exam, emergency"
+          }
+        ]
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/e2cbf42e-046e-4c85-b978-0031bb21b9a4"
+        }
+      ]
+    }
+  ]
+}

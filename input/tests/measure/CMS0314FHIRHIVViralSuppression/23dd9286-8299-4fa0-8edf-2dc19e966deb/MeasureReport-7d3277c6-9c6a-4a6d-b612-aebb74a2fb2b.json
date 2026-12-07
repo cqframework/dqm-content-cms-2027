@@ -1,0 +1,115 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7d3277c6-9c6a-4a6d-b612-aebb74a2fb2b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "456248ee-8bd7-49ad-ae3a-c91212a920a0-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "23dd9286-8299-4fa0-8edf-2dc19e966deb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#456248ee-8bd7-49ad-ae3a-c91212a920a0-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with a diagnosis of HIV years before start of the MP and a unlisted preventative care enc"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0314FHIRHIVViralSuppression",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/23dd9286-8299-4fa0-8edf-2dc19e966deb"
+    },
+    {
+      "reference": "Condition/98fc7344-6c14-4c9f-9d0d-9a1d7d30b70a"
+    },
+    {
+      "reference": "Encounter/a48ae166-40e0-4745-9d31-0211fbd1ae5f"
+    },
+    {
+      "reference": "Coverage/5f2f0e0c-c505-4ad5-b9ee-1179b250e0c1"
+    },
+    {
+      "reference": "Organization/0e9cfac7-cb07-4a77-b1d3-e004d74e853e"
+    },
+    {
+      "reference": "Practitioner/d226dc34-e34e-450b-90b9-a73c45be49b0"
+    }
+  ]
+}

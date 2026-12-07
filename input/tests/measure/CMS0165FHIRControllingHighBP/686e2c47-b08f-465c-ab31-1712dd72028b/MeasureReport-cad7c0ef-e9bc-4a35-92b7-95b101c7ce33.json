@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cad7c0ef-e9bc-4a35-92b7-95b101c7ce33",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a8ef3452-bbd9-48c7-826b-e5025329672e-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "686e2c47-b08f-465c-ab31-1712dd72028b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a8ef3452-bbd9-48c7-826b-e5025329672e-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Frailty symptom overlaps MP"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0165FHIRControllingHighBP",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/686e2c47-b08f-465c-ab31-1712dd72028b"
+    },
+    {
+      "reference": "Encounter/5e701aff-ca36-449b-800a-8f5fcf1de579"
+    },
+    {
+      "reference": "Condition/884bd205-d5e7-4dc1-be48-e03cfa779a8f"
+    },
+    {
+      "reference": "MedicationRequest/13a9071c-9aa9-4b3e-a298-32bfee3279e0"
+    },
+    {
+      "reference": "Practitioner/8c12b6f8-1b11-4c9e-b7c3-51ac2ba0eaea"
+    },
+    {
+      "reference": "Observation/afbe10d7-d6cc-4b88-bae3-20d83bf130aa"
+    }
+  ]
+}

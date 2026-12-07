@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b950fa1a-76cc-42b3-9ded-74b4e524b2bf",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6facc7d1-b88f-45af-914d-45cced716ebc-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "4fa862e7-beac-4a7d-b053-f54afb689dc9"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6facc7d1-b88f-45af-914d-45cced716ebc-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter last day of MP with systolic reading 160, no diastolic, follow up scheduled and dietary  recommendations made- expect to fail as both sys/dia are meant to be required. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/4fa862e7-beac-4a7d-b053-f54afb689dc9"
+    },
+    {
+      "reference": "Encounter/e3e68523-d5ba-4a91-8db3-7e4a370cea87"
+    },
+    {
+      "reference": "Observation/58832a13-cc31-4095-8567-bdb7f1218059"
+    },
+    {
+      "reference": "ServiceRequest/184a1300-956e-49ee-8636-db9cb6f61670"
+    },
+    {
+      "reference": "ServiceRequest/3f4c912c-41e9-4155-a808-ff711e781a2f"
+    },
+    {
+      "reference": "Coverage/e87b43fe-9be1-423d-8919-c03990019591"
+    },
+    {
+      "reference": "Organization/ef6801a6-43f3-4016-afb2-6d4c52159180"
+    },
+    {
+      "reference": "Practitioner/f0ece0fe-ea37-4404-b84c-b6529de48b7c"
+    }
+  ]
+}

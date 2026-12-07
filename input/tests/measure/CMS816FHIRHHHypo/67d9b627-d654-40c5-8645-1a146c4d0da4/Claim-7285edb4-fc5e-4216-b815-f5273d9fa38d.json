@@ -1,0 +1,96 @@
+{
+  "resourceType": "Claim",
+  "id": "7285edb4-fc5e-4216-b815-f5273d9fa38d",
+  "meta": {
+    "profile": [
+      "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+    ]
+  },
+  "status": "active",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/claim-type",
+        "code": "institutional",
+        "display": "Institutional"
+      }
+    ]
+  },
+  "use": "claim",
+  "patient": {
+    "reference": "Patient/67d9b627-d654-40c5-8645-1a146c4d0da4"
+  },
+  "billablePeriod": {
+    "start": "2028-04-08T06:30:00Z",
+    "end": "2028-04-10T11:00:00Z"
+  },
+  "created": "2028-04-10",
+  "provider": {
+    "reference": "Organization/3512859c-87e3-4039-9ffa-3d144bc1b2ef"
+  },
+  "priority": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/processpriority",
+        "code": "normal"
+      }
+    ]
+  },
+  "diagnosis": [
+    {
+      "sequence": 1,
+      "diagnosisCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10-cm",
+            "code": "E11.9",
+            "display": "Type 2 diabetes mellitus without complications"
+          }
+        ]
+      },
+      "onAdmission": {
+        "coding": [
+          {
+            "system": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding",
+            "code": "N",
+            "display": "No"
+          }
+        ]
+      }
+    }
+  ],
+  "insurance": [
+    {
+      "sequence": 1,
+      "focal": true,
+      "coverage": {
+        "reference": "Coverage/686a2dcf-c7bc-4ff0-be61-0135e173c131"
+      }
+    }
+  ],
+  "item": [
+    {
+      "sequence": 1,
+      "diagnosisSequence": [
+        1
+      ],
+      "productOrService": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/ex-USCLS",
+            "code": "1101"
+          }
+        ]
+      },
+      "servicedPeriod": {
+        "start": "2028-04-08T06:30:00Z",
+        "end": "2028-04-10T11:00:00Z"
+      },
+      "encounter": [
+        {
+          "reference": "Encounter/f651d172-c7bb-47c1-9e8e-bb89f65ba96e"
+        }
+      ]
+    }
+  ]
+}

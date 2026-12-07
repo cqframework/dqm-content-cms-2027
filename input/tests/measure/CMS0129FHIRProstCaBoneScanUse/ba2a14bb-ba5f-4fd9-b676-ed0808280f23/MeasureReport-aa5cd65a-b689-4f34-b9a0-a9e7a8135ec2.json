@@ -1,0 +1,137 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "aa5cd65a-b689-4f34-b9a0-a9e7a8135ec2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "4afb2639-98e6-47bb-8a29-4860d6bfe486-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ba2a14bb-ba5f-4fd9-b676-ed0808280f23"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#4afb2639-98e6-47bb-8a29-4860d6bfe486-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Prostate Ca Diagnosis but does not meet first treatment. Meets tumor staging, PSA, and Gleason.  First treatment ends after MP. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0129FHIRProstCaBoneScanUse",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ba2a14bb-ba5f-4fd9-b676-ed0808280f23"
+    },
+    {
+      "reference": "Condition/485646bf-ab42-4fdc-a7fe-9cc8221e8181"
+    },
+    {
+      "reference": "Procedure/05700720-a4ab-4717-aba8-6f7ae0859cbe"
+    },
+    {
+      "reference": "Observation/fa172b22-cbac-4474-909b-9b58be620fa3"
+    },
+    {
+      "reference": "Observation/75081979-b8aa-4f7a-9116-f6cc52c98470"
+    },
+    {
+      "reference": "Observation/bc226ad5-69c8-4b91-9798-8dbf2ed436a3"
+    },
+    {
+      "reference": "Coverage/f9216f07-26e6-49a5-82f6-a30f2e15bc1e"
+    },
+    {
+      "reference": "Organization/80b1daa1-7bd5-45c4-b4c7-dcf20407b557"
+    },
+    {
+      "reference": "Practitioner/0ade3fd9-2913-4e40-a91e-5925082c31f3"
+    }
+  ]
+}

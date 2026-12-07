@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "20a877b0-4cf1-45a8-9388-67b9cb130016",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "6fda9c93-789b-4edf-9516-211fa3fb5aa9-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9ddba623-1a29-405e-be93-d3688b454343"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#6fda9c93-789b-4edf-9516-211fa3fb5aa9-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies that two completed 80 mg inpatient enoxaparin administrations on the same day total 160 mg, exceeding the greater-than-80-mg daily criterion after qualifying postoperative imaging."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9ddba623-1a29-405e-be93-d3688b454343"
+    },
+    {
+      "reference": "Encounter/6036909c-3dc2-44bf-851b-7e6088c49da7"
+    },
+    {
+      "reference": "Location/c3b54d91-caca-45f0-a781-d0e8f128adf6"
+    },
+    {
+      "reference": "Procedure/42cf3a63-a914-47e4-bf8a-0cd56bb9aa99"
+    },
+    {
+      "reference": "Procedure/b4ac630c-89d6-4558-8933-050cbcf3ab62"
+    },
+    {
+      "reference": "Observation/f0366c6b-e3aa-48fc-bea8-f29bdba77470"
+    },
+    {
+      "reference": "MedicationRequest/e5e9ff05-b76c-47bb-8966-6a6995eae0ba"
+    },
+    {
+      "reference": "Practitioner/ff2def09-5fe8-40f5-9f74-64972a6878d3"
+    },
+    {
+      "reference": "Organization/23a60592-839d-4fd6-b276-9e2fdfe02345"
+    },
+    {
+      "reference": "Coverage/b2583b60-a5c5-4978-bbad-5f3c751f1bb6"
+    },
+    {
+      "reference": "MedicationAdministration/bebbf1b3-3adb-4cd6-8914-3d46bec1feec"
+    },
+    {
+      "reference": "MedicationAdministration/13e0fafa-f043-4f29-bd47-b0585b266893"
+    }
+  ]
+}

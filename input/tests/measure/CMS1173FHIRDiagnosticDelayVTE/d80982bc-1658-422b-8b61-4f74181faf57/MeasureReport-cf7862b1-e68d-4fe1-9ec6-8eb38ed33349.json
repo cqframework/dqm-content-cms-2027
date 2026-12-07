@@ -1,0 +1,155 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cf7862b1-e68d-4fe1-9ec6-8eb38ed33349",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "34eaa123-a9aa-4074-9ad0-122f53bbcb50-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "d80982bc-1658-422b-8b61-4f74181faf57"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#34eaa123-a9aa-4074-9ad0-122f53bbcb50-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has 2 qualified VTE encounters more than 6 months apart. There should be 2 qualified VTE included in the NUMER"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1173FHIRDiagnosticDelayVTE",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 2
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/d80982bc-1658-422b-8b61-4f74181faf57"
+    },
+    {
+      "reference": "Condition/ddc206bf-1a44-4303-ab5e-bdc46e95dd3a"
+    },
+    {
+      "reference": "Encounter/a12da719-81e0-4733-9b2d-fa3fb03c781a"
+    },
+    {
+      "reference": "Encounter/443b3446-f6b2-4c8f-809b-6d66f093e851"
+    },
+    {
+      "reference": "Condition/eb881ea6-6d59-41fc-ad6a-01e150c7c921"
+    },
+    {
+      "reference": "DiagnosticReport/71b47faa-ad00-4c74-9b2c-e6d0bb425b84"
+    },
+    {
+      "reference": "MedicationRequest/1c83f861-0dfe-4b94-87c3-65e0470a64a3"
+    },
+    {
+      "reference": "Practitioner/f16e99cd-0eda-4376-beeb-ca8d8ef968e0"
+    },
+    {
+      "reference": "Condition/e2dda4f0-4b3b-41da-bc29-06c70c2222db"
+    },
+    {
+      "reference": "Encounter/7d70880a-7ce6-4917-b181-5ab3b96be617"
+    },
+    {
+      "reference": "Condition/b4d728fa-e1d5-47dd-9cdf-c973159541f4"
+    },
+    {
+      "reference": "Encounter/5a2550c9-ab71-429c-8556-34be249bd5b0"
+    },
+    {
+      "reference": "DiagnosticReport/12b333b1-1380-4a7a-852a-696ebf7c25db"
+    },
+    {
+      "reference": "MedicationRequest/b80242ff-1e9d-4ac4-99d7-605398aadf40"
+    },
+    {
+      "reference": "Coverage/e7df38ff-82f6-4133-9447-504098e996b4"
+    }
+  ]
+}

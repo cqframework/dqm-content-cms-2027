@@ -1,0 +1,127 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cd35e2a1-d4d3-4f64-8fa4-29da72136a7a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "06b78f1b-f127-4e11-af43-813024861e01-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "7fe7e936-cf67-4010-b627-22c149ef1703"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#06b78f1b-f127-4e11-af43-813024861e01-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Encounter-linked ConditionEncounterDiagnosis carries a code in Neuromuscular Disorder."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/7fe7e936-cf67-4010-b627-22c149ef1703"
+    },
+    {
+      "reference": "Encounter/5995d418-20c2-4cf6-841b-d3792738384b"
+    },
+    {
+      "reference": "Procedure/ac259d11-229b-442f-b8da-ef2c2434af03"
+    },
+    {
+      "reference": "Coverage/39d26816-ebe1-493e-acb3-6a4b884e6928"
+    },
+    {
+      "reference": "Location/453076f0-4535-46ab-8bd7-8bcd7eb6e58e"
+    },
+    {
+      "reference": "Condition/eaeb7685-b7bf-43f7-93e2-546e06c28e46"
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "600aac4a-dbd0-44bb-9a6a-4bd651782fd6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d3ec3f1b-3981-41de-8716-8fa1bcf43c6c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ed638412-155e-4349-8461-4550fd4fae3b"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d3ec3f1b-3981-41de-8716-8fa1bcf43c6c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "ED visit AND antithrombotic is not ordered due to patient refusal with task rejects\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/ed638412-155e-4349-8461-4550fd4fae3b"
+    },
+    {
+      "reference": "Encounter/1e93e4a5-3cc2-43d5-90c0-30208323450d"
+    },
+    {
+      "reference": "Encounter/34ac934f-d130-4500-a119-50796f6baf21"
+    },
+    {
+      "reference": "Claim/6a93ae40-2062-4a28-94a6-3d2baceeb920"
+    },
+    {
+      "reference": "MedicationRequest/7f0cedd1-6491-4b08-84ca-2abc538907b9"
+    },
+    {
+      "reference": "Task/76fe73cf-81c3-482a-bf2d-2a240f82b10f"
+    },
+    {
+      "reference": "Condition/75817d60-4f93-4d4a-8515-4b25216f2157"
+    },
+    {
+      "reference": "Coverage/34e67a2b-3d8a-479e-968f-75f3c7e14737"
+    },
+    {
+      "reference": "Organization/b702d0a5-7fa7-4af2-979c-2ad51d9a4ac1"
+    },
+    {
+      "reference": "Practitioner/706f1184-de1b-403f-be1d-0ac057852dc3"
+    }
+  ]
+}

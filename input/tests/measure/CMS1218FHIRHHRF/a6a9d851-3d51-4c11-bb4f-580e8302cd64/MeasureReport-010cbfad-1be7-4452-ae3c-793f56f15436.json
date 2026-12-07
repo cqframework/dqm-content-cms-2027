@@ -1,0 +1,130 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "010cbfad-1be7-4452-ae3c-793f56f15436",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f64e92c5-5dc3-4901-8ee5-ad3d0ad93c78-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a6a9d851-3d51-4c11-bb4f-580e8302cd64"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f64e92c5-5dc3-4901-8ee5-ad3d0ad93c78-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Claim item diagnosis from Tracheostomy Diagnoses has a qualifying POA indicator, with diagnosis not marked principal."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a6a9d851-3d51-4c11-bb4f-580e8302cd64"
+    },
+    {
+      "reference": "Encounter/c43428cb-34eb-4911-8d35-b2e2d62ed21c"
+    },
+    {
+      "reference": "Procedure/5d27e5ba-ac8b-4d6e-b914-448e062e65a3"
+    },
+    {
+      "reference": "Coverage/5fcc9620-6e4d-4a51-aa04-8cd765dbdaa0"
+    },
+    {
+      "reference": "Location/f5be4ba4-4169-4172-a84e-0d66f444a3ea"
+    },
+    {
+      "reference": "Claim/bb6d48b0-d0d8-4616-940f-c6fad1b15f7b"
+    },
+    {
+      "reference": "Practitioner/d8e8f01d-8a87-40cd-9c0b-9e189851b5ef"
+    }
+  ]
+}

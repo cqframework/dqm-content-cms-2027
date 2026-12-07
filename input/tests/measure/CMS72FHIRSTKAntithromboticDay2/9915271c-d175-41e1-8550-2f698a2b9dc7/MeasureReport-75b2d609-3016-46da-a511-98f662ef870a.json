@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "75b2d609-3016-46da-a511-98f662ef870a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "79b0d94d-c070-4c92-919a-11669026faa7-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9915271c-d175-41e1-8550-2f698a2b9dc7"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#79b0d94d-c070-4c92-919a-11669026faa7-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives comfort measures performed <= 1 (=0 day) day during Gap of Ed and IP encounter\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9915271c-d175-41e1-8550-2f698a2b9dc7"
+    },
+    {
+      "reference": "Encounter/4440006c-9f82-4335-8dde-67656315bf14"
+    },
+    {
+      "reference": "Encounter/8dd002b2-c8d9-4550-9131-62735f64ec05"
+    },
+    {
+      "reference": "Claim/00e99ef7-dc50-4404-b5df-0b8a1dc99e1a"
+    },
+    {
+      "reference": "Procedure/207b9c82-7cc8-401d-89aa-cf7229183a99"
+    },
+    {
+      "reference": "Condition/b1552bb4-2b0f-45a6-8fb2-60da9c394644"
+    },
+    {
+      "reference": "Coverage/7d71b4e5-6718-4fdf-a272-806504be91d7"
+    },
+    {
+      "reference": "Organization/3a04e7e8-071a-4e8d-8657-6bade517533b"
+    },
+    {
+      "reference": "Practitioner/b1808ccc-0a3b-4676-a083-00e6f2e3ed63"
+    }
+  ]
+}

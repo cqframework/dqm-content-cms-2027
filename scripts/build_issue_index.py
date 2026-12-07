@@ -67,7 +67,6 @@ COLUMNS = [
     (56, 'UCUM system with a trailing slash', [MADIE]),
     (57, "Version 'Draft based on 0.0.000'", [DEV]),
     (58, "Names that don't follow CMS####FHIR", [DEV]),
-    (59, 'No test cases in the exports', [DEV]),
     (60, 'Markup and escaping problems in text', [MADIE, DEV]),
     (61, 'HTML in markdown fields', [MADIE]),
 ]
@@ -271,8 +270,6 @@ def build():
         for n, names in LISTED.items():
             if mid in names:
                 d.add(n)
-        if not os.path.isdir(os.path.join(b.ROOT, 'input', 'tests', primary)):
-            d.add(59)
         t = set()
         for inc in b.closure(primary, includes):
             if inc in b.COMMON or inc in libraries or inc in includes:

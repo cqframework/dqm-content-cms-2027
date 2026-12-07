@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "324b7b44-54aa-4630-928c-6220640d9396",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "d5253e43-f313-472c-8582-6e87096756e6-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f04b5f5a-a858-4d04-9c77-d87c6a2ec295"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#d5253e43-f313-472c-8582-6e87096756e6-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies a patient with surgery under anesthesia receives post-op VTE imaging (Chest CT) and  Apixiban 5mg within 30 days. It falls under the numerator as the patient is treated for VTE with appropriate meds and imaging after surgery."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f04b5f5a-a858-4d04-9c77-d87c6a2ec295"
+    },
+    {
+      "reference": "Encounter/d8d64582-3ace-402b-9dc2-62d1d291fef1"
+    },
+    {
+      "reference": "Location/b0e9e14a-e648-4473-8768-fd28c9e37db8"
+    },
+    {
+      "reference": "Procedure/963da397-e96e-4264-9aa5-53f49ecb0a36"
+    },
+    {
+      "reference": "Procedure/3486db59-baa8-468e-83a6-1992b8087845"
+    },
+    {
+      "reference": "Observation/561f2495-dc53-45bc-88e4-0eb73580728e"
+    },
+    {
+      "reference": "MedicationRequest/01932188-cef9-4536-8f3c-f3d2475795dd"
+    },
+    {
+      "reference": "Practitioner/6a7a6f73-f213-4f28-b4e2-9c0a204e3d34"
+    },
+    {
+      "reference": "Organization/67c980a6-23a8-484f-a930-d2f25a1f1d31"
+    },
+    {
+      "reference": "Coverage/f471c586-884f-4c63-85f8-a7a939f932ce"
+    },
+    {
+      "reference": "MedicationAdministration/8ed3c76f-7e36-444a-b001-56189469ab40"
+    },
+    {
+      "reference": "MedicationAdministration/75264917-8c7c-4aa6-966a-7938f517ca48"
+    }
+  ]
+}

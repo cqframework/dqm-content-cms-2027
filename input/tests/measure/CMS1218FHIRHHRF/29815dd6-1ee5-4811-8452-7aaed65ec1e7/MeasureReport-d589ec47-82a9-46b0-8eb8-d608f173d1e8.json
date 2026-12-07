@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d589ec47-82a9-46b0-8eb8-d608f173d1e8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "745281a1-3e11-481c-9123-bc8963f0b6b2-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "29815dd6-1ee5-4811-8452-7aaed65ec1e7"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#745281a1-3e11-481c-9123-bc8963f0b6b2-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Elective hosp with proc (anesthesia) within first 3 days of encounter. Intubated within 30 days after end of anesthesia, outside of OR location. Had mech vent start >1 hr. before start of first proc's relevant datetime. Meets Exc.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Procedure/9c9bf950-7115-47d3-9e45-52889574c6e1"
+    },
+    {
+      "reference": "Procedure/ffb66fe3-a3a6-4d5a-be2f-ebd205befe8e"
+    },
+    {
+      "reference": "Patient/29815dd6-1ee5-4811-8452-7aaed65ec1e7"
+    },
+    {
+      "reference": "Encounter/bc937ee2-a350-4b46-b8f6-1fe48c75e3ae"
+    },
+    {
+      "reference": "Procedure/280ce9a3-815b-40d9-aa33-6925ef767962"
+    }
+  ]
+}

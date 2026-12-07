@@ -1,0 +1,146 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "5710d0c4-a7e0-4ef4-8feb-ef34a8e14f2c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2ee3f6d3-bb92-4444-a41f-5fc3d393bb40-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "84ed0de7-7cfb-4ac3-96a3-3c854eff391a"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2ee3f6d3-bb92-4444-a41f-5fc3d393bb40-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Active Prostate Ca Diagnosis and meets all other denominator criteria (first treatment, tumor staging, PSA test, Gleason). Testing multiple PSA results with most recent  before treatment less than 10.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0129FHIRProstCaBoneScanUse",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/84ed0de7-7cfb-4ac3-96a3-3c854eff391a"
+    },
+    {
+      "reference": "Condition/a8be4417-a248-4e41-bd44-1562ba664c66"
+    },
+    {
+      "reference": "Procedure/08f6020d-4c6a-43e9-a58e-e5b1ed6fac38"
+    },
+    {
+      "reference": "Observation/8a93ae0e-24b2-49df-a567-355aa21be3ab"
+    },
+    {
+      "reference": "Observation/2380ecb2-bd62-45c8-be16-1b4ebae5c088"
+    },
+    {
+      "reference": "Observation/35a28475-e16c-4d6f-8ff9-a99cc1713c6b"
+    },
+    {
+      "reference": "DiagnosticReport/00807a5a-dc97-4386-8f53-5583ec08213a"
+    },
+    {
+      "reference": "Observation/8e1a737c-3bce-4163-ae92-7dc2866066d5"
+    },
+    {
+      "reference": "Observation/b6a829f4-85c6-4b8a-8f48-d5f9de5b1b8b"
+    },
+    {
+      "reference": "Coverage/54e43308-f30e-4f0c-b73d-a96d57c52a5f"
+    },
+    {
+      "reference": "Organization/67b4fdf2-4dee-4086-8718-14f8b8ba6957"
+    },
+    {
+      "reference": "Practitioner/ebfb4c3e-d291-45da-8cef-f1e1c3eb067d"
+    }
+  ]
+}

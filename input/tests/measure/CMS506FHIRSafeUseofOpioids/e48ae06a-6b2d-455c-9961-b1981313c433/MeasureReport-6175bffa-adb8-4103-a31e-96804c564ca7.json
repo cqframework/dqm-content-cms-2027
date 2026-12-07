@@ -1,0 +1,135 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "6175bffa-adb8-4103-a31e-96804c564ca7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "da612982-d029-4edf-b46e-07588c983bfd-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e48ae06a-6b2d-455c-9961-b1981313c433"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#da612982-d029-4edf-b46e-07588c983bfd-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Correct age, inpatient encounter 12/8-12/31 during MP, MedReq-1 discharge on a benzo, MedReq-2 MOUD but Task Rejected, Condition of opioid use disorder OUD before enc 1/1 "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS506FHIRSafeUseofOpioids",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e48ae06a-6b2d-455c-9961-b1981313c433"
+    },
+    {
+      "reference": "Encounter/efe72da9-5616-41cd-8263-91252edc4454"
+    },
+    {
+      "reference": "MedicationRequest/c5b83aa2-3fd1-40ea-8100-29aa65d84ec4"
+    },
+    {
+      "reference": "MedicationRequest/b611a570-7619-4ca0-8c86-c589dfc2833e"
+    },
+    {
+      "reference": "Condition/6db8c54c-7cae-4289-a28e-383527364bf0"
+    },
+    {
+      "reference": "Practitioner/677cf2f7-72ca-47dd-9fd2-562bf97740cc"
+    },
+    {
+      "reference": "Coverage/6c71bed1-6529-4bf5-a3dc-f1f4a8bc5d70"
+    },
+    {
+      "reference": "Organization/86abffeb-1210-4ada-8146-172686f9f958"
+    },
+    {
+      "reference": "Task/8bc51668-ca05-4e66-b43a-c494623e00a7"
+    }
+  ]
+}

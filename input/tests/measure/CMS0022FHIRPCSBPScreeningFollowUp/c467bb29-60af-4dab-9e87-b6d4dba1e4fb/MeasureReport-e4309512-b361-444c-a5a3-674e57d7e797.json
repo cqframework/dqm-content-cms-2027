@@ -1,0 +1,150 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "e4309512-b361-444c-a5a3-674e57d7e797",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "42904601-605f-4f9f-8d2c-fe81abafeec3-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c467bb29-60af-4dab-9e87-b6d4dba1e4fb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#42904601-605f-4f9f-8d2c-fe81abafeec3-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Age 49, no diabetes or CKD. 1st enc 01/01 BP 130/80 (first reading, no interventions). 2nd enc 06/01 BP 135/85 without risk factors, patient declined antihypertensive medication. Declined medication only counts with risk factors, expected to fail denexcep."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 2
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c467bb29-60af-4dab-9e87-b6d4dba1e4fb"
+    },
+    {
+      "reference": "Encounter/b7202c72-1068-4a86-99eb-b6d640d3cac2"
+    },
+    {
+      "reference": "Observation/20c20dd9-8aeb-4cab-96fa-64f92c3d0df7"
+    },
+    {
+      "reference": "Encounter/a49dee5d-b9cb-4369-bbc4-da191ed2f37f"
+    },
+    {
+      "reference": "Observation/8fb8164b-93dd-4773-8469-595d56c60aec"
+    },
+    {
+      "reference": "MedicationRequest/f7698241-ee96-409c-9e25-42bd29723c35"
+    },
+    {
+      "reference": "Coverage/db80c1cb-d850-4004-8c6d-9ad76b59a4bc"
+    },
+    {
+      "reference": "Organization/30f79d1d-d5ba-4dab-a0e9-651beaef55d2"
+    },
+    {
+      "reference": "Practitioner/6acf3d19-4c5a-4bc1-ad89-0a500d204f99"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "387b2410-a871-4477-bae8-24ca055ae14d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "55bd44a6-4872-48e8-8d84-ec9b999c08df-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cbe407cc-f6bd-4bdc-9a0d-59dc741fda03"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#55bd44a6-4872-48e8-8d84-ec9b999c08df-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc start  2 days before end of MP that ended last day of MP, has opioid at discharge - discharge disposition for dc to healthcare facility for hospice care. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS506FHIRSafeUseofOpioids",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cbe407cc-f6bd-4bdc-9a0d-59dc741fda03"
+    },
+    {
+      "reference": "Encounter/012047f3-3d8b-426b-ad48-5e2b219a9a4f"
+    },
+    {
+      "reference": "MedicationRequest/6cda6030-f39c-4bd7-9870-3722c10235ab"
+    },
+    {
+      "reference": "Practitioner/be3ccbbd-59e2-47a0-a695-00d628946a5f"
+    },
+    {
+      "reference": "Coverage/9030221c-06ca-4461-a766-5f97fdf4dc0b"
+    },
+    {
+      "reference": "Organization/4a526ba5-31c2-4152-bb85-876d81fefcc6"
+    }
+  ]
+}

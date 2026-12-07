@@ -1,0 +1,134 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "34d9899c-b07c-4927-b12c-058675ed70b1",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "8de61d9b-6b6a-4e11-8eb6-47d423a981db-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "976848fc-ad4c-44fa-b732-644b919d225d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#8de61d9b-6b6a-4e11-8eb6-47d423a981db-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has all KCCQ12 with results but one follow up occurs 29 days after initial follow up. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0090FHIRFSAforHeartFailure",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/976848fc-ad4c-44fa-b732-644b919d225d"
+    },
+    {
+      "reference": "Encounter/8fd47472-51f3-4f07-aa85-18c3a62baf2a"
+    },
+    {
+      "reference": "Encounter/0b840c64-a775-4060-973a-78c4d1646f20"
+    },
+    {
+      "reference": "Condition/f062b096-1877-4ac0-884a-fe83cce6f8da"
+    },
+    {
+      "reference": "Observation/ad761aca-9946-4ff9-ad7f-3a7fb88a11e1"
+    },
+    {
+      "reference": "Observation/b9f86daf-4cf7-44c9-9a43-791c308b8908"
+    },
+    {
+      "reference": "Observation/2b60cb1e-aa2d-47b9-b68b-856add24a5f5"
+    },
+    {
+      "reference": "Observation/837ffb36-1565-4d38-a5bf-279ea45d3315"
+    }
+  ]
+}

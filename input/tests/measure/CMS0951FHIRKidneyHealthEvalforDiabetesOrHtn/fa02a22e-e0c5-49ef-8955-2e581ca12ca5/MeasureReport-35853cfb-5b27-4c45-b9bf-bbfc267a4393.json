@@ -1,0 +1,128 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "35853cfb-5b27-4c45-b9bf-bbfc267a4393",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "10968fc1-8e66-4b6a-aa31-21ad3356c35c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "fa02a22e-e0c5-49ef-8955-2e581ca12ca5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#10968fc1-8e66-4b6a-aa31-21ad3356c35c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "This patient has diabetes prior to the MP and both labs, plus end stage renal disease starting during the MP. This case tests the denominator exclusions."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn",
+  "period": {
+    "start": "2027-01-01",
+    "end": "2027-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/fa02a22e-e0c5-49ef-8955-2e581ca12ca5"
+    },
+    {
+      "reference": "Condition/316be5dc-f8cd-4645-b92f-6de9a86111a2"
+    },
+    {
+      "reference": "Encounter/8eaf6c83-d50e-449c-bbe8-278eebb3a642"
+    },
+    {
+      "reference": "Observation/db6dff14-58cb-4af2-85fd-4bcf81d724b2"
+    },
+    {
+      "reference": "Observation/29f800d0-532a-4c48-b90f-3eee1f4e1e1f"
+    },
+    {
+      "reference": "Condition/acd2f506-0d8e-4adf-ae8a-89527e37dde2"
+    }
+  ]
+}

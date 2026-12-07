@@ -1,0 +1,143 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "0c687189-4952-44a5-a197-0f43e6a47ce3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f19adbc5-401b-4d73-82c2-cceb7a89f21a-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "20bb7712-ab47-4505-bfbf-5bebe074afa2"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f19adbc5-401b-4d73-82c2-cceb7a89f21a-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Pass IP,  Parity 1 (not nulliparous), gravida 2.  This test case shows a potential problem with the concepts present in the Delivery Procedures value set. I believe this value set would be used when the delivery procedure was not a cesarean section.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0334FHIRPCCesareanBirth",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/20bb7712-ab47-4505-bfbf-5bebe074afa2"
+    },
+    {
+      "reference": "Observation/ab0e3b61-b926-4eb5-88bc-83f207e9f06e"
+    },
+    {
+      "reference": "Observation/5334b2b6-30fb-4ff6-84fb-09bba5ea50c6"
+    },
+    {
+      "reference": "Observation/a209f5ec-6144-4780-a895-107691b713c3"
+    },
+    {
+      "reference": "Observation/cdd43429-0ab3-40d5-af4a-ad6eec7af22d"
+    },
+    {
+      "reference": "Encounter/99505b32-70ac-4446-8048-5b9e0ccff155"
+    },
+    {
+      "reference": "Procedure/2c4f74e4-0369-45bb-9273-c04dd0902945"
+    },
+    {
+      "reference": "Condition/5285153a-2db2-4182-9c11-f7df6ecf9c48"
+    },
+    {
+      "reference": "Coverage/b20224f1-28f6-480a-a208-105b8acd7058"
+    },
+    {
+      "reference": "Organization/0db7d581-c863-4143-b184-ad12393fc7bf"
+    },
+    {
+      "reference": "Practitioner/e21d267f-1738-47a2-b37e-99791f5dd033"
+    }
+  ]
+}

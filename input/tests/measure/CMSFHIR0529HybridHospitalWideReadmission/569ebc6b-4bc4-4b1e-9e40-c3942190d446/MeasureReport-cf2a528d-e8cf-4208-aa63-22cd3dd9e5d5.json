@@ -1,0 +1,110 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "cf2a528d-e8cf-4208-aa63-22cd3dd9e5d5",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f08e39bf-e03d-44f3-b45a-5eee779259de-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "569ebc6b-4bc4-4b1e-9e40-c3942190d446"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f08e39bf-e03d-44f3-b45a-5eee779259de-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has Medicare and is age 65 start of Observation enc: bicarbonate lab performed at start of Obs enc; creatinine @ 2 hrs after start;  Inpatient enc: hematocrit @ admission; WBC, glucose, potassium and sodium 24 hrs after admit; \n\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMSFHIR0529HybridHospitalWideReadmission",
+  "period": {
+    "start": "2027-07-01",
+    "end": "2028-06-30"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/569ebc6b-4bc4-4b1e-9e40-c3942190d446"
+    },
+    {
+      "reference": "Encounter/1f29a73a-30a5-4909-ab18-c3c2a6580503"
+    },
+    {
+      "reference": "Encounter/79fe2835-3bdd-4c92-b3f1-5193e27027f7"
+    },
+    {
+      "reference": "Observation/267d0023-6ae7-443f-a423-d89e6c6de594"
+    },
+    {
+      "reference": "Observation/3a06d70e-db62-4dc2-a368-b16b289e7418"
+    },
+    {
+      "reference": "Observation/c46a7ab2-3e3a-4138-89ab-7cd8b6c936f4"
+    },
+    {
+      "reference": "Observation/40fd4f74-c651-44bd-a0fe-9b4461568a5a"
+    },
+    {
+      "reference": "Observation/0e5ed159-91b2-4735-ae88-3dabd4e4b58d"
+    },
+    {
+      "reference": "Observation/1b1ff286-8ce8-45a5-80a7-2226c11142ec"
+    },
+    {
+      "reference": "Observation/60a7c9bd-81d6-4e11-899d-57ad8f4133d1"
+    },
+    {
+      "reference": "Coverage/61b068ff-0e59-4bea-9d24-e7dc87995e8b"
+    },
+    {
+      "reference": "Organization/572ab1ac-7103-4a93-98b6-de62678cfd3f"
+    },
+    {
+      "reference": "Practitioner/ed356c89-53d2-4c1a-bf29-65b52f5d6291"
+    }
+  ]
+}

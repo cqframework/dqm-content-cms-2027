@@ -1,0 +1,144 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "fbfc788b-5bdd-4bd2-98a0-7e6d3d330f2a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "14aeadb6-142f-43f4-908f-fe7ef9065a8f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "747b1de3-7e95-46b4-add2-29377e45cc4f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#14aeadb6-142f-43f4-908f-fe7ef9065a8f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Enc. 01/01 0800-0830 during MP, First HTN reading, 130/80 at 0801  (amended) with an intervention of follow up appt in 4-6 months authored at 0829 and recommendation to lose weight at 0829- should meet numerator criteria. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0022FHIRPCSBPScreeningFollowUp",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/747b1de3-7e95-46b4-add2-29377e45cc4f"
+    },
+    {
+      "reference": "Encounter/00a50a25-3425-42fd-8db2-190ac0f4b483"
+    },
+    {
+      "reference": "Observation/34998db9-54cb-45fd-af7a-48b172186b4e"
+    },
+    {
+      "reference": "ServiceRequest/d5cb644e-1b0c-4a5e-887b-92b25353175f"
+    },
+    {
+      "reference": "ServiceRequest/afb8037a-ec90-4178-8d37-74d68ed77281"
+    },
+    {
+      "reference": "Coverage/7703f45b-6429-4d1b-a3a3-b3b9fb85a524"
+    },
+    {
+      "reference": "Organization/28dacecf-1287-40e3-8e31-cb0b8997f938"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "6f490796-4aa4-4576-a34d-c5edd9b78006",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "707256b2-d8a5-4e7c-968d-b39f6253112b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e556f061-6947-4989-a59e-c9c32e37f779"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#707256b2-d8a5-4e7c-968d-b39f6253112b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Resulted Blood Urea Nitrogen Lab Test Observation Jun 10 09:00 has value 17 mg/dL and the required coded profile/component."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          }
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          }
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e556f061-6947-4989-a59e-c9c32e37f779"
+    },
+    {
+      "reference": "Encounter/e45545e0-42c8-4319-a861-0714b8b1827e"
+    },
+    {
+      "reference": "Procedure/f616941c-5154-4721-b6cf-4f9c4df58562"
+    },
+    {
+      "reference": "Coverage/365fe73e-c606-4268-b7f8-6de935f552c4"
+    },
+    {
+      "reference": "Location/82abd596-18c3-4b49-8c29-847a8a77f113"
+    },
+    {
+      "reference": "Observation/342a17cc-2d61-4965-926c-189e20abc41b"
+    }
+  ]
+}

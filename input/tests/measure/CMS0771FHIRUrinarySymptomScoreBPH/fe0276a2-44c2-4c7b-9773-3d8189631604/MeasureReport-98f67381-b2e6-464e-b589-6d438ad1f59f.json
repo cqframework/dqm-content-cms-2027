@@ -1,0 +1,125 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "98f67381-b2e6-464e-b589-6d438ad1f59f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "ea678b4a-0d3e-4a0e-84c8-fc9d68bb09eb-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "fe0276a2-44c2-4c7b-9773-3d8189631604"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#ea678b4a-0d3e-4a0e-84c8-fc9d68bb09eb-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient with BPH Dx, Initial and Followup USS Assessment and OV which has no start date for Encounter Period"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0771FHIRUrinarySymptomScoreBPH",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/fe0276a2-44c2-4c7b-9773-3d8189631604"
+    },
+    {
+      "reference": "Encounter/7d19595b-4e48-4f80-a3de-fd6bb1fee973"
+    },
+    {
+      "reference": "Condition/d49a2609-5db3-4c5d-bb9f-02268f509b04"
+    },
+    {
+      "reference": "Observation/6e2de9fa-fc1e-4017-9716-ad53510fab27"
+    },
+    {
+      "reference": "Observation/16cfd2d2-0348-4547-a669-3964ea8fe417"
+    }
+  ]
+}

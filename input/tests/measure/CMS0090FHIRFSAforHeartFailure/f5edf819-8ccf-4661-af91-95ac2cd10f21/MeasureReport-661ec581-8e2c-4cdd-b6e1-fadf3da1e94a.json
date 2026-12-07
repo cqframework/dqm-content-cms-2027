@@ -1,0 +1,134 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "661ec581-8e2c-4cdd-b6e1-fadf3da1e94a",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "872b21c1-82a5-4c60-a921-f11151f8ae87-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f5edf819-8ccf-4661-af91-95ac2cd10f21"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#872b21c1-82a5-4c60-a921-f11151f8ae87-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient has all PROMIS10 Assessments during the correct timeframe but all FSA are missing results."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS0090FHIRFSAforHeartFailure",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f5edf819-8ccf-4661-af91-95ac2cd10f21"
+    },
+    {
+      "reference": "Encounter/6933a45b-4376-4eda-89fd-8601ba9ba87a"
+    },
+    {
+      "reference": "Encounter/9c8a015d-200e-4614-8b5d-77ed853721b5"
+    },
+    {
+      "reference": "Condition/776af031-b989-488b-b81f-6594400cdce7"
+    },
+    {
+      "reference": "Observation/c38da0f8-edda-4141-817d-2ecba2c478b0"
+    },
+    {
+      "reference": "Observation/17cfcf75-dac8-45d5-b837-3a2ac8a17db5"
+    },
+    {
+      "reference": "Observation/dd7c8fc8-c725-40c2-9a74-3b94c20f2e76"
+    },
+    {
+      "reference": "Observation/ec0a983e-bbb6-467a-9c25-d133e60c20aa"
+    }
+  ]
+}

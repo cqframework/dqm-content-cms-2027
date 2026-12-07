@@ -1,0 +1,122 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "18417fac-3511-4e0d-8c8a-d40f0ab4a77c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "f208fa63-ae0d-46ce-a51d-ab0dfd497fe2-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "ea9c34ee-b50e-4d13-bd9c-ab2033d15717"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#f208fa63-ae0d-46ce-a51d-ab0dfd497fe2-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Elective hospitalization with procedure (general anesthesia) within first 3 days of encounter. Has encounter diagnosis for an obstetrical condition, so does not meet IPP. Must not have OB condition to be in IPP. "
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS1218FHIRHHRF",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Condition/a1424471-8587-4cd6-8abc-d0f03e8cf16f"
+    },
+    {
+      "reference": "Patient/ea9c34ee-b50e-4d13-bd9c-ab2033d15717"
+    },
+    {
+      "reference": "Procedure/c790f88d-d7bd-4a2a-b2d5-5452307cf0d6"
+    },
+    {
+      "reference": "Encounter/bb0b694b-cab2-47be-bb6a-edaacaceae2a"
+    }
+  ]
+}

@@ -45,6 +45,18 @@ To quickly reproduce the comparison results without running the CQL plugin:
 These use the cqf-skills skills' scripts, found in the Claude Code plugin cache or in a cqf-skills
 clone named by the `CQF_SKILLS` environment variable (see `cqf_skill.py`).
 
+`import_madie_test_cases.py` unpacks MADiE measure test case exports into
+`input/tests/measure/<library>/`, one folder per test case with one FHIR resource per file, and
+writes `Group-<library>.json` there with each test case patient as a member. It finds the measure
+from the test cases' MeasureReports. The test cases are brought in as exported, not checked:
+
+```
+python scripts/import_madie_test_cases.py bundles/mat/test-cases-clinician/*.zip bundles/mat/test-cases-hospital/*.zip
+```
+
+`extract_madie_export.py` runs it for a measure package whose test case export is in the matching
+`test-cases-*` folder.
+
 `make_test_case_zip.py` packages a folder of CQL test cases (one subfolder per case, one FHIR
 resource per JSON file, as the CQL VS Code extension reads them) as a zip for MADiE's test case
 import, in the layout of a MADiE export, and checks it against MADiE's import rules. It writes the

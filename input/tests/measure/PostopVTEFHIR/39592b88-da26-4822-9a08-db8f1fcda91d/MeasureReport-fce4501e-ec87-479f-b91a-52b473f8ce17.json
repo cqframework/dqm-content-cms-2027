@@ -1,0 +1,137 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "fce4501e-ec87-479f-b91a-52b473f8ce17",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "deef2bc0-81d7-4320-b459-a0d3ec944610-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "39592b88-da26-4822-9a08-db8f1fcda91d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#deef2bc0-81d7-4320-b459-a0d3ec944610-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Verifies patient underwent multiple procedures (epidural, knee joint replacement). Heparin administered post-op along with aPTT test. Meets numerator."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/PostopVTEFHIR",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/39592b88-da26-4822-9a08-db8f1fcda91d"
+    },
+    {
+      "reference": "Encounter/609a6f9e-9752-4305-b6f1-dab398b71270"
+    },
+    {
+      "reference": "Location/ea9615b9-3dfa-43a0-9b55-29269ee93957"
+    },
+    {
+      "reference": "Procedure/198d5bae-a8cc-4c32-a2e2-e76109adee50"
+    },
+    {
+      "reference": "Procedure/f5f99fb2-656b-4f06-a700-e23e794bccbf"
+    },
+    {
+      "reference": "Observation/3c445966-ce5a-4ef1-9a1d-edd618bffe84"
+    },
+    {
+      "reference": "MedicationAdministration/b4be24be-6054-471a-86ef-2655b11f65ed"
+    },
+    {
+      "reference": "Observation/460c2684-f0b4-4c4c-99d7-e7a56d698e9c"
+    },
+    {
+      "reference": "Observation/09c8b385-ff3e-4201-9215-9d8e0c01b021"
+    }
+  ]
+}

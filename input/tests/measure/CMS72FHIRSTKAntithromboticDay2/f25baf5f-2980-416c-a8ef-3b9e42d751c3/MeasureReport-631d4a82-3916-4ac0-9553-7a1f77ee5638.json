@@ -1,0 +1,147 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "631d4a82-3916-4ac0-9553-7a1f77ee5638",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "45a00c13-ca4e-4b5e-b86a-24719b17dd60-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "f25baf5f-2980-416c-a8ef-3b9e42d751c3"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#45a00c13-ca4e-4b5e-b86a-24719b17dd60-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "\"Patient receives antithrombotic in = 2 days after IP encounter starts.\nglobal.\"\"Hospitalization\"\" =(IP)\"\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/f25baf5f-2980-416c-a8ef-3b9e42d751c3"
+    },
+    {
+      "reference": "Encounter/86af0e20-e60c-4b08-9b2a-da81eea1380b"
+    },
+    {
+      "reference": "Claim/48c3c3e6-3bac-469d-8fb7-19b8683ff9a0"
+    },
+    {
+      "reference": "MedicationAdministration/65676061-dc66-4b2d-94dd-ef3773ba741f"
+    },
+    {
+      "reference": "Condition/08508c34-d61e-45bd-9e82-3f7216e2a9ae"
+    },
+    {
+      "reference": "Coverage/f160bc66-aba4-4a2f-a87c-ffac56aef399"
+    },
+    {
+      "reference": "Organization/2635a619-9eb3-4d90-a000-c77791b05ba6"
+    },
+    {
+      "reference": "Practitioner/e81ae308-a813-486c-9e94-2b66ff7c0c81"
+    }
+  ]
+}

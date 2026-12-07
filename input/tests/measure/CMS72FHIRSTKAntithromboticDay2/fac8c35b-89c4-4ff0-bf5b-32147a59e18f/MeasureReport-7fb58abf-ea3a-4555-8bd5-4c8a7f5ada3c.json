@@ -1,0 +1,153 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "7fb58abf-ea3a-4555-8bd5-4c8a7f5ada3c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/test-case-cqfm"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "0e211c36-df01-4de9-b5da-2c8224e9e443-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "fac8c35b-89c4-4ff0-bf5b-32147a59e18f"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#0e211c36-df01-4de9-b5da-2c8224e9e443-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Patient receives TPA during Obs. ED ends 1 min before Obs. Obs ends 1 min before IP start. Testing HospitalizationWithObservation function.\n"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CMS72FHIRSTKAntithromboticDay2",
+  "period": {
+    "start": "2028-01-01",
+    "end": "2028-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Denominator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator",
+                "display": "Denominator"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "DenominatorExclusion_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exclusion",
+                "display": "Denominator Exclusion"
+              }
+            ]
+          },
+          "count": 1
+        },
+        {
+          "id": "Numerator_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "numerator",
+                "display": "Numerator"
+              }
+            ]
+          },
+          "count": 0
+        },
+        {
+          "id": "DenominatorException_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "denominator-exception",
+                "display": "Denominator Exception"
+              }
+            ]
+          },
+          "count": 0
+        }
+      ],
+      "measureScore": {
+        "value": 0.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/fac8c35b-89c4-4ff0-bf5b-32147a59e18f"
+    },
+    {
+      "reference": "Encounter/64434179-06b4-4626-91f6-5572c2aaae09"
+    },
+    {
+      "reference": "Encounter/53774d02-2ef0-49b9-b083-eef0d434a27c"
+    },
+    {
+      "reference": "Encounter/8d09d1a7-67aa-4011-9991-110448c1bdfe"
+    },
+    {
+      "reference": "MedicationAdministration/0b24ee5a-c548-4578-9df5-86342b56996b"
+    },
+    {
+      "reference": "Condition/edb0c5ea-d1fb-4718-8e0b-aa0aed3b7bdf"
+    },
+    {
+      "reference": "Claim/9d6b4434-944d-42cb-969f-57844e1894f4"
+    },
+    {
+      "reference": "Coverage/713d9527-7e5f-4040-9527-6e657f54be42"
+    },
+    {
+      "reference": "Organization/440d42cd-d0fd-4bf9-be85-44f4cc660a7b"
+    },
+    {
+      "reference": "Practitioner/a700f1c3-40f0-4e26-9ddc-c55e51ade336"
+    }
+  ]
+}
