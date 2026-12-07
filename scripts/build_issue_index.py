@@ -70,6 +70,7 @@ COLUMNS = [
     (60, 'Markup and escaping problems in text', [MADIE, DEV]),
     (61, 'HTML in markdown fields', [MADIE]),
     (63, 'Inconsistent measurement periods in the test data', [DEV]),
+    (64, "v3-RoleCode versions VSAC lists that THO doesn't publish", [VSAC]),
 ]
 
 # Issues found from translator messages or by reading the logic: library or measure name -> issues.
@@ -110,6 +111,8 @@ LISTED = {
          'CMS1028FHIRPCSevereOBComps', 'PostopVTEFHIR', 'CMS1317AdvancedCarePlanningFHIR'],
     # 60: list and emphasis problems found once the fields render as markdown (comment on #60)
     60: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE', 'CMS1339FHIRGermline', 'NHSNHOB'],
+    # 64: the 'Intensive Care Unit' value set (1029.206, including 1029.394) uses v3-RoleCode
+    64: ['CQMCommon', 'CQMConcepts'],
     # 63: test case periods other than 2028, or CQL defaults that disagree with the test cases
     63: ['CMS0022FHIRPCSBPScreeningFollowUp', 'CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn',
          'CMS1173FHIRDiagnosticDelayVTE', 'CMSFHIR0529HybridHospitalWideReadmission',
@@ -120,7 +123,8 @@ LISTED = {
 MISSING_VALUE_SETS = ['2.16.840.1.113762.1.4.1248.492', '2.16.840.1.113762.1.4.1248.477',
                       '2.16.840.1.113762.1.4.1248.479', '2.16.840.1.113762.1.4.1248.498',
                       '2.16.840.1.113762.1.4.1248.493', '2.16.840.1.113762.1.4.1248.495',
-                      '2.16.840.1.113762.1.4.1248.478', '2.16.840.1.113762.1.4.1029.396']
+                      '2.16.840.1.113762.1.4.1248.478', '2.16.840.1.113762.1.4.1029.396',
+                      '2.16.840.1.113762.1.4.1190.63']
 # 48: SNOMED CT codes inactive in the terminology server's release
 INACTIVE_SNOMED = ['169331000', '258232002']
 
