@@ -1,0 +1,116 @@
+{: toc}
+
+### Summary
+
+Building this guide from the MADiE exports turned up problems in the content and in the tools that produce and publish it. Each one is logged as an issue in the [dqm-content-cms-2027 repository](https://github.com/cqframework/dqm-content-cms-2027/issues). This page explains each open issue, says who can address it, and shows which measures it affects.
+
+Most of the issues are with how MADiE exports content, and the MADiE team can fix them once for every measure. The rest are in particular measures or shared libraries, and the developers of those measures and libraries fix them in MADiE. A few are in US Quality Core, VSAC or the IG Publisher.
+
+Nothing here stops this guide from building. Each QA message an issue causes is annotated or suppressed in `input/ignoreWarnings.txt`, with a link to the issue. Where the content can't be used as exported, the extraction script works around the problem and records what it changed on the issue. The exported content itself is unchanged until it is fixed in MADiE and exported again.
+
+#### Issues that change what a measure computes
+
+Most of the issues affect validation, rendering or metadata. These affect what a measure computes or whether it runs, so they come first:
+
+* **CMS0136 and CMS0334 don't compile** ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)). They use functions that the shared library versions in this guide no longer have, so they have no ELM in this guide.
+* **CMS0074's three stratifiers all select the whole initial population** ([#32](https://github.com/cqframework/dqm-content-cms-2027/issues/32)).
+* **CMS0125 identifies right mastectomies by the SNOMED code for "Right"** ([#38](https://github.com/cqframework/dqm-content-cms-2027/issues/38)), so it misses those recorded with the right breast as their body site.
+* **CMS0646 and CMS1339 use inactive SNOMED CT codes** ([#48](https://github.com/cqframework/dqm-content-cms-2027/issues/48)), which current data won't contain.
+* **No measure has test cases** ([#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59)), so none of these problems, and no fix for them, can be checked against expected results.
+
+#### All issues
+
+{% include index-issues.xhtml %}
+
+A count such as "1 (+15 through a library)" means the problem is in one measure's own content and in a library that 15 more measures include.
+
+### Issues for the MADiE team
+
+These come from how MADiE exports a measure or library, not from what its developer entered. Fixing them in MADiE fixes them for every measure at the next export.
+
+* **[#4](https://github.com/cqframework/dqm-content-cms-2027/issues/4) Malformed depends-on canonicals.** MADiE puts its own base in front of canonicals that are already absolute, such as `https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1`. It also gives the US Quality Core model info a canonical that doesn't resolve. The IG Publisher replaces these entries when it compiles a library, so the published Libraries are correct unless the CQL doesn't compile.
+* **[#6](https://github.com/cqframework/dqm-content-cms-2027/issues/6) Libraries without a contact.** Libraries declare the cqm 2.0.0 `cqm-publishablelibrary` profile, which requires a `contact`, but have none.
+* **[#7](https://github.com/cqframework/dqm-content-cms-2027/issues/7) Measures without linkId extensions.** cqm 2.0.0 requires a linkId extension on each group and population. MADiE exports ids but no linkIds.
+* **[#8](https://github.com/cqframework/dqm-content-cms-2027/issues/8) Made-up identifier systems.** Identifiers use the systems `https://madie.cms.gov/login`, `https://madie.cms.gov/measure/shortName` and `https://madie.cms.gov/measure/cmsId`, which aren't defined anywhere. The first is a login page. MADiE should define them as NamingSystems or use established systems.
+* **[#9](https://github.com/cqframework/dqm-content-cms-2027/issues/9) Leading or trailing whitespace.** MADiE accepts and exports text with leading or trailing spaces, such as definition terms and steward URLs, which the FHIR validator warns about. MADiE should warn authors or trim the text. The developers of the affected measures should correct the text.
+* **[#13](https://github.com/cqframework/dqm-content-cms-2027/issues/13) CQL code name exported as the display.** For each direct-reference code, MADiE exports the code's CQL name as its display rather than the display declared in the CQL, for example `claim-active` for `fm-status#active`. This affects shared libraries (ClaimCommon, CQMConcepts and MedicationCommon) as well as the measures marked in the table.
+* **[#20](https://github.com/cqframework/dqm-content-cms-2027/issues/20) CQFMeasures profiles and extensions.** Measure packages use US CQFMeasures profiles and extensions, but MADiE's shared library test packages use the cqm 2.0.0 ones. This guide depends on cqm 2.0.0, so the validator can't find the CQFMeasures definitions. MADiE should export every measure with cqm 2.0.0. Only NHSNHOB already does.
+* **[#31](https://github.com/cqframework/dqm-content-cms-2027/issues/31) and [#40](https://github.com/cqframework/dqm-content-cms-2027/issues/40) Stratifiers and groups without a code.** The validator expects a code on each stratifier when a group has more than one population, and on each group when a measure has more than one group. MADiE exports neither.
+* **[#46](https://github.com/cqframework/dqm-content-cms-2027/issues/46) Organization URLs without a scheme.** Steward and developer URLs such as `www.aao.org` are exported as entered, so the page links to them don't resolve. MADiE should require `https://` or add it.
+* **[#50](https://github.com/cqframework/dqm-content-cms-2027/issues/50) Venue useContext.** The venue `useContext` has the wrong display (`Venue` rather than `Clinical Venue`) and a value from a CQFMeasures code system.
+* **[#51](https://github.com/cqframework/dqm-content-cms-2027/issues/51) Duplicate supplemental data ids.** CMS0529 uses the same 18 definitions as both supplemental data and risk adjustment factors, and MADiE gives both entries the same id.
+* **[#52](https://github.com/cqframework/dqm-content-cms-2027/issues/52) improvementNotation display.** CMS0529 and CMS0844 export `decrease` with the display `decrease`, not "Decreased score indicates improvement".
+* **[#56](https://github.com/cqframework/dqm-content-cms-2027/issues/56) UCUM system with a trailing slash.** NHSNHOB's scoring unit uses `http://unitsofmeasure.org/`, so the validator can't find the code system.
+* **[#60](https://github.com/cqframework/dqm-content-cms-2027/issues/60) Markup and escaping problems in text.** These include:
+  * MADiE's editor writes underlined text as `++text++`, which isn't markdown, so the `++` shows on the page.
+  * Plain-text fields carry markdown escapes such as `\&`.
+  * Most titles end in `FHIR` with no space before it.
+  * 31 measures have the publisher stored HTML-escaped (`Centers for Medicare &amp; Medicaid Services (CMS)`).
+  * A few measures have list and emphasis markup that doesn't render as intended.
+
+  The MADiE team can fix the editor and export problems. The developers of the affected measures should correct the text.
+* **[#61](https://github.com/cqframework/dqm-content-cms-2027/issues/61) HTML in markdown fields.** Supplemental data guidance is exported as HTML (`<p>...</p>`), and MADiE's editor adds `<br />` spacers between paragraphs. The publisher escapes the HTML, so the tags show as text on the pages.
+
+MADiE also exports a measure without copyright text as a `copyright` with only a data-absent-reason, which stops the IG Publisher ([#2](https://github.com/cqframework/dqm-content-cms-2027/issues/2)). Only the shared library test measures have this, so it isn't in the table. The extraction script removes the element.
+
+### Issues for measure developers
+
+These are in the content of particular measures, and their developers fix them in MADiE.
+
+* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 53 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0136 and CMS0334 still don't compile after the update:
+  * CMS0136 uses functions that CQMCommon 5.2.000 removed.
+  * CMS0334 calls PCMaternal 5.33.000's fluent functions on FHIR Encounters, but those functions now take US Quality Core Encounters.
+
+  Each measure should be updated in MADiE to the current library versions. The [CQMCommon Migration Assessment](cqmcommon-migration.html) covers the further move from CQMCommon to CQMConcepts and CQMElements.
+* **[#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) Value sets the terminology server lacks.** Eight value sets used by five measures aren't on tx.fhir.org, so they aren't expanded or validated. They may be new value sets that VSAC hasn't published yet. The developers should confirm that the value sets are published, and VSAC should publish any that aren't.
+* **[#27](https://github.com/cqframework/dqm-content-cms-2027/issues/27) Citation URL with unencoded `<` and `>`.** A CMS0056 citation links to a DOI containing `<` and `>`, which should be percent-encoded.
+* **[#32](https://github.com/cqframework/dqm-content-cms-2027/issues/32) Stratifier criteria.** CMS0074's three age stratifiers all use `Initial Population` as their criteria, rather than the `Stratification 1`–`3` definitions in its library.
+* **[#38](https://github.com/cqframework/dqm-content-cms-2027/issues/38) Wrong SNOMED code.** CMS0125 declares SNOMED 24028007 ("Right", a qualifier value) as "Entire right breast". It should use the SNOMED concept for the entire right breast.
+* **[#42](https://github.com/cqframework/dqm-content-cms-2027/issues/42) 'lte' in a LOINC display.** CMS0129 declares LOINC LA30794-4 with `lte` in place of `<=` in its display. The code is right, but the display should be LOINC's. The MADiE team may know what stopped the developer from using `<=`.
+* **[#48](https://github.com/cqframework/dqm-content-cms-2027/issues/48) Inactive SNOMED CT codes.** CMS0646 (169331000) and CMS1339 (258232002) use codes that are inactive in the current SNOMED CT release. They should be replaced with their active successors.
+* **[#49](https://github.com/cqframework/dqm-content-cms-2027/issues/49) Operands that hide other identifiers.** A function operand or query alias has the same name as another identifier in scope, which the translator warns about. The logic works, but renaming the operand makes it clearer. This affects the measures marked in the table, and two shared libraries: AlaraCommonFunctions (CMS1056, CMS1074 and CMS1206) and PCMaternal (CMS0334 and CMS1028).
+* **[#53](https://github.com/cqframework/dqm-content-cms-2027/issues/53) Code displays that differ from the code system.** Some declarations have a display that isn't the code system's, for example `'8480-6'` with `display 'Systolic BP'`. In CMS0877 and CMS1061 the code itself is wrong: `473010000` is declared as "Not applicable (qualifier value)", but 473010000 is "Hypersensitivity condition". Neither measure uses that code.
+* **[#57](https://github.com/cqframework/dqm-content-cms-2027/issues/57) Draft version.** NHSNHOB was exported from a draft, with the version `Draft based on 0.0.000`. It should be versioned in MADiE and exported again.
+* **[#58](https://github.com/cqframework/dqm-content-cms-2027/issues/58) Names that don't follow CMS####FHIR.** Measure and library names should start with the zero-padded CMS number followed by `FHIR`, for example `CMS0071FHIRSTKAnticoagAFFlutter`, not `CMS71FHIRSTKAnticoagAFFlutter`. 19 measures don't follow this convention. CMS1317's name also disagrees with its CMS ID (1340FHIR), and this guide lists it as CMS1340FHIR.
+* **[#59](https://github.com/cqframework/dqm-content-cms-2027/issues/59) No test cases.** The measure packages were exported without their test cases, so no measure in this guide can be checked against expected results. The test cases should be exported from MADiE alongside each package. The CMS0142 file in the exports holds its test cases rather than its measure package, so CMS0142 isn't in this guide.
+
+### Issues for shared library developers
+
+These are in the shared libraries' CQL, and the libraries' developers fix them in MADiE. Each measure that includes the library is affected.
+
+* **[#14](https://github.com/cqframework/dqm-content-cms-2027/issues/14) Made-up displays for the POA codes.** ClaimCommon declares the Present on Admission indicator codes with displays such as `'POA-Y'`, which the code system doesn't define. The displays should be dropped, or replaced with CMS's published descriptions. CMS1028 declares the same codes itself.
+* **[#15](https://github.com/cqframework/dqm-content-cms-2027/issues/15) ClaimCommon typo and hidden operand.** ClaimCommon declares `display 'Retrospetive Diagnosis'`, which should be "Retrospective Diagnosis". Several of its fluent functions also name their operand `claims`, which hides its own `claims()` function.
+* **[#49](https://github.com/cqframework/dqm-content-cms-2027/issues/49) Operands that hide other identifiers** in AlaraCommonFunctions and PCMaternal (see [measure developers](#issues-for-measure-developers)).
+
+### Issues for US Quality Core, VSAC and the IG Publisher
+
+* **[#22](https://github.com/cqframework/dqm-content-cms-2027/issues/22) US Quality Core: wrong display for task-code fulfill.** USQualityCoreCommon 0.5.0 declares `fulfill` with the display 'Fulfill', but the code system's display is 'Fulfill the focal request'. Every measure that uses the code carries the wrong display in its data requirements. This should be fixed in US Quality Core.
+* **[#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) VSAC: value sets the terminology server lacks** (see [measure developers](#issues-for-measure-developers)).
+* **[#5](https://github.com/cqframework/dqm-content-cms-2027/issues/5) IG Publisher: US Quality Core result types.** The publisher can't map US Quality Core types to FHIR types, so a library whose definitions return them gets no `dataRequirement` entries. Every measure in this guide uses US Quality Core. A fix to the IG Publisher is under review.
+
+### Measures and their issues
+
+The table shows, for each measure, the issues that affect it, grouped by who can address them. Hover over an issue number to see its title.
+
+* &#9679; marks a problem in the measure's own content: its Measure resource, its primary Library or its CQL.
+* &#9675; marks a problem in a library the measure includes, directly or through another library.
+
+{% include index-measure-issues.xhtml %}
+
+### Resolved issues
+
+These were found while building this guide and have since been fixed or merged into other issues:
+
+* [#3](https://github.com/cqframework/dqm-content-cms-2027/issues/3): CQMConcepts' EMER display. The CQL was right; this became [#13](https://github.com/cqframework/dqm-content-cms-2027/issues/13).
+* [#19](https://github.com/cqframework/dqm-content-cms-2027/issues/19): measures that didn't compile because they included other library versions. The extraction script now updates the includes; this became [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21).
+* [#54](https://github.com/cqframework/dqm-content-cms-2027/issues/54) and [#55](https://github.com/cqframework/dqm-content-cms-2027/issues/55): links from measure pages to logic definitions that didn't resolve. These were fixed in the page templates, upstream in [sample-content-ig](https://github.com/cqframework/sample-content-ig/pull/154).
+* [#62](https://github.com/cqframework/dqm-content-cms-2027/issues/62): the HTML-escaped publisher. This is now item 7 of [#60](https://github.com/cqframework/dqm-content-cms-2027/issues/60).
+
+### Method
+
+`scripts/build_issue_index.py` generates both tables:
+
+* Most issues are detected from the content as extracted: the Measure and Library resources and the CQL. For example, it finds the `++` markup, groups without codes, and codes whose exported display is their CQL name.
+* The issues that come from translator messages, or from reading the logic, are listed in the script from the issues and their comments: #14 (CMS1028), #15, #21, #22 (CMS0138), #27, #32, #38, #42, #49, #53 and the list problems of #60.
+
+Run the script again after extracting measures, and add any new issue to it.

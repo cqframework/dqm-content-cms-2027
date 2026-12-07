@@ -45,7 +45,8 @@ with the cqf-skills madie skill's madie_to_vscode.py, where <library> is the Mea
 
 Unlike -ExtractMatBundle, nothing is written next to the export: the zip is read in memory.
 
-At the end it runs build_indexes.py, which regenerates the Measures and Libraries page indexes.
+At the end it runs build_indexes.py, which regenerates the Measures and Libraries page indexes, and
+build_issue_index.py, which regenerates the tables on the Content Issues page.
 """
 import argparse
 import base64
@@ -342,7 +343,8 @@ def main():
         if export.endswith('-TestCases.zip'):
             continue
         rc |= extract(export, base, args) or 0
-    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_indexes.py')])
+    for script in ('build_indexes.py', 'build_issue_index.py'):
+        subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), script)])
     if UPGRADES:
         print(f'\n{len(UPGRADES)} include(s) updated to the version this IG keeps '
               '(record them on the "Library version issues" issue):')

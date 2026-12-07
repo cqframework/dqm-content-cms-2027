@@ -77,3 +77,19 @@ that the indexes are current:
 python scripts/build_indexes.py
 python scripts/build_indexes.py --check
 ```
+
+# Content Issues page tables
+
+`build_issue_index.py` writes the two tables that `input/pagecontent/content-issues.md` includes:
+`input/includes/index-issues.xhtml` (each open issue, who can address it, and how many measures it
+affects) and `input/includes/index-measure-issues.xhtml` (each measure and the issues that affect it).
+Most issues are detected from the extracted resources and CQL; those that come from translator
+messages or from reading the logic are listed by hand in the script's `LISTED`. When a new issue is
+logged, add it to `COLUMNS` with either a detector or its measures in `LISTED`.
+`extract_madie_export.py` runs it after `build_indexes.py`. To run it by hand, or to check it:
+
+```
+python scripts/build_issue_index.py
+python scripts/build_issue_index.py --check
+python scripts/build_issue_index.py --list
+```

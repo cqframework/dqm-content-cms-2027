@@ -2,7 +2,7 @@
 
 ### Measures
 
-The measures in this guide, by CMS identifier. The NHSN measures, which have no CMS identifier, follow.
+The measures in this guide, by CMS identifier. The NHSN measures, which have no CMS identifier, follow. [Content Issues](content-issues.html) lists the known problems in these measures and which measures each one affects.
 
 {% include index-measures.xhtml %}
 
