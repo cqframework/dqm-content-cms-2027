@@ -111,6 +111,6 @@ These were found while building this guide and have since been fixed or merged i
 `scripts/build_issue_index.py` generates both tables:
 
 * Most issues are detected from the content as extracted: the Measure and Library resources and the CQL. For example, it finds the `++` markup, groups without codes, and codes whose exported display is their CQL name.
-* The issues that come from translator messages, or from reading the logic, are listed in the script from the issues and their comments: #14 (CMS1028), #15, #21, #22 (CMS0138), #27, #32, #38, #42, #49, #53 and the list problems of #60.
+* The issues that come from translator messages, or from reading the logic, are listed in the script from the issues and their comments: #14 (CMS1028), #15, #21, #27, #32, #38, #42, #49, #53 and the list problems of #60.
 
 Run the script again after extracting measures, and add any new issue to it.

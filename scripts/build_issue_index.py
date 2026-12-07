@@ -96,8 +96,6 @@ LISTED = {
     # 32, 38, 42, 27: found by reading the measure
     # 15: ClaimCommon's own CQL
     15: ['ClaimCommon'],
-    # 22: also reported for CMS0138, whose effective data requirements carry the 'Fulfill' display
-    22: ['CMS0138FHIRTobaccoScrnCessation'],
     # 14: CMS1028's own POA codes are exported with the same displays (comment on #14)
     14: ['CMS1028FHIRPCSevereOBComps'],
     27: ['CMS0056FHIRFuncStatHipReplacement'],
