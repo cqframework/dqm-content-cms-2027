@@ -6,6 +6,13 @@ The measures in this guide, by CMS identifier. The NHSN measures, which have no 
 
 {% include index-measures.xhtml %}
 
+### Testing Manifests
+
+These manifest libraries are the "final draft" manifests for [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) the measures, one for the clinician measures and one for the hospital measures. Each lists its measures, and every library, value set and code system they depend on. A `crmi-referenceSource` extension on each dependency names the measures that use it. The manifests pin value sets to their latest version in VSAC, and code systems to the latest version VSAC supports, which the contained expansion parameters use.
+
+* [Clinician Measures Testing Manifest](Library-ClinicianMeasuresTestingManifest.html)
+* [Hospital Measures Testing Manifest](Library-HospitalMeasuresTestingManifest.html)
+
 ### Test Measures
 
 These measures carry the tests of the [Common libraries](libraries.html#common-libraries). They are not quality measures.

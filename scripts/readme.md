@@ -123,3 +123,16 @@ a Python with a working certificate store, such as python.org's (`py -3`).
 py -3 scripts/fetch_vsac_definitions.py
 python scripts/valueset_code_systems.py
 ```
+
+`build_testing_manifests.py` writes the testing manifest libraries
+(`input/resources/library/ClinicianMeasuresTestingManifest.json` and `HospitalMeasuresTestingManifest.json`),
+CRMI manifest libraries for testing the clinician and hospital measures. Each lists its measures (composed-of)
+and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
+for every measure that uses it. Value sets are at VSAC's latest version and code systems at the versions the
+expansion manifest pins, which the contained expansion parameters also carry. `artifact_dependencies.py`
+works out each measure's dependencies, following includes into the dependency packages' libraries. Run it
+after `fetch_vsac_definitions.py`:
+
+```
+python scripts/build_testing_manifests.py
+```

@@ -4,8 +4,8 @@ Usage, from the repo root (Python with a working certificate store, such as pyth
 
     py -3 scripts/fetch_vsac_definitions.py
 
-The value sets are those named by a `valueset` declaration in input/cql, or by a ValueSet canonical in
-input/resources/library or input/resources/measure, and every value set their definitions include
+The value sets are those named by a `valueset` declaration in input/cql, or by the dependency package
+libraries those include (artifact_dependencies.py), and every value set their definitions include
 (grouping value sets), followed recursively.
 
 Each is fetched at VSAC's latest version, with `GET https://cts.nlm.nih.gov/fhir/ValueSet/<oid>`,
@@ -31,6 +31,9 @@ import urllib.error
 import urllib.parse
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from artifact_dependencies import Dependencies  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 OUT = os.path.join(ROOT, 'input', 'vocabulary', 'valueset-definitions')
 VSAC = 'https://cts.nlm.nih.gov/fhir'
@@ -49,20 +52,9 @@ def api_key():
 
 
 def referenced_value_sets():
-    """{value set url: {artifact names}} from the CQL and the Library and Measure resources."""
-    found = {}
-    for path in glob.glob(os.path.join(ROOT, 'input', 'cql', '*.cql')):
-        with open(path, encoding='utf-8') as f:
-            text = f.read()
-        for url in re.findall(r"^\s*valueset\s+\"[^\"]+\"\s*:\s*'([^']+)'", text, re.M):
-            found.setdefault(url.split('|')[0], set()).add(os.path.basename(path)[:-4])
-    for folder in ('library', 'measure'):
-        for path in glob.glob(os.path.join(ROOT, 'input', 'resources', folder, '*.json')):
-            with open(path, encoding='utf-8') as f:
-                text = f.read()
-            for url in re.findall(r'"(https?://[^"]*/ValueSet/[^"|]+)(?:\|[^"]*)?"', text):
-                found.setdefault(url, set()).add(os.path.basename(path)[:-5])
-    return found
+    """{value set url: {artifact names}}: the value sets the libraries in input/cql declare, and those of the
+    dependency package libraries they include (see artifact_dependencies.py)."""
+    return Dependencies().all_valuesets()
 
 
 def file_name(url):

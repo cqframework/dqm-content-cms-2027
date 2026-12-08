@@ -40,6 +40,8 @@ def load(folder):
     for f in glob.glob(os.path.join(ROOT, 'input', 'resources', folder, '*.json')):
         with open(f, encoding='utf-8') as fh:
             r = json.load(fh)
+        if any(c.get('code') == 'asset-collection' for c in (r.get('type') or {}).get('coding', [])):
+            continue  # manifest libraries (build_testing_manifests.py) aren't CQL libraries
         out[r['id']] = r
     return out
 
