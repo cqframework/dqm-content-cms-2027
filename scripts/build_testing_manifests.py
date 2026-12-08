@@ -24,8 +24,13 @@ measures are tested. Each has:
   unversioned when VSAC doesn't have the value set), and code systems at the version
   input/resources/parameters/Parameters-manifest.json pins (VSAC's latest), else the one the IG Publisher
   chose (output/Parameters-manifest.json), else unversioned. Each dependency has a crmi-referenceSource
-  extension for each measure that depends on it: the Measure canonical|version as the artifact, and
-  `library` as the path, since a measure reaches its dependencies through its library.
+  extension for each artifact that references it: for each measure that depends on it, the Measure
+  canonical|version as the artifact and `library` as the path, since a measure reaches its dependencies
+  through its library; and for a value set that a grouping value set includes (or excludes), the grouping
+  value set's canonical|version as the artifact and `compose.include.valueSet` (or `compose.exclude.valueSet`)
+  as the path. A member value set cites the measures only if they reference it directly, so the members of
+  a value set, which fetch_vsac_expansions.py needs to expand it at the pinned versions, are the value sets
+  that cite it.
 * A contained Parameters (cqf-expansionParameters) with a system-version for each code system the value
   sets' definitions use, and a default-valueset-version for each value set, at the versions above.
 
@@ -157,15 +162,21 @@ def effective_dependencies(deps, measure, canonicals):
     return out
 
 
-def reference_source(measure_canonical):
+def reference_source(artifact, path):
     return {'url': REFERENCE_SOURCE, 'extension': [
-        {'url': 'artifact', 'valueCanonical': measure_canonical},
-        {'url': 'path', 'valueString': 'library'},
+        {'url': 'artifact', 'valueCanonical': artifact},
+        {'url': 'path', 'valueString': path},
     ]}
 
 
+def valueset_key(deps, url):
+    """url|version at VSAC's latest version, or url when VSAC doesn't have the value set."""
+    entry = deps.valueset_index.get(url)
+    return f'{url}|{entry["version"]}' if entry and entry.get('version') else url
+
+
 def build(deps, measures, built, canonicals, versions, name, title, kind):
-    composed, users = [], {}   # users: dependency canonical -> {measure canonical}
+    composed, users = [], {}   # users: (kind, dependency canonical) -> {(artifact canonical, path)}
     vs_systems, displays = set(), {}
     for m in sorted(measures, key=lambda m: b.cms_key(b.cms_id(m) or m['name'])):
         # a version that isn't a valid canonical version (NHSNHOB's 'Draft based on 0.0.000', #57) is left off
@@ -180,22 +191,30 @@ def build(deps, measures, built, canonicals, versions, name, title, kind):
             vs_systems |= used
             systems |= used
             vs = deps.definition(url)
-            entry = deps.valueset_index.get(url)
-            key = f'{url}|{entry["version"]}' if entry and entry.get('version') else url
+            key = valueset_key(deps, url)
             if vs is not None and vs.get('title'):
                 displays[key] = f'Value set {vs["title"]}'
-            users.setdefault(('2-valueset', key), set()).add(canonical)
+            users.setdefault(('2-valueset', key), set())
+            if url in found['valuesets']:
+                users[('2-valueset', key)].add((canonical, 'library'))
+            # the value sets this one's definition includes or excludes cite it as their source
+            compose = (vs or {}).get('compose') or {}
+            for part_name in ('include', 'exclude'):
+                for part in compose.get(part_name, []):
+                    for ref in part.get('valueSet', []):
+                        member = valueset_key(deps, ref.split('|')[0])
+                        users.setdefault(('2-valueset', member), set()).add((key, f'compose.{part_name}.valueSet'))
         for lib in found['libraries']:
-            users.setdefault(('1-library', lib), set()).add(canonical)
+            users.setdefault(('1-library', lib), set()).add((canonical, 'library'))
             displays.setdefault(lib, 'Library ' + lib.split('|')[0].rsplit('/', 1)[-1])
         for system in systems:
             key = f'{system}|{versions[system]}' if versions.get(system) else system
-            users.setdefault(('3-codesystem', key), set()).add(canonical)
+            users.setdefault(('3-codesystem', key), set()).add((canonical, 'library'))
             displays.setdefault(key, 'Code system ' + system)
 
     dependencies = []
     for (kind_order, key), measures_using in sorted(users.items()):
-        entry = {'extension': [reference_source(c) for c in sorted(measures_using)],
+        entry = {'extension': [reference_source(a, path) for a, path in sorted(measures_using)],
                  'type': 'depends-on'}
         if key in displays:
             entry['display'] = displays[key]
