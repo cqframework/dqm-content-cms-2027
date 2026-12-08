@@ -138,3 +138,17 @@ contained expansion parameters carry a `system-version` for each value set code 
 ```
 python scripts/build_testing_manifests.py
 ```
+
+# Value set expansions
+
+`fetch_vsac_expansions.py` expands, with VSAC's `$expand`, every VSAC value set the testing manifests list, at the
+version their `default-valueset-version` parameters pin and with their `system-version` code system versions. It
+fetches every page, so the expansions are complete, not cut off at 1000 codes. It writes them to
+`input/vocabulary/valueset/expansions` (ignored by git), where the VS Code CQL extension finds them. VSAC expands a
+grouping value set's members at their latest versions, and the script warns when that isn't the pinned version. The
+manifests list each member too, so each is also expanded on its own. Run it after `build_testing_manifests.py`,
+with the VSAC API key in `VSAC_API_KEY` or `~/.vsac-api-key`:
+
+```
+py -3 scripts/fetch_vsac_expansions.py [--refresh]
+```

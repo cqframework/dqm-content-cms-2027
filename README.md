@@ -54,7 +54,16 @@ This repository is setup like any HL7 FHIR IG project but also includes the CQL 
                    |-- ...
        |-- vocabulary
            |-- valueset
-               |-- external
+               |-- expansions
+```
+
+`input/vocabulary/valueset/expansions` holds complete VSAC expansions for running the measures in the VS Code
+CQL extension. It is not committed: VSAC content is licensed. Populate it with a VSAC API key, at the value set
+and code system versions the testing manifests pin (see [scripts/readme.md](scripts/readme.md)):
+
+```
+py -3 scripts/fetch_vsac_definitions.py
+py -3 scripts/fetch_vsac_expansions.py
 ```
 
 ## Extracting MAT Packages
