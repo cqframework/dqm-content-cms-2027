@@ -43,9 +43,9 @@ py -3 scripts/fetch_vsac_expansions.py
 
 Nine value sets the measures use aren't in VSAC
 ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)). They have no expansion.
-See [scripts/readme.md](scripts/readme.md) for details of each script, and the guide's
-[Manifest Guidance](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/manifest-guidance.html) page for the
-manifests and how to retrieve expansions with them.
+See [scripts/readme.md](scripts/readme.md) for details of each script, and the
+[Manifest](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) section of the
+guide's Terminology page for the manifests and how to retrieve expansions with them.
 
 ## Repository Structure
 
