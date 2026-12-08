@@ -72,6 +72,7 @@ COLUMNS = [
     (63, 'Inconsistent measurement periods in the test data', [DEV]),
     (64, "v3-RoleCode versions VSAC lists that THO doesn't publish", [VSAC]),
     (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
+    (66, "Publisher won't keep the manifest's value set pins (worked around with pin-none)", [PUB]),
 ]
 
 # Issues found from translator messages or by reading the logic: library or measure name -> issues.
@@ -209,7 +210,7 @@ def library_issues(lib, cql):
 
 def measure_issues(m):
     """Issues found in one Measure resource."""
-    found = set()
+    found = {66}   # 66: every measure's value set versions are pinned through the pin-none workaround
     if any(r.get('resource', '').find('madie.cms.gov/http') >= 0
            for c in m.get('contained', []) for r in c.get('relatedArtifact', [])):
         found.add(4)

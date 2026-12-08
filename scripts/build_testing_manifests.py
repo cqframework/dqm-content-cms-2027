@@ -318,7 +318,7 @@ def pin_valueset_versions(deps):
     The IG's pin-canonicals is pin-none: with pin-all or pin-multiples, the publisher pins each unversioned
     reference at the version it resolves from its packages, and fails when the manifest pins another. The
     system-version and default-canonical-version parameters it would otherwise add are kept in the file by
-    hand."""
+    hand. This works around a publisher regression (#66): go back to pin-all when it's fixed."""
     with open(IG_MANIFEST, encoding='utf-8') as f:
         manifest = json.load(f)
     kept = [p for p in manifest.get('parameter', []) if p.get('name') != 'default-valueset-version']

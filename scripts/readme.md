@@ -140,7 +140,8 @@ parameters (`input/resources/parameters/Parameters-manifest.json`), replacing th
 `system-version` entries. Without these pins, the build takes value set versions from the `us.nlm.vsac`
 package, which are often older than VSAC's. The guide sets `pin-canonicals` to `pin-none`, because the
 publisher's own pinning would pin the package versions and fail on the conflict, so the profile
-(`default-canonical-version`) and HL7 code system pins it used to add are kept in that file by hand. Run it after `fetch_vsac_definitions.py` and a build:
+(`default-canonical-version`) and HL7 code system pins it used to add are kept in that file by hand. This works around a publisher regression
+([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)); the guide goes back to `pin-all` once it's fixed. Run it after `fetch_vsac_definitions.py` and a build:
 
 ```
 python scripts/build_testing_manifests.py

@@ -75,7 +75,7 @@ The following expansion parameters are used when expanding value sets in this im
 >
 > Without these pins, the build doesn't take a value set's version from VSAC. It takes it from the `us.nlm.vsac` package that this guide's dependencies bring in. For many value sets that version is years older than VSAC's: Encounter Inpatient was 20200307, while VSAC has 20260210. In the last build without the pins, 48 value sets the measures use had an older version in the guide's published manifest than in the testing manifests. Pinning every value set keeps the published manifest in step with the versions the measures are tested against.
 >
-> The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build adds a pin for each unversioned reference at the version it finds in its packages, and stops with an error when the manifest already pins another version. So these parameters also pin, by hand, the versions of the profiles and HL7 code systems that the build used to pin itself.
+> The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build adds a pin for each unversioned reference at the version it finds in its packages, and stops with an error when the manifest already pins another version. So these parameters also pin, by hand, the versions of the profiles and HL7 code systems that the build used to pin itself. Pinning in the input manifest used to work. This is a publisher regression ([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)), and this approach is a workaround until the publisher is fixed.
 >
 > The value set pins are generated together with the testing manifests, from VSAC's latest definitions.
 
