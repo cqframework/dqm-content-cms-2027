@@ -19,7 +19,7 @@
 ### Manifest
 {: #manifest}
 
-This guide has two testing manifests. They pin the terminology the measures are tested with: one manifest for the clinician measures, one for the hospital measures. They follow the [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manifest_guidance.html) of the CMS QMD IG, and are the "final draft" manifests for [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) described in the QM IG.
+This guide has two testing manifests. They pin the terminology the measures are tested with: one manifest for the clinician measures, one for the hospital measures. They follow the [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manifest_guidance.html) of the CMS QMD IG, and are draft manifests for [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) as described in the QM IG. As draft manifests, they pin each value set at the latest version available in VSAC, drafts included.
 
 * [Clinician Measures Testing Manifest](Library-ClinicianMeasuresTestingManifest.html)
 * [Hospital Measures Testing Manifest](Library-HospitalMeasuresTestingManifest.html)
@@ -35,13 +35,14 @@ Each manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structur
   * the code systems that the value set definitions use.
 * **Versions.**
   * Libraries are at the versions this guide includes.
-  * Value sets are at their latest version in VSAC.
-  * Code systems are at the latest version VSAC supports. This guide's [expansion parameters](#expansion-parameters) pin the same code system and value set versions. A few HL7 code systems use the versions the build resolved.
-  * Value sets that VSAC doesn't have are unversioned ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).
+  * Value sets are at the latest version available in VSAC, drafts included. A value set with a draft is pinned at `draft`, VSAC's version for it. This includes value sets that exist in VSAC only as drafts ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).
+  * Code systems are at the latest version VSAC supports. This guide's [expansion parameters](#expansion-parameters) pin the same code system versions. A few HL7 code systems use the versions the build resolved.
+  * A value set that VSAC doesn't have at all is unversioned ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).
 * **Sources.** A `crmi-referenceSource` extension on each dependency names an artifact that references it:
   * For a measure's dependency, it names the measure, with the path `library`.
   * For a value set that a grouping value set includes, it names the grouping value set, with the path `compose.include.valueSet`.
 * **Expansion parameters.** A contained Parameters resource, which the `cqf-expansionParameters` extension references, has these parameters:
+  * `activeOnly` and `includeDraft`, both `true`: expansions include active codes only, and drafts are used;
   * a `system-version` for each code system the value sets use;
   * a `default-valueset-version` for each value set.
 
@@ -56,11 +57,13 @@ For each value set with a `default-valueset-version` parameter, request VSAC's e
 ```
 GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
     ?valueSetVersion=[the value set's default-valueset-version]
+    &activeOnly=[the activeOnly parameter]
     &system-version=[each system-version parameter]
     &canonicalVersion=[each member's default-valueset-version, for a grouping value set]
     &count=1000&offset=[0, 1000, ...]
 ```
 
+* **Drafts.** VSAC expands a draft with `valueSetVersion=draft`. VSAC doesn't accept `includeDraft` together with `valueSetVersion`, and doesn't accept a draft as a `canonicalVersion`. So when a grouping value set has a member pinned at `draft`, leave out `valueSetVersion` and that member's `canonicalVersion`, and pass `includeDraft=true`. VSAC then expands the grouping value set's latest version, using its members' drafts. Check that the version it expands is the one the manifest pins. Without `includeDraft`, VSAC uses only released versions. Its default for `activeOnly` is `true`.
 * **Grouping value set members.** A grouping value set's members are the value set dependencies whose `crmi-referenceSource` names it. VSAC takes their versions as `canonicalVersion`; it rejects `default-valueset-version`. Without them, VSAC expands the members at their latest versions, whatever the manifest pins.
 * **Paging.** VSAC returns at most 1000 codes a request. Request pages until the codes received reach the expansion's `total`.
 
@@ -71,12 +74,8 @@ The [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manife
 
 The following expansion parameters are used when expanding value sets in this implementation guide:
 
-> **Why every value set is pinned.** These parameters pin the code systems, and they pin every VSAC value set this guide references, with the members of the grouping value sets. Each value set is pinned at its latest version in VSAC, the same version the [testing manifests](#manifest) pin.
+> **Why no value set is pinned.** These parameters set `activeOnly` and `includeDraft` to `true`, as the [testing manifests](#manifest) do, and pin the code system versions. They don't pin value set versions. So each value set is expanded at the latest version available, drafts included. The testing manifests record those versions as their pins.
 >
-> Without these pins, the build doesn't take a value set's version from VSAC. It takes it from the `us.nlm.vsac` package that this guide's dependencies bring in. For many value sets that version is years older than VSAC's: Encounter Inpatient was 20200307, while VSAC has 20260210. In the last build without the pins, 48 value sets the measures use had an older version in the guide's published manifest than in the testing manifests. Pinning every value set keeps the published manifest in step with the versions the measures are tested against.
->
-> The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build adds a pin for each unversioned reference at the version it finds in its packages, and stops with an error when the manifest already pins another version. So these parameters also pin, by hand, the versions of the profiles and HL7 code systems that the build used to pin itself. Pinning in the input manifest used to work. This is a publisher regression ([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)), and this approach is a workaround until the publisher is fixed.
->
-> The value set pins are generated together with the testing manifests, from VSAC's latest definitions.
+> The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build would pin each value set at the version in the `us.nlm.vsac` package that this guide's dependencies bring in, not VSAC's. For many value sets that version is years older: Encounter Inpatient is 20200307 in the package, while VSAC has 20260210. The publisher also stops with an error when the manifest pins a different version from the package's. That is a publisher regression: pinning in the input manifest used to work ([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)). Until the publisher is fixed, these parameters pin by hand the versions of the profiles and HL7 code systems that the build used to pin itself.
 
 {% include expansion-params.xhtml %}

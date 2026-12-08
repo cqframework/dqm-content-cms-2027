@@ -110,9 +110,11 @@ python scripts/build_issue_index.py --list
 
 # Value set definitions and their code systems
 
-`fetch_vsac_definitions.py` downloads VSAC's latest definition (its `compose`, not an expansion) of every
-value set the libraries and measures reference, and of every value set those include, into
-`input/vocabulary/valueset-definitions/`. That folder is not in the repository, because VSAC content
+`fetch_vsac_definitions.py` downloads VSAC's latest released definition (its `compose`, not an expansion) of
+every value set the libraries and measures reference, and of every value set those include, into
+`input/vocabulary/valueset-definitions/`. VSAC doesn't serve a draft's definition, so it also asks VSAC for each
+value set's latest available version, drafts included (`$expand?includeDraft=true`), which is `draft` when the
+value set has one. `index.json` records both, as `version` and `latest`. That folder is not in the repository, because VSAC content
 needs a UMLS licence. The script reads a VSAC API key from `VSAC_API_KEY` or `~/.vsac-api-key`. It needs
 a Python with a working certificate store, such as python.org's (`py -3`).
 
@@ -131,17 +133,18 @@ and every library, value set and code system they depend on (depends-on), each w
 for every measure that uses it. A value set that a grouping value set includes cites the grouping value set
 instead, with the path `compose.include.valueSet`, so the manifest records each grouping value set's members. A measure's dependencies are those in its effective data requirements in the
 build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
-library and the code systems its value sets' definitions use. Value sets are at VSAC's latest version and code
-systems at the versions the expansion manifest pins, else those in `output/Parameters-manifest.json`. The
-contained expansion parameters carry a `system-version` for each value set code system and a
-`default-valueset-version` for each value set. The script also writes a `default-valueset-version` for each
-VSAC value set the guide references, and for each grouping value set member, into the guide's own expansion
-parameters (`input/resources/parameters/Parameters-manifest.json`), replacing the ones there and keeping the
-`system-version` entries. Without these pins, the build takes value set versions from the `us.nlm.vsac`
-package, which are often older than VSAC's. The guide sets `pin-canonicals` to `pin-none`, because the
-publisher's own pinning would pin the package versions and fail on the conflict, so the profile
-(`default-canonical-version`) and HL7 code system pins it used to add are kept in that file by hand. This works around a publisher regression
-([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)); the guide goes back to `pin-all` once it's fixed. Run it after `fetch_vsac_definitions.py` and a build:
+library and the code systems its value sets' definitions use. These are draft manifests:
+value sets are at the latest version available in VSAC, drafts included, and code systems at the versions the
+expansion manifest pins, else those in `output/Parameters-manifest.json`. The contained expansion parameters
+carry `activeOnly` and `includeDraft` (both true), a `system-version` for each value set code system and a
+`default-valueset-version` for each value set. The script also sets `activeOnly` and `includeDraft` in the
+guide's own expansion parameters (`input/resources/parameters/Parameters-manifest.json`) and removes any
+`default-valueset-version` there, keeping the other entries, so the build expands the latest versions too. The
+guide sets `pin-canonicals` to `pin-none`, because the publisher's own pinning would pin value sets at the
+`us.nlm.vsac` package's versions, often years older than VSAC's, and doesn't honour other versions pinned in the
+manifest ([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)). So the profile
+(`default-canonical-version`) and HL7 code system pins it used to add are kept in that file by hand, until the
+publisher is fixed. Run it after `fetch_vsac_definitions.py` and a build:
 
 ```
 python scripts/build_testing_manifests.py
@@ -152,7 +155,10 @@ python scripts/build_testing_manifests.py
 `fetch_vsac_expansions.py` expands, with VSAC's `$expand`, every VSAC value set the testing manifests list, at the
 version their `default-valueset-version` parameters pin and with their `system-version` code system versions. For a
 grouping value set it also passes each member's pinned version, as `canonicalVersion` (VSAC's name for it; VSAC
-doesn't take `default-valueset-version`). The members are the value sets whose `crmi-referenceSource` in the
+doesn't take `default-valueset-version`), and it passes `activeOnly`. VSAC doesn't take `includeDraft` with
+`valueSetVersion`, nor a draft as a `canonicalVersion`: a value set pinned at `draft` is expanded with
+`valueSetVersion=draft`, and a grouping value set with a member pinned at `draft` with `includeDraft=true` and no
+version, checking that VSAC expands the pinned version. The members are the value sets whose `crmi-referenceSource` in the
 manifest names the grouping value set. It fetches every page, so the expansions are complete, not cut off at 1000
 codes. It writes them to `input/vocabulary/valueset/expansions` (ignored by git), where the VS Code CQL extension
 finds them. Run it after `build_testing_manifests.py`,

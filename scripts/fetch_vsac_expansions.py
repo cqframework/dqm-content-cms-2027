@@ -8,18 +8,29 @@ Everything comes from the testing manifests (build_testing_manifests.py,
 input/resources/library/*TestingManifest.json):
 
 * the value sets, and their versions: the `default-valueset-version` parameters of the contained expansion
-  parameters;
+  parameters, the latest available version, `draft` for a value set with a draft;
 * the code system versions to expand with: the `system-version` parameters;
+* `activeOnly` and `includeDraft`, passed to VSAC (both true);
 * the members of a grouping value set: the value set dependencies whose crmi-referenceSource names the grouping
   value set as the artifact, with the path `compose.include.valueSet` (or `compose.exclude.valueSet`).
 
 Each value set is expanded by VSAC, `GET https://cts.nlm.nih.gov/fhir/ValueSet/<oid>/$expand` with
-`valueSetVersion`, a `system-version` for each pinned code system, and, for a grouping value set, a
+`activeOnly`, a `system-version` for each pinned code system, and, for a grouping value set, a
 `canonicalVersion` for each of its members (and theirs), at the versions the manifests pin. VSAC doesn't take
 `default-valueset-version`, but takes the member versions as `canonicalVersion`; without them it expands the
-members at their latest versions. Passing only a value set's own members keeps the request short. VSAC returns
-at most 1000 codes a page, so each expansion is fetched page by page, and is complete. The expansion's
-parameters record the versions it was made with, the member versions as `default-valueset-version`.
+members at their latest versions. Passing only a value set's own members keeps the request short.
+
+VSAC doesn't take `includeDraft` with `valueSetVersion`, nor a draft as a `canonicalVersion`. So:
+
+* a value set pinned at `draft` is expanded with `valueSetVersion=draft`;
+* a grouping value set with a member pinned at `draft` is expanded with `includeDraft` and no version, the
+  other members pinned with `canonicalVersion`, and the version VSAC expands is checked against the pin;
+* any other value set is expanded with `valueSetVersion` (no draft can then be reached, so includeDraft
+  makes no difference).
+
+VSAC returns at most 1000 codes a page, so each expansion is fetched page by page, and is complete. The
+expansion's parameters record the versions it was made with, the member versions as
+`default-valueset-version`, and activeOnly and includeDraft.
 
 Each expansion is saved as input/vocabulary/valueset/expansions/ValueSet-<oid>.json, where the VS Code CQL
 extension finds it (the IG Publisher doesn't read subfolders of input/vocabulary/valueset). That folder is
@@ -60,6 +71,7 @@ class Manifests:
         self.valuesets = {}      # value set url -> pinned version
         self.systems = {}        # code system url -> pinned version
         self.members = {}        # grouping value set url -> {(member url, 'include' or 'exclude')}
+        self.flags = {}          # activeOnly, includeDraft -> value
         self.unversioned = set()
         self.problems = []
         paths = sorted(glob.glob(MANIFESTS))
@@ -81,6 +93,11 @@ class Manifests:
                     if e['url'].endswith('/cqf-expansionParameters')), None)
         params = next((c for c in library.get('contained', []) if ref == '#' + c.get('id', '')), {})
         for p in params.get('parameter', []):
+            if p['name'] in ('activeOnly', 'includeDraft'):
+                if self.flags.get(p['name'], p['valueBoolean']) != p['valueBoolean']:
+                    self.problems.append(f'{p["name"]} is both true and false')
+                self.flags[p['name']] = p['valueBoolean']
+                continue
             target = {'default-valueset-version': self.valuesets, 'system-version': self.systems}.get(p['name'])
             if target is not None:
                 self.pin(target, p.get('valueCanonical', ''))
@@ -149,11 +166,14 @@ class Expander:
         with urllib.request.urlopen(request, timeout=300) as response:
             return json.load(response)
 
+    def flags(self):
+        return [{'name': n, 'valueBoolean': v} for n, v in sorted(self.manifests.flags.items())]
+
     def parameters(self, url):
         """The expansion parameters a value set's expansion is made with."""
         version = self.manifests.valuesets[url]
         members = sorted(self.manifests.descendants(url))
-        return [{'name': 'valueSetVersion', 'valueString': version}] + [
+        return [{'name': 'valueSetVersion', 'valueString': version}] + self.flags() + [
             {'name': 'system-version', 'valueCanonical': s} for s in self.systems] + [
             {'name': 'default-valueset-version', 'valueCanonical': f'{m}|{self.manifests.valuesets[m]}'}
             for m in members if m in self.manifests.valuesets]
@@ -173,15 +193,28 @@ class Expander:
         except (urllib.error.URLError, TimeoutError) as e:
             return f'{type(e).__name__}: {e}'
 
+    def query(self, url, version):
+        """The $expand parameters, but for paging: see the module docstring for the drafts."""
+        members = {m: self.manifests.valuesets[m] for m in self.manifests.descendants(url)
+                   if m in self.manifests.valuesets}
+        flags = self.manifests.flags
+        draft_member = any(v == 'draft' for v in members.values())
+        if draft_member and flags.get('includeDraft') and version != 'draft':
+            first = [('includeDraft', 'true')]
+        else:
+            first = [('valueSetVersion', version)]
+        if 'activeOnly' in flags:
+            first.append(('activeOnly', str(flags['activeOnly']).lower()))
+        return first + [('system-version', s) for s in self.systems] + [
+            ('canonicalVersion', f'{m}|{v}') for m, v in sorted(members.items()) if v != 'draft']
+
     def vsac_expand(self, url, version):
         oid = url.rsplit('/', 1)[-1]
         contains, vs, total = [], None, 0
+        query = self.query(url, version)
         while True:
             page = self.get(f'ValueSet/{urllib.parse.quote(oid)}/$expand',
-                            [('valueSetVersion', version)] + [('system-version', s) for s in self.systems]
-                            + [('canonicalVersion', f'{m}|{self.manifests.valuesets[m]}')
-                               for m in sorted(self.manifests.descendants(url)) if m in self.manifests.valuesets]
-                            + [('count', PAGE), ('offset', len(contains))])
+                            query + [('count', PAGE), ('offset', len(contains))])
             if page.get('resourceType') != 'ValueSet':
                 return f'not a ValueSet: {page.get("resourceType")}'
             vs = vs or page

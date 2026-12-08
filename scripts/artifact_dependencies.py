@@ -145,7 +145,7 @@ class Dependencies:
         if url not in self.definitions:
             entry = self.valueset_index.get(url)
             vs = None
-            if entry and os.path.isfile(os.path.join(DEFS, entry['file'])):
+            if entry and entry.get('file') and os.path.isfile(os.path.join(DEFS, entry['file'])):
                 with open(os.path.join(DEFS, entry['file']), encoding='utf-8') as f:
                     vs = json.load(f)
             self.definitions[url] = vs

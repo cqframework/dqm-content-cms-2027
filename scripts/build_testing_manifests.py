@@ -7,8 +7,8 @@ Usage, from the repo root, after fetch_vsac_definitions.py:
 Writes input/resources/library/ClinicianMeasuresTestingManifest.json and
 HospitalMeasuresTestingManifest.json: CRMI manifest libraries (crmi-manifestlibrary 2.0.0) for the testing
 phase described in the cqm IG (https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing), the
-"final draft" manifest that fixes the code system versions used to expand the value sets while the
-measures are tested. Each has:
+draft manifest that fixes the code system versions used to expand the value sets while the measures are
+tested, and the value set versions at the latest available, drafts included. Each has:
 
 * relatedArtifact composed-of for each measure in the set, as canonical|version (only the canonical when
   the version isn't a valid canonical version, as NHSNHOB's 'Draft based on 0.0.000' isn't). The clinician measures
@@ -20,8 +20,9 @@ measures are tested. Each has:
   dependencies of the expressions the measure evaluates (see effective_dependencies for the two measures
   whose CQL doesn't compile here), plus the measure's primary library, the value sets
   the value sets' definitions include, and the code systems the definitions use. Libraries are at the
-  versions included, value sets at VSAC's latest version (from input/vocabulary/valueset-definitions;
-  unversioned when VSAC doesn't have the value set), and code systems at the version
+  versions included, value sets at VSAC's latest available version, drafts included, `draft` for a value
+  set with a draft (from input/vocabulary/valueset-definitions; unversioned when VSAC doesn't have the
+  value set), and code systems at the version
   input/resources/parameters/Parameters-manifest.json pins (VSAC's latest), else the one the IG Publisher
   chose (output/Parameters-manifest.json), else unversioned. Each dependency has a crmi-referenceSource
   extension for each artifact that references it: for each measure that depends on it, the Measure
@@ -31,12 +32,13 @@ measures are tested. Each has:
   as the path. A member value set cites the measures only if they reference it directly, so the members of
   a value set, which fetch_vsac_expansions.py needs to expand it at the pinned versions, are the value sets
   that cite it.
-* A contained Parameters (cqf-expansionParameters) with a system-version for each code system the value
-  sets' definitions use, and a default-valueset-version for each value set, at the versions above.
+* A contained Parameters (cqf-expansionParameters) with activeOnly and includeDraft true, a system-version
+  for each code system the value sets' definitions use, and a default-valueset-version for each value set,
+  at the versions above. This is a draft manifest: its value set versions are the latest available.
 
-It also pins the same value set versions in the IG's own expansion parameters,
-input/resources/parameters/Parameters-manifest.json (see pin_valueset_versions), so that the guide's
-published manifest agrees with the testing manifests.
+It also sets activeOnly and includeDraft in the IG's own expansion parameters,
+input/resources/parameters/Parameters-manifest.json, which pin no value set versions (see
+set_ig_expansion_flags).
 
 Run it after a build (_genonce), so the output measures and manifest are current.
 """
@@ -59,6 +61,8 @@ REFERENCE_SOURCE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referen
 EXPANSION_PARAMETERS = 'http://hl7.org/fhir/StructureDefinition/cqf-expansionParameters'
 EFFECTIVE_DATA_REQUIREMENTS = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements'
 OUTPUT = os.path.join(ROOT, 'output')
+# A draft manifest: value sets are expanded at the latest version available, drafts included, active codes only
+EXPANSION_FLAGS = [{'name': 'activeOnly', 'valueBoolean': True}, {'name': 'includeDraft', 'valueBoolean': True}]
 IG_MANIFEST = os.path.join(ROOT, 'input', 'resources', 'parameters', 'Parameters-manifest.json')
 SETS = [
     ('ClinicianMeasuresTestingManifest', 'Clinician Measures Testing Manifest', 'measures-clinician',
@@ -175,9 +179,11 @@ def reference_source(artifact, path):
 
 
 def valueset_key(deps, url):
-    """url|version at VSAC's latest version, or url when VSAC doesn't have the value set."""
-    entry = deps.valueset_index.get(url)
-    return f'{url}|{entry["version"]}' if entry and entry.get('version') else url
+    """url|version at VSAC's latest available version, drafts included ('draft' when the value set has a
+    draft), or url when VSAC doesn't have the value set."""
+    entry = deps.valueset_index.get(url) or {}
+    version = entry.get('latest') or entry.get('version')
+    return f'{url}|{version}' if version else url
 
 
 def build(deps, measures, built, canonicals, versions, name, title, kind):
@@ -226,7 +232,7 @@ def build(deps, measures, built, canonicals, versions, name, title, kind):
         entry['resource'] = key
         dependencies.append(entry)
 
-    params = {'resourceType': 'Parameters', 'id': 'exp-params', 'parameter': [
+    params = {'resourceType': 'Parameters', 'id': 'exp-params', 'parameter': EXPANSION_FLAGS + [
         {'name': 'system-version', 'valueCanonical': f'{s}|{versions[s]}'}
         for s in sorted(vs_systems) if versions.get(s)] + [
         {'name': 'default-valueset-version', 'valueCanonical': key}
@@ -254,7 +260,8 @@ def build(deps, measures, built, canonicals, versions, name, title, kind):
                         'system versions to expand the value sets with while the measures are tested (the final '
                         'draft manifest of the testing phase, see '
                         'https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing). Value sets are at '
-                        "VSAC's latest version and code systems at the latest version VSAC supports, as of "
+                        "the latest version available in VSAC, drafts included, expanded with active codes only, "
+                        "and code systems at the latest version VSAC supports, as of "
                         f'{today}. The dependencies are those of the expressions each measure evaluates (its effective '
                         'data requirements), and each names the measures that use it (crmi-referenceSource).'),
         'relatedArtifact': composed + dependencies,
@@ -304,32 +311,29 @@ def main():
     for u in sorted(set(measures) - assigned - shared):
         print(f'! {u} is in neither set')
         status = 1
-    pin_valueset_versions(deps)
+    set_ig_expansion_flags()
     return status
 
 
-def pin_valueset_versions(deps):
-    """Pin every VSAC value set this guide references, and every value set those include, at VSAC's latest
-    version (the versions the testing manifests pin) in the IG's own expansion parameters,
-    input/resources/parameters/Parameters-manifest.json, replacing its default-valueset-version parameters
-    and keeping the rest. Without them the IG Publisher takes a value set's version from the us.nlm.vsac
-    package its dependencies bring in, where it has one, which is older than VSAC's for many.
+def set_ig_expansion_flags():
+    """Set activeOnly and includeDraft in the IG's own expansion parameters,
+    input/resources/parameters/Parameters-manifest.json, as in the testing manifests, and remove any
+    default-valueset-version: the build expands each value set at the latest version available, drafts
+    included, which the testing manifests record as their pins. The other parameters are kept.
 
-    The IG's pin-canonicals is pin-none: with pin-all or pin-multiples, the publisher pins each unversioned
-    reference at the version it resolves from its packages, and fails when the manifest pins another. The
-    system-version and default-canonical-version parameters it would otherwise add are kept in the file by
-    hand. This works around a publisher regression (#66): go back to pin-all when it's fixed."""
+    The IG's pin-canonicals is pin-none. With pin-all or pin-multiples, the publisher would pin each value set
+    at the version in the us.nlm.vsac package its dependencies bring in, often years older than VSAC's, and it
+    doesn't honour a different version pinned in the manifest (#66). The system-version and
+    default-canonical-version parameters it would otherwise add are kept in the file by hand."""
     with open(IG_MANIFEST, encoding='utf-8') as f:
         manifest = json.load(f)
-    kept = [p for p in manifest.get('parameter', []) if p.get('name') != 'default-valueset-version']
-    pins = [{'name': 'default-valueset-version', 'valueCanonical': f'{url}|{entry["version"]}'}
-            for url, entry in sorted(deps.valueset_index.items()) if entry.get('version')]
-    manifest['parameter'] = kept + pins
+    names = {'default-valueset-version'} | {p['name'] for p in EXPANSION_FLAGS}
+    kept = [p for p in manifest.get('parameter', []) if p.get('name') not in names]
+    manifest['parameter'] = EXPANSION_FLAGS + kept
     with open(IG_MANIFEST, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(manifest, f, indent=2, ensure_ascii=False, separators=(',', ' : '))
         f.write('\n')
-    print(f'{os.path.relpath(IG_MANIFEST, ROOT)}: {len(pins)} default-valueset-version, '
-          f'{len(kept)} other parameters')
+    print(f'{os.path.relpath(IG_MANIFEST, ROOT)}: activeOnly, includeDraft and {len(kept)} other parameters')
 
 
 if __name__ == '__main__':

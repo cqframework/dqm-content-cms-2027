@@ -17,11 +17,12 @@ The measures in this repository are tested against the latest terminology in the
 * [HospitalMeasuresTestingManifest](input/resources/library/HospitalMeasuresTestingManifest.json), for the
   hospital measures.
 
-Each manifest pins every value set its measures use at its latest VSAC version, and every code system at the
-latest version VSAC supports. Their expansion parameters give these versions as `default-valueset-version` and
-`system-version` parameters. The guide's own expansion parameters
-([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)) pin the same code system and value
-set versions, so the build doesn't take older value set versions from the `us.nlm.vsac` package.
+These are draft manifests. Each pins every value set its measures use at the latest version available in
+VSAC, drafts included (`draft` for a value set with a draft), and every code system at the latest version VSAC
+supports. Their expansion parameters give these versions as `default-valueset-version` and `system-version`
+parameters, with `activeOnly` and `includeDraft` both `true`. The guide's own expansion parameters
+([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)) set the same `activeOnly`,
+`includeDraft` and code system versions, and pin no value set versions.
 
 Value set expansions are not committed to this repository. VSAC content is licensed, and expansions cut off at
 1000 codes caused phantom test failures. Instead, `scripts/fetch_vsac_expansions.py` asks VSAC to expand each
@@ -35,15 +36,17 @@ py -3 scripts/fetch_vsac_definitions.py
 py -3 scripts/fetch_vsac_expansions.py
 ```
 
-* `fetch_vsac_definitions.py` downloads the latest definitions of the value sets the libraries reference, which
-  `build_testing_manifests.py` uses to build the manifests. It isn't needed just to fetch expansions for
+* `fetch_vsac_definitions.py` downloads the latest released definitions of the value sets the libraries
+  reference, and finds each one's latest available version, drafts included. `build_testing_manifests.py` uses
+  them to build the manifests. It isn't needed just to fetch expansions for
   manifests that are already built.
 * `fetch_vsac_expansions.py` expands every VSAC value set the manifests list, fetching every page, so the
   expansions are complete. Run it again after the manifests change. It only fetches expansions whose versions
   changed, and removes those the manifests no longer list.
 
-Nine value sets the measures use aren't in VSAC
-([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)). They have no expansion.
+Eight of the nine value sets in [#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) are in VSAC
+only as drafts, and are expanded at `draft`. The ninth, `2.16.840.1.113762.1.4.1190.63`, isn't in VSAC at all,
+and has no expansion.
 See [scripts/readme.md](scripts/readme.md) for details of each script, and the
 [Manifest](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) section of the
 guide's Terminology page for the manifests and how to retrieve expansions with them.
