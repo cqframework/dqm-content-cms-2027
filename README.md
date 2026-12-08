@@ -9,13 +9,43 @@ https://build.fhir.org/ig/cqframework/dqm-content-cms-2027
 
 ## Terminology Expectations
 
-> NOTE: Terminology in this repository is still using 2025AU value sets at this time.
+The measures in this repository are tested against the latest terminology in the Value Set Authority Center
+(VSAC), not a published annual update package. Two testing manifests in this guide pin the versions:
 
-The measures in this repository use the value sets from the dQM FHIR 2025 update as a starting point, but add some additional terminology expectations as part of the draft development of advanced measures in this repository. The terminology package in support of the 2025 dQM FHIR measures is:
+* [ClinicianMeasuresTestingManifest](input/resources/library/ClinicianMeasuresTestingManifest.json), for the
+  clinician measures.
+* [HospitalMeasuresTestingManifest](input/resources/library/HospitalMeasuresTestingManifest.json), for the
+  hospital measures.
 
-http://cts.nlm.nih.gov/fhir/Library/ecqm-fhir-update-2025
+Each manifest pins every value set its measures use at its latest VSAC version, and every code system at the
+latest version VSAC supports. Their expansion parameters give these versions as `default-valueset-version` and
+`system-version` parameters. The code system versions are also pinned in the guide's own expansion parameters
+([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)).
 
-> NOTE: The value sets in this repository are limited to expansions of 1000. To obtain the full expansions requires an NLM license and can be downloaded from the Value Set Authority Center downloads site: https://vsac.nlm.nih.gov/download/manifest?rel=20251117&res=dqm.vs.20251117.json
+Value set expansions are not committed to this repository. VSAC content is licensed, and expansions cut off at
+1000 codes caused phantom test failures. Instead, `scripts/fetch_vsac_expansions.py` asks VSAC to expand each
+value set at the versions the manifests pin, and saves the complete expansions in
+`input/vocabulary/valueset/expansions`. The VS Code CQL extension finds them there, and git ignores the folder.
+Running the scripts requires a UMLS license and a VSAC API key, in the `VSAC_API_KEY` environment variable or
+the file `~/.vsac-api-key`, and Python with a working certificate store (such as python.org's):
+
+```
+py -3 scripts/fetch_vsac_definitions.py
+py -3 scripts/fetch_vsac_expansions.py
+```
+
+* `fetch_vsac_definitions.py` downloads the latest definitions of the value sets the libraries reference, which
+  `build_testing_manifests.py` uses to build the manifests. It isn't needed just to fetch expansions for
+  manifests that are already built.
+* `fetch_vsac_expansions.py` expands every VSAC value set the manifests list, fetching every page, so the
+  expansions are complete. Run it again after the manifests change. It only fetches expansions whose versions
+  changed, and removes those the manifests no longer list.
+
+Nine value sets the measures use aren't in VSAC
+([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)). They have no expansion.
+See [scripts/readme.md](scripts/readme.md) for details of each script, and the guide's
+[Manifest Guidance](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/manifest-guidance.html) page for the
+manifests and how to retrieve expansions with them.
 
 ## Repository Structure
 
@@ -57,14 +87,8 @@ This repository is setup like any HL7 FHIR IG project but also includes the CQL 
                |-- expansions
 ```
 
-`input/vocabulary/valueset/expansions` holds complete VSAC expansions for running the measures in the VS Code
-CQL extension. It is not committed: VSAC content is licensed. Populate it with a VSAC API key, at the value set
-and code system versions the testing manifests pin (see [scripts/readme.md](scripts/readme.md)):
-
-```
-py -3 scripts/fetch_vsac_definitions.py
-py -3 scripts/fetch_vsac_expansions.py
-```
+`input/vocabulary/valueset/expansions` is not committed. See [Terminology Expectations](#terminology-expectations)
+to populate it.
 
 ## Extracting MAT Packages
 
