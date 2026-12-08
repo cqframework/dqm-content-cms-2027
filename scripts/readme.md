@@ -128,10 +128,12 @@ python scripts/valueset_code_systems.py
 (`input/resources/library/ClinicianMeasuresTestingManifest.json` and `HospitalMeasuresTestingManifest.json`),
 CRMI manifest libraries for testing the clinician and hospital measures. Each lists its measures (composed-of)
 and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
-for every measure that uses it. Value sets are at VSAC's latest version and code systems at the versions the
-expansion manifest pins, which the contained expansion parameters also carry. `artifact_dependencies.py`
-works out each measure's dependencies, following includes into the dependency packages' libraries. Run it
-after `fetch_vsac_definitions.py`:
+for every measure that uses it. A measure's dependencies are those in its effective data requirements in the
+build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
+library and the code systems its value sets' definitions use. Value sets are at VSAC's latest version and code
+systems at the versions the expansion manifest pins, else those in `output/Parameters-manifest.json`. The
+contained expansion parameters carry a `system-version` for each value set code system and a
+`default-valueset-version` for each value set. Run it after `fetch_vsac_definitions.py` and a build:
 
 ```
 python scripts/build_testing_manifests.py
