@@ -134,7 +134,13 @@ build output (`output/Measure-<id>.json`), the dependencies of the expressions i
 library and the code systems its value sets' definitions use. Value sets are at VSAC's latest version and code
 systems at the versions the expansion manifest pins, else those in `output/Parameters-manifest.json`. The
 contained expansion parameters carry a `system-version` for each value set code system and a
-`default-valueset-version` for each value set. Run it after `fetch_vsac_definitions.py` and a build:
+`default-valueset-version` for each value set. The script also writes a `default-valueset-version` for each
+VSAC value set the guide references, and for each grouping value set member, into the guide's own expansion
+parameters (`input/resources/parameters/Parameters-manifest.json`), replacing the ones there and keeping the
+`system-version` entries. Without these pins, the build takes value set versions from the `us.nlm.vsac`
+package, which are often older than VSAC's. The guide sets `pin-canonicals` to `pin-none`, because the
+publisher's own pinning would pin the package versions and fail on the conflict, so the profile
+(`default-canonical-version`) and HL7 code system pins it used to add are kept in that file by hand. Run it after `fetch_vsac_definitions.py` and a build:
 
 ```
 python scripts/build_testing_manifests.py

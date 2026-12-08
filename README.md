@@ -19,8 +19,9 @@ The measures in this repository are tested against the latest terminology in the
 
 Each manifest pins every value set its measures use at its latest VSAC version, and every code system at the
 latest version VSAC supports. Their expansion parameters give these versions as `default-valueset-version` and
-`system-version` parameters. The code system versions are also pinned in the guide's own expansion parameters
-([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)).
+`system-version` parameters. The guide's own expansion parameters
+([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)) pin the same code system and value
+set versions, so the build doesn't take older value set versions from the `us.nlm.vsac` package.
 
 Value set expansions are not committed to this repository. VSAC content is licensed, and expansions cut off at
 1000 codes caused phantom test failures. Instead, `scripts/fetch_vsac_expansions.py` asks VSAC to expand each

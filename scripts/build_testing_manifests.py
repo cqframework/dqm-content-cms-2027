@@ -34,6 +34,10 @@ measures are tested. Each has:
 * A contained Parameters (cqf-expansionParameters) with a system-version for each code system the value
   sets' definitions use, and a default-valueset-version for each value set, at the versions above.
 
+It also pins the same value set versions in the IG's own expansion parameters,
+input/resources/parameters/Parameters-manifest.json (see pin_valueset_versions), so that the guide's
+published manifest agrees with the testing manifests.
+
 Run it after a build (_genonce), so the output measures and manifest are current.
 """
 import collections
@@ -55,6 +59,7 @@ REFERENCE_SOURCE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referen
 EXPANSION_PARAMETERS = 'http://hl7.org/fhir/StructureDefinition/cqf-expansionParameters'
 EFFECTIVE_DATA_REQUIREMENTS = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements'
 OUTPUT = os.path.join(ROOT, 'output')
+IG_MANIFEST = os.path.join(ROOT, 'input', 'resources', 'parameters', 'Parameters-manifest.json')
 SETS = [
     ('ClinicianMeasuresTestingManifest', 'Clinician Measures Testing Manifest', 'measures-clinician',
      'clinician'),
@@ -178,7 +183,7 @@ def valueset_key(deps, url):
 def build(deps, measures, built, canonicals, versions, name, title, kind):
     composed, users = [], {}   # users: (kind, dependency canonical) -> {(artifact canonical, path)}
     vs_systems, displays = set(), {}
-    for m in sorted(measures, key=lambda m: b.cms_key(b.cms_id(m) or m['name'])):
+    for m in sorted(measures, key=lambda m: (b.cms_key(b.cms_id(m) or m['name']), m['url'])):
         # a version that isn't a valid canonical version (NHSNHOB's 'Draft based on 0.0.000', #57) is left off
         canonical = m['url'] if re.search(r'\s', m.get('version') or ' ') else f'{m["url"]}|{m["version"]}'
         cid = b.cms_id(m)
@@ -299,7 +304,32 @@ def main():
     for u in sorted(set(measures) - assigned - shared):
         print(f'! {u} is in neither set')
         status = 1
+    pin_valueset_versions(deps)
     return status
+
+
+def pin_valueset_versions(deps):
+    """Pin every VSAC value set this guide references, and every value set those include, at VSAC's latest
+    version (the versions the testing manifests pin) in the IG's own expansion parameters,
+    input/resources/parameters/Parameters-manifest.json, replacing its default-valueset-version parameters
+    and keeping the rest. Without them the IG Publisher takes a value set's version from the us.nlm.vsac
+    package its dependencies bring in, where it has one, which is older than VSAC's for many.
+
+    The IG's pin-canonicals is pin-none: with pin-all or pin-multiples, the publisher pins each unversioned
+    reference at the version it resolves from its packages, and fails when the manifest pins another. The
+    system-version and default-canonical-version parameters it would otherwise add are kept in the file by
+    hand."""
+    with open(IG_MANIFEST, encoding='utf-8') as f:
+        manifest = json.load(f)
+    kept = [p for p in manifest.get('parameter', []) if p.get('name') != 'default-valueset-version']
+    pins = [{'name': 'default-valueset-version', 'valueCanonical': f'{url}|{entry["version"]}'}
+            for url, entry in sorted(deps.valueset_index.items()) if entry.get('version')]
+    manifest['parameter'] = kept + pins
+    with open(IG_MANIFEST, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(manifest, f, indent=2, ensure_ascii=False, separators=(',', ' : '))
+        f.write('\n')
+    print(f'{os.path.relpath(IG_MANIFEST, ROOT)}: {len(pins)} default-valueset-version, '
+          f'{len(kept)} other parameters')
 
 
 if __name__ == '__main__':

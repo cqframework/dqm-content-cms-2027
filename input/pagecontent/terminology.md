@@ -36,7 +36,7 @@ Each manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structur
 * **Versions.**
   * Libraries are at the versions this guide includes.
   * Value sets are at their latest version in VSAC.
-  * Code systems are at the latest version VSAC supports, which this guide's [expansion parameters](#expansion-parameters) also pin. A few HL7 code systems use the versions the build resolved.
+  * Code systems are at the latest version VSAC supports. This guide's [expansion parameters](#expansion-parameters) pin the same code system and value set versions. A few HL7 code systems use the versions the build resolved.
   * Value sets that VSAC doesn't have are unversioned ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).
 * **Sources.** A `crmi-referenceSource` extension on each dependency names an artifact that references it:
   * For a measure's dependency, it names the measure, with the path `library`.
@@ -70,5 +70,13 @@ The [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manife
 {: #expansion-parameters}
 
 The following expansion parameters are used when expanding value sets in this implementation guide:
+
+> **Why every value set is pinned.** These parameters pin the code systems, and they pin every VSAC value set this guide references, with the members of the grouping value sets. Each value set is pinned at its latest version in VSAC, the same version the [testing manifests](#manifest) pin.
+>
+> Without these pins, the build doesn't take a value set's version from VSAC. It takes it from the `us.nlm.vsac` package that this guide's dependencies bring in. For many value sets that version is years older than VSAC's: Encounter Inpatient was 20200307, while VSAC has 20260210. In the last build without the pins, 48 value sets the measures use had an older version in the guide's published manifest than in the testing manifests. Pinning every value set keeps the published manifest in step with the versions the measures are tested against.
+>
+> The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build adds a pin for each unversioned reference at the version it finds in its packages, and stops with an error when the manifest already pins another version. So these parameters also pin, by hand, the versions of the profiles and HL7 code systems that the build used to pin itself.
+>
+> The value set pins are generated together with the testing manifests, from VSAC's latest definitions.
 
 {% include expansion-params.xhtml %}
