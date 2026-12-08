@@ -16,13 +16,6 @@
 {% include table-valuesets.xhtml %}
 </table>
 
-### Expansion Parameters
-{: #expansion-parameters}
-
-The following expansion parameters are used when expanding value sets in this implementation guide:
-
-{% include expansion-params.xhtml %}
-
 ### Manifest
 {: #manifest}
 
@@ -72,3 +65,10 @@ GET https://cts.nlm.nih.gov/fhir/ValueSet/[oid]/$expand
 * **Paging.** VSAC returns at most 1000 codes a request. Request pages until the codes received reach the expansion's `total`.
 
 The [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manifest_guidance.html#nlm-manifest-guidance) covers these parameters in more detail.
+
+### Expansion Parameters
+{: #expansion-parameters}
+
+The following expansion parameters are used when expanding value sets in this implementation guide:
+
+{% include expansion-params.xhtml %}
