@@ -94,6 +94,13 @@ def summary(desc):
     return ' '.join(re.sub(r'<[^>]+>', '', desc).split())
 
 
+def venue(measure):
+    """The intended venue (EC, EH) of a Measure's venue useContexts."""
+    return ', '.join(c.get('display') or c.get('code', '').upper()
+                     for u in measure.get('useContext', []) if (u.get('code') or {}).get('code') == 'venue'
+                     for c in (u.get('valueCodeableConcept') or {}).get('coding', []))
+
+
 def table(headers, rows):
     out = ['<table class="grid">', '  <tr>' + ''.join(f'<th>{h}</th>' for h in headers) + '</tr>']
     for r in rows:
@@ -129,8 +136,9 @@ def build():
 
     files = {}
     files['index-measures.xhtml'] = table(
-        ['CMS ID', 'Measure', 'Version', 'Primary Library', 'Steward'],
-        [[e(cid[mid]) or '&#8212;', link('Measure', mid, measures[mid].get('title') or mid), version(measures[mid]),
+        ['CMS ID', 'Measure', 'Venue', 'Version', 'Primary Library', 'Steward'],
+        [[e(cid[mid]) or '&#8212;', link('Measure', mid, measures[mid].get('title') or mid),
+          e(venue(measures[mid])) or '&#8212;', version(measures[mid]),
           link('Library', primary[mid]) if primary[mid] in libraries else e(primary[mid]),
           e(measures[mid].get('publisher'))] for mid in real])
     files['index-test-measures.xhtml'] = table(

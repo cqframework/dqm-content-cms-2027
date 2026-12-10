@@ -4711,6 +4711,24 @@
     }
   ],
   "description": "The proportion of inpatient hospitalizations for patients age 18 years and older, who have at least one surgical procedure performed inside the operating room during the hospitalization, and who suffer the harm of a postoperative venous thromboembolism (VTE) during the hospitalization or within 30 days after the first surgical procedure",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type",
+        "code": "venue",
+        "display": "Clinical Venue"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes",
+            "code": "eh",
+            "display": "EH"
+          }
+        ]
+      }
+    }
+  ],
   "usage": "To calculate the observed hospital-level measure result, divide the total numerator events by the total number of denominator eligible inpatient hospitalization (denominator-denominator exclusions).\n\n<br />\n\nTo generate the hospital's risk adjusted rates, CMS uses a regression model to account for sex, age, bleeding disorders, cancer, central venous catheter insertion, history of venous thromboembolism (VTE), obesity, respiratory operations, stroke, and vascular surgery.\n\n<br />\n\nOnly one harm (numerator event) is counted per qualifying during the initial or subsequent inpatient hospitalization and within the 30-day evaluation period.\n\nThis dQM is an episode-based measure. An episode is defined as each inpatient encounter that ends during the measurement period.\n\n<br />\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS1061v1. Please refer to the US Quality Core Implementation Guide ([++https://fhir.org/guides/onc/us-quality-core/++](https://fhir.org/guides/onc/us-quality-core/)[++)++](https://fhir.org/guides/onc/us-quality-core/)) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 ([++https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html++](https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html)[++).++](https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html).)",
   "copyright": "Limited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets. Mathematica disclaims all liability for use or accuracy of any third party codes contained in the specifications.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 copyright 2025 World Health Organization. All Rights Reserved.\n\nCPT (TM) only Copyright 2025 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (TM). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC (http://loinc.org). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.",
   "effectivePeriod": {

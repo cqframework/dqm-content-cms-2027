@@ -1762,6 +1762,24 @@
     }
   ],
   "description": "Percentage of patients with an office visit within the measurement period and with a new diagnosis of clinically significant Benign Prostatic Hyperplasia who have International Prostate Symptoms Score (IPSS) or American Urological Association (AUA) Symptom Index (SI) documented at time of diagnosis and again 6-12 months later with an improvement of 3 points",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type",
+        "code": "venue",
+        "display": "Clinical Venue"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes",
+            "code": "ec",
+            "display": "EC"
+          }
+        ]
+      }
+    }
+  ],
   "usage": "The IPSS is inclusive of the symptom index score and the Quality of Life (QOL) score. The AUA-SI is the symptom index score alone and must be added to the QOL score. The AUA-SI with the QOL equals the IPSS. Both of these are the urinary symptom score.\n\nThe patient must have a urinary symptom score (USS) within 1 month after initial diagnosis. If more than one USS in the initial one month, then the first USS counts. The patient must have a USS again at 6-12 months after the initial diagnosis and if more than one USS in this time frame, then the last USS counts.\n\nThe result of the test is a numeric value that relates to a continuous numeric scale. Reported either as an integer, a ratio, a real number, or a range. The test result value may optionally contain a relational operator from the set {\\<=, \\<, \\>, \\>=}. Valid values for a quantitative test are of the form \"7\", \"-7\", \"7.4\", \"-7.4\", \"7.8912\", \"0.125\", \"\\<10\", \"\\<10.15\", \"\\>12000\", 1-10, 1:256.\n\nHospitalization within 30 days of Initial BPH Diagnosis refers to a 30-day period between the end of the hospitalization and the clinical office setting BPH diagnosis. This is due to aggravating factors from hospitalization, such as bed rest, medications, surgery, and altered body functions.\n\nSymptoms of BPH include urinary frequency, urinary urgency, difficulty starting urination, weak urine stream, dribbling at the end of urination, incomplete bladder emptying.\n\nThis eCQM is a patient-based measure.\n\nTelehealth encounters are not eligible for this measure because the measure requires a clinical action that cannot be conducted via telehealth.\n\nThis FHIR-based digital quality measure (dQM) was derived from the QDM-based electronic clinical quality measure (eCQM), CMS0771v7. Refer to the US Quality Core (USQC) v0.5.0 Implementation Guide(<https://fhir.org/guides/onc/us-quality-core/0.5.0/en/>) for requirements and guidance on representing United States Core Data for Interoperability Plus Quality (USCDI+ Quality) data elements using FHIR.",
   "copyright": "Limited proprietary coding is contained in the measure specifications for user convenience. Users of the proprietary code sets should obtain all necessary licenses from the owners of these code sets. Large Urology Group Practice Association (LUGPA) and Oregon Urology Institute (OUI) disclaim all liability for the use or accuracy of any third-party codes contained in the specifications.\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
   "effectivePeriod": {

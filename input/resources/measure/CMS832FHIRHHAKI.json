@@ -2670,6 +2670,24 @@
     }
   ],
   "description": "The measure assesses the proportion of inpatient hospitalizations for patients age 18 years and older who have an acute kidney injury (AKI) stage 2 or greater that occurred during the encounter",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type",
+        "code": "venue",
+        "display": "Clinical Venue"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes",
+            "code": "eh",
+            "display": "EH"
+          }
+        ]
+      }
+    }
+  ],
   "usage": "For this measure, results must be reported using Unified Code for Units of Measure (UCUM) codes as indicated within the measure specification. Variations are not accepted, for example \"mg/dL\" cannot be reported as \"mg/dl\" or \"MG/DL\".\n\n<br />\n\nA patient characteristic of male or female sex is required as part of the initial population criteria, as sex is crucial to this measure. For example:\n\n* The eGFR estimating equation that is used to identify AKI is sex-specific; and\n\n* The reference ranges for the serum creatinine value are sex-specific, which matters because the serum creatinine must rise to a sex-specific abnormal value to be flagged as AKI.\n\nExclude encounters that do not have at least two serum creatine values within 48 hours of arrival. Two values are needed within this timeframe to determine if the patient has AKI or moderate-to-severe renal dysfunction on arrival.\n\nFor encounters for patients without harm, as identified by 2 times increase in serum creatinine, query for initiation of renal dialysis during hospitalization, defined by the start of dialysis occurring during the encounter.\n\n* If dialysis starts more than 48 hours after the start of the encounter, this meets numerator criteria.\n\n* If dialysis starts 48 hours or less after the start of the encounter, this meets denominator exclusion criteria.\n\nEncounters for patients with an increase in serum creatinine value of at least 0.3 mg/dL between the index serum creatinine and any subsequent serum creatinine taken within 48 hours of the encounter start are excluded. Due to the variability of decimal precision within programming languages and calculation tools, the value of \\>=0.3 is expressed in the logic as \\>0.299.\n\nNote the measure is currently confined to using mg/dL as the unit of measurement for creatinine and mL/min as the unit of measurement for eGFR results.\n\nWhen reporting the first body temperature for risk adjustment, values from either Celsius or Fahrenheit readings are acceptable to report but Celsius readings are preferred.\n\nIf a POA indicator for an encounter diagnosis is not reported or has a null value, the measure logic will consider the diagnosis to be not present on admission.\n\n<br />\n\nThis dQM is an episode-based measure. An episode is defined as each inpatient hospitalization or encounter that ends during the measurement period.\n\n<br />\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS832v6. Please refer to the US Quality Core Implementation Guide (<https://fhir.org/guides/onc/us-quality-core/>) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 (<https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html>).",
   "copyright": "Limited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets. Mathematica disclaims all liability for use or accuracy of any third-party codes contained in the specifications.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.\n\nThis material contains content from LOINC (<http://loinc.org>). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at <http://loinc.org/license>. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.",
   "effectivePeriod": {

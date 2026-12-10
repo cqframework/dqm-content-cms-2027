@@ -14,7 +14,11 @@ For each MADiE export zip it reads the transaction Bundle at the zip's root and,
   describes MADiE's content.
 * Measure -> input/resources/measure/<name>.json, with id set to the name and the narrative dropped
   (as -ExtractMatBundle did). A Measure titled with its bare name is retitled "<name> Measure", since
-  its Library has the same title and the publisher rejects duplicate titles.
+  its Library has the same title and the publisher rejects duplicate titles. A measure from
+  bundles/mat/measures-clinician or measures-hospital gets one useContext for its intended venue, EC
+  (eligible clinician) or EH (eligible hospital), in the cqm-publishablemeasure intendedVenue slice;
+  any venue MADiE gave it is replaced (MADiE's has the display 'Venue' and the CQF Measures code
+  system, issue #50).
 
 Libraries whose canonical isn't under this IG's base (FHIRHelpers, FHIRCommon, USCoreCommon...) come
 from the IG's dependency packages and are skipped; --include-external extracts them too.
@@ -74,6 +78,10 @@ MEASURE_DIR = os.path.join(INPUT, 'resources', 'measure')
 CQL_DIR = os.path.join(INPUT, 'cql')
 TESTS_DIR = os.path.join(INPUT, 'tests')
 FHIR_NS = '{http://hl7.org/fhir}'
+# The intendedVenue useContext slice of the Quality Measure IG's cqm-publishablemeasure
+USAGE_CONTEXT_TYPE = 'http://terminology.hl7.org/CodeSystem/usage-context-type'
+VENUE_SYSTEM = 'http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes'
+VENUES = {'measures-clinician': 'ec', 'measures-hospital': 'eh'}  # the measure export folders
 
 
 def ig_base():
@@ -252,12 +260,43 @@ def extract_library(lib, zf, force, log, export, base):
     log.append(f'    Library {name} {version}: library/{name}.json ({lib_status}), cql/{name}.cql ({cql_status})')
 
 
-def extract_measure(measure, log):
+def venue_of(export):
+    """'ec' or 'eh' for an export in bundles/mat/measures-clinician or measures-hospital, else None."""
+    return VENUES.get(os.path.basename(os.path.dirname(os.path.abspath(export))))
+
+
+def set_intended_venue(measure, venue):
+    """Give the Measure one intendedVenue useContext (cqm-publishablemeasure), replacing any other venue.
+    A new useContext goes where FHIR orders it, after description."""
+    context = {
+        'code': {'system': USAGE_CONTEXT_TYPE, 'code': 'venue', 'display': 'Clinical Venue'},
+        'valueCodeableConcept': {'coding': [{'system': VENUE_SYSTEM, 'code': venue, 'display': venue.upper()}]},
+    }
+    kept = [u for u in measure.get('useContext', []) if (u.get('code') or {}).get('code') != 'venue']
+    if 'useContext' in measure:
+        measure['useContext'] = [context] + kept
+        return measure
+    after = next((k for k in ('description', 'contact', 'publisher', 'date', 'experimental', 'status')
+                  if k in measure), None)
+    out = {}
+    for k, v in measure.items():
+        out[k] = v
+        if k == after:
+            out['useContext'] = [context]
+    out.setdefault('useContext', [context])
+    measure.clear()
+    measure.update(out)
+    return measure
+
+
+def extract_measure(measure, log, venue=None):
     name = measure['name']
     out = copy.deepcopy(measure)
     out['id'] = name
     out.pop('text', None)
     drop_valueless_copyright(out, log)
+    if venue:
+        set_intended_venue(out, venue)
     # A MADiE test package titles the Measure and its Library both with the name, and the publisher
     # rejects two resources with the same title. A descriptive title is left as it is.
     if out.get('title', name) == name:
@@ -302,7 +341,7 @@ def extract(export, base, args):
                 measures.append(r)
             else:
                 warn(log, export, f'{rtype}/{r.get("id")}: not a Library or Measure, skipped')
-        primary = [extract_measure(m, log) for m in measures]
+        primary = [extract_measure(m, log, venue_of(export)) for m in measures]
         if args.only is not None:
             for missing in sorted(set(args.only) - seen):
                 warn(log, export, f'Library {missing}: not in this export')

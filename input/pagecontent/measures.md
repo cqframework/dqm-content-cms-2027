@@ -2,7 +2,7 @@
 
 ### Measures
 
-The measures in this guide, by CMS identifier. The NHSN measures, which have no CMS identifier, follow. [Content Issues](content-issues.html) lists the known problems in these measures and which measures each one affects.
+The measures in this guide, by CMS identifier. The NHSN measures, which have no CMS identifier, follow. The Venue column is the measure's intended venue, from its `intendedVenue` use context ([cqm-publishablemeasure](https://hl7.org/fhir/uv/cqm/StructureDefinition-cqm-publishablemeasure.html)): EC for eligible clinician measures and EH for eligible hospital measures. The clinician measures are in the Clinician Measures Testing Manifest and the hospital measures in the Hospital Measures Testing Manifest. [Content Issues](content-issues.html) lists the known problems in these measures and which measures each one affects.
 
 {% include index-measures.xhtml %}
 

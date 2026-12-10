@@ -1588,6 +1588,24 @@
     }
   ],
   "description": "Percentage of patients, regardless of age, diagnosed with Human Immunodeficiency Virus (HIV) prior to or during the first 90 days of the measurement period, with an eligible encounter in the first 240 days of the measurement period, whose last HIV viral load test result was less than 200 copies/mL during the measurement period",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type",
+        "code": "venue",
+        "display": "Clinical Venue"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes",
+            "code": "ec",
+            "display": "EC"
+          }
+        ]
+      }
+    }
+  ],
   "usage": "Only patients diagnosed with HIV prior to or in the first 90 days of the measurement period are included in this measure to allow for sufficient time for patients to achieve viral suppression after their initial HIV diagnosis.\n\nOnly patients with an eligible encounter in the first 240 days of the measurement period are included in this measure to allow the reporting clinician to have sufficient time to collect follow-up labs on patients in the clinic before the end of the measurement period.\n\nHIV viral load data should be captured in the EHR either as a numeric or character/text value, depending on how the laboratory reports the result. Record the HIV viral load value as a numeric value when the result is presented as a numeric value. HIV viral load test results may be expressed as log values (log copies/mL). For this eCQM, please convert the log value to copies/mL. When the result is reported as \"not detected\" or \"below levels of qualification,\" the submitter should determine the laboratory's lowest level of quantification for the HIV viral load to determine if the patient's HIV viral load result is \\<200 copies/mL and qualify the patient for the numerator. The submitter can determine the specific character/text value used to record the result in the EHR. The submitter should record the character/text value in a manner to allow accurate mapping for measure calculation and reporting purposes.\n\nHIV viral load test results may be expressed as log values (log copies/mL). For this dQM, please convert the log value to copies/mL.\n\nThis dQM is a patient-based measure.\n\nThis FHIR-based digital quality measure (dQM) was derived from the QDM-based electronic clinical quality measure (eCQM), CMS0314v4. Refer to the US Quality Core (USQC) v0.5.0 Implementation Guide(<https://fhir.org/guides/onc/us-quality-core/0.5.0/en/>) for requirements and guidance on representing United States Core Data for Interoperability Plus Quality (USCDI+ Quality) data elements using FHIR.",
   "copyright": "This measure was developed by the Health Resources \\& Services Administration (HRSA) of the U.S. Department of Health \\& Human Services (HHS). It is in the public domain.\n\nCitation of HRSA as the source of the original measure is appreciated. Any modified versions may not be represented as approved, endorsed, or authorized by HRSA or HHS. 42 U.S.C. Section 1320b-10. Users of modified versions should clearly explain how they deviate from HRSA's original measure.\n\nLimited proprietary coding is contained in the Measure specifications for user convenience. Users of proprietary code sets should obtain all necessary licenses from the owners of the code sets.\n\nCPT (R) only Copyright 2026 American Medical Association. All rights Reserved. No fee schedules, basic unit, relative values or related listings are included in CPT (R). AMA does not directly or indirectly practice medicine or dispense medical services. AMA assumes no liability for data contained herein.\n\nThis material contains content from LOINC ([++http://loinc.org++](http://loinc.org)). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at [++http://loinc.org/license++](http://loinc.org/license). LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R), was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
   "effectivePeriod": {

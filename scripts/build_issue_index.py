@@ -108,6 +108,9 @@ LISTED = {
     # 49: translator warnings ('An operand identifier ... is hiding another identifier')
     49: ['CMS0646FHIRIntravesicalBCGTherapy', 'AlaraCommonFunctions', 'PCMaternal', 'CMS506FHIRSafeUseofOpioids',
          'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR'],
+    # 50: the MADiE packages with a venue useContext (the extraction script replaces it with a correct one)
+    50: ['CMS1154ScreeningPrediabetesFHIR', 'CMSFHIR0529HybridHospitalWideReadmission',
+         'CMSFHIR0844HybridHospitalWideMortality', 'CMS1317AdvancedCarePlanningFHIR'],
     # 53: code displays reported wrong (the code itself is wrong in CMS0877 and CMS1061)
     53: ['CMSFHIR0529HybridHospitalWideReadmission', 'CMSFHIR0844HybridHospitalWideMortality', 'CMS877HHARMBFHIR',
          'CMS1028FHIRPCSevereOBComps', 'PostopVTEFHIR', 'CMS1317AdvancedCarePlanningFHIR'],
@@ -240,9 +243,6 @@ def measure_issues(m):
         for t in c.get('telecom', []):
             if t.get('system') == 'url' and not re.match(r'\s*https?://', t.get('value', '')):
                 found.add(46)
-    for u in m.get('useContext', []):
-        if u.get('code', {}).get('code') == 'venue':
-            found.add(50)
     ids = [s.get('id') for s in m.get('supplementalData', [])]
     if len(ids) != len(set(ids)):
         found.add(51)

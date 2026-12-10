@@ -4037,6 +4037,24 @@
     }
   ],
   "description": "Patients with severe obstetric complications that occur during the inpatient delivery hospitalization",
+  "useContext": [
+    {
+      "code": {
+        "system": "http://terminology.hl7.org/CodeSystem/usage-context-type",
+        "code": "venue",
+        "display": "Clinical Venue"
+      },
+      "valueCodeableConcept": {
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/uv/cqm/CodeSystem/intended-venue-codes",
+            "code": "eh",
+            "display": "EH"
+          }
+        ]
+      }
+    }
+  ],
   "usage": "In the case of multiple births, map the first delivery date/time (Baby A) as the delivery date/time for the encounter. This measure allows for 3 approaches to determine gestational age (GA) in the following order of precedence:\n\n1. The GA is calculated using the American College of Obstetricians and Gynecologists ReVITALize guidelines.\\*\n\n2. When the calculated GA is not available, the GA is obtained from a discrete field in the electronic health record. The intent is to capture the last estimated GA in the interval starting 24 hours or less prior to delivery and ending before midnight on the same day of delivery.\n\n3. The GA is based on ICD10 or SNOMED codes indicative of weeks gestation. This option is only used when results from items #1 and #2 (see above) are not available.\n\n\\*ACOG ReVITALize Guidelines for Calculating Gestational Age (ACOG, 2014):\n\n\nGestational Age = (280-(Estimated Due Date minus Reference Date)) / 7\n\n* Estimated Due Date (EDD): The best obstetrical EDD is determined by last menstrual period if confirmed by early ultrasound or no ultrasound performed, or early ultrasound if no known last menstrual period or the ultrasound is not consistent with last menstrual period, or known date of fertilization (e.g., assisted reproductive technology)\n\n* Reference Date is the date on which you are trying to determine gestational age. For purposes of this dQM, Reference Date would be the Date of Delivery.\n\nNote however, the calculation may yield a non-whole number, and gestational age should be rounded down to the nearest completed week. For example, an infant born on the 5th day of the 36th week (35 weeks and 5/7 days) is at a gestational age of 35 weeks, not 36 weeks.\n\nThis dQM is an episode-based measure. An episode is defined as each inpatient hospitalization or encounter that ends during the measurement period.\n\nThis FHIR-based measure has been derived from the QDM-based measure: CMS1028v6. Please refer to the US Quality Core Implementation Guide ([++https://fhir.org/guides/onc/us-quality-core/++](https://fhir.org/guides/onc/us-quality-core/)[++)++](https://fhir.org/guides/onc/us-quality-core/)) for more information on US Quality Core and mapping recommendations from QDM to US Quality Core v0.5.0 ([++https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html++](https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html)[++)++](https://fhir.org/guides/onc/us-quality-core/en/qdm-to-us-quality-core.html).)",
   "copyright": "Measure specifications are in the Public Domain.\n\nThis material contains content from LOINC (http://loinc.org). LOINC is copyright (C) Regenstrief Institute, Inc. and the Logical Observation Identifiers Names and Codes (LOINC) Committee and is available at no cost under the license at http://loinc.org/license. LOINC (R) is a registered United States trademark of Regenstrief Institute, Inc.\n\nThis material includes SNOMED Clinical Terms (R) (SNOMED CT \\[R\\]) which is used by permission of the International Health Terminology Standards Development Organisation (IHTSDO). All rights reserved. SNOMED CT (R) was originally created by The College of American Pathologists. \"SNOMED\" and \"SNOMED CT\" are registered trademarks of the IHTSDO.\n\nICD-10 is copyright 2026 World Health Organization. All Rights Reserved.",
   "effectivePeriod": {
