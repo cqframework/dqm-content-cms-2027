@@ -126,14 +126,14 @@ py -3 scripts/fetch_vsac_definitions.py
 python scripts/valueset_code_systems.py
 ```
 
-`build_testing_manifests.py` writes the testing manifest libraries
-(`input/resources/library/ClinicianMeasuresTestingManifest.json` and `HospitalMeasuresTestingManifest.json`),
-CRMI manifest libraries for testing the clinician and hospital measures. Each lists its measures (composed-of)
-and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
+`build_testing_manifests.py` writes the testing manifest library
+(`input/resources/library/MeasuresTestingManifest.json`), a CRMI manifest library for testing the clinician and
+hospital measures. It lists the measures (composed-of), each with a `crmi-intendedUsageContext` extension for
+its intended venue (the measure's own venue `useContext`, EC or EH), and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
 for every measure that uses it. A value set that a grouping value set includes cites the grouping value set
 instead, with the path `compose.include.valueSet`, so the manifest records each grouping value set's members. A measure's dependencies are those in its effective data requirements in the
 build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
-library and the code systems its value sets' definitions use. These are draft manifests:
+library and the code systems its value sets' definitions use. It is a draft manifest:
 value sets are at the latest version available in VSAC, drafts included, and code systems at the versions the
 expansion manifest pins, else those in `output/Parameters-manifest.json`. The contained expansion parameters
 carry `activeOnly` and `includeDraft` (both true), a `system-version` for each value set code system and a
@@ -152,7 +152,7 @@ python scripts/build_testing_manifests.py
 
 # Value set expansions
 
-`fetch_vsac_expansions.py` expands, with VSAC's `$expand`, every VSAC value set the testing manifests list, at the
+`fetch_vsac_expansions.py` expands, with VSAC's `$expand`, every VSAC value set the testing manifest lists, at the
 version their `default-valueset-version` parameters pin and with their `system-version` code system versions. For a
 grouping value set it also passes each member's pinned version, as `canonicalVersion` (VSAC's name for it; VSAC
 doesn't take `default-valueset-version`), and it passes `activeOnly`. VSAC doesn't take `includeDraft` with

@@ -10,23 +10,21 @@ https://build.fhir.org/ig/cqframework/dqm-content-cms-2027
 ## Terminology Expectations
 
 The measures in this repository are tested against the latest terminology in the Value Set Authority Center
-(VSAC), not a published annual update package. Two testing manifests in this guide pin the versions:
+(VSAC), not a published annual update package. The testing manifest in this guide,
+[MeasuresTestingManifest](input/resources/library/MeasuresTestingManifest.json), pins the versions. It lists the
+clinician and hospital measures, each with its intended venue (EC or EH) in a `crmi-intendedUsageContext`
+extension.
 
-* [ClinicianMeasuresTestingManifest](input/resources/library/ClinicianMeasuresTestingManifest.json), for the
-  clinician measures.
-* [HospitalMeasuresTestingManifest](input/resources/library/HospitalMeasuresTestingManifest.json), for the
-  hospital measures.
-
-These are draft manifests. Each pins every value set its measures use at the latest version available in
+It is a draft manifest. It pins every value set the measures use at the latest version available in
 VSAC, drafts included (`draft` for a value set with a draft), and every code system at the latest version VSAC
-supports. Their expansion parameters give these versions as `default-valueset-version` and `system-version`
+supports. Its expansion parameters give these versions as `default-valueset-version` and `system-version`
 parameters, with `activeOnly` and `includeDraft` both `true`. The guide's own expansion parameters
 ([Parameters-manifest](input/resources/parameters/Parameters-manifest.json)) set the same `activeOnly`,
 `includeDraft` and code system versions, and pin no value set versions.
 
 Value set expansions are not committed to this repository. VSAC content is licensed, and expansions cut off at
 1000 codes caused phantom test failures. Instead, `scripts/fetch_vsac_expansions.py` asks VSAC to expand each
-value set at the versions the manifests pin, and saves the complete expansions in
+value set at the versions the manifest pins, and saves the complete expansions in
 `input/vocabulary/valueset/expansions`. The VS Code CQL extension finds them there, and git ignores the folder.
 Running the scripts requires a UMLS license and a VSAC API key, in the `VSAC_API_KEY` environment variable or
 the file `~/.vsac-api-key`, and Python with a working certificate store (such as python.org's):
@@ -38,18 +36,18 @@ py -3 scripts/fetch_vsac_expansions.py
 
 * `fetch_vsac_definitions.py` downloads the latest released definitions of the value sets the libraries
   reference, and finds each one's latest available version, drafts included. `build_testing_manifests.py` uses
-  them to build the manifests. It isn't needed just to fetch expansions for
-  manifests that are already built.
-* `fetch_vsac_expansions.py` expands every VSAC value set the manifests list, fetching every page, so the
-  expansions are complete. Run it again after the manifests change. It only fetches expansions whose versions
-  changed, and removes those the manifests no longer list.
+  them to build the manifest. It isn't needed just to fetch expansions for
+  a manifest that is already built.
+* `fetch_vsac_expansions.py` expands every VSAC value set the manifest lists, fetching every page, so the
+  expansions are complete. Run it again after the manifest changes. It only fetches expansions whose versions
+  changed, and removes those the manifest no longer lists.
 
 Eight of the nine value sets in [#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) are in VSAC
 only as drafts, and are expanded at `draft`. The ninth, `2.16.840.1.113762.1.4.1190.63`, isn't in VSAC at all,
 and has no expansion.
 See [scripts/readme.md](scripts/readme.md) for details of each script, and the
 [Manifest](https://build.fhir.org/ig/cqframework/dqm-content-cms-2027/terminology.html#manifest) section of the
-guide's Terminology page for the manifests and how to retrieve expansions with them.
+guide's Terminology page for the manifest and how to retrieve expansions with them.
 
 ## Repository Structure
 

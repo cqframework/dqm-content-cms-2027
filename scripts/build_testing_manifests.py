@@ -1,19 +1,21 @@
-"""Build the testing manifest Libraries for the clinician and hospital measures.
+"""Build the testing manifest Library for the measures.
 
 Usage, from the repo root, after fetch_vsac_definitions.py:
 
     python scripts/build_testing_manifests.py
 
-Writes input/resources/library/ClinicianMeasuresTestingManifest.json and
-HospitalMeasuresTestingManifest.json: CRMI manifest libraries (crmi-manifestlibrary 2.0.0) for the testing
-phase described in the cqm IG (https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing), the
-draft manifest that fixes the code system versions used to expand the value sets while the measures are
-tested, and the value set versions at the latest available, drafts included. Each has:
+Writes input/resources/library/MeasuresTestingManifest.json: a CRMI manifest library
+(crmi-manifestlibrary 2.0.0) for the testing phase described in the cqm IG
+(https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing), the draft manifest that fixes the code
+system versions used to expand the value sets while the measures are tested, and the value set versions at
+the latest available, drafts included. It has:
 
-* relatedArtifact composed-of for each measure in the set, as canonical|version (only the canonical when
-  the version isn't a valid canonical version, as NHSNHOB's 'Draft based on 0.0.000' isn't). The clinician measures
-  are those whose MADiE package is in bundles/mat/measures-clinician, and the hospital measures those in
-  bundles/mat/measures-hospital.
+* relatedArtifact composed-of for each measure, as canonical|version (only the canonical when the version
+  isn't a valid canonical version, as NHSNHOB's 'Draft based on 0.0.000' isn't), with a
+  crmi-intendedUsageContext extension for each of the measure's venue useContexts (its cqm-publishablemeasure
+  intendedVenue: EC for a clinician measure, EH for a hospital measure, which extract_madie_export.py sets).
+  The measures are those in input/resources/measure except the shared libraries' test measures (whose name
+  ends in Tests), and each must have a venue.
 * relatedArtifact depends-on for every library, value set and code system the measures depend on: those
   in each measure's effective data requirements in the IG build output (the contained Library its
   crmi-effectiveDataRequirements extension names, in output/Measure-<id>.json), which are all and only the
@@ -49,7 +51,6 @@ import json
 import os
 import re
 import sys
-import zipfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from artifact_dependencies import Dependencies, ROOT, BASE  # noqa: E402
@@ -58,17 +59,15 @@ import build_indexes as b  # noqa: E402
 LIBRARY_DIR = os.path.join(ROOT, 'input', 'resources', 'library')
 PROFILE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestlibrary|2.0.0'
 REFERENCE_SOURCE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceSource'
+INTENDED_USAGE_CONTEXT = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-intendedUsageContext'
 EXPANSION_PARAMETERS = 'http://hl7.org/fhir/StructureDefinition/cqf-expansionParameters'
 EFFECTIVE_DATA_REQUIREMENTS = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements'
 OUTPUT = os.path.join(ROOT, 'output')
 # A draft manifest: value sets are expanded at the latest version available, drafts included, active codes only
 EXPANSION_FLAGS = [{'name': 'activeOnly', 'valueBoolean': True}, {'name': 'includeDraft', 'valueBoolean': True}]
 IG_MANIFEST = os.path.join(ROOT, 'input', 'resources', 'parameters', 'Parameters-manifest.json')
-SETS = [
-    ('ClinicianMeasuresTestingManifest', 'Clinician Measures Testing Manifest', 'measures-clinician',
-     'clinician'),
-    ('HospitalMeasuresTestingManifest', 'Hospital Measures Testing Manifest', 'measures-hospital', 'hospital'),
-]
+NAME, TITLE = 'MeasuresTestingManifest', 'Measures Testing Manifest'
+VENUES = {'ec': 'clinician', 'eh': 'hospital'}
 
 
 def ig_version():
@@ -77,22 +76,13 @@ def ig_version():
     return root.find('{http://hl7.org/fhir}version').get('value')
 
 
-def package_measure_urls(folder):
-    """The Measure urls in the MADiE packages in bundles/mat/<folder>."""
-    urls = set()
-    for path in glob.glob(os.path.join(ROOT, 'bundles', 'mat', folder, '*.zip')):
-        if 'TestCase' in os.path.basename(path):
-            continue
-        with zipfile.ZipFile(path) as z:
-            for name in z.namelist():
-                if '/' in name or not name.endswith('.json'):
-                    continue
-                bundle = json.loads(z.read(name).decode('utf-8', errors='replace'))
-                for e in bundle.get('entry', []):
-                    r = e.get('resource') or {}
-                    if r.get('resourceType') == 'Measure':
-                        urls.add(r['url'])
-    return urls
+def venues(measure):
+    """The Measure's venue useContexts (cqm-publishablemeasure intendedVenue)."""
+    return [u for u in measure.get('useContext', []) if (u.get('code') or {}).get('code') == 'venue']
+
+
+def venue_codes(measure):
+    return [c.get('code') for u in venues(measure) for c in (u.get('valueCodeableConcept') or {}).get('coding', [])]
 
 
 def system_versions():
@@ -186,15 +176,17 @@ def valueset_key(deps, url):
     return f'{url}|{version}' if version else url
 
 
-def build(deps, measures, built, canonicals, versions, name, title, kind):
+def build(deps, measures, built, canonicals, versions):
     composed, users = [], {}   # users: (kind, dependency canonical) -> {(artifact canonical, path)}
     vs_systems, displays = set(), {}
     for m in sorted(measures, key=lambda m: (b.cms_key(b.cms_id(m) or m['name']), m['url'])):
         # a version that isn't a valid canonical version (NHSNHOB's 'Draft based on 0.0.000', #57) is left off
         canonical = m['url'] if re.search(r'\s', m.get('version') or ' ') else f'{m["url"]}|{m["version"]}'
         cid = b.cms_id(m)
-        composed.append({'type': 'composed-of', 'display': f'{cid + " - " if cid else ""}{m.get("title") or m["name"]}, '
-                                                            f'{m["version"]}', 'resource': canonical})
+        composed.append({'extension': [{'url': INTENDED_USAGE_CONTEXT, 'valueUsageContext': u} for u in venues(m)],
+                         'type': 'composed-of',
+                         'display': f'{cid + " - " if cid else ""}{m.get("title") or m["name"]}, {m["version"]}',
+                         'resource': canonical})
         found = effective_dependencies(deps, built[m['url']], canonicals)
         expanded = deps.expand_valuesets(found['valuesets'])
         systems = set(found['codesystems'])
@@ -239,6 +231,8 @@ def build(deps, measures, built, canonicals, versions, name, title, kind):
         for kind_order, key in sorted(users) if kind_order == '2-valueset' and '|' in key]}
     missing_versions = sorted(s for s in vs_systems if not versions.get(s))
     today = datetime.date.today().isoformat()
+    counts = collections.Counter(VENUES.get(c, c) for m in measures for c in venue_codes(m))
+    name = NAME
     library = {
         'resourceType': 'Library',
         'id': name,
@@ -248,15 +242,16 @@ def build(deps, measures, built, canonicals, versions, name, title, kind):
         'url': f'{BASE}/Library/{name}',
         'version': ig_version(),
         'name': name,
-        'title': title,
+        'title': TITLE,
         'status': 'draft',
         'experimental': True,
         'type': {'coding': [{'system': 'http://terminology.hl7.org/CodeSystem/library-type',
                              'code': 'asset-collection'}]},
         'date': today,
         'publisher': 'cqframework',
-        'description': (f'Testing manifest for the {len(measures)} {kind} measures in this implementation guide: '
-                        'the measures, every library, value set and code system they depend on, and the code '
+        'description': (f'Testing manifest for the {len(measures)} measures in this implementation guide ('
+                        + ' and '.join(f'{n} {k}' for k, n in sorted(counts.items())) + ' measures, each with its '
+                        'intended venue, EC or EH, in a crmi-intendedUsageContext extension): the measures, every library, value set and code system they depend on, and the code '
                         'system versions to expand the value sets with while the measures are tested (the final '
                         'draft manifest of the testing phase, see '
                         'https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing). Value sets are at '
@@ -282,44 +277,42 @@ def main():
             m = json.load(f)
         measures[m['url']] = m
     status = 0
-    assigned = set()
-    for name, title, folder, kind in SETS:
-        urls = package_measure_urls(folder)
-        chosen = [measures[u] for u in urls if u in measures]
-        for u in sorted(urls - set(measures)):
-            print(f'! {folder}: {u} is not in input/resources/measure')
+    chosen = []
+    for url, m in sorted(measures.items()):
+        if m['name'].endswith('Tests'):   # the shared libraries' test measures
+            continue
+        if not any(c in VENUES for c in venue_codes(m)):
+            print(f'! {url} has no intended venue (EC or EH): run extract_madie_export.py on its package')
             status = 1
-        assigned |= urls
-        library, missing = build(deps, chosen, built, canonicals, versions, name, title, kind)
-        path = os.path.join(LIBRARY_DIR, name + '.json')
-        with open(path, 'w', encoding='utf-8', newline='\n') as f:
-            json.dump(library, f, indent=2, ensure_ascii=False)
-            f.write('\n')
-        kinds = {}
-        for ra in library['relatedArtifact']:
-            if ra['type'] == 'depends-on':
-                k = '/Library/' in ra['resource'] and 'libraries' or '/ValueSet/' in ra['resource'] and 'value sets' \
-                    or 'code systems'
-                kinds[k] = kinds.get(k, 0) + 1
-        print(f'{os.path.relpath(path, ROOT)}: {len(chosen)} measures, '
-              + ', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))
-              + ', ' + ', '.join(f'{n} {k}' for k, n in sorted(collections.Counter(
-                  p['name'] for p in library['contained'][0]['parameter']).items())))
-        if missing:
-            print(f'  ! no version for {", ".join(missing)}')
-    shared = package_measure_urls('shared')   # the shared libraries' test measures: in neither manifest
-    for u in sorted(set(measures) - assigned - shared):
-        print(f'! {u} is in neither set')
-        status = 1
+        chosen.append(m)
+    library, missing = build(deps, chosen, built, canonicals, versions)
+    path = os.path.join(LIBRARY_DIR, NAME + '.json')
+    with open(path, 'w', encoding='utf-8', newline='\n') as f:
+        json.dump(library, f, indent=2, ensure_ascii=False)
+        f.write('\n')
+    kinds = {}
+    for ra in library['relatedArtifact']:
+        if ra['type'] == 'depends-on':
+            k = '/Library/' in ra['resource'] and 'libraries' or '/ValueSet/' in ra['resource'] and 'value sets' \
+                or 'code systems'
+            kinds[k] = kinds.get(k, 0) + 1
+    print(f'{os.path.relpath(path, ROOT)}: {len(chosen)} measures ('
+          + ', '.join(f'{n} {VENUES.get(k, k)}' for k, n in sorted(collections.Counter(
+              c for m in chosen for c in venue_codes(m)).items())) + '), '
+          + ', '.join(f'{n} {k}' for k, n in sorted(kinds.items()))
+          + ', ' + ', '.join(f'{n} {k}' for k, n in sorted(collections.Counter(
+              p['name'] for p in library['contained'][0]['parameter']).items())))
+    if missing:
+        print(f'  ! no version for {", ".join(missing)}')
     set_ig_expansion_flags()
     return status
 
 
 def set_ig_expansion_flags():
     """Set activeOnly and includeDraft in the IG's own expansion parameters,
-    input/resources/parameters/Parameters-manifest.json, as in the testing manifests, and remove any
+    input/resources/parameters/Parameters-manifest.json, as in the testing manifest, and remove any
     default-valueset-version: the build expands each value set at the latest version available, drafts
-    included, which the testing manifests record as their pins. The other parameters are kept.
+    included, which the testing manifest records as its pins. The other parameters are kept.
 
     The IG's pin-canonicals is pin-none. With pin-all or pin-multiples, the publisher would pin each value set
     at the version in the us.nlm.vsac package its dependencies bring in, often years older than VSAC's, and it

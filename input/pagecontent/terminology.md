@@ -19,17 +19,16 @@
 ### Manifest
 {: #manifest}
 
-This guide has two testing manifests. They pin the terminology the measures are tested with: one manifest for the clinician measures, one for the hospital measures. They follow the [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manifest_guidance.html) of the CMS QMD IG, and are draft manifests for [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) as described in the QM IG. As draft manifests, they pin each value set at the latest version available in VSAC, drafts included.
+This guide has one testing manifest. It pins the terminology the measures are tested with, for the clinician and hospital measures alike. It follows the [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manifest_guidance.html) of the CMS QMD IG, and is a draft manifest for [testing](https://hl7.org/fhir/uv/cqm/en/measure-conformance.html#testing) as described in the QM IG. As a draft manifest, it pins each value set at the latest version available in VSAC, drafts included.
 
-* [Clinician Measures Testing Manifest](Library-ClinicianMeasuresTestingManifest.html)
-* [Hospital Measures Testing Manifest](Library-HospitalMeasuresTestingManifest.html)
+* [Measures Testing Manifest](Library-MeasuresTestingManifest.html)
 
 #### Manifest Contents
 
-Each manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/StructureDefinition-crmi-manifestlibrary.html). It has these parts:
+The manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/StructureDefinition-crmi-manifestlibrary.html). It has these parts:
 
-* **Measures.** A `composed-of` entry for each measure in the set, as `url|version`. The NHSN Hospital Onset Bacteremia measure is cited without a version, because its version isn't a valid canonical version ([#57](https://github.com/cqframework/dqm-content-cms-2027/issues/57)).
-* **Dependencies.** A `depends-on` entry for each library, value set and code system the measures depend on. The dependencies are those in each measure's effective data requirements, which this guide's build generates from the CQL. They are what the expressions the measure evaluates use. A value set or library that a shared library declares but no evaluated expression uses isn't listed. The manifests add the following:
+* **Measures.** A `composed-of` entry for each measure, as `url|version`. A [`crmi-intendedUsageContext`](https://hl7.org/fhir/uv/crmi/StructureDefinition-crmi-intendedUsageContext.html) extension on the entry gives the measure's intended venue: EC for an eligible clinician measure, EH for an eligible hospital measure. It is the same use context as the measure's `intendedVenue`, so a tester can select the clinician or hospital measures from the manifest. The NHSN Hospital Onset Bacteremia measure is cited without a version, because its version isn't a valid canonical version ([#57](https://github.com/cqframework/dqm-content-cms-2027/issues/57)).
+* **Dependencies.** A `depends-on` entry for each library, value set and code system the measures depend on. The dependencies are those in each measure's effective data requirements, which this guide's build generates from the CQL. They are what the expressions the measure evaluates use. A value set or library that a shared library declares but no evaluated expression uses isn't listed. The manifest adds the following:
   * each measure's primary library;
   * the value sets that grouping value sets include;
   * the code systems that the value set definitions use.
@@ -50,7 +49,7 @@ The two measures whose CQL doesn't compile in this guide, CMS0136 and CMS0334 ([
 
 #### Retrieving Expansions
 
-The manifests pin versions, but don't carry expansions. VSAC content is licensed, so this guide doesn't include complete expansions. Expansions cut off at 1000 codes made tests fail for data that was correct. Each tester instead retrieves the complete expansions from VSAC with their own API key, at the versions a manifest pins. This needs a UMLS license and a VSAC API key.
+The manifest pins versions, but doesn't carry expansions. VSAC content is licensed, so this guide doesn't include complete expansions. Expansions cut off at 1000 codes made tests fail for data that was correct. Each tester instead retrieves the complete expansions from VSAC with their own API key, at the versions the manifest pins. This needs a UMLS license and a VSAC API key.
 
 For each value set with a `default-valueset-version` parameter, request VSAC's expansion with these parameters:
 
@@ -74,7 +73,7 @@ The [CMS Manifest Guidance](https://build.fhir.org/ig/cqframework/cms-qmd/manife
 
 The following expansion parameters are used when expanding value sets in this implementation guide:
 
-> **Why no value set is pinned.** These parameters set `activeOnly` and `includeDraft` to `true`, as the [testing manifests](#manifest) do, and pin the code system versions. They don't pin value set versions. So each value set is expanded at the latest version available, drafts included. The testing manifests record those versions as their pins.
+> **Why no value set is pinned.** These parameters set `activeOnly` and `includeDraft` to `true`, as the [testing manifest](#manifest) does, and pin the code system versions. They don't pin value set versions. So each value set is expanded at the latest version available, drafts included. The testing manifest records those versions as its pins.
 >
 > The IG Publisher's own version pinning is turned off (`pin-canonicals` is `pin-none`). With pinning on, the build would pin each value set at the version in the `us.nlm.vsac` package that this guide's dependencies bring in, not VSAC's. For many value sets that version is years older: Encounter Inpatient is 20200307 in the package, while VSAC has 20260210. The publisher also stops with an error when the manifest pins a different version from the package's. That is a publisher regression: pinning in the input manifest used to work ([#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66)). Until the publisher is fixed, these parameters pin by hand the versions of the profiles and HL7 code systems that the build used to pin itself.
 

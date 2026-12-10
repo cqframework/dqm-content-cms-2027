@@ -4,8 +4,8 @@ Usage, from the repo root (Python with a working certificate store, such as pyth
 
     py -3 scripts/fetch_vsac_expansions.py [--refresh] [--workers N]
 
-Everything comes from the testing manifests (build_testing_manifests.py,
-input/resources/library/*TestingManifest.json):
+Everything comes from the testing manifest (build_testing_manifests.py,
+input/resources/library/MeasuresTestingManifest.json, or every *TestingManifest.json there):
 
 * the value sets, and their versions: the `default-valueset-version` parameters of the contained expansion
   parameters, the latest available version, `draft` for a value set with a draft;
