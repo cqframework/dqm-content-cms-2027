@@ -12,6 +12,8 @@ For each MADiE export zip it reads the transaction Bundle at the zip's root and,
   attachment, so the IG Publisher compiles input/cql/<name>.cql, reports its errors and regenerates
   the ELM, dataRequirement, parameter and depends-on entries. The narrative is dropped, since it
   describes MADiE's content.
+* Library and Measure: MADiE's `<br />` spacers in their markdown are dropped (#61; the ci-build's IG
+  Publisher stops on raw HTML in a description).
 * Measure -> input/resources/measure/<name>.json, with id set to the name and the narrative dropped
   (as -ExtractMatBundle did). A Measure titled with its bare name is retitled "<name> Measure", since
   its Library has the same title and the publisher rejects duplicate titles. A measure from
@@ -200,6 +202,46 @@ def drop_valueless_copyright(resource, log):
                    'the publisher fails on it)')
 
 
+BR_SPACER = re.compile(r'[ \t]*<br\s*/?>[ \t]*', re.IGNORECASE)
+
+
+def drop_br_spacers(resource, log):
+    """MADiE's editor puts `<br />` spacers between and after blocks of its markdown, and as empty table cells
+    (#61). Markdown in FHIR can't have HTML, so the pages show them as text, and on the ci-build the IG
+    Publisher stops the build when a description has any (DESCRIPTION_RAW_HTML). Each stands on a line of its
+    own or in an otherwise empty cell, where the blank lines and cell borders already do its job, so drop
+    them all, and the whitespace they leave at the start or end of a text."""
+    count = 0
+
+    def drop(text):
+        # a spacer at the start or end of the text would leave blank lines there, which FHIR doesn't allow
+        new, n = BR_SPACER.subn('', text)
+        return (new.strip() if n else new), n
+
+    def clean(x):
+        nonlocal count
+        if isinstance(x, dict):
+            for k, v in x.items():
+                if isinstance(v, str):
+                    new, n = drop(v)
+                    if n:
+                        x[k], count = new, count + n
+                else:
+                    clean(v)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                if isinstance(v, str):
+                    new, n = drop(v)
+                    if n:
+                        x[i], count = new, count + n
+                else:
+                    clean(v)
+    clean(resource)
+    if count:
+        log.append(f'      {resource["resourceType"]} {resource["name"]}: dropped {count} <br /> spacers (#61)')
+    return count
+
+
 def extract_library(lib, zf, force, log, export, base):
     lib = copy.deepcopy(lib)
     name, version = lib['name'], lib.get('version')
@@ -245,6 +287,7 @@ def extract_library(lib, zf, force, log, export, base):
     out.pop('text', None)
     out['content'] = [{'id': f'ig-loader-{name}.cql'}]
     drop_valueless_copyright(out, log)
+    drop_br_spacers(out, log)
 
     if cql_status != 'unchanged':
         os.makedirs(CQL_DIR, exist_ok=True)
@@ -295,6 +338,7 @@ def extract_measure(measure, log, venue=None):
     out['id'] = name
     out.pop('text', None)
     drop_valueless_copyright(out, log)
+    drop_br_spacers(out, log)
     if venue:
         set_intended_venue(out, venue)
     # A MADiE test package titles the Measure and its Library both with the name, and the publisher
