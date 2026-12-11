@@ -6,7 +6,7 @@ Building this guide from the MADiE exports turned up problems in the content and
 
 Most of the issues are with how MADiE exports content, and the MADiE team can fix them once for every measure. The rest are in particular measures or shared libraries, and the developers of those measures and libraries fix them in MADiE. A few are in US Quality Core, VSAC or the IG Publisher.
 
-Nothing here stops this guide from building. Each QA message an issue causes is annotated or suppressed in `input/ignoreWarnings.txt`, with a link to the issue. Where the content can't be used as exported, the extraction script works around the problem and records what it changed on the issue. The exported content itself is unchanged until it is fixed in MADiE and exported again.
+With the workarounds below, nothing here stops this guide from building. Each QA message an issue causes is annotated or suppressed in `input/ignoreWarnings.txt`, with a link to the issue. Where the content can't be used as exported, the extraction script works around the problem and records what it changed on the issue. Some content would fail the build as exported, such as HTML in a description ([#61](https://github.com/cqframework/dqm-content-cms-2027/issues/61)), so it must be fixed in MADiE, not just should be. The exported content itself is unchanged until it is fixed in MADiE and exported again.
 
 #### Issues that change what a measure computes
 
@@ -48,7 +48,9 @@ These come from how MADiE exports a measure or library, not from what its develo
   * A few measures have list and emphasis markup that doesn't render as intended.
 
   The MADiE team can fix the editor and export problems. The developers of the affected measures should correct the text.
-* **[#61](https://github.com/cqframework/dqm-content-cms-2027/issues/61) HTML in markdown fields.** Supplemental data guidance is exported as HTML (`<p>...</p>`), and MADiE's editor adds `<br />` spacers between paragraphs. The publisher escapes the HTML, so the tags show as text on the pages.
+* **[#61](https://github.com/cqframework/dqm-content-cms-2027/issues/61) HTML in markdown fields.** MADiE's editor adds `<br />` spacers between paragraphs, and supplemental data guidance is exported as HTML (`<p>...</p>`). The publisher escapes the HTML, so the tags show as text on the pages.
+  * **The spacers must be fixed.** Since version 3.0.11, the IG Publisher stops the build on the HL7 CI server when a `description` contains HTML. As exported, 34 descriptions in this guide have spacers. The extraction script drops every `<br />` spacer, so this guide builds. MADiE's editor must stop adding them, and the measures must be exported again without them.
+  * The supplemental data guidance isn't a description, so it doesn't stop the build. It still shows as HTML text on the pages, so MADiE should export it as markdown.
 
 MADiE also exports a measure without copyright text as a `copyright` with only a data-absent-reason, which stops the IG Publisher ([#2](https://github.com/cqframework/dqm-content-cms-2027/issues/2)). Only the shared library test measures have this, so it isn't in the table. The extraction script removes the element.
 
