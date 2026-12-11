@@ -15,7 +15,10 @@ the latest available, drafts included. It has:
   crmi-intendedUsageContext extension for each of the measure's venue useContexts (its cqm-publishablemeasure
   intendedVenue: EC for a clinician measure, EH for a hospital measure, which extract_madie_export.py sets).
   The measures are those in input/resources/measure except the shared libraries' test measures (whose name
-  ends in Tests), and each must have a venue.
+  ends in Tests), and each must have a venue. The entry's label is the measure's short-name identifier
+  (CMS0002FHIR, NHSNHOB...).
+* On every relatedArtifact, a cqf-resourceType extension on `resource` (its context is canonical, so it is
+  `_resource` in JSON) naming the type of the artifact cited: Measure, Library, ValueSet or CodeSystem.
 * relatedArtifact depends-on for every library, value set and code system the measures depend on: those
   in each measure's effective data requirements in the IG build output (the contained Library its
   crmi-effectiveDataRequirements extension names, in output/Measure-<id>.json), which are all and only the
@@ -60,6 +63,9 @@ LIBRARY_DIR = os.path.join(ROOT, 'input', 'resources', 'library')
 PROFILE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestlibrary|2.0.0'
 REFERENCE_SOURCE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceSource'
 INTENDED_USAGE_CONTEXT = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-intendedUsageContext'
+RESOURCE_TYPE = 'http://hl7.org/fhir/StructureDefinition/cqf-resourceType'
+SHORT_NAME = ('http://terminology.hl7.org/CodeSystem/artifact-identifier-type', 'short-name')
+TYPES = {'1-library': 'Library', '2-valueset': 'ValueSet', '3-codesystem': 'CodeSystem'}
 EXPANSION_PARAMETERS = 'http://hl7.org/fhir/StructureDefinition/cqf-expansionParameters'
 EFFECTIVE_DATA_REQUIREMENTS = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements'
 OUTPUT = os.path.join(ROOT, 'output')
@@ -176,6 +182,18 @@ def valueset_key(deps, url):
     return f'{url}|{version}' if version else url
 
 
+def resource_type(code):
+    """The `_resource` element: a cqf-resourceType extension naming the type of the artifact cited."""
+    return {'extension': [{'url': RESOURCE_TYPE, 'valueCode': code}]}
+
+
+def short_name(measure):
+    """The value of the Measure's short-name identifier, or None."""
+    return next((i.get('value') for i in measure.get('identifier', [])
+                 if any((c.get('system'), c.get('code')) == SHORT_NAME
+                        for c in (i.get('type') or {}).get('coding', []))), None)
+
+
 def build(deps, measures, built, canonicals, versions):
     composed, users = [], {}   # users: (kind, dependency canonical) -> {(artifact canonical, path)}
     vs_systems, displays = set(), {}
@@ -183,10 +201,14 @@ def build(deps, measures, built, canonicals, versions):
         # a version that isn't a valid canonical version (NHSNHOB's 'Draft based on 0.0.000', #57) is left off
         canonical = m['url'] if re.search(r'\s', m.get('version') or ' ') else f'{m["url"]}|{m["version"]}'
         cid = b.cms_id(m)
-        composed.append({'extension': [{'url': INTENDED_USAGE_CONTEXT, 'valueUsageContext': u} for u in venues(m)],
-                         'type': 'composed-of',
-                         'display': f'{cid + " - " if cid else ""}{m.get("title") or m["name"]}, {m["version"]}',
-                         'resource': canonical})
+        entry = {'extension': [{'url': INTENDED_USAGE_CONTEXT, 'valueUsageContext': u} for u in venues(m)],
+                 'type': 'composed-of'}
+        if short_name(m):
+            entry['label'] = short_name(m)
+        entry['display'] = f'{cid + " - " if cid else ""}{m.get("title") or m["name"]}, {m["version"]}'
+        entry['resource'] = canonical
+        entry['_resource'] = resource_type('Measure')
+        composed.append(entry)
         found = effective_dependencies(deps, built[m['url']], canonicals)
         expanded = deps.expand_valuesets(found['valuesets'])
         systems = set(found['codesystems'])
@@ -222,6 +244,7 @@ def build(deps, measures, built, canonicals, versions):
         if key in displays:
             entry['display'] = displays[key]
         entry['resource'] = key
+        entry['_resource'] = resource_type(TYPES[kind_order])
         dependencies.append(entry)
 
     params = {'resourceType': 'Parameters', 'id': 'exp-params', 'parameter': EXPANSION_FLAGS + [
@@ -281,6 +304,9 @@ def main():
     for url, m in sorted(measures.items()):
         if m['name'].endswith('Tests'):   # the shared libraries' test measures
             continue
+        if not short_name(m):
+            print(f'! {url} has no short-name identifier')
+            status = 1
         if not any(c in VENUES for c in venue_codes(m)):
             print(f'! {url} has no intended venue (EC or EH): run extract_madie_export.py on its package')
             status = 1

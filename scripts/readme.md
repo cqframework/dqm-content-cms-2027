@@ -129,8 +129,9 @@ python scripts/valueset_code_systems.py
 `build_testing_manifests.py` writes the testing manifest library
 (`input/resources/library/MeasuresTestingManifest.json`), a CRMI manifest library for testing the clinician and
 hospital measures. It lists the measures (composed-of), each with a `crmi-intendedUsageContext` extension for
-its intended venue (the measure's own venue `useContext`, EC or EH), and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
-for every measure that uses it. A value set that a grouping value set includes cites the grouping value set
+its intended venue (the measure's own venue `useContext`, EC or EH) and its short-name identifier as the
+`label`, and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
+for every measure that uses it. Every entry has a `cqf-resourceType` extension on its `resource` naming the type of the artifact (Measure, Library, ValueSet or CodeSystem). A value set that a grouping value set includes cites the grouping value set
 instead, with the path `compose.include.valueSet`, so the manifest records each grouping value set's members. A measure's dependencies are those in its effective data requirements in the
 build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
 library and the code systems its value sets' definitions use. It is a draft manifest:
