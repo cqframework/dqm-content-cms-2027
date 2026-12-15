@@ -72,6 +72,7 @@ COLUMNS = [
     (63, 'Inconsistent measurement periods in the test data', [DEV]),
     (64, "v3-RoleCode versions VSAC lists that THO doesn't publish", [VSAC]),
     (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
+    (67, "Days supplied computed without CMD's dose casts", [DEV]),
     (66, "Publisher won't keep the manifest's value set pins (worked around with pin-none)", [PUB]),
 ]
 
@@ -121,7 +122,10 @@ LISTED = {
     # 63: test case periods other than 2028, or CQL defaults that disagree with the test cases
     63: ['CMS0022FHIRPCSBPScreeningFollowUp', 'CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn',
          'CMS1173FHIRDiagnosticDelayVTE', 'CMSFHIR0529HybridHospitalWideReadmission',
-         'CMSFHIR0844HybridHospitalWideMortality', 'NHSNAcuteCareHospitalMonthlyInitialPopulation', 'NHSNHOB'],
+         'CMSFHIR0844HybridHospitalWideMortality', 'NHSNAcuteCareHospitalMonthlyInitialPopulation', 'NHSNHOB',
+         'CMS0156FHIRHighRiskMedsElderly'],
+    # 67: CMS0156's medicationRequestPeriodInDays drops CMD's Range / SimpleQuantity casts on the dose
+    67: ['CMS0156FHIRHighRiskMedsElderly'],
 }
 
 # 24: value sets the terminology server doesn't have
