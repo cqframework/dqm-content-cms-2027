@@ -5,7 +5,7 @@
     "profile": [
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
-      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
@@ -20,7 +20,7 @@
       "parameter": [
         {
           "name": "translatorVersion",
-          "valueString": "5.3.0"
+          "valueString": "5.6.1"
         },
         {
           "name": "option",
@@ -109,7 +109,7 @@
       "value": "CMS1028FHIRPCSevereOBComps"
     }
   ],
-  "version": "1.0.004",
+  "version": "1.0.005",
   "name": "CMS1028FHIRPCSevereOBComps",
   "title": "CMS1028FHIRPCSevereOBComps",
   "status": "active",
@@ -122,7 +122,7 @@
       }
     ]
   },
-  "date": "2026-11-06T22:53:27+00:00",
+  "date": "2026-12-08T19:35:28+00:00",
   "publisher": "Joint Commission",
   "description": "CMS1028FHIRPCSevereOBComps",
   "relatedArtifact": [
@@ -138,18 +138,18 @@
     },
     {
       "type": "depends-on",
-      "display": "Library PCMaternal",
-      "resource": "https://madie.cms.gov/Library/PCMaternal|5.33.000"
+      "display": "Library FHIRHelpers",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
     },
     {
       "type": "depends-on",
-      "display": "Library ClaimElements",
-      "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
+      "display": "Library FHIRCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
     },
     {
       "type": "depends-on",
-      "display": "Library SDE",
-      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+      "display": "Library USCoreCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
     },
     {
       "type": "depends-on",
@@ -158,8 +158,58 @@
     },
     {
       "type": "depends-on",
+      "display": "Library CQMCommon",
+      "resource": "https://madie.cms.gov/Library/CQMCommon|5.2.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library SDE",
+      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library PCMaternal",
+      "resource": "https://madie.cms.gov/Library/PCMaternal|5.33.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMConcepts",
+      "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMElements",
+      "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMInferences",
+      "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library ClaimElements",
+      "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library ClaimCommon",
+      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+    },
+    {
+      "type": "depends-on",
       "display": "Code system LOINC",
       "resource": "http://loinc.org"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system Present On Admission Indicators",
+      "resource": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system SNOMEDCT",
+      "resource": "http://snomed.info/sct"
     },
     {
       "type": "depends-on",
@@ -168,13 +218,13 @@
     },
     {
       "type": "depends-on",
-      "display": "Value set Platelet Count Lab Test",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.127"
+      "display": "Value set Acute Heart Failure",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.233"
     },
     {
       "type": "depends-on",
-      "display": "Value set Present On Admission is Yes or Exempt",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.63"
+      "display": "Value set Acute Myocardial Infarction",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.623"
     },
     {
       "type": "depends-on",
@@ -183,8 +233,238 @@
     },
     {
       "type": "depends-on",
+      "display": "Value set Acute Renal Failure",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.53"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Acute Respiratory Distress Syndrome",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.214"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Air and Thrombotic Embolism",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.243"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Amniotic Fluid Embolism",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.217"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Anemia",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.323"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Aortic Aneurysm",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.219"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Autoimmune Disease",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.311"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Bariatric Surgery",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.317"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Bleeding Disorder",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.287"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Blood Transfusion",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.213"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Cardiac Arrest Ventricular Fibrillation",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.221"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Cardiac Disease",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.341"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Conversion of Cardiac Rhythm",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.357"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Creatinine Lab Test",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.2363"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Disseminated Intravascular Coagulation",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.223"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Eclampsia",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.225"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Economic Housing Instability",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.292"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Federal Administrative Sex",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1021.121"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Gastrointestinal Disease",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.338"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Gestational Diabetes",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.269"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Heart Failure Cardiac Arrest Related to Procedure or Surgery",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.227"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Hematocrit Lab Test",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.114"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set HIV in Pregnancy Childbirth and Puerperium",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.272"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Hypertension",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.332"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Hysterectomy",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.358"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Long Term Anticoagulant Use",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.366"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Mental Health Disorder",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.314"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Mild or Moderate Preeclampsia",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.329"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Morbid or Severe Obesity",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.290"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Multiple Pregnancy",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.284"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Neuromuscular Disease",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.308"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Patient Expired",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.309"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Placental Accreta Spectrum",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.396"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Placenta Previa",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.78"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Placental Abruption",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.305"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Platelet Count Lab Test",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.127"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Preexisting Diabetes",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.275"
+    },
+    {
+      "type": "depends-on",
       "display": "Value set Present on Admission is No or Unable To Determine",
       "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.370"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Present On Admission is Yes or Exempt",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.63"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Preterm Birth",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.299"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Previous Cesarean",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.278"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Puerperal Cerebrovascular Disorder",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.229"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Pulmonary Edema",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.231"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Pulmonary Hypertension",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.281"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Renal Disease",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.335"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Sepsis",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.237"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Severe Anesthesia Complications",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.235"
     },
     {
       "type": "depends-on",
@@ -198,108 +478,18 @@
     },
     {
       "type": "depends-on",
-      "display": "Value set Patient Expired",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.309"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Blood Transfusion",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.213"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Placental Accreta Spectrum",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.396"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Hysterectomy",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.358"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Conversion of Cardiac Rhythm",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.357"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Tracheostomy",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.359"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Ventilation",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.360"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Hypertension",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.332"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Preterm Birth",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.299"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Placental Abruption",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.305"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Morbid or Severe Obesity",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.290"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Preexisting Diabetes",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.275"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Bariatric Surgery",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.317"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Placenta Previa",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1110.78"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Bleeding Disorder",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.287"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set White Blood Cells Count Lab Test",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.129"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Hematocrit Lab Test",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.114"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Anemia",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.323"
-    },
-    {
-      "type": "depends-on",
       "display": "Value set Severe Preeclampsia",
       "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.327"
     },
     {
       "type": "depends-on",
-      "display": "Value set Cardiac Disease",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.341"
+      "display": "Value set Shock",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.239"
     },
     {
       "type": "depends-on",
-      "display": "Value set Long Term Anticoagulant Use",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.366"
+      "display": "Value set Sickle Cell Disease with Crisis",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.241"
     },
     {
       "type": "depends-on",
@@ -308,48 +498,13 @@
     },
     {
       "type": "depends-on",
-      "display": "Value set Renal Disease",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.335"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Gastrointestinal Disease",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.338"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Pulmonary Hypertension",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.281"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Mild or Moderate Preeclampsia",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.329"
-    },
-    {
-      "type": "depends-on",
       "display": "Value set Thyrotoxicosis",
       "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.296"
     },
     {
       "type": "depends-on",
-      "display": "Value set Neuromuscular Disease",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.308"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Economic Housing Instability",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.292"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set HIV in Pregnancy Childbirth and Puerperium",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.272"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Mental Health Disorder",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.314"
+      "display": "Value set Tracheostomy",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.359"
     },
     {
       "type": "depends-on",
@@ -358,31 +513,37 @@
     },
     {
       "type": "depends-on",
-      "display": "Value set Autoimmune Disease",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.311"
+      "display": "Value set Ventilation",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.360"
     },
     {
       "type": "depends-on",
-      "display": "Value set Previous Cesarean",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.278"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Creatinine Lab Test",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.2363"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Gestational Diabetes",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.269"
-    },
-    {
-      "type": "depends-on",
-      "display": "Value set Multiple Pregnancy",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.284"
+      "display": "Value set White Blood Cells Count Lab Test",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.129"
     }
   ],
   "dataRequirement": [
+    {
+      "type": "Patient",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+      ],
+      "mustSupport": [
+        "reasonReference",
+        "hospitalization",
+        "hospitalization.dischargeDisposition",
+        "reasonCode",
+        "id",
+        "type",
+        "period"
+      ]
+    },
     {
       "type": "Condition",
       "profile": [
@@ -412,103 +573,6 @@
         {
           "path": "code",
           "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1029.396"
-        }
-      ]
-    },
-    {
-      "type": "Observation",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
-      ],
-      "mustSupport": [
-        "code",
-        "effective",
-        "status",
-        "value"
-      ],
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.127"
-        }
-      ]
-    },
-    {
-      "type": "Observation",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
-      ],
-      "mustSupport": [
-        "code",
-        "effective",
-        "status",
-        "value",
-        "issued"
-      ],
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.129"
-        }
-      ]
-    },
-    {
-      "type": "Observation",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
-      ],
-      "mustSupport": [
-        "code",
-        "issued",
-        "status",
-        "value"
-      ],
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.114"
-        }
-      ]
-    },
-    {
-      "type": "Observation",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
-      ],
-      "mustSupport": [
-        "code",
-        "effective",
-        "status",
-        "value"
-      ],
-      "codeFilter": [
-        {
-          "path": "code",
-          "code": [
-            {
-              "system": "http://loinc.org",
-              "code": "3255-7",
-              "display": "Fibrinogen"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "type": "Observation",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
-      ],
-      "mustSupport": [
-        "code",
-        "effective",
-        "status",
-        "value"
-      ],
-      "codeFilter": [
-        {
-          "path": "code",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.2363"
         }
       ]
     },
@@ -615,20 +679,111 @@
       ]
     },
     {
-      "type": "Observation",
+      "type": "Procedure",
       "profile": [
-        "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
       ],
       "mustSupport": [
-        "effective",
+        "code",
         "status",
-        "component"
+        "performed"
       ]
     },
     {
-      "type": "Patient",
+      "type": "Observation",
       "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+      ],
+      "mustSupport": [
+        "code",
+        "effective",
+        "status",
+        "value"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.2363"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+      ],
+      "mustSupport": [
+        "code",
+        "effective",
+        "status",
+        "value"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "code": [
+            {
+              "system": "http://loinc.org",
+              "code": "3255-7",
+              "display": "Fibrinogen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+      ],
+      "mustSupport": [
+        "code",
+        "effective",
+        "status",
+        "value"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.127"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+      ],
+      "mustSupport": [
+        "code",
+        "issued",
+        "status",
+        "value"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.114"
+        }
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observation-lab"
+      ],
+      "mustSupport": [
+        "code",
+        "effective",
+        "status",
+        "value",
+        "issued"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1045.129"
+        }
       ]
     },
     {
@@ -640,6 +795,17 @@
         "effective",
         "status",
         "value"
+      ]
+    },
+    {
+      "type": "Observation",
+      "profile": [
+        "http://hl7.org/fhir/us/core/StructureDefinition/us-core-blood-pressure"
+      ],
+      "mustSupport": [
+        "effective",
+        "status",
+        "component"
       ]
     }
   ],

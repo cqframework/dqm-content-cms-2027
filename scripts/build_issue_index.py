@@ -73,6 +73,7 @@ COLUMNS = [
     (64, "v3-RoleCode versions VSAC lists that THO doesn't publish", [VSAC]),
     (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
     (67, "Days supplied computed without CMD's dose casts", [DEV]),
+    (68, "Supplemental data definition not listed", [DEV]),
     (66, "Publisher won't keep the manifest's value set pins (worked around with pin-none)", [PUB]),
 ]
 
@@ -126,6 +127,8 @@ LISTED = {
          'CMS0156FHIRHighRiskMedsElderly'],
     # 67: CMS0156's medicationRequestPeriodInDays drops CMD's Range / SimpleQuantity casts on the dose
     67: ['CMS0156FHIRHighRiskMedsElderly'],
+    # 68: CMS1028 restores 'SDE SOC Diagnoses Detail' but its Measure doesn't list it as supplemental data
+    68: ['CMS1028FHIRPCSevereOBComps'],
 }
 
 # 24: value sets the terminology server doesn't have

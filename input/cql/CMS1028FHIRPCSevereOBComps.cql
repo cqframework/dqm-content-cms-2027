@@ -1,4 +1,4 @@
-library CMS1028FHIRPCSevereOBComps version '1.0.004'
+library CMS1028FHIRPCSevereOBComps version '1.0.005'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -123,21 +123,21 @@ define "SDE Delivery Encounter With Severe Obstetric Complication Procedures":
         and SMMProcedures.performed.toInterval ( ) starts during Encounter.hospitalizationWithEDOBTriageObservation ( )
 
 //The following definition is commented out due to issue described in MADiE-2467 whose fix is expected November 24.
-/*define "SDE SOC Diagnoses Detail":
-	"SDE Delivery Encounter With Severe Obstetric Complication Diagnosis" Encounter
-	  let complication: Encounter.pOAIsNoOrUTD()
-	  return {
-	      id: Encounter.id,
-	    code: Encounter.type,
-      	complications: complication Complication 
-                where Complication in "Severe Maternal Morbidity Diagnoses"
-           return {
-	        code: Complication,
-	        SOCDxCategory: Complication.sOCDxCategory () 
-	        }
-	  } */
 
 
+define "SDE SOC Diagnoses Detail":
+  "SDE Delivery Encounter With Severe Obstetric Complication Diagnosis" Encounter
+    let complication: Encounter.pOAIsNoOrUTD ( )
+    return {
+      id: Encounter.id,
+      code: Encounter.type,
+      complications: complication Complication
+        where Complication in "Severe Maternal Morbidity Diagnoses"
+        return {
+          code: Complication,
+          SOCDxCategory: Complication.sOCDxCategory ( )
+        }
+    }
 
 define "SDE SOC Procedure Detail":
   "SDE Delivery Encounter With Severe Obstetric Complication Procedures" Encounter
@@ -585,28 +585,29 @@ define fluent function pOAIsYesOrExempt(TheEncounter USQualityCore.Encounter):
       and ( CID.onAdmission in "Present On Admission is Yes or Exempt" )
     return CID.diagnosis
 
-/*  The following fluent function is commented out due to issue described in MADiE-2467 whose fix is expected November 24. 
-define fluent function sOCDxCategory (Dx Concept):
+//  The following fluent function is commented out due to issue described in MADiE-2467 whose fix is expected November 24. 
+
+
+define fluent function sOCDxCategory(Dx Concept):
   case
     when Dx in "Acute Heart Failure" then 'Acute Heart Failure'
-when Dx in "Acute Myocardial Infarction" then 'Acute Myocardial Infarction'
-when Dx in "Acute Renal Failure" then 'Acute Renal Failure'
-when Dx in "Acute Respiratory Distress Syndrome" then 'Acute Respiratory Distress Syndrome'
-when Dx in "Air and Thrombotic Embolism" then 'Air and Thrombotic Embolism'
-when Dx in "Amniotic Fluid Embolism" then 'Amniotic Fluid Embolism'
-when Dx in "Aortic Aneurysm" then 'Aortic Aneurysm'
-when Dx in "Cardiac Arrest Ventricular Fibrillation" then 'Cardiac Arrest Ventricular Fibrillation'
-when Dx in "Disseminated Intravascular Coagulation" then 'Disseminated Intravascular Coagulation'
-when Dx in "Eclampsia" then 'Eclampsia'
-when Dx in "Heart Failure Cardiac Arrest Related to Procedure or Surgery" then 'Heart Failure Cardiac Arrest Related to Procedure or Surgery'
-when Dx in "Puerperal Cerebrovascular Disorder" then 'Puerperal Cerebrovascular Disorder'
-when Dx in "Pulmonary Edema" then 'Pulmonary Edema'
-when Dx in "Sepsis" then 'Sepsis'
-when Dx in "Severe Anesthesia Complications" then 'Severe Anesthesia Complications'
-when Dx in "Shock" then 'Shock'
-when Dx in "Sickle Cell Disease with Crisis" then 'Sickle Cell Disease with Crisis'
-    else null end */
-
+    when Dx in "Acute Myocardial Infarction" then 'Acute Myocardial Infarction'
+    when Dx in "Acute Renal Failure" then 'Acute Renal Failure'
+    when Dx in "Acute Respiratory Distress Syndrome" then 'Acute Respiratory Distress Syndrome'
+    when Dx in "Air and Thrombotic Embolism" then 'Air and Thrombotic Embolism'
+    when Dx in "Amniotic Fluid Embolism" then 'Amniotic Fluid Embolism'
+    when Dx in "Aortic Aneurysm" then 'Aortic Aneurysm'
+    when Dx in "Cardiac Arrest Ventricular Fibrillation" then 'Cardiac Arrest Ventricular Fibrillation'
+    when Dx in "Disseminated Intravascular Coagulation" then 'Disseminated Intravascular Coagulation'
+    when Dx in "Eclampsia" then 'Eclampsia'
+    when Dx in "Heart Failure Cardiac Arrest Related to Procedure or Surgery" then 'Heart Failure Cardiac Arrest Related to Procedure or Surgery'
+    when Dx in "Puerperal Cerebrovascular Disorder" then 'Puerperal Cerebrovascular Disorder'
+    when Dx in "Pulmonary Edema" then 'Pulmonary Edema'
+    when Dx in "Sepsis" then 'Sepsis'
+    when Dx in "Severe Anesthesia Complications" then 'Severe Anesthesia Complications'
+    when Dx in "Shock" then 'Shock'
+    when Dx in "Sickle Cell Disease with Crisis" then 'Sickle Cell Disease with Crisis' 
+    else null end
 
 define fluent function sOCProcedureCategory(TheProcedure USQualityCore.Procedure):
   case

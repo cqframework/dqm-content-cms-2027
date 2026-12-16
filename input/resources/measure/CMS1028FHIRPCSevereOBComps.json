@@ -4,12 +4,12 @@
   "meta": {
     "profile": [
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-proportionmeasure"
     ]
   },
   "contained": [
@@ -1648,7 +1648,7 @@
             },
             {
               "url": "statement",
-              "valueString": "//The following definition is commented out due to issue described in MADiE-2467 whose fix is expected November 24.\n/*define \"SDE SOC Diagnoses Detail\":\n\t\"SDE Delivery Encounter With Severe Obstetric Complication Diagnosis\" Encounter\n\t  let complication: Encounter.pOAIsNoOrUTD()\n\t  return {\n\t      id: Encounter.id,\n\t    code: Encounter.type,\n      \tcomplications: complication Complication \n                where Complication in \"Severe Maternal Morbidity Diagnoses\"\n           return {\n\t        code: Complication,\n\t        SOCDxCategory: Complication.sOCDxCategory () \n\t        }\n\t  } */\n\n\n\ndefine \"SDE SOC Procedure Detail\":\n  \"SDE Delivery Encounter With Severe Obstetric Complication Procedures\" Encounter\n    let procedure: Encounter.sOCProcedures ( )\n    return {\n      id: Encounter.id,\n      code: Encounter.type,\n      procedures: procedure P\n        return {\n          code: P,\n          SOCProcedureCategory: P.sOCProcedureCategory ( )\n        }\n    }"
+              "valueString": "define \"SDE SOC Procedure Detail\":\n  \"SDE Delivery Encounter With Severe Obstetric Complication Procedures\" Encounter\n    let procedure: Encounter.sOCProcedures ( )\n    return {\n      id: Encounter.id,\n      code: Encounter.type,\n      procedures: procedure P\n        return {\n          code: P,\n          SOCProcedureCategory: P.sOCProcedureCategory ( )\n        }\n    }"
             },
             {
               "url": "displaySequence",
@@ -2593,7 +2593,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*  The following fluent function is commented out due to issue described in MADiE-2467 whose fix is expected November 24. \ndefine fluent function sOCDxCategory (Dx Concept):\n  case\n    when Dx in \"Acute Heart Failure\" then 'Acute Heart Failure'\nwhen Dx in \"Acute Myocardial Infarction\" then 'Acute Myocardial Infarction'\nwhen Dx in \"Acute Renal Failure\" then 'Acute Renal Failure'\nwhen Dx in \"Acute Respiratory Distress Syndrome\" then 'Acute Respiratory Distress Syndrome'\nwhen Dx in \"Air and Thrombotic Embolism\" then 'Air and Thrombotic Embolism'\nwhen Dx in \"Amniotic Fluid Embolism\" then 'Amniotic Fluid Embolism'\nwhen Dx in \"Aortic Aneurysm\" then 'Aortic Aneurysm'\nwhen Dx in \"Cardiac Arrest Ventricular Fibrillation\" then 'Cardiac Arrest Ventricular Fibrillation'\nwhen Dx in \"Disseminated Intravascular Coagulation\" then 'Disseminated Intravascular Coagulation'\nwhen Dx in \"Eclampsia\" then 'Eclampsia'\nwhen Dx in \"Heart Failure Cardiac Arrest Related to Procedure or Surgery\" then 'Heart Failure Cardiac Arrest Related to Procedure or Surgery'\nwhen Dx in \"Puerperal Cerebrovascular Disorder\" then 'Puerperal Cerebrovascular Disorder'\nwhen Dx in \"Pulmonary Edema\" then 'Pulmonary Edema'\nwhen Dx in \"Sepsis\" then 'Sepsis'\nwhen Dx in \"Severe Anesthesia Complications\" then 'Severe Anesthesia Complications'\nwhen Dx in \"Shock\" then 'Shock'\nwhen Dx in \"Sickle Cell Disease with Crisis\" then 'Sickle Cell Disease with Crisis'\n    else null end */\n\n\ndefine fluent function sOCProcedureCategory(TheProcedure USQualityCore.Procedure):\n  case\n    when TheProcedure.code in \"Blood Transfusion\" then 'Blood Transfusion'\n    when TheProcedure.code in \"Conversion of Cardiac Rhythm\" then 'Conversion of cardiac rhythm'\n    when TheProcedure.code in \"Hysterectomy\" then 'Hysterectomy'\n    when TheProcedure.code in \"Tracheostomy\" then 'Tracheostomy'\n    when TheProcedure.code in \"Ventilation\" then 'Ventilation' \n    else null end"
+              "valueString": "define fluent function sOCProcedureCategory(TheProcedure USQualityCore.Procedure):\n  case\n    when TheProcedure.code in \"Blood Transfusion\" then 'Blood Transfusion'\n    when TheProcedure.code in \"Conversion of Cardiac Rhythm\" then 'Conversion of cardiac rhythm'\n    when TheProcedure.code in \"Hysterectomy\" then 'Hysterectomy'\n    when TheProcedure.code in \"Tracheostomy\" then 'Tracheostomy'\n    when TheProcedure.code in \"Ventilation\" then 'Ventilation' \n    else null end"
             },
             {
               "url": "displaySequence",
@@ -3874,7 +3874,7 @@
   "extension": [
     {
       "id": "supplementalDataGuidance",
-      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-supplementalDataGuidance",
       "extension": [
         {
           "url": "guidance",
@@ -3897,7 +3897,7 @@
     },
     {
       "id": "riskAdjustmentVariableGuidance",
-      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-supplementalDataGuidance",
       "extension": [
         {
           "url": "guidance",
@@ -3982,7 +3982,7 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:bc4d1b5b-5cfd-41d4-b42f-aafe83cf078d"
+      "value": "urn:uuid:3b7aa303-157a-4225-b9b2-f0f4889dc898"
     },
     {
       "use": "official",
@@ -4019,12 +4019,12 @@
       }
     }
   ],
-  "version": "1.0.004",
+  "version": "1.0.005",
   "name": "CMS1028FHIRPCSevereOBComps",
   "title": "Severe Obstetric ComplicationsFHIR",
   "status": "active",
   "experimental": false,
-  "date": "2026-11-06T22:53:26+00:00",
+  "date": "2026-12-08T19:35:27+00:00",
   "publisher": "Joint Commission",
   "contact": [
     {
@@ -4139,7 +4139,7 @@
       "id": "Group_1",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4151,11 +4151,15 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
           "valueCode": "Encounter"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6af21ddbd1505ab04b034e98"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4167,11 +4171,11 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-rateAggregation",
           "valueString": "Two hospital-level measure scores are calculated as a risk-adjusted proportion reported as a rate per 10,000 delivery hospitalizations:\n\n1. All Severe Obstetric Complications (SOC).\n\n\n((Numerator 1 - Numerator Exclusions 1) / Denominator) \\* 10,000 delivery hospitalizations\n\n2. SOC excluding encounters where transfusion was the only SOC.\n\n\n((Numerator 2 - Numerator Exclusions 2) / Denominator) \\* 10,000 delivery hospitalizations\n\nNumerator 1: Delivery encounters with SOC\n\nNumerator 2: Delivery encounters with SOC excluding encounters where transfusion was the only SOC\n\nNumerator Exclusions 1: Delivery encounters with blood transfusion or hysterectomy with placenta percreta or placenta increta and no additional SOCs\n\nNumerator Exclusions 2: Delivery encounters with SOC excluding encounters where transfusion was the only SOC with a hysterectomy or blood transfusion with a diagnosis of placenta accreta spectrum and no additional SOCs\n\nDenominator: Delivery encounters with \\> or = 20 weeks' gestation completed"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4187,6 +4191,12 @@
       "population": [
         {
           "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "8D56845B-BA26-4F6A-8D23-BBFD696C9450"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4204,6 +4214,12 @@
         },
         {
           "id": "Denominator_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "8542DE86-6114-4575-9A2B-D09A0FA7C671"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4221,6 +4237,12 @@
         },
         {
           "id": "Numerator_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "05AD3648-8C60-4938-96C4-82385B9C4F91"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4238,6 +4260,12 @@
         },
         {
           "id": "NumeratorExclusion_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "e29f29ee-889e-4314-983c-e0ddc189a16c"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4259,7 +4287,7 @@
       "id": "Group_2",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4271,11 +4299,15 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
           "valueCode": "Encounter"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6af21ddbd1505ab04b034e99"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4287,11 +4319,11 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-rateAggregation",
           "valueString": "Two hospital-level measure scores are calculated as a risk-adjusted proportion reported as a rate per 10,000 delivery hospitalizations:\n\n1. All Severe Obstetric Complications (SOC).\n\n\n((Numerator 1 -- Numerator Exclusions 1) / Denominator) \\* 10,000 delivery hospitalizations\n\n2. SOC excluding encounters where transfusion was the only SOC.\n\n\n((Numerator 2 -- Numerator Exclusions 2) / Denominator) \\* 10,000 delivery hospitalizations\n\nNumerator 1: Delivery encounters with SOC\n\nNumerator 2: Delivery encounters with SOC excluding encounters where transfusion was the only SOC\n\nNumerator Exclusions 1: Delivery encounters with blood transfusion or hysterectomy with placenta percreta or placenta increta and no additional SOCs\n\nNumerator Exclusions 2: Delivery encounters with SOC excluding encounters where transfusion was the only SOC with a hysterectomy or blood transfusion with a diagnosis of placenta percreta or placenta increta and no additional SOCs\n\nDenominator: Delivery encounters with \\> or = 20 weeks' gestation completed"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -4307,6 +4339,12 @@
       "population": [
         {
           "id": "InitialPopulation_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "4e1478e6-a3d4-42e5-a5cd-0026cc5617ed"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4324,6 +4362,12 @@
         },
         {
           "id": "Denominator_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "e4a80a9b-190c-4cd1-bc7b-8d6d9e5720cd"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4341,6 +4385,12 @@
         },
         {
           "id": "Numerator_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "0d5818b3-43e6-4d06-991f-adcc939f01b8"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4358,6 +4408,12 @@
         },
         {
           "id": "NumeratorExclusion_2",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "b5aef46b-f0d5-442b-b1d4-564444fd471a"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -4381,20 +4437,24 @@
       "id": "sde-ethnicity",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965a5"
         }
       ],
       "usage": [
@@ -4417,20 +4477,24 @@
       "id": "sde-payer",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965a6"
         }
       ],
       "usage": [
@@ -4453,20 +4517,24 @@
       "id": "sde-race",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965a7"
         }
       ],
       "usage": [
@@ -4489,20 +4557,24 @@
       "id": "sde-sex",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965a8"
         }
       ],
       "usage": [
@@ -4525,20 +4597,24 @@
       "id": "sde-soc-procedure-detail",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965a9"
         }
       ],
       "usage": [
@@ -4561,20 +4637,24 @@
       "id": "sde-variable-calculated-gestational-age",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965aa"
         }
       ],
       "usage": [
@@ -4597,20 +4677,24 @@
       "id": "sde-all-creatinine-lab-tests",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ab"
         }
       ],
       "usage": [
@@ -4633,20 +4717,24 @@
       "id": "sde-all-fibrinogen-lab-tests",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ac"
         }
       ],
       "usage": [
@@ -4669,20 +4757,24 @@
       "id": "sde-all-platelet-count-lab-tests",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ad"
         }
       ],
       "usage": [
@@ -4705,20 +4797,24 @@
       "id": "sde-delivery-encounter-with-severe-obstetric-complication-diagnosis",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ae"
         }
       ],
       "usage": [
@@ -4741,20 +4837,24 @@
       "id": "sde-delivery-encounter-with-severe-obstetric-complication-procedures",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965af"
         }
       ],
       "usage": [
@@ -4777,20 +4877,24 @@
       "id": "sde-all-encounter-diagnoses-with-poa-indication",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b0"
         }
       ],
       "usage": [
@@ -4813,20 +4917,24 @@
       "id": "risk-variable-anemia",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b1"
         }
       ],
       "usage": [
@@ -4849,20 +4957,24 @@
       "id": "risk-variable-asthma",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b2"
         }
       ],
       "usage": [
@@ -4885,20 +4997,24 @@
       "id": "risk-variable-autoimmune-disease",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b3"
         }
       ],
       "usage": [
@@ -4921,20 +5037,24 @@
       "id": "risk-variable-bariatric-surgery",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b4"
         }
       ],
       "usage": [
@@ -4957,20 +5077,24 @@
       "id": "risk-variable-bleeding-disorder",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b5"
         }
       ],
       "usage": [
@@ -4993,20 +5117,24 @@
       "id": "risk-variable-cardiac-disease",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b6"
         }
       ],
       "usage": [
@@ -5029,20 +5157,24 @@
       "id": "risk-variable-economic-housing-instability",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b7"
         }
       ],
       "usage": [
@@ -5065,20 +5197,24 @@
       "id": "risk-variable-gastrointestinal-disease",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b8"
         }
       ],
       "usage": [
@@ -5101,20 +5237,24 @@
       "id": "risk-variable-gestational-diabetes",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965b9"
         }
       ],
       "usage": [
@@ -5137,20 +5277,24 @@
       "id": "risk-variable-hiv",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ba"
         }
       ],
       "usage": [
@@ -5173,20 +5317,24 @@
       "id": "risk-variable-hypertension",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965bb"
         }
       ],
       "usage": [
@@ -5209,20 +5357,24 @@
       "id": "risk-variable-long-term-anticoagulant-use",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965bc"
         }
       ],
       "usage": [
@@ -5245,20 +5397,24 @@
       "id": "risk-variable-maternal-age",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965bd"
         }
       ],
       "usage": [
@@ -5281,20 +5437,24 @@
       "id": "risk-variable-mental-health-disorder",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965be"
         }
       ],
       "usage": [
@@ -5317,20 +5477,24 @@
       "id": "risk-variable-morbid-obesity",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965bf"
         }
       ],
       "usage": [
@@ -5353,20 +5517,24 @@
       "id": "risk-variable-multiple-pregnancy",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c0"
         }
       ],
       "usage": [
@@ -5389,20 +5557,24 @@
       "id": "risk-variable-obstetrical-vte",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c1"
         }
       ],
       "usage": [
@@ -5425,20 +5597,24 @@
       "id": "risk-variable-other-preeclampsia",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c2"
         }
       ],
       "usage": [
@@ -5461,20 +5637,24 @@
       "id": "risk-variable-placenta-previa",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c3"
         }
       ],
       "usage": [
@@ -5497,20 +5677,24 @@
       "id": "risk-variable-placental-abruption",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c4"
         }
       ],
       "usage": [
@@ -5533,20 +5717,24 @@
       "id": "risk-variable-placental-accreta-spectrum",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c5"
         }
       ],
       "usage": [
@@ -5569,20 +5757,24 @@
       "id": "risk-variable-preexisting-diabetes",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c6"
         }
       ],
       "usage": [
@@ -5605,20 +5797,24 @@
       "id": "risk-variable-previous-cesarean",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c7"
         }
       ],
       "usage": [
@@ -5641,20 +5837,24 @@
       "id": "risk-variable-pulmonary-hypertension",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c8"
         }
       ],
       "usage": [
@@ -5677,20 +5877,24 @@
       "id": "risk-variable-renal-disease",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965c9"
         }
       ],
       "usage": [
@@ -5713,20 +5917,24 @@
       "id": "risk-variable-severe-preeclampsia",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ca"
         }
       ],
       "usage": [
@@ -5749,20 +5957,24 @@
       "id": "risk-variable-substance-abuse",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965cb"
         }
       ],
       "usage": [
@@ -5785,20 +5997,24 @@
       "id": "risk-variable-thyrotoxicosis",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965cc"
         }
       ],
       "usage": [
@@ -5821,20 +6037,24 @@
       "id": "risk-variable-preterm-birth",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965cd"
         }
       ],
       "usage": [
@@ -5857,20 +6077,24 @@
       "id": "risk-variable-first-hematocrit-lab-test",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965ce"
         }
       ],
       "usage": [
@@ -5893,20 +6117,24 @@
       "id": "risk-variable-first-white-blood-cell-count-lab-test",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965cf"
         }
       ],
       "usage": [
@@ -5929,20 +6157,24 @@
       "id": "risk-variable-heart-rate",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965d0"
         }
       ],
       "usage": [
@@ -5965,20 +6197,24 @@
       "id": "risk-variable-systolic-blood-pressure",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965d1"
         }
       ],
       "usage": [
@@ -6001,20 +6237,24 @@
       "id": "risk-variable-neuromuscular-disease",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "individual"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "subject-list"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "summary"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-includeInReportType",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
           "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965d2"
         }
       ],
       "usage": [
