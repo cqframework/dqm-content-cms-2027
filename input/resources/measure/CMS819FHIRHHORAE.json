@@ -4,12 +4,12 @@
   "meta": {
     "profile": [
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/computable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/publishable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/executable-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cql-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/elm-measure-cqfm",
-      "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/proportion-measure-cqfm"
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-proportionmeasure"
     ]
   },
   "contained": [
@@ -47,6 +47,14 @@
             "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
             "code": "inpatient",
             "display": "Inpatient"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+            "code": "1096-7",
+            "display": "Operating Room/Suite"
           }
         },
         {
@@ -209,7 +217,7 @@
             },
             {
               "url": "statement",
-              "valueString": "//logic commented to workaround CQL error MADIE-2454\n/*define \"SDE Pruritus With Neuraxial Anesthesia\":\n  from \n    \"Numerator\" InpatientHospitalization,\n    [\"USQualityCore.Procedure\": \"Neuraxial Anesthesia\"] NeuraxialProcedure,\n    [FHIR.Condition: \"Pruritus\"] PruritusDiagnosis\n  let \n    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation()\n  where \n      (\n        PruritusDiagnosis.prevalenceInterval() starts during HospitalizationPeriod\n          or \n          (\n            (PruritusDiagnosis.encounter.references(InpatientHospitalization) \n            or PruritusDiagnosis.recordedDate during HospitalizationPeriod \n            or PruritusDiagnosis.assertedDate() during HospitalizationPeriod\n            )\n              and PruritusDiagnosis.isActive()\n          )\n      )\n        and NeuraxialProcedure.status = 'completed'\n        and NeuraxialProcedure.performed.toInterval() starts during HospitalizationPeriod\n    return {\n      encounterId: InpatientHospitalization.id,\n      code: PruritusDiagnosis.code\n      }*/\n\n\n\ndefine \"Encounter With Opioid Administration Outside Of Operating Room\":\n  \"Qualifying Encounter\" InpatientHospitalization\n    with \"Opioid Administration\" OpioidGiven\n      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n        and not exists ( InpatientHospitalization.location EncounterLocation\n            with [Location] ProceduralLocation\n              such that EncounterLocation.location.references ( ProceduralLocation )\n                and exists ( ProceduralLocation.type LocationType\n                    where LocationType in \"Operating Room Suite\"\n                )\n                and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )\n        )"
+              "valueString": "define \"Encounter With Opioid Administration Outside Of Operating Room\":\n  \"Qualifying Encounter\" InpatientHospitalization\n    with \"Opioid Administration\" OpioidGiven\n      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n        and not exists ( InpatientHospitalization.location EncounterLocation\n            with [Location] ProceduralLocation\n              such that EncounterLocation.location.references ( ProceduralLocation )\n                and exists ( ProceduralLocation.type LocationType\n                    where LocationType ~ \"Operating Room/Suite\"\n                )\n                and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )\n        )"
             },
             {
               "url": "displaySequence",
@@ -272,7 +280,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define \"Encounter With NonOperating Room Opioid And Antagonist Administration\":\n  from\n    \"Non Enteral Opioid Antagonist Administration\" NonEnteralOpioidAntagonistGiven,\n    \"Opioid Administration\" OpioidGiven,\n    \"Denominator\" InpatientHospitalization\n    let OpioidGivenTime: OpioidGiven.effective.toInterval ( ),\n    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),\n    NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )\n    where NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod\n      and OpioidGivenTime starts during HospitalizationPeriod\n      and OpioidGivenTime ends 12 hours or less before start of NonEntOpioidAntagonistGiveTime\n      and not exists ( InpatientHospitalization.location EncounterLocation\n          with [Location] ProceduralLocation\n            such that EncounterLocation.location.references ( ProceduralLocation )\n              and exists ( ProceduralLocation.type LocationType\n                  where LocationType in \"Operating Room Suite\"\n              )\n              and NonEntOpioidAntagonistGiveTime starts during EncounterLocation.period.toInterval ( )\n      )\n    return InpatientHospitalization"
+              "valueString": "define \"Encounter With NonOperating Room Opioid And Antagonist Administration\":\n  from\n    \"Non Enteral Opioid Antagonist Administration\" NonEnteralOpioidAntagonistGiven,\n    \"Opioid Administration\" OpioidGiven,\n    \"Denominator\" InpatientHospitalization\n    let OpioidGivenTime: OpioidGiven.effective.toInterval ( ),\n    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),\n    NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )\n    where NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod\n      and OpioidGivenTime starts during HospitalizationPeriod\n      and OpioidGivenTime ends 12 hours or less before start of NonEntOpioidAntagonistGiveTime\n      and not exists ( InpatientHospitalization.location EncounterLocation\n          with [Location] ProceduralLocation\n            such that EncounterLocation.location.references ( ProceduralLocation )\n              and exists ( ProceduralLocation.type LocationType\n                  where LocationType ~ \"Operating Room/Suite\"\n              )\n              and NonEntOpioidAntagonistGiveTime starts during EncounterLocation.period.toInterval ( )\n      )\n    return InpatientHospitalization"
             },
             {
               "url": "displaySequence",
@@ -1120,6 +1128,11 @@
         },
         {
           "type": "depends-on",
+          "display": "Code system HSLOC",
+          "resource": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+        },
+        {
+          "type": "depends-on",
           "display": "Value set Opioid Antagonist",
           "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
         },
@@ -1147,11 +1160,6 @@
           "type": "depends-on",
           "display": "Value set Emergency Department Visit",
           "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
-        },
-        {
-          "type": "depends-on",
-          "display": "Value set Operating Room Suite",
-          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.141"
         },
         {
           "type": "depends-on",
@@ -1414,7 +1422,7 @@
   "extension": [
     {
       "id": "supplementalDataGuidance",
-      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-supplementalDataGuidance",
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-supplementalDataGuidance",
       "extension": [
         {
           "url": "guidance",
@@ -1486,7 +1494,7 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:622c15da-0f3a-4e68-af40-a854c03a7c18"
+      "value": "urn:uuid:8a13eb7c-1c4e-4fd6-a80e-b4978f36f462"
     },
     {
       "use": "official",
@@ -1523,12 +1531,12 @@
       }
     }
   ],
-  "version": "1.0.003",
+  "version": "1.0.004",
   "name": "CMS819FHIRHHORAE",
   "title": "Hospital Harm - Opioid-Related Adverse EventsFHIR",
   "status": "active",
   "experimental": false,
-  "date": "2026-11-09T22:41:15+00:00",
+  "date": "2026-12-10T15:02:46+00:00",
   "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
   "contact": [
     {
@@ -1657,7 +1665,7 @@
       "id": "Group_1",
       "extension": [
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-scoring",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -1669,11 +1677,15 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-populationBasis",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
           "valueCode": "Encounter"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-type",
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b05ebffe8fba3f648a96c19"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -1685,11 +1697,11 @@
           }
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-rateAggregation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-rateAggregation",
           "valueString": "None"
         },
         {
-          "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-improvementNotation",
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-improvementNotation",
           "valueCodeableConcept": {
             "coding": [
               {
@@ -1704,6 +1716,12 @@
       "population": [
         {
           "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "1C6E5BCB-BD38-4BEF-8350-8E166D397587"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -1721,6 +1739,12 @@
         },
         {
           "id": "Denominator_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "607CB430-D084-45B0-BDEB-B321419D25DC"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -1738,6 +1762,12 @@
         },
         {
           "id": "Numerator_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "85A98C8D-BA1B-44A8-B7B4-F15D0D005472"
+            }
+          ],
           "code": {
             "coding": [
               {
@@ -1759,6 +1789,12 @@
   "supplementalData": [
     {
       "id": "sde-ethnicity",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965db"
+        }
+      ],
       "usage": [
         {
           "coding": [
@@ -1777,6 +1813,12 @@
     },
     {
       "id": "sde-payer",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965dc"
+        }
+      ],
       "usage": [
         {
           "coding": [
@@ -1795,6 +1837,12 @@
     },
     {
       "id": "sde-race",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965dd"
+        }
+      ],
       "usage": [
         {
           "coding": [
@@ -1813,6 +1861,12 @@
     },
     {
       "id": "sde-sex",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b05aadae8fba3f648a965de"
+        }
+      ],
       "usage": [
         {
           "coding": [

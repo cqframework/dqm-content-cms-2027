@@ -1,4 +1,4 @@
-library CMS819FHIRHHORAE version '1.0.003'
+library CMS819FHIRHHORAE version '1.0.004'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -19,15 +19,16 @@ include MedicationCommon version '0.2.000' called MedicationCommon
 include SupplementalDataElements version '6.1.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
+codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 
-valueset "Encounter Inpatient": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307' 
-/*valueset "Neuraxial Anesthesia": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24'*/
-
-valueset "Operating Room Suite": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.141'
+valueset "Encounter Inpatient": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307'
+valueset "Neuraxial Anesthesia": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24'
 valueset "Opioid Antagonist": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119'
 valueset "Opioids, All": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226'
 valueset "Pruritus": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.21'
 valueset "Routes of Administration for Opioid Antagonists": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.187'
+
+code "Operating Room/Suite": '1096-7' from "HSLOC" display 'Operating Room/Suite'
 
 parameter "Measurement Period" Interval<DateTime>
 
@@ -84,34 +85,27 @@ define "SDE All Encounter Diagnoses With POA Indication":
       diagnosis: ClaimDiagnoses.diagnosis,
       POA: ClaimDiagnoses.onAdmission
     }
-//logic commented to workaround CQL error MADIE-2454
-/*define "SDE Pruritus With Neuraxial Anesthesia":
-  from 
+
+define "SDE Pruritus With Neuraxial Anesthesia":
+  from
     "Numerator" InpatientHospitalization,
     ["USQualityCore.Procedure": "Neuraxial Anesthesia"] NeuraxialProcedure,
     [FHIR.Condition: "Pruritus"] PruritusDiagnosis
-  let 
-    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation()
-  where 
-      (
-        PruritusDiagnosis.prevalenceInterval() starts during HospitalizationPeriod
-          or 
-          (
-            (PruritusDiagnosis.encounter.references(InpatientHospitalization) 
-            or PruritusDiagnosis.recordedDate during HospitalizationPeriod 
-            or PruritusDiagnosis.assertedDate() during HospitalizationPeriod
-            )
-              and PruritusDiagnosis.isActive()
+    let HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    where ( PruritusDiagnosis.prevalenceInterval ( ) starts during HospitalizationPeriod
+        or ( ( PruritusDiagnosis.encounter.references ( InpatientHospitalization )
+              or PruritusDiagnosis.recordedDate during HospitalizationPeriod
+              or PruritusDiagnosis.assertedDate ( ) during HospitalizationPeriod
           )
-      )
-        and NeuraxialProcedure.status = 'completed'
-        and NeuraxialProcedure.performed.toInterval() starts during HospitalizationPeriod
+            and PruritusDiagnosis.isActive ( )
+        )
+    )
+      and NeuraxialProcedure.status = 'completed'
+      and NeuraxialProcedure.performed.toInterval ( ) starts during HospitalizationPeriod
     return {
       encounterId: InpatientHospitalization.id,
       code: PruritusDiagnosis.code
-      }*/
-
-
+    }
 
 define "Encounter With Opioid Administration Outside Of Operating Room":
   "Qualifying Encounter" InpatientHospitalization
@@ -121,7 +115,7 @@ define "Encounter With Opioid Administration Outside Of Operating Room":
             with [Location] ProceduralLocation
               such that EncounterLocation.location.references ( ProceduralLocation )
                 and exists ( ProceduralLocation.type LocationType
-                    where LocationType in "Operating Room Suite"
+                    where LocationType ~ "Operating Room/Suite"
                 )
                 and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )
         )
@@ -141,7 +135,7 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration":
           with [Location] ProceduralLocation
             such that EncounterLocation.location.references ( ProceduralLocation )
               and exists ( ProceduralLocation.type LocationType
-                  where LocationType in "Operating Room Suite"
+                  where LocationType ~ "Operating Room/Suite"
               )
               and NonEntOpioidAntagonistGiveTime starts during EncounterLocation.period.toInterval ( )
       )

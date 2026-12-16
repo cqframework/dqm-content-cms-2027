@@ -5,7 +5,7 @@
     "profile": [
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
-      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
@@ -20,7 +20,7 @@
       "parameter": [
         {
           "name": "translatorVersion",
-          "valueString": "5.3.0"
+          "valueString": "5.6.1"
         },
         {
           "name": "option",
@@ -55,6 +55,14 @@
   ],
   "extension": [
     {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+      "valueCoding": {
+        "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+        "code": "1096-7",
+        "display": "Operating Room/Suite"
+      }
+    },
+    {
       "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
       "valueReference": {
         "reference": "#options"
@@ -69,7 +77,7 @@
       "value": "CMS819FHIRHHORAE"
     }
   ],
-  "version": "1.0.003",
+  "version": "1.0.004",
   "name": "CMS819FHIRHHORAE",
   "title": "CMS819FHIRHHORAE",
   "status": "active",
@@ -82,7 +90,7 @@
       }
     ]
   },
-  "date": "2026-11-09T22:41:16+00:00",
+  "date": "2026-12-10T15:02:46+00:00",
   "publisher": "Centers for Medicare & Medicaid Services (CMS)",
   "description": "CMS819FHIRHHORAE",
   "relatedArtifact": [
@@ -98,23 +106,8 @@
     },
     {
       "type": "depends-on",
-      "display": "Library SDE",
-      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
-    },
-    {
-      "type": "depends-on",
       "display": "Library FHIRHelpers",
       "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
-    },
-    {
-      "type": "depends-on",
-      "display": "Library MedicationCommon",
-      "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
-    },
-    {
-      "type": "depends-on",
-      "display": "Library USCoreElements",
-      "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreElements|2.0.0"
     },
     {
       "type": "depends-on",
@@ -123,23 +116,68 @@
     },
     {
       "type": "depends-on",
+      "display": "Library USCoreCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library USCoreElements",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreElements|2.0.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library USQualityCoreCommon",
+      "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMCommon",
+      "resource": "https://madie.cms.gov/Library/CQMCommon|5.2.000"
+    },
+    {
+      "type": "depends-on",
       "display": "Library CQMElements",
       "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
     },
     {
       "type": "depends-on",
-      "display": "Value set Opioid Antagonist",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
+      "display": "Library CQMInferences",
+      "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
     },
     {
       "type": "depends-on",
-      "display": "Value set Routes of Administration for Opioid Antagonists",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.187"
+      "display": "Library CQMConcepts",
+      "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
     },
     {
       "type": "depends-on",
-      "display": "Value set Opioids, All",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
+      "display": "Library ClaimCommon",
+      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library ClaimElements",
+      "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library MedicationCommon",
+      "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library SDE",
+      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system SNOMEDCT",
+      "resource": "http://snomed.info/sct"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system HSLOC",
+      "resource": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
     },
     {
       "type": "depends-on",
@@ -148,26 +186,64 @@
     },
     {
       "type": "depends-on",
-      "display": "Value set Operating Room Suite",
-      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.141"
+      "display": "Value set Neuraxial Anesthesia",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Opioid Antagonist",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Opioids, All",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Pruritus",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.21"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Routes of Administration for Opioid Antagonists",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.187"
     }
   ],
   "dataRequirement": [
     {
-      "type": "MedicationAdministration",
+      "type": "Patient",
       "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
       ],
       "mustSupport": [
-        "medication",
-        "dosage",
-        "dosage.route",
-        "effective"
+        "period",
+        "id",
+        "location"
+      ]
+    },
+    {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+      ],
+      "mustSupport": [
+        "type",
+        "status",
+        "period",
+        "id",
+        "location"
       ],
       "codeFilter": [
         {
-          "path": "medication",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
         }
       ]
     },
@@ -178,9 +254,9 @@
       ],
       "mustSupport": [
         "medication",
+        "effective",
         "dosage",
-        "dosage.route",
-        "effective"
+        "dosage.route"
       ],
       "codeFilter": [
         {
@@ -195,10 +271,28 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
       ],
       "mustSupport": [
-        "medication.reference",
+        "medication",
+        "effective",
         "dosage",
-        "dosage.route",
-        "effective"
+        "dosage.route"
+      ],
+      "codeFilter": [
+        {
+          "path": "medication",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
+        }
+      ]
+    },
+    {
+      "type": "MedicationAdministration",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+      ],
+      "mustSupport": [
+        "medication.reference",
+        "effective",
+        "dosage",
+        "dosage.route"
       ]
     },
     {
@@ -212,36 +306,55 @@
       ]
     },
     {
-      "type": "Patient",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
-      ]
-    },
-    {
-      "type": "Encounter",
-      "profile": [
-        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
-      ],
-      "mustSupport": [
-        "type",
-        "status",
-        "period",
-        "location"
-      ],
-      "codeFilter": [
-        {
-          "path": "type",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-        }
-      ]
-    },
-    {
       "type": "Location",
       "profile": [
         "http://hl7.org/fhir/StructureDefinition/Location"
       ],
       "mustSupport": [
         "type"
+      ]
+    },
+    {
+      "type": "Procedure",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+      ],
+      "mustSupport": [
+        "code",
+        "status",
+        "performed"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24"
+        }
+      ]
+    },
+    {
+      "type": "Condition",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Condition"
+      ],
+      "mustSupport": [
+        "code",
+        "encounter",
+        "recordedDate"
+      ],
+      "codeFilter": [
+        {
+          "path": "code",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.21"
+        }
+      ]
+    },
+    {
+      "type": "Condition",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/Condition"
+      ],
+      "mustSupport": [
+        "onset"
       ]
     }
   ],
