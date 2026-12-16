@@ -9,10 +9,10 @@ This page assesses moving the measures and libraries in this guide from [CQMComm
 | [Use CQMCommon](#libraries-that-use-cqmcommon) | 12 | Move to CQMConcepts and CQMElements |
 | [Use a local helper built partly on CQMElements](#measures-with-a-local-hospitalization-helper) | 7 | Move to the population-level pattern |
 | [PCMaternal and its measures](#pcmaternal-cms0334-and-cms1028) | 3 | Enable the migration already drafted in PCMaternal |
-| [Include CQMCommon without using it](#libraries-that-include-cqmcommon-without-using-it) | 34 | Delete the include |
+| [Include CQMCommon without using it](#libraries-that-include-cqmcommon-without-using-it) | 35 | Delete the include |
 {: .grid}
 
-The groups overlap: CMS1017 both uses CQMCommon and has the local helper, and eight of the 34 libraries with an unused include are in the second or third group.
+The groups overlap: CMS1017 both uses CQMCommon and has the local helper, and eight of the 35 libraries with an unused include are in the second or third group.
 
 17 measures should see their results change: 8 from the first group, the 7 in the second, and CMS0334 and CMS1028. The CQL changes are about 6–8 days of work, and the test cases to verify them about 8.5–17 days: roughly **3–5 person-weeks** in all, most of it test cases. When the migration is done, nothing in this guide uses CQMCommon and it can be retired.
 
@@ -117,9 +117,9 @@ The change stays inside PCMaternal: base `"Encounter With Age Range"` on this de
 
 ### Libraries that include CQMCommon without using it
 
-These 34 measure libraries include CQMCommon but use nothing from it. The include can simply be deleted, at about 15 minutes each, most of it MADiE's draft, version and export steps: about 1 day in all. Their results don't change.
+These 35 measure libraries include CQMCommon but use nothing from it. The include can simply be deleted, at about 15 minutes each, most of it MADiE's draft, version and export steps: about 1 day in all. Their results don't change.
 
-[CMS0002FHIR](Measure-CMS0002FHIRPCSDepScreenAndFollowUp.html), [CMS0050FHIR](Measure-CMS0050FHIRReceiptofSpecialistReport.html), [CMS0117FHIR](Measure-CMS0117FHIRChildImmunStatus.html), [CMS0129FHIR](Measure-CMS0129FHIRProstCaBoneScanUse.html), [CMS0143FHIR](Measure-CMS0143FHIRPOAGOpticNerveEval.html), [CMS0144FHIR](Measure-CMS0144FHIRHFBetaBlockerForLVSD.html), [CMS0149FHIR](Measure-CMS0149FHIRDementiaCognitiveAssess.html), [CMS0159FHIR](Measure-CMS0159FHIRDepRemissionat12Months.html), [CMS0177FHIR](Measure-CMS0177FHIRChildMDDSuicideAssmt.html), [CMS0314FHIR](Measure-CMS0314FHIRHIVViralSuppression.html), [CMS0334FHIR](Measure-CMS0334FHIRPCCesareanBirth.html), [CMS0349FHIR](Measure-CMS0349FHIRHIVScreening.html), [CMS0506FHIR](Measure-CMS506FHIRSafeUseofOpioids.html), [CMS0645FHIR](Measure-CMS0645FHIRBoneDensityPCADTherapy.html), [CMS0646FHIR](Measure-CMS0646FHIRIntravesicalBCGTherapy.html), [CMS0771FHIR](Measure-CMS0771FHIRUrinarySymptomScoreBPH.html), [CMS0816FHIR](Measure-CMS816FHIRHHHypo.html), [CMS0819FHIR](Measure-CMS819FHIRHHORAE.html), [CMS0826FHIR](Measure-CMS826FHIRHHPI.html), [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html), [CMS0951FHIR](Measure-CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn.html), [CMS0996FHIR](Measure-CMS0996AptTxforSTEMIinED.html), [CMS1028FHIR](Measure-CMS1028FHIRPCSevereOBComps.html), [CMS1056FHIR](Measure-CMS1056FHIRCTClinical.html), [CMS1074FHIR](Measure-CMS1074FHIRCTIQR.html), [CMS1154FHIR](Measure-CMS1154ScreeningPrediabetesFHIR.html), [CMS1157FHIR](Measure-CMS1157FHIRHIVRetention.html), [CMS1188FHIR](Measure-CMS1188FHIRHIVSTITesting.html), [CMS1206FHIR](Measure-CMS1206FHIRCTOQR.html), [CMS1218FHIR](Measure-CMS1218FHIRHHRF.html), [CMS1244FHIR](Measure-CMS1244FHIRECATHOQR.html), [CMS1264FHIR](Measure-CMS1264FHIRECATREHQR.html), [CMS1336FHIR](Measure-TobaccoCessationFHIR.html), [CMS1340FHIR](Measure-CMS1317AdvancedCarePlanningFHIR.html)
+[CMS0002FHIR](Measure-CMS0002FHIRPCSDepScreenAndFollowUp.html), [CMS0050FHIR](Measure-CMS0050FHIRReceiptofSpecialistReport.html), [CMS0117FHIR](Measure-CMS0117FHIRChildImmunStatus.html), [CMS0129FHIR](Measure-CMS0129FHIRProstCaBoneScanUse.html), [CMS0143FHIR](Measure-CMS0143FHIRPOAGOpticNerveEval.html), [CMS0144FHIR](Measure-CMS0144FHIRHFBetaBlockerForLVSD.html), [CMS0149FHIR](Measure-CMS0149FHIRDementiaCognitiveAssess.html), [CMS0156FHIR](Measure-CMS0156FHIRHighRiskMedsElderly.html), [CMS0159FHIR](Measure-CMS0159FHIRDepRemissionat12Months.html), [CMS0177FHIR](Measure-CMS0177FHIRChildMDDSuicideAssmt.html), [CMS0314FHIR](Measure-CMS0314FHIRHIVViralSuppression.html), [CMS0334FHIR](Measure-CMS0334FHIRPCCesareanBirth.html), [CMS0349FHIR](Measure-CMS0349FHIRHIVScreening.html), [CMS0506FHIR](Measure-CMS506FHIRSafeUseofOpioids.html), [CMS0645FHIR](Measure-CMS0645FHIRBoneDensityPCADTherapy.html), [CMS0646FHIR](Measure-CMS0646FHIRIntravesicalBCGTherapy.html), [CMS0771FHIR](Measure-CMS0771FHIRUrinarySymptomScoreBPH.html), [CMS0816FHIR](Measure-CMS816FHIRHHHypo.html), [CMS0819FHIR](Measure-CMS819FHIRHHORAE.html), [CMS0826FHIR](Measure-CMS826FHIRHHPI.html), [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html), [CMS0951FHIR](Measure-CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn.html), [CMS0996FHIR](Measure-CMS0996AptTxforSTEMIinED.html), [CMS1028FHIR](Measure-CMS1028FHIRPCSevereOBComps.html), [CMS1056FHIR](Measure-CMS1056FHIRCTClinical.html), [CMS1074FHIR](Measure-CMS1074FHIRCTIQR.html), [CMS1154FHIR](Measure-CMS1154ScreeningPrediabetesFHIR.html), [CMS1157FHIR](Measure-CMS1157FHIRHIVRetention.html), [CMS1188FHIR](Measure-CMS1188FHIRHIVSTITesting.html), [CMS1206FHIR](Measure-CMS1206FHIRCTOQR.html), [CMS1218FHIR](Measure-CMS1218FHIRHHRF.html), [CMS1244FHIR](Measure-CMS1244FHIRECATHOQR.html), [CMS1264FHIR](Measure-CMS1264FHIRECATREHQR.html), [CMS1336FHIR](Measure-TobaccoCessationFHIR.html), [CMS1340FHIR](Measure-CMS1317AdvancedCarePlanningFHIR.html)
 
 Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also in the [local helper](#measures-with-a-local-hospitalization-helper) group, and CMS0334 and CMS1028 in the [PCMaternal](#pcmaternal-cms0334-and-cms1028) group; deleting their include is part of that work.
 
@@ -128,7 +128,7 @@ Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also i
 | Step | Effort |
 |---|---|
 | 1. Find out what stopped the PCMaternal draft, and whether it affects the pattern generally | 0.5–2 days |
-| 2. Trivial changes: the 34 unused includes, NHSN, CMS1017's and CMS1061's `lengthInDays()`, CMS0136 | ~1.5 days |
+| 2. Trivial changes: the 35 unused includes, NHSN, CMS1017's and CMS1061's `lengthInDays()`, CMS0136 | ~1.5 days |
 | 3. JCCommon, CMS0071 and CMS0072 | ~0.5 day |
 | 4. CMS0871, CMS0986, CMS0832 | ~2 days |
 | 5. The seven local-helper measures | ~2 days |
