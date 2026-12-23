@@ -16,7 +16,7 @@ include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.6.000' called ClaimCommon
 include ClaimElements version '0.6.000' called ClaimElements
-include MedicationCommon version '0.2.000' called MedicationCommon
+include MedicationCommon version '0.3.000' called MedicationCommon
 include SupplementalDataElements version '6.1.000' called SDE
 
 valueset "Abnormal Weight Loss": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1258.2'

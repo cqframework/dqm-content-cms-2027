@@ -15,7 +15,7 @@ include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.6.000' called ClaimCommon
 include ClaimElements version '0.6.000' called ClaimElements
-include MedicationCommon version '0.2.000' called MedicationCommon
+include MedicationCommon version '0.3.000' called MedicationCommon
 include SupplementalDataElements version '6.1.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
