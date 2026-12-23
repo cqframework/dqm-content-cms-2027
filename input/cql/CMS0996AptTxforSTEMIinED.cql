@@ -16,7 +16,7 @@ include CQMElements version '0.6.000' called CQMElements
 include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.6.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
+include ClaimElements version '0.6.000' called ClaimElements
 include Status version '2.1.000' called Status
 
 codesystem "LOINC": 'http://loinc.org'

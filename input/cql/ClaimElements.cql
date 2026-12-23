@@ -14,10 +14,10 @@ be generalized to all claims: the US Quality Core and US Core models would be dr
 alone, the retrieves would become `[FHIR.Claim]`, and the row types would use `FHIR.Claim`. Nothing in
 the logic depends on the US Quality Core profile, so no other change should be needed.
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6ad8cc29bf531c0659c86b76/edit/details
+NOTE: This library is currently released in MADiE:
+https://madie.cms.gov/cql-libraries/6b2227b1c637ab95a77a7418/edit/details
 */
-library ClaimElements version '0.5.000'
+library ClaimElements version '0.6.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -39,14 +39,20 @@ Each item is paired with each of the encounters it references, so an item with n
 included. The encounters are unfolded in a query nested in the item query: the sources of a
 multi-source query are independent, so a query `from C.item I, C.item.encounter E` would pair every
 item with every encounter referenced by any of the claim's items.
+
+Claims without items, and items without encounters, are skipped before flattening: a query over a
+missing list is null, and some engines don't flatten a list with a null element. The other unfolding
+expressions skip them the same way.
 */
 define "Claim Encounter Item":
   flatten (
     [USQualityCore.Claim] C
       where C.isActive()
         and C.isClaim()
+        and C.item is not null
       return flatten (
         (C.item) I
+          where I.encounter is not null
           return
             I.encounter E
               return {
@@ -77,6 +83,7 @@ define "Claim Item":
     [USQualityCore.Claim] C 
       where C.isActive()
         and C.isClaim()
+        and C.item is not null
       return
         C.item I
           return {
@@ -106,6 +113,7 @@ define "Claim Diagnosis":
     [USQualityCore.Claim] C
       where C.isActive()
         and C.isClaim()
+        and C.diagnosis is not null
       return
         C.diagnosis D
           return {
@@ -123,6 +131,7 @@ define "Claim Diagnosis":
 define "Claim Item Diagnosis":
   flatten (
     "Claim Item" I
+      where I.diagnosisSequence is not null
       return 
         I.diagnosisSequence DS
           let claimDiagnosis: ("Claim Diagnosis" D where D.claimId = I.claimId and D.sequence = DS).single()
@@ -189,6 +198,7 @@ define "Claim Procedure":
     [USQualityCore.Claim] C
       where C.isActive()
         and C.isClaim()
+        and C.procedure is not null
       return
         C.procedure P
           return {
@@ -206,6 +216,7 @@ define "Claim Procedure":
 define "Claim Item Procedure":
   flatten (
     "Claim Item" I
+      where I.procedureSequence is not null
       return
         I.procedureSequence PS
           let claimProcedure: ("Claim Procedure" P where P.claimId = I.claimId and P.sequence = PS).single()

@@ -99,7 +99,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim items unfolded\n*/\ndefine \"Claim Item\":\n  flatten (\n    [USQualityCore.Claim] C \n      where C.isActive()\n        and C.isClaim()\n      return\n        C.item I\n          return {\n            claim: C,\n            claimId: C.id,\n            sequence: I.sequence,\n            careTeamSequence: I.careTeamSequence,\n            diagnosisSequence: I.diagnosisSequence,\n            procedureSequence: I.procedureSequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced.toServicedInterval(),\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter\n          }\n  )"
+              "valueString": "/*\n@description: Claim items unfolded\n*/\ndefine \"Claim Item\":\n  flatten (\n    [USQualityCore.Claim] C \n      where C.isActive()\n        and C.isClaim()\n        and C.item is not null\n      return\n        C.item I\n          return {\n            claim: C,\n            claimId: C.id,\n            sequence: I.sequence,\n            careTeamSequence: I.careTeamSequence,\n            diagnosisSequence: I.diagnosisSequence,\n            procedureSequence: I.procedureSequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced.toServicedInterval(),\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter\n          }\n  )"
             },
             {
               "url": "displaySequence",
@@ -288,7 +288,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim items unfolded per encounter\n@comment: Note that encounter information is not profiled in CarinBB and is not likely\nto be available or specified in the claim information if it is payer-sourced. Preference\nshould be given to the Claim Item data element, linked to the encounter by date.\nEach item is paired with each of the encounters it references, so an item with no encounter is not\nincluded. The encounters are unfolded in a query nested in the item query: the sources of a\nmulti-source query are independent, so a query `from C.item I, C.item.encounter E` would pair every\nitem with every encounter referenced by any of the claim's items.\n*/\ndefine \"Claim Encounter Item\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n      return flatten (\n        (C.item) I\n          return\n            I.encounter E\n              return {\n                claim: C,\n                claimId: C.id,\n                sequence: I.sequence,\n                careTeamSequence: I.careTeamSequence,\n                diagnosisSequence: I.diagnosisSequence,\n                procedureSequence: I.procedureSequence,\n                category: I.category,\n                productOrService: I.productOrService,\n                modifier: I.modifier,\n                programCode: I.programCode,\n                serviced: I.serviced.toServicedInterval(),\n                location: I.location,\n                bodySite: I.bodySite,\n                subSite: I.subSite,\n                encounter: E\n              }\n      )\n  )"
+              "valueString": "/*\n@description: Claim items unfolded per encounter\n@comment: Note that encounter information is not profiled in CarinBB and is not likely\nto be available or specified in the claim information if it is payer-sourced. Preference\nshould be given to the Claim Item data element, linked to the encounter by date.\nEach item is paired with each of the encounters it references, so an item with no encounter is not\nincluded. The encounters are unfolded in a query nested in the item query: the sources of a\nmulti-source query are independent, so a query `from C.item I, C.item.encounter E` would pair every\nitem with every encounter referenced by any of the claim's items.\n\nClaims without items, and items without encounters, are skipped before flattening: a query over a\nmissing list is null, and some engines don't flatten a list with a null element. The other unfolding\nexpressions skip them the same way.\n*/\ndefine \"Claim Encounter Item\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n        and C.item is not null\n      return flatten (\n        (C.item) I\n          where I.encounter is not null\n          return\n            I.encounter E\n              return {\n                claim: C,\n                claimId: C.id,\n                sequence: I.sequence,\n                careTeamSequence: I.careTeamSequence,\n                diagnosisSequence: I.diagnosisSequence,\n                procedureSequence: I.procedureSequence,\n                category: I.category,\n                productOrService: I.productOrService,\n                modifier: I.modifier,\n                programCode: I.programCode,\n                serviced: I.serviced.toServicedInterval(),\n                location: I.location,\n                bodySite: I.bodySite,\n                subSite: I.subSite,\n                encounter: E\n              }\n      )\n  )"
             },
             {
               "url": "displaySequence",
@@ -372,7 +372,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim diagnoses unfolded\n*/\ndefine \"Claim Diagnosis\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n      return\n        C.diagnosis D\n          return {\n            claimId: C.id,\n            sequence: D.sequence,\n            diagnosis: D.diagnosis,\n            type: D.type,\n            onAdmission: D.onAdmission\n          }\n  )"
+              "valueString": "/*\n@description: Claim diagnoses unfolded\n*/\ndefine \"Claim Diagnosis\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n        and C.diagnosis is not null\n      return\n        C.diagnosis D\n          return {\n            claimId: C.id,\n            sequence: D.sequence,\n            diagnosis: D.diagnosis,\n            type: D.type,\n            onAdmission: D.onAdmission\n          }\n  )"
             },
             {
               "url": "displaySequence",
@@ -456,7 +456,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim item diagnoses unfolded\n*/\ndefine \"Claim Item Diagnosis\":\n  flatten (\n    \"Claim Item\" I\n      return \n        I.diagnosisSequence DS\n          let claimDiagnosis: (\"Claim Diagnosis\" D where D.claimId = I.claimId and D.sequence = DS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            diagnosisSequence: DS,\n            diagnosis: claimDiagnosis.diagnosis,\n            diagnosisType: claimDiagnosis.type,\n            onAdmission: claimDiagnosis.onAdmission\n          }\n  )"
+              "valueString": "/*\n@description: Claim item diagnoses unfolded\n*/\ndefine \"Claim Item Diagnosis\":\n  flatten (\n    \"Claim Item\" I\n      where I.diagnosisSequence is not null\n      return \n        I.diagnosisSequence DS\n          let claimDiagnosis: (\"Claim Diagnosis\" D where D.claimId = I.claimId and D.sequence = DS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            diagnosisSequence: DS,\n            diagnosis: claimDiagnosis.diagnosis,\n            diagnosisType: claimDiagnosis.type,\n            onAdmission: claimDiagnosis.onAdmission\n          }\n  )"
             },
             {
               "url": "displaySequence",
@@ -792,7 +792,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim procedures unfolded\n*/\ndefine \"Claim Procedure\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n      return\n        C.procedure P\n          return {\n            claimId: C.id,\n            sequence: P.sequence,\n            type: P.type,\n            date: P.date,\n            procedure: P.procedure\n          }\n  )"
+              "valueString": "/*\n@description: Claim procedures unfolded\n*/\ndefine \"Claim Procedure\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n        and C.procedure is not null\n      return\n        C.procedure P\n          return {\n            claimId: C.id,\n            sequence: P.sequence,\n            type: P.type,\n            date: P.date,\n            procedure: P.procedure\n          }\n  )"
             },
             {
               "url": "displaySequence",
@@ -876,7 +876,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Claim item procedures unfolded\n*/\ndefine \"Claim Item Procedure\":\n  flatten (\n    \"Claim Item\" I\n      return\n        I.procedureSequence PS\n          let claimProcedure: (\"Claim Procedure\" P where P.claimId = I.claimId and P.sequence = PS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            procedureSequence: PS,\n            procedureType: claimProcedure.type,\n            procedureDate: claimProcedure.date,\n            procedure: claimProcedure.procedure\n          }\n  )"
+              "valueString": "/*\n@description: Claim item procedures unfolded\n*/\ndefine \"Claim Item Procedure\":\n  flatten (\n    \"Claim Item\" I\n      where I.procedureSequence is not null\n      return\n        I.procedureSequence PS\n          let claimProcedure: (\"Claim Procedure\" P where P.claimId = I.claimId and P.sequence = PS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            procedureSequence: PS,\n            procedureType: claimProcedure.type,\n            procedureDate: claimProcedure.date,\n            procedure: claimProcedure.procedure\n          }\n  )"
             },
             {
               "url": "displaySequence",
@@ -1670,12 +1670,12 @@
         {
           "type": "depends-on",
           "display": "Library ClaimElements",
-          "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
+          "resource": "https://madie.cms.gov/Library/ClaimElements|0.6.000"
         },
         {
           "type": "depends-on",
           "display": "Library ClaimCommon",
-          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.6.000"
         },
         {
           "type": "depends-on",
@@ -1869,15 +1869,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:c5d2e35d-0009-48f9-b727-a8a41f80761f"
+      "value": "urn:uuid:a50d82ac-2742-4695-a25c-514a78402d1e"
     }
   ],
-  "version": "0.1.000",
+  "version": "0.2.000",
   "name": "ClaimElementsTests",
   "title": "ClaimElementsTests Measure",
   "status": "active",
   "experimental": true,
-  "date": "2026-12-05T17:57:38+00:00",
+  "date": "2026-12-20T19:50:27+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -1890,7 +1890,7 @@
     }
   ],
   "description": "Tests for the ClaimElements library",
-  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The ClaimElements expressions are retrieves, so the test data is in `input/tests/ClaimElementsTests/<case>/`,\n    one folder per patient, with the patient id equal to the folder name. See the README there for what\n    each case contains. Every expression is evaluated once per case, so:\n    * Case tests list the expected result for each case they cover, and are `true` for any other case.\n    * Invariant tests (marked as such) must hold for every case.\n\n    So every test must be `true` on every case: `false` or `null` is a failure. A `null` on a case a test\n    covers means the assertion couldn't be evaluated, e.g. because an element it reads came back null.\n    Because a case a test doesn't cover passes, a misspelled case name in a `when` clause would pass\n    silently; `.claude/skills/cql/check_results.py` checks the names against the case folders.\n\n    Rows of the flattened expressions are identified by a key built from the claim id and the sequence\n    numbers, e.g. `clm-01:1` for item 1 of claim clm-01, and `clm-01:1:2` for diagnosis 2 of that item.\n\n    No terminology is needed: the tests compare codes directly, not by value set membership.",
+  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.The ClaimElements expressions are retrieves, so the test data is in `input/tests/ClaimElementsTests/<case>/`,one folder per patient, with the patient id equal to the folder name. See the README there for whateach case contains. Every expression is evaluated once per case, so:* Case tests list the expected result for each case they cover, and are `true` for any other case.* Invariant tests (marked as such) must hold for every case.So every test must be `true` on every case: `false` or `null` is a failure. A `null` on a case a testcovers means the assertion couldn't be evaluated, e.g. because an element it reads came back null.Because a case a test doesn't cover passes, a misspelled case name in a `when` clause would passsilently; `.claude/skills/cql/check_results.py` checks the names against the case folders.Rows of the flattened expressions are identified by a key built from the claim id and the sequencenumbers, e.g. `clm-01:1` for item 1 of claim clm-01, and `clm-01:1:2` for diagnosis 2 of that item.No terminology is needed: the tests compare codes directly, not by value set membership.",
   "effectivePeriod": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -1938,6 +1938,10 @@
           "valueCode": "boolean"
         },
         {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b222ad55b2a42e93507a6f7"
+        },
+        {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
@@ -1953,6 +1957,12 @@
       "population": [
         {
           "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "47e71fa0-a175-4104-8196-3853b6ac08d9"
+            }
+          ],
           "code": {
             "coding": [
               {
