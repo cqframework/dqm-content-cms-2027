@@ -535,8 +535,8 @@ define fluent function isActiveAtAdmission(medication FHIR.MedicationRequest, en
   )
     and ( medication.isOrder ( )
         or ( medication.isPlan ( )
-            // Round 2: getId() isn't in CQMUSQualityCoreCommon, so the id is taken from the reference with Last(Split()) (#21)
-            and Last(Split(medication.subject.reference, '/')) = Patient.id
+            // Round 2: the subject reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
+            and medication.subject.references ( Patient )
         )
     )
     and medication.isCommunity ( )

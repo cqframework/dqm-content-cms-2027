@@ -98,8 +98,8 @@ define "SDE Condition Problems HealthConcerns":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      // Round 2: getId() isn't in CQMUSQualityCoreCommon, so the id is taken from the reference with Last(Split()) (#21)
-      encounterReferenceId: Last(Split(Diagnosis.encounter.reference, '/')),
+      // Round 2: the id of the encounter the diagnosis references, found with FHIRCommon references(), in place of getId(), which isn't in CQMUSQualityCoreCommon (#21)
+      encounterReferenceId: First([USQualityCore.Encounter] E where Diagnosis.encounter.references ( E ) return E.id),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -121,8 +121,8 @@ define "SDE Condition Diagnosis":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      // Round 2: getId() isn't in CQMUSQualityCoreCommon, so the id is taken from the reference with Last(Split()) (#21)
-      encounterReferenceId: Last(Split(Diagnosis.encounter.reference, '/')),
+      // Round 2: the id of the encounter the diagnosis references, found with FHIRCommon references(), in place of getId(), which isn't in CQMUSQualityCoreCommon (#21)
+      encounterReferenceId: First([USQualityCore.Encounter] E where Diagnosis.encounter.references ( E ) return E.id),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -696,8 +696,8 @@ define "Get Locations from IP Encounters in Measurement Period":
 
 define fluent function getLocation(reference FHIR.Reference):
   singleton from ( [USQualityCore.Location] Locations
-      // Round 2: getId() isn't in CQMUSQualityCoreCommon, so the id is taken from the reference with Last(Split()) (#21)
-      where Locations.id = Last(Split(reference.reference, '/'))
+      // Round 2: the reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
+      where reference.references ( Locations )
   )
 
 define fluent function hasCategory(diagnosticReport FHIR.DiagnosticReport, category Code):

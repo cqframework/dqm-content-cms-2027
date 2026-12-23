@@ -224,8 +224,8 @@ define "Has Most Recent Bladder Cancer Tumor Staging is T1, Tis, Ta HG":
 define fluent function getStagingProcedure(StagingObservation LaboratoryResultObservation):
   StagingObservation.partOf StagingReference
     return "First Bladder Cancer Staging Procedure during 6 Months Prior to Measurement Period through the First 6 Months of Measurement Period" FirstBladderCancerStagingMP
-      // Round 2: getId() isn't in CQMUSQualityCoreCommon, so the id is taken from the reference with Last(Split()) (#21)
-      where FirstBladderCancerStagingMP.id = Last(Split(StagingReference.reference, '/'))
+      // Round 2: the partOf reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
+      where StagingReference.references ( FirstBladderCancerStagingMP )
 
 define "Immunosuppressive Drugs":
   [USQualityCore.MedicationRequest: "Immunosuppressive Drugs for Urology Care"] ImmunosuppressiveDrugs
