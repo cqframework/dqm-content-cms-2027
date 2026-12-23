@@ -10,7 +10,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 
@@ -99,7 +99,7 @@ define "Cup to Disc Ratio Rejected":
   [USQualityCore.ServiceRequest: "Cup to Disc Ratio"] CupToDiscExam
     with [USQualityCore.TaskRejected] CupToDiscExamRejected
       such that CupToDiscExamRejected.focus.references ( CupToDiscExam )
-        and CupToDiscExamRejected.code ~ USQualityCoreCommon."Fulfill"
+        and CupToDiscExamRejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and CupToDiscExamRejected.statusReason in "Medical Reason"
 
 define "Medical Reason for Not Performing Cup to Disc Ratio":
@@ -111,7 +111,7 @@ define "Optic Disc Exam Rejected":
   [USQualityCore.ServiceRequest: "Optic Disc Exam for Structural Abnormalities"] OpticDiscExam
     with [USQualityCore.TaskRejected] OpticDiscExamRejected
       such that OpticDiscExamRejected.focus.references ( OpticDiscExam )
-        and OpticDiscExamRejected.code ~ USQualityCoreCommon."Fulfill"
+        and OpticDiscExamRejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and OpticDiscExamRejected.statusReason in "Medical Reason"
 
 define "Medical Reason for Not Performing Optic Disc Exam":

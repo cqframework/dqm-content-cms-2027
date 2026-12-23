@@ -10,7 +10,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 
@@ -220,7 +220,7 @@ define "Has Most Recent Bladder Cancer Tumor Staging is T1, Tis, Ta HG":
 define fluent function getStagingProcedure(StagingObservation LaboratoryResultObservation):
   StagingObservation.partOf StagingReference
     return "First Bladder Cancer Staging Procedure during 6 Months Prior to Measurement Period through the First 6 Months of Measurement Period" FirstBladderCancerStagingMP
-      where FirstBladderCancerStagingMP.id = StagingReference.reference.getId ( )
+      where FirstBladderCancerStagingMP.id = Last(Split(StagingReference.reference, '/'))
 
 define "Immunosuppressive Drugs":
   [USQualityCore.MedicationRequest: "Immunosuppressive Drugs for Urology Care"] ImmunosuppressiveDrugs

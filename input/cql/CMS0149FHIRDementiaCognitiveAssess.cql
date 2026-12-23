@@ -13,7 +13,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 
@@ -91,7 +91,7 @@ define "Assessment of Cognition Using Standardized Tools or Alternate Methods Re
   ( [USQualityCore.ServiceRequest: "Standardized Tools for Assessment of Cognition"]
     union [USQualityCore.ServiceRequest: "Cognitive Assessment"] ) CognitiveAssessment
     with [USQualityCore.TaskRejected] CognitiveAssessmentRejected
-      such that CognitiveAssessmentRejected.code ~ USQualityCoreCommon."Fulfill"
+      such that CognitiveAssessmentRejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and CognitiveAssessmentRejected.focus.references ( CognitiveAssessment )
         and CognitiveAssessmentRejected.statusReason in "Patient Reason"
 

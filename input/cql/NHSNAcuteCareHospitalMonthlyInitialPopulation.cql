@@ -7,7 +7,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMCommon version '5.2.000' called CQMCommon
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 
 codesystem "Observation Category": 'http://terminology.hl7.org/CodeSystem/observation-category'
 codesystem "LOINC": 'http://loinc.org'
@@ -37,12 +37,12 @@ parameter "Measurement Period" Interval<DateTime>
 context Patient
 
 define "Encounters By Class":
-  [USQualityCore.Encounter: class ~ USQualityCoreCommon."emergency"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."observation encounter"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient encounter"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient acute"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient non-acute"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."short stay"]
+  [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."emergency"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."observation encounter"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient encounter"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient acute"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient non-acute"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."short stay"]
 
 define "Encounters By Type":
   [USQualityCore.Encounter: CQMCommon."Encounter Inpatient"]
@@ -91,7 +91,7 @@ define "SDE Condition Problems HealthConcerns":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
+      encounterReferenceId: Last(Split(Diagnosis.encounter.reference, '/')),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -113,7 +113,7 @@ define "SDE Condition Diagnosis":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
+      encounterReferenceId: Last(Split(Diagnosis.encounter.reference, '/')),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -687,7 +687,7 @@ define "Get Locations from IP Encounters in Measurement Period":
 
 define fluent function getLocation(reference FHIR.Reference):
   singleton from ( [USQualityCore.Location] Locations
-      where Locations.id = reference.reference.getId ( )
+      where Locations.id = Last(Split(reference.reference, '/'))
   )
 
 define fluent function hasCategory(diagnosticReport FHIR.DiagnosticReport, category Code):

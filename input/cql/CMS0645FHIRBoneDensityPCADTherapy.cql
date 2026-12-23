@@ -10,7 +10,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0-ballot' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0-ballot' called USCoreElements
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 
@@ -80,7 +80,7 @@ define "Bone Density Scan Rejected":
   [USQualityCore.ServiceRequest: "DEXA Bone Density for Urology Care"] DEXAScan
     with [USQualityCore.TaskRejected] DEXARejected
       such that DEXARejected.focus.references ( DEXAScan )
-        and DEXARejected.code ~ USQualityCoreCommon."Fulfill"
+        and DEXARejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and DEXARejected.statusReason in "Patient Declined"
 
 define "No Bone Density Scan Performed Due to Patient Refusal":

@@ -9,7 +9,7 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
 include Status version '2.1.000' called Status
 
@@ -185,7 +185,7 @@ define fluent function isOrderedDuringHeartFailureOutpatientEncounter(Medication
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
         and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 
@@ -199,7 +199,7 @@ define fluent function isMedicationNotRequestedOrderedDuringHeartFailureOutpatie
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
         and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 
@@ -257,7 +257,7 @@ define fluent function overlapsAfterHeartFailureOutpatientEncounter(MedicationRe
         and MedicationRequest.intent in { 'order', 'original-order', 'reflex-order', 'filler-order', 'instance-order' }
         and not exists ( [USQualityCore.TaskRejected] TaskReject
             where TaskReject.focus.references ( MedicationRequest )
-              and TaskReject.code ~ USQualityCoreCommon."Fulfill"
+              and TaskReject.code ~ CQMUSQualityCoreCommon."Fulfill"
         )
   )
 

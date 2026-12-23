@@ -11,7 +11,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 //include Status version '2.1.000' called Status
 
@@ -155,7 +155,7 @@ define "Adolescent Depression Screening Rejected":
   [USQualityCore.ServiceRequest: code ~ "Adolescent depression screening assessment"] AdolescentScreen
     with [USQualityCore.TaskRejected] AdolescentScreeningRejected
       such that AdolescentScreeningRejected.focus.references ( AdolescentScreen )
-        and AdolescentScreeningRejected.code ~ USQualityCoreCommon."Fulfill"
+        and AdolescentScreeningRejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and ( AdolescentScreeningRejected.statusReason ~ "Depression screening declined (situation)"
             or AdolescentScreeningRejected.statusReason in "Medical Reason"
         )
@@ -169,7 +169,7 @@ define "Adult Depression Screening Rejected":
   [USQualityCore.ServiceRequest: code ~ "Adult depression screening assessment"] AdultScreen
     with [USQualityCore.TaskRejected] AdultScreeningRejected
       such that AdultScreeningRejected.focus.references ( AdultScreen )
-        and AdultScreeningRejected.code ~ USQualityCoreCommon."Fulfill"
+        and AdultScreeningRejected.code ~ CQMUSQualityCoreCommon."Fulfill"
         and ( AdultScreeningRejected.statusReason ~ "Depression screening declined (situation)"
             or AdultScreeningRejected.statusReason in "Medical Reason"
         )
