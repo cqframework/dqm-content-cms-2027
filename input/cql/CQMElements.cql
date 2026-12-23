@@ -18,7 +18,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
 include CQMConcepts version '0.5.000'
-include FHIRBuilders version '0.1.000' called Build
+include FHIRBuilders version '0.2.000' called Build
 
 context Patient
 

@@ -1,0 +1,3335 @@
+{
+  "resourceType": "Measure",
+  "id": "FHIRBuildersTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestBase64Binary"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * base64Binary\n */\n\n\ndefine TestBase64Binary:\n  Build.base64Binary ( 'SGVsbG8=' ) is FHIR.base64Binary\n    and Build.base64Binary ( 'SGVsbG8=' ).value = 'SGVsbG8='"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRBase64Binary"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRBase64Binary:\n  'SGVsbG8='.toFHIRBase64Binary ( ) is FHIR.base64Binary\n    and 'SGVsbG8='.toFHIRBase64Binary ( ).value = 'SGVsbG8='"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestBase64BinaryNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestBase64BinaryNull:\n  Build.base64Binary ( null as String ) is null\n    and ( null as String ).toFHIRBase64Binary ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestBoolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * boolean\n */\n\n\ndefine TestBoolean:\n  Build.boolean ( true ) is FHIR.boolean\n    and Build.boolean ( true ).value = true"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRBoolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRBoolean:\n  true.toFHIRBoolean ( ) is FHIR.boolean\n    and true.toFHIRBoolean ( ).value = true"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestBooleanFalse"
+            },
+            {
+              "url": "statement",
+              "valueString": "// false is a value, not a null, so it must be wrapped\n\n\ndefine TestBooleanFalse:\n  Build.boolean ( false ) is not null\n    and Build.boolean ( false ).value = false\n    and false.toFHIRBoolean ( ).value = false"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestBooleanNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestBooleanNull:\n  Build.boolean ( null as Boolean ) is null\n    and ( null as Boolean ).toFHIRBoolean ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCanonical"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * canonical\n */\n\n\ndefine TestCanonical:\n  Build.canonical ( 'http://example.org/Library/Test|1.0.0' ) is FHIR.canonical\n    and Build.canonical ( 'http://example.org/Library/Test|1.0.0' ).value = 'http://example.org/Library/Test|1.0.0'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRCanonical"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRCanonical:\n  'http://example.org/Library/Test'.toFHIRCanonical ( ) is FHIR.canonical\n    and 'http://example.org/Library/Test'.toFHIRCanonical ( ).value = 'http://example.org/Library/Test'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCanonicalNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCanonicalNull:\n  Build.canonical ( null as String ) is null\n    and ( null as String ).toFHIRCanonical ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * code\n */\n\n\ndefine TestCode:\n  Build.code ( 'final' ) is FHIR.code\n    and Build.code ( 'final' ).value = 'final'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRCode:\n  'final'.toFHIRCode ( ) is FHIR.code\n    and 'final'.toFHIRCode ( ).value = 'final'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodeNull:\n  Build.code ( null as String ) is null\n    and ( null as String ).toFHIRCode ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * date\n */\n\n\ndefine TestDate:\n  Build.date ( @2024-03-01 ) is FHIR.date\n    and Build.date ( @2024-03-01 ).value = @2024-03-01"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRDate:\n  @2024-03-01.toFHIRDate ( ) is FHIR.date\n    and @2024-03-01.toFHIRDate ( ).value = @2024-03-01"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDatePartial"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Partial dates are allowed in FHIR, and the precision must be kept\n\n\ndefine TestDatePartial:\n  Build.date ( @2024-03 ).value ~ @2024-03\n    and Build.date ( @2024 ).value ~ @2024"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDateNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDateNull:\n  Build.date ( null as Date ) is null\n    and ( null as Date ).toFHIRDate ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * dateTime\n */\n\n\ndefine TestDateTime:\n  Build.dateTime ( @2024-03-01T08:30:00.000Z ) is FHIR.dateTime\n    and Build.dateTime ( @2024-03-01T08:30:00.000Z ).value = @2024-03-01T08:30:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRDateTime:\n  @2024-03-01T08:30:00.000Z.toFHIRDateTime ( ) is FHIR.dateTime\n    and @2024-03-01T08:30:00.000Z.toFHIRDateTime ( ).value = @2024-03-01T08:30:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDateTimeKeepsOffset"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDateTimeKeepsOffset:\n  Build.dateTime ( @2024-03-01T08:30:00.000-05:00 ).value = @2024-03-01T13:30:00.000Z\n    and timezoneoffset from Build.dateTime ( @2024-03-01T08:30:00.000-05:00 ).value = - 5.0"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDateTimePartial"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDateTimePartial:\n  Build.dateTime ( @2024-03-01T ).value ~ @2024-03-01T\n    and Build.dateTime ( @2024-03T ).value ~ @2024-03T"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDateTimeNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDateTimeNull:\n  Build.dateTime ( null as DateTime ) is null\n    and ( null as DateTime ).toFHIRDateTime ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDecimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * decimal\n */\n\n\ndefine TestDecimal:\n  Build.decimal ( 1.5 ) is FHIR.decimal\n    and Build.decimal ( 1.5 ).value = 1.5"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRDecimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRDecimal:\n  1.5.toFHIRDecimal ( ) is FHIR.decimal\n    and 1.5.toFHIRDecimal ( ).value = 1.5"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDecimalZeroAndNegative"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDecimalZeroAndNegative:\n  Build.decimal ( 0.0 ).value = 0.0\n    and Build.decimal ( - 2.25 ).value = - 2.25"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDecimalNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDecimalNull:\n  Build.decimal ( null as Decimal ) is null\n    and ( null as Decimal ).toFHIRDecimal ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestId"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * id\n */\n\n\ndefine TestId:\n  Build.id ( 'test-patient' ) is FHIR.id\n    and Build.id ( 'test-patient' ).value = 'test-patient'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRId"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRId:\n  'test-patient'.toFHIRId ( ) is FHIR.id\n    and 'test-patient'.toFHIRId ( ).value = 'test-patient'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIdNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIdNull:\n  Build.id ( null as String ) is null\n    and ( null as String ).toFHIRId ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInstant"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * instant\n */\n\n\ndefine TestInstant:\n  Build.instant ( @2024-03-01T08:30:00.000Z ) is FHIR.instant\n    and Build.instant ( @2024-03-01T08:30:00.000Z ).value = @2024-03-01T08:30:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRInstant"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRInstant:\n  @2024-03-01T08:30:00.000Z.toFHIRInstant ( ) is FHIR.instant\n    and @2024-03-01T08:30:00.000Z.toFHIRInstant ( ).value = @2024-03-01T08:30:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInstantNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestInstantNull:\n  Build.instant ( null as DateTime ) is null\n    and ( null as DateTime ).toFHIRInstant ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * integer\n */\n\n\ndefine TestInteger:\n  Build.integer ( 42 ) is FHIR.integer\n    and Build.integer ( 42 ).value = 42"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRInteger:\n  42.toFHIRInteger ( ) is FHIR.integer\n    and 42.toFHIRInteger ( ).value = 42"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIntegerZeroAndNegative"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIntegerZeroAndNegative:\n  Build.integer ( 0 ) is not null\n    and Build.integer ( 0 ).value = 0\n    and Build.integer ( - 7 ).value = - 7"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIntegerNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIntegerNull:\n  Build.integer ( null as Integer ) is null\n    and ( null as Integer ).toFHIRInteger ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestString"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * string\n */\n\n\ndefine TestString:\n  Build.string ( 'Test' ) is FHIR.string\n    and Build.string ( 'Test' ).value = 'Test'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRString:\n  'Test'.toFHIRString ( ) is FHIR.string\n    and 'Test'.toFHIRString ( ).value = 'Test'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestStringEmpty"
+            },
+            {
+              "url": "statement",
+              "valueString": "// FHIR does not allow empty strings, so the String-valued builders treat '' as null\n\n\ndefine TestStringEmpty:\n  Build.string ( '' ) is null\n    and ''.toFHIRString ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestStringWhitespace"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A whitespace-only string is also treated as null\n\n\ndefine TestStringWhitespace:\n  Build.string ( ' ' ) is null\n    and Build.string ( ' \\t\\n ' ) is null\n    and ' '.toFHIRString ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestStringPaddedValue"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Leading and trailing whitespace around a value is kept\n\n\ndefine TestStringPaddedValue:\n  Build.string ( ' Test ' ) is not null\n    and ' Test '.toFHIRString ( ) is not null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestEmptyStringBuilders"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestEmptyStringBuilders:\n  Build.base64Binary ( '' ) is null\n    and ''.toFHIRBase64Binary ( ) is null\n    and Build.canonical ( '' ) is null\n    and ''.toFHIRCanonical ( ) is null\n    and Build.code ( '' ) is null\n    and ''.toFHIRCode ( ) is null\n    and Build.id ( '' ) is null\n    and ''.toFHIRId ( ) is null\n    and Build.uri ( '' ) is null\n    and ''.toFHIRUri ( ) is null\n    and Build.url ( '' ) is null\n    and ''.toFHIRUrl ( ) is null\n    and Build.xhtml ( '' ) is null\n    and ''.toFHIRXhtml ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestStringNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestStringNull:\n  Build.string ( null as String ) is null\n    and ( null as String ).toFHIRString ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * time\n */\n\n\ndefine TestTime:\n  Build.time ( @T08:30:00.000 ) is FHIR.time\n    and Build.time ( @T08:30:00.000 ).value = @T08:30:00.000"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRTime:\n  @T08:30:00.000.toFHIRTime ( ) is FHIR.time\n    and @T08:30:00.000.toFHIRTime ( ).value = @T08:30:00.000"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestTimeNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestTimeNull:\n  Build.time ( null as Time ) is null\n    and ( null as Time ).toFHIRTime ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestUri"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * uri\n */\n\n\ndefine TestUri:\n  Build.uri ( 'http://loinc.org' ) is FHIR.uri\n    and Build.uri ( 'http://loinc.org' ).value = 'http://loinc.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRUri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRUri:\n  'urn:oid:2.16.840.1.113883.4.4'.toFHIRUri ( ) is FHIR.uri\n    and 'urn:oid:2.16.840.1.113883.4.4'.toFHIRUri ( ).value = 'urn:oid:2.16.840.1.113883.4.4'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestUriNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestUriNull:\n  Build.uri ( null as String ) is null\n    and ( null as String ).toFHIRUri ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestUrl"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * url\n */\n\n\ndefine TestUrl:\n  Build.url ( 'http://example.org/fhir' ) is FHIR.url\n    and Build.url ( 'http://example.org/fhir' ).value = 'http://example.org/fhir'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRUrl"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRUrl:\n  'http://example.org/fhir'.toFHIRUrl ( ) is FHIR.url\n    and 'http://example.org/fhir'.toFHIRUrl ( ).value = 'http://example.org/fhir'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestUrlNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestUrlNull:\n  Build.url ( null as String ) is null\n    and ( null as String ).toFHIRUrl ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestXhtmlNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * xhtml\n * Building a non-null FHIR.xhtml fails at runtime in the VS Code CQL engine (\"Could not resolve data\n * provider for package 'org.hl7.fhir.utilities.xhtml'\"), and that error aborts the whole run, so only the\n * null case is tested.\n */\n\n\ndefine TestXhtmlNull:\n  Build.xhtml ( null as String ) is null\n    and ( null as String ).toFHIRXhtml ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Period\n */\n\n\ndefine TestPeriod:\n  Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]) is FHIR.Period\n    and Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]).start.value = @2024-03-01T08:00:00.000Z\n    and Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]).end.value = @2024-03-05T10:00:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRPeriod:\n  Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z].toFHIRPeriod ( ) is FHIR.Period\n    and Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z].toFHIRPeriod ( ).start.value = @2024-03-01T08:00:00.000Z\n    and Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z].toFHIRPeriod ( ).end.value = @2024-03-05T10:00:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodRoundTrip"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPeriodRoundTrip:\n  FHIRHelpers.ToInterval ( Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]) ) = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodPoint"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPeriodPoint:\n  Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-01T08:00:00.000Z]).start.value = @2024-03-01T08:00:00.000Z\n    and Build.Period ( Interval[@2024-03-01T08:00:00.000Z, @2024-03-01T08:00:00.000Z]).end.value = @2024-03-01T08:00:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodNullEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A closed null end is unbounded, so end of gives the maximum DateTime, but the period has no end\n// element, which FHIR reads as ongoing\n\n\n\ndefine TestPeriodNullEnd:\n  Build.Period ( Interval[@2024-03-01T08:00:00.000Z, null as DateTime]).start.value = @2024-03-01T08:00:00.000Z\n    and Build.Period ( Interval[@2024-03-01T08:00:00.000Z, null as DateTime]).end is null\n    and Interval[@2024-03-01T08:00:00.000Z, null as DateTime].toFHIRPeriod ( ).end is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodUnknownEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "// An open null end is unknown, and also gives no end element\n\n\ndefine TestPeriodUnknownEnd:\n  Build.Period ( Interval[@2024-03-01T08:00:00.000Z, null as DateTime ) ).start.value = @2024-03-01T08:00:00.000Z\n    and Build.Period ( Interval[@2024-03-01T08:00:00.000Z, null as DateTime ) ).end is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodNullStart"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPeriodNullStart:\n  Build.Period ( Interval[null as DateTime, @2024-03-05T10:00:00.000Z]).start is null\n    and Build.Period ( Interval[null as DateTime, @2024-03-05T10:00:00.000Z]).end.value = @2024-03-05T10:00:00.000Z\n    and Interval[null as DateTime, @2024-03-05T10:00:00.000Z].toFHIRPeriod ( ).start is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodUnknownStart"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPeriodUnknownStart:\n  Build.Period ( Interval ( null as DateTime, @2024-03-05T10:00:00.000Z]).start is null\n    and Build.Period ( Interval ( null as DateTime, @2024-03-05T10:00:00.000Z]).end.value = @2024-03-05T10:00:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodRoundTripNullEnd"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A period with no end reads back as the closed, unbounded interval it was built from\n\n\ndefine TestPeriodRoundTripNullEnd:\n  FHIRHelpers.ToInterval ( Build.Period ( Interval[@2024-03-01T08:00:00.000Z, null as DateTime]) ) ~ Interval[@2024-03-01T08:00:00.000Z, null as DateTime]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodOpenBoundaries"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A FHIR Period is always closed, so open boundaries are resolved to their successor and predecessor\n\n\ndefine TestPeriodOpenBoundaries:\n  Build.Period ( Interval ( @2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z ) ).start.value = @2024-03-01T08:00:00.001Z\n    and Build.Period ( Interval ( @2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z ) ).end.value = @2024-03-05T09:59:59.999Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPeriodNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPeriodNull:\n  Build.Period ( null as Interval<DateTime>) is null\n    and ( null as Interval<DateTime>).toFHIRPeriod ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestGetSystemCalendarUnits"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * getSystem\n */\n\n\ndefine TestGetSystemCalendarUnits:\n  AllTrue(({ 'year', 'years', 'month', 'months', 'day', 'days', 'hour', 'hours', 'minute', 'minutes', 'second', 'seconds', 'millisecond', 'milliseconds' }) U\n      return Build.getSystem(U).value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestGetSystemUcum"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestGetSystemUcum:\n  Build.getSystem ( 'mg' ).value = 'http://unitsofmeasure.org'\n    and Build.getSystem ( 'L/min' ).value = 'http://unitsofmeasure.org'\n    and Build.getSystem ( '%' ).value = 'http://unitsofmeasure.org'\n    and Build.getSystem ( '1' ).value = 'http://unitsofmeasure.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestGetSystemUcumTimeUnits"
+            },
+            {
+              "url": "statement",
+              "valueString": "// UCUM codes for time units are not calendar duration names, so they are UCUM\n\n\ndefine TestGetSystemUcumTimeUnits:\n  Build.getSystem ( 'd' ).value = 'http://unitsofmeasure.org'\n    and Build.getSystem ( 'wk' ).value = 'http://unitsofmeasure.org'\n    and Build.getSystem ( 'a' ).value = 'http://unitsofmeasure.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestGetSystemCaseSensitive"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Calendar unit names are case sensitive\n\n\ndefine TestGetSystemCaseSensitive:\n  Build.getSystem ( 'Days' ).value = 'http://unitsofmeasure.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestGetSystemIsUri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestGetSystemIsUri:\n  Build.getSystem ( 'mg' ) is FHIR.uri"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Quantity\n */\n\n\ndefine TestQuantity:\n  Build.Quantity ( 5 'mg' ) is FHIR.Quantity\n    and Build.Quantity ( 5 'mg' ).value.value = 5.0\n    and Build.Quantity ( 5 'mg' ).unit.value = 'mg'\n    and Build.Quantity ( 5 'mg' ).code.value = 'mg'\n    and Build.Quantity ( 5 'mg' ).system.value = 'http://unitsofmeasure.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestQuantityCalendarUnit:\n  Build.Quantity ( 3 days ).value.value = 3.0\n    and Build.Quantity ( 3 days ).unit.value = 'days'\n    and Build.Quantity ( 3 days ).code.value = 'days'\n    and Build.Quantity ( 3 days ).system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityDecimalValue"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestQuantityDecimalValue:\n  Build.Quantity ( 2.5 'L/min' ).value.value = 2.5\n    and Build.Quantity ( 2.5 'L/min' ).code.value = 'L/min'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityUnitless"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A quantity with no unit has the default unit '1'\n\n\ndefine TestQuantityUnitless:\n  Build.Quantity ( System.Quantity { value: 4.0 } ).value.value = 4.0\n    and Build.Quantity ( System.Quantity { value: 4.0 } ).code.value = '1'\n    and Build.Quantity ( System.Quantity { value: 4.0 } ).system.value = 'http://unitsofmeasure.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityRoundTrip"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestQuantityRoundTrip:\n  FHIRHelpers.ToQuantity ( Build.Quantity ( 5 'mg' ) ) = 5 'mg'\n    and FHIRHelpers.ToQuantity ( Build.Quantity ( 2.5 'L/min' ) ) = 2.5 'L/min'\n    and FHIRHelpers.ToQuantity ( Build.Quantity ( 30 '%' ) ) = 30 '%'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityRoundTripCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestQuantityRoundTripCalendarUnit:\n  FHIRHelpers.ToQuantity ( Build.Quantity ( 3 days ) ) = 3 days\n    and FHIRHelpers.ToQuantity ( Build.Quantity ( 1 year ) ) = 1 year"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestQuantityNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestQuantityNull:\n  Build.Quantity ( null as System.Quantity ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Flow Rate Code"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Coding\n */\n\n\ndefine \"Flow Rate Code\":\n  System.Code { code: '3151-8', system: 'http://loinc.org', version: '2.77', display: 'Inhaled oxygen flow rate' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCoding:\n  Build.Coding ( \"Flow Rate Code\" ) is FHIR.Coding\n    and Build.Coding ( \"Flow Rate Code\" ).system.value = 'http://loinc.org'\n    and Build.Coding ( \"Flow Rate Code\" ).version.value = '2.77'\n    and Build.Coding ( \"Flow Rate Code\" ).code.value = '3151-8'\n    and Build.Coding ( \"Flow Rate Code\" ).display.value = 'Inhaled oxygen flow rate'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRCoding:\n  \"Flow Rate Code\".toFHIRCoding ( ) is FHIR.Coding\n    and \"Flow Rate Code\".toFHIRCoding ( ).code.value = '3151-8'\n    and \"Flow Rate Code\".toFHIRCoding ( ).system.value = 'http://loinc.org'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Bare Code"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Bare Code\":\n  System.Code { code: '3151-8', system: 'http://loinc.org' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodingWithoutVersionOrDisplay"
+            },
+            {
+              "url": "statement",
+              "valueString": "// Elements that are absent from the code are absent from the coding\n\n\ndefine TestCodingWithoutVersionOrDisplay:\n  Build.Coding ( \"Bare Code\" ).code.value = '3151-8'\n    and Build.Coding ( \"Bare Code\" ).version is null\n    and Build.Coding ( \"Bare Code\" ).display is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodingRoundTrip"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodingRoundTrip:\n  FHIRHelpers.ToCode ( Build.Coding ( \"Flow Rate Code\" ) ) = \"Flow Rate Code\"\n    and FHIRHelpers.ToCode ( Build.Coding ( \"Bare Code\" ) ) = \"Bare Code\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 81
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodingNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodingNull:\n  Build.Coding ( null as System.Code ) is null\n    and ( null as System.Code ).toFHIRCoding ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 82
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Pulse Oximetry Concept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * CodeableConcept\n */\n\n\ndefine \"Pulse Oximetry Concept\":\n  System.Concept { codes: { System.Code { code: '59408-5', system: 'http://loinc.org' }, System.Code { code: '2708-6', system: 'http://loinc.org' } }, display: 'Pulse oximetry' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 83
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodeableConcept:\n  Build.CodeableConcept ( \"Pulse Oximetry Concept\" ) is FHIR.CodeableConcept\n    and ( ( Build.CodeableConcept ( \"Pulse Oximetry Concept\" ).coding ) C\n        return C.code.value\n    ) = { '59408-5', '2708-6' }\n    and Build.CodeableConcept ( \"Pulse Oximetry Concept\" ).text.value = 'Pulse oximetry'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 84
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRCodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRCodeableConcept:\n  \"Pulse Oximetry Concept\".toFHIRCodeableConcept ( ) is FHIR.CodeableConcept\n    and ( ( \"Pulse Oximetry Concept\".toFHIRCodeableConcept ( ).coding ) C\n        return C.code.value\n    ) = { '59408-5', '2708-6' }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 85
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeableConceptRoundTrip"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodeableConceptRoundTrip:\n  FHIRHelpers.ToConcept ( Build.CodeableConcept ( \"Pulse Oximetry Concept\" ) ) = \"Pulse Oximetry Concept\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 86
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeableConceptFromCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodeableConceptFromCode:\n  Build.CodeableConcept ( \"Flow Rate Code\" ) is FHIR.CodeableConcept\n    and Count(Build.CodeableConcept(\"Flow Rate Code\").coding) = 1\n    and Build.CodeableConcept ( \"Flow Rate Code\" ).coding[0].code.value = '3151-8'\n    and Build.CodeableConcept ( \"Flow Rate Code\" ).coding[0].display.value = 'Inhaled oxygen flow rate'\n    and Build.CodeableConcept ( \"Flow Rate Code\" ).text is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 87
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRCodeableConceptFromCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRCodeableConceptFromCode:\n  \"Flow Rate Code\".toFHIRCodeableConcept ( ) is FHIR.CodeableConcept\n    and Count(\"Flow Rate Code\".toFHIRCodeableConcept().coding) = 1"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 88
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeableConceptFromCodeEquivalent"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A concept built from a code is equivalent to that code, which is how it is matched in measure logic\n\n\ndefine TestCodeableConceptFromCodeEquivalent:\n  Build.CodeableConcept ( \"Flow Rate Code\" ) ~ \"Flow Rate Code\"\n    and Build.CodeableConcept ( \"Bare Code\" ) ~ \"Flow Rate Code\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 89
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCodeableConceptNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCodeableConceptNull:\n  Build.CodeableConcept ( null as System.Concept ) is null\n    and Build.CodeableConcept ( null as System.Code ) is null\n    and ( null as System.Concept ).toFHIRCodeableConcept ( ) is null\n    and ( null as System.Code ).toFHIRCodeableConcept ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIdentifier"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Identifier\n */\n\n\ndefine TestIdentifier:\n  Build.Identifier ( 'http://hl7.org/fhir/sid/us-npi', '1234567893' ) is FHIR.Identifier\n    and Build.Identifier ( 'http://hl7.org/fhir/sid/us-npi', '1234567893' ).system.value = 'http://hl7.org/fhir/sid/us-npi'\n    and Build.Identifier ( 'http://hl7.org/fhir/sid/us-npi', '1234567893' ).value.value = '1234567893'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 91
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIdentifierValueOnly"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIdentifierValueOnly:\n  Build.Identifier ( null, '1234567893' ).system is null\n    and Build.Identifier ( null, '1234567893' ).value.value = '1234567893'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 92
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIdentifierSystemOnly"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIdentifierSystemOnly:\n  Build.Identifier ( 'http://hl7.org/fhir/sid/us-npi', null ).system.value = 'http://hl7.org/fhir/sid/us-npi'\n    and Build.Identifier ( 'http://hl7.org/fhir/sid/us-npi', null ).value is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 93
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestIdentifierNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestIdentifierNull:\n  Build.Identifier ( null, null ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 94
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestReference"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Reference\n */\n\n\ndefine TestReference:\n  Build.Reference ( 'Patient/test-patient' ) is FHIR.Reference\n    and Build.Reference ( 'Patient/test-patient' ).reference.value = 'Patient/test-patient'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 95
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestToFHIRReference"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestToFHIRReference:\n  'Location/er-1'.toFHIRReference ( ) is FHIR.Reference\n    and 'Location/er-1'.toFHIRReference ( ).reference.value = 'Location/er-1'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 96
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestReferenceNull"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestReferenceNull:\n  Build.Reference ( null as String ) is null\n    and ( null as String ).toFHIRReference ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 97
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestReferenceBlank"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestReferenceBlank:\n  Build.Reference ( '' ) is null\n    and Build.Reference ( ' ' ) is null\n    and ''.toFHIRReference ( ) is null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 98
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuildersTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestBase64Binary\n    and TestToFHIRBase64Binary\n    and TestBase64BinaryNull\n    and TestBoolean\n    and TestToFHIRBoolean\n    and TestBooleanFalse\n    and TestBooleanNull\n    and TestCanonical\n    and TestToFHIRCanonical\n    and TestCanonicalNull\n    and TestCode\n    and TestToFHIRCode\n    and TestCodeNull\n    and TestDate\n    and TestToFHIRDate\n    and TestDatePartial\n    and TestDateNull\n    and TestDateTime\n    and TestToFHIRDateTime\n    and TestDateTimeKeepsOffset\n    and TestDateTimePartial\n    and TestDateTimeNull\n    and TestDecimal\n    and TestToFHIRDecimal\n    and TestDecimalZeroAndNegative\n    and TestDecimalNull\n    and TestId\n    and TestToFHIRId\n    and TestIdNull\n    and TestInstant\n    and TestToFHIRInstant\n    and TestInstantNull\n    and TestInteger\n    and TestToFHIRInteger\n    and TestIntegerZeroAndNegative\n    and TestIntegerNull\n    and TestString\n    and TestToFHIRString\n    and TestStringEmpty\n    and TestStringWhitespace\n    and TestStringPaddedValue\n    and TestEmptyStringBuilders\n    and TestStringNull\n    and TestTime\n    and TestToFHIRTime\n    and TestTimeNull\n    and TestUri\n    and TestToFHIRUri\n    and TestUriNull\n    and TestUrl\n    and TestToFHIRUrl\n    and TestUrlNull\n    and TestXhtmlNull\n    and TestPeriod\n    and TestToFHIRPeriod\n    and TestPeriodRoundTrip\n    and TestPeriodPoint\n    and TestPeriodNullEnd\n    and TestPeriodUnknownEnd\n    and TestPeriodNullStart\n    and TestPeriodUnknownStart\n    and TestPeriodRoundTripNullEnd\n    and TestPeriodOpenBoundaries\n    and TestPeriodNull\n    and TestGetSystemCalendarUnits\n    and TestGetSystemUcum\n    and TestGetSystemUcumTimeUnits\n    and TestGetSystemCaseSensitive\n    and TestGetSystemIsUri\n    and TestQuantity\n    and TestQuantityCalendarUnit\n    and TestQuantityDecimalValue\n    and TestQuantityUnitless\n    and TestQuantityRoundTrip\n    and TestQuantityRoundTripCalendarUnit\n    and TestQuantityNull\n    and TestCoding\n    and TestToFHIRCoding\n    and TestCodingWithoutVersionOrDisplay\n    and TestCodingRoundTrip\n    and TestCodingNull\n    and TestCodeableConcept\n    and TestToFHIRCodeableConcept\n    and TestCodeableConceptRoundTrip\n    and TestCodeableConceptFromCode\n    and TestToFHIRCodeableConceptFromCode\n    and TestCodeableConceptFromCodeEquivalent\n    and TestCodeableConceptNull\n    and TestIdentifier\n    and TestIdentifierValueOnly\n    and TestIdentifierSystemOnly\n    and TestIdentifierNull\n    and TestReference\n    and TestToFHIRReference\n    and TestReferenceNull\n    and TestReferenceBlank"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 99
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "base64Binary"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The primitive builders are named for the FHIR type they build (e.g. string()), and the complex type\n// builders likewise (e.g. Period(), Coding()). Each single-argument builder other than Quantity() also has\n// a fluent form named toFHIR... (e.g. toFHIRString(), toFHIRCoding()).\n// The fluent forms can't be named toString(), toBoolean(), ... because those are FHIRPath functions, and a\n// fluent call with one of those names resolves to the system conversion operator rather than to a library\n// function. The toFHIR prefix is used for every fluent form, including those without a conflict.\n//\n// Every builder returns null for a null input. The String-valued builders also return null for an empty\n// string, since FHIR does not allow empty string values, and string() also returns null for a\n// whitespace-only string.\n\ndefine function base64Binary(value String):\n  if value is not null and value != '' then\n    FHIR.base64Binary { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 100
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRBase64Binary"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRBase64Binary(value String):\n  if value is not null and value != '' then\n    FHIR.base64Binary { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 101
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "boolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function boolean(value Boolean):\n  if value is not null then\n    FHIR.boolean { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 102
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRBoolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRBoolean(value Boolean):\n  if value is not null then\n    FHIR.boolean { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 103
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "canonical"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function canonical(value String):\n  if value is not null and value != '' then\n    FHIR.canonical { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 104
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRCanonical"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRCanonical(value String):\n  if value is not null and value != '' then\n    FHIR.canonical { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 105
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "code"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function code(value String):\n  if value is not null and value != '' then\n    FHIR.code { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 106
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRCode(value String):\n  if value is not null and value != '' then\n    FHIR.code { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 107
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "date"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function date(value Date):\n  if value is not null then\n    FHIR.date { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 108
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRDate(value Date):\n  if value is not null then\n    FHIR.date { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 109
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "dateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function dateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 110
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRDateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 111
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "decimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function decimal(value Decimal):\n  if value is not null then\n    FHIR.decimal { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 112
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRDecimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRDecimal(value Decimal):\n  if value is not null then\n    FHIR.decimal { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 113
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "id"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function id(value String):\n  if value is not null and value != '' then\n    FHIR.id { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 114
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRId"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRId(value String):\n  if value is not null and value != '' then\n    FHIR.id { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 115
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "instant"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function instant(value DateTime):\n  if value is not null then\n    FHIR.instant { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 116
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRInstant"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRInstant(value DateTime):\n  if value is not null then\n    FHIR.instant { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 117
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "integer"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function integer(value Integer):\n  if value is not null then\n    FHIR.integer { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 118
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRInteger(value Integer):\n  if value is not null then\n    FHIR.integer { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 119
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "string"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 120
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRString(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 121
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "uri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 122
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRUri"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRUri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 123
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "url"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function url(value String):\n  if value is not null and value != '' then\n    FHIR.url { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 124
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRUrl"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRUrl(value String):\n  if value is not null and value != '' then\n    FHIR.url { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 125
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "xhtml"
+            },
+            {
+              "url": "statement",
+              "valueString": "// WARNING: xhtml() and toFHIRXhtml() compile, but with a non-null value they currently fail at runtime in\n// the CQL engine used by the VS Code extension (\"Could not resolve data provider for package\n// 'org.hl7.fhir.utilities.xhtml'\"), which aborts the whole evaluation. Avoid them until that is fixed.\ndefine function xhtml(value String):\n  if value is not null and value != '' then\n    FHIR.xhtml { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 126
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRXhtml"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRXhtml(value String):\n  if value is not null and value != '' then\n    FHIR.xhtml { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 127
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "time"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function time(value Time):\n  if value is not null then\n    FHIR.time { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 128
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRTime(value Time):\n  if value is not null then\n    FHIR.time { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 129
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Period"
+            },
+            {
+              "url": "statement",
+              "valueString": "// A null boundary gives no start or end element. The raw boundary is tested because start of and end of\n// return the minimum or maximum DateTime for a closed null boundary, not null.\ndefine function Period(value Interval<DateTime>):\n  if value is not null then\n    FHIR.Period {\n      start: if value.low is null then null else dateTime(start of value),\n      end: if value.high is null then null else dateTime(end of value)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 130
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRPeriod(value Interval<DateTime>):\n  if value is not null then\n    FHIR.Period {\n      start: if value.low is null then null else dateTime(start of value),\n      end: if value.high is null then null else dateTime(end of value)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 131
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 132
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "getSystem"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function getSystem(unit String):\n  if unit in {\n    'year',\n    'years',\n    'month',\n    'months',\n    'day',\n    'days',\n    'hour',\n    'hours',\n    'minute',\n    'minutes',\n    'second',\n    'seconds',\n    'millisecond',\n    'milliseconds'\n  } then\n    uri('http://hl7.org/fhirpath/CodeSystem/calendar-units')\n  else\n    uri('http://unitsofmeasure.org')"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 133
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Quantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function Quantity(value System.Quantity):\n  if value is not null then\n    FHIR.Quantity { value: decimal(value.value), code: code(value.unit), unit: string(value.unit), system: getSystem(value.unit) }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 134
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 135
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 136
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Coding"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function Coding(value System.Code):\n  if value is not null then\n    FHIR.Coding {\n      system: uri(value.system),\n      version: string(value.version),\n      code: code(value.code),\n      display: string(value.display)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 137
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRCoding"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRCoding(value System.Code):\n  if value is not null then\n    FHIR.Coding {\n      system: uri(value.system),\n      version: string(value.version),\n      code: code(value.code),\n      display: string(value.display)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 138
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 139
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "CodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function CodeableConcept(value System.Concept):\n  if value is not null then\n    FHIR.CodeableConcept {\n      coding: (value.codes C return Coding(C)),\n      text: string(value.display)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 140
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRCodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRCodeableConcept(value System.Concept):\n  if value is not null then\n    FHIR.CodeableConcept {\n      coding: (value.codes C return Coding(C)),\n      text: string(value.display)\n    }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 141
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 142
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "CodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function CodeableConcept(value System.Code):\n  if value is not null then\n    FHIR.CodeableConcept { coding: { Coding(value) } }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 143
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRCodeableConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRCodeableConcept(value System.Code):\n  if value is not null then\n    FHIR.CodeableConcept { coding: { Coding(value) } }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 144
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Identifier"
+            },
+            {
+              "url": "statement",
+              "valueString": "// An identifier needs a system or a value; with neither, the result is null\ndefine function Identifier(system String, value String):\n  if system is not null or value is not null then\n    FHIR.Identifier { system: uri(system), value: string(value) }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 145
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "Reference"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function Reference(value String):\n  if string(value) is not null then\n    FHIR.Reference { reference: string(value) }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 146
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRBuilders"
+            },
+            {
+              "url": "name",
+              "valueString": "toFHIRReference"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function toFHIRReference(value String):\n  if string(value) is not null then\n    FHIR.Reference { reference: string(value) }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 147
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Build",
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.2.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/FHIRBuildersTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "FHIRBuildersTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:8a54274a-4465-4ebc-8247-c674e3ab06ae"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:69a4f50c-c90d-4441-866a-24aeff733c59"
+    }
+  ],
+  "version": "Draft based on 0.0.000",
+  "name": "FHIRBuildersTests",
+  "title": "FHIRBuildersTests Measure",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-20T19:03:30+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the FHIRBuilders library",
+  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    These tests need neither patient data nor terminology.\n\n    Each primitive builder is tested in both its function form (e.g. `string()`) and its fluent form\n    (e.g. `toFHIRString()`), for:\n    * the type of the result,\n    * the value it wraps, read with `.value` so that the test checks the builder rather than the FHIRHelpers\n      implicit conversions, and\n    * a `null` input, which must give a `null` result rather than a primitive with no value.\n\n    The fluent forms are all named `toFHIR...()` (`toFHIRBoolean()`, `toFHIRString()`, ...). Several of\n    them could not be named `toBoolean()`, `toString()`, ..., since a fluent call with one of those names is\n    resolved as the FHIRPath function (the system `ToBoolean`, `ToString`, ... operators) and never reaches\n    the FHIRBuilders function; the prefix is used for all of them for consistency.\n\n    Values that are \"empty\" but not null (`false`, `0`) must still be wrapped. The exception is the empty\n    string `''`, which the String-valued builders treat as null, since FHIR does not allow empty strings.\n\n    `Period()`, `Quantity()`, `Coding()`, and `CodeableConcept()` are also round-tripped through FHIRHelpers, since the reason they exist is to\n    build FHIR elements that FHIRHelpers reads back as the original CQL value.",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/FHIRBuildersTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6ad7e0af1fbcbfc8d7e0c8ca"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "structure",
+                "display": "Structure"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "532bfc71-eff0-46e1-810c-787b8510734c"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}

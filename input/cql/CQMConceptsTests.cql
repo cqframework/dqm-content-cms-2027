@@ -42,7 +42,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include CQMConcepts version '0.5.000'
-include FHIRBuilders version '0.1.000' called Build
+include FHIRBuilders version '0.2.000' called Build
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "LOINC": 'http://loinc.org'

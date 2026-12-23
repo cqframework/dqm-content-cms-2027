@@ -109,7 +109,7 @@ fixtures for element-level functions), and `input/tests/HOB/` (a measure).
   (cqframework/dqm-content-cms-2027#21). MADiE's own copies of USQualityCoreCommon (0.1.000, 0.2.000) aren't
   extracted; includes of them are pointed at the US Quality Core package's library. A Measure titled with its bare name (as in the test
   packages) is retitled `<name> Measure`, since its Library has the same title.
-- **FHIRBuilders** (`include FHIRBuilders version '0.1.000' called Build`) builds FHIR values for
+- **FHIRBuilders** (`include FHIRBuilders version '0.2.000' called Build`) builds FHIR values for
   inline fixtures: `Build.id`, `Build.string`, `Build.uri`, `Build.code`, `Build.Period`,
   `Build.Quantity`, `Build.Coding`, `Build.CodeableConcept`, `Build.Identifier`, `Build.Reference`,
   and fluent `toFHIR…` forms (`'x'.toFHIRString()`). Use it rather than redefining builders, and
