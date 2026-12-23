@@ -74,6 +74,7 @@ COLUMNS = [
     (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
     (67, "Days supplied computed without CMD's dose casts", [DEV]),
     (68, "Supplemental data definitions not listed", [DEV]),
+    (69, "Hospitalization start from First() of encounters ordered by end", [LIB, DEV]),
     (66, "Publisher won't keep the manifest's value set pins (worked around with pin-none)", [PUB]),
 ]
 
@@ -129,6 +130,9 @@ LISTED = {
     67: ['CMS0156FHIRHighRiskMedsElderly'],
     # 68: restored SDE definitions the Measure doesn't list as supplemental data
     68: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE'],
+    # 69: start of First(includedEncounters()) now that CQMElements 0.6.000 orders them by end
+    69: ['CQMElements', 'CMS1017FHIRHHFI', 'CMS1218FHIRHHRF', 'CMS506FHIRSafeUseofOpioids', 'CMS816FHIRHHHypo',
+         'CMS819FHIRHHORAE', 'CMS826FHIRHHPI', 'CMS877HHARMBFHIR', 'PostopVTEFHIR', 'TobaccoCessationFHIR'],
 }
 
 # 24: value sets the terminology server doesn't have
