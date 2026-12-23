@@ -22,8 +22,9 @@ cqframework/cqf-skills rather than adding it below.
 
 ## Validating and running
 
-Use the `cql-mcp` tools (enabled in `.claude/settings.json`; see the `cql-mcp` skill). They run the
-same language server as the VS Code CQL extension 1.0.0 (translator and engine 5.5.0).
+Use the `cql-mcp` tools (enabled in `.claude/settings.json`; see the `cql-mcp` skill). They run
+cql-language-server 5.2.0 (CQL translator and engine 5.9.0), the one the VS Code CQL extension 1.1.0
+(a pre-release) uses; the stable extension 1.0.0 has 5.0.0 (translator and engine 5.5.0).
 
 - **Validate** every library you change, and the libraries that include a changed shared library
   (such as its `*Tests.cql`): `cql_validate` with `cqlFile`. Pass `timeoutMs: 30000` on the first
