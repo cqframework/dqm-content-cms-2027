@@ -175,7 +175,7 @@ define "SDE Sex":
   SDE."SDE Sex"
 
 define "Patient is Asian":
-  exists ( SDE."SDE Race".codes C
+  exists ( SDE."SDE Race".coding C
       where C ~ "Asian"
   )
 
