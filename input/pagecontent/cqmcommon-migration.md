@@ -195,6 +195,17 @@ For each, the measure developer decides whether a condition with no recorded ons
 
 **Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last. But `start of First(...)` is no longer the earliest start when one linked encounter lies inside another. That affects CQMElements' `hospitalization()` and nine measures that compute the start themselves ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). Until CQMElements provides the earliest start, a migrated measure should compute it with `Min(... start of E.period)`, not `First`.
 
+**`getId()` (CQMUSQualityCoreCommon).** The measures now include CQMUSQualityCoreCommon in place of the USQualityCoreCommon published in US Quality Core 0.5.0 ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)). CQMUSQualityCoreCommon doesn't have `getId()`, which returns everything after the last slash of a reference. Three measures used it. Where it compared a reference with a resource id, the comparison is now FHIRCommon's `references()`:
+
+| Library | Round 1 | Round 2 |
+|---|---|---|
+| CMS0646 `getStagingProcedure` | `FirstBladderCancerStagingMP.id = StagingReference.reference.getId ( )` | `StagingReference.references ( FirstBladderCancerStagingMP )` |
+| CMS1017 `isActiveAtAdmission` | `medication.subject.reference.getId ( ) = Patient.id` | `medication.subject.references ( Patient )` |
+| NHSNACH `getLocation` | `Locations.id = reference.reference.getId ( )` | `reference.references ( Locations )` |
+{: .grid}
+
+NHSNACH also uses `getId()` to report the id in a diagnosis's encounter reference (`encounterReferenceId`, in its two diagnosis definitions). That is a value it returns, not a comparison, so NHSNACH has a local copy of the published function, `define fluent function getId(uri String): Last(Split(uri, '/'))`, and those lines are unchanged. A migrated measure should do the same: use `references()` to match a reference to a resource, and keep a local `getId()` only where it needs the id as a value.
+
 ### Effort and order
 
 | Step | Effort |
