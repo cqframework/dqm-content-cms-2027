@@ -31,7 +31,10 @@ The manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structure
 * **Dependencies.** A `depends-on` entry for each library, value set and code system the measures depend on. The dependencies are those in each measure's effective data requirements, which this guide's build generates from the CQL. They are what the expressions the measure evaluates use. A value set or library that a shared library declares but no evaluated expression uses isn't listed. The manifest adds the following:
   * each measure's primary library;
   * the value sets that grouping value sets include;
-  * the code systems that the value set definitions use.
+  * the code systems that the value set definitions use;
+  * the [Common libraries](libraries.html#common-libraries) that the test measures test, with the libraries they include, even where no measure uses them yet.
+
+  The test measures themselves, and their test libraries, aren't in the manifest: they aren't part of the AU.
 * **Versions.**
   * Libraries are at the versions this guide includes.
   * Value sets are at the latest version available in VSAC, drafts included. A value set with a draft is pinned at `draft`, VSAC's version for it. This includes value sets that exist in VSAC only as drafts ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).

@@ -15,7 +15,7 @@ the latest available, drafts included. It has:
   crmi-intendedUsageContext extension for each of the measure's venue useContexts (its cqm-publishablemeasure
   intendedVenue: EC for a clinician measure, EH for a hospital measure, which extract_madie_export.py sets).
   The measures are those in input/resources/measure except the shared libraries' test measures (whose name
-  ends in Tests), and each must have a venue. The entry's label is the measure's short-name identifier
+  ends in Tests), which aren't part of the AU, and each must have a venue. The entry's label is the measure's short-name identifier
   (CMS0002FHIR, NHSNHOB...).
 * On every relatedArtifact, a cqf-resourceType extension on `resource` (its context is canonical, so it is
   `_resource` in JSON) naming the type of the artifact cited: Measure, Library, ValueSet or CodeSystem.
@@ -24,13 +24,16 @@ the latest available, drafts included. It has:
   crmi-effectiveDataRequirements extension names, in output/Measure-<id>.json), which are all and only the
   dependencies of the expressions the measure evaluates (see effective_dependencies for the two measures
   whose CQL doesn't compile here), plus the measure's primary library, the value sets
-  the value sets' definitions include, and the code systems the definitions use. Libraries are at the
+  the value sets' definitions include, and the code systems the definitions use. The shared libraries the
+  test measures test are dependencies too, whether or not a measure uses them yet: <X> for each measure <X>Tests,
+  with the libraries it includes (but not the test libraries, nor the value sets of a library no measure
+  evaluates). Libraries are at the
   versions included, value sets at VSAC's latest available version, drafts included, `draft` for a value
   set with a draft (from input/vocabulary/valueset-definitions; unversioned when VSAC doesn't have the
   value set), and code systems at the version
   input/resources/parameters/Parameters-manifest.json pins (VSAC's latest), else the one the IG Publisher
   chose (output/Parameters-manifest.json), else unversioned. Each dependency has a crmi-referenceSource
-  extension for each artifact that references it: for each measure that depends on it, the Measure
+  extension for each artifact that references it (none for a tested library no measure uses): for each measure that depends on it, the Measure
   canonical|version as the artifact and `library` as the path, since a measure reaches its dependencies
   through its library; and for a value set that a grouping value set includes (or excludes), the grouping
   value set's canonical|version as the artifact and `compose.include.valueSet` (or `compose.exclude.valueSet`)
@@ -194,7 +197,7 @@ def short_name(measure):
                         for c in (i.get('type') or {}).get('coding', []))), None)
 
 
-def build(deps, measures, built, canonicals, versions):
+def build(deps, measures, built, canonicals, versions, tested=()):
     composed, users = [], {}   # users: (kind, dependency canonical) -> {(artifact canonical, path)}
     vs_systems, displays = set(), {}
     for m in sorted(measures, key=lambda m: (b.cms_key(b.cms_id(m) or m['name']), m['url'])):
@@ -237,10 +240,17 @@ def build(deps, measures, built, canonicals, versions):
             users.setdefault(('3-codesystem', key), set()).add((canonical, 'library'))
             displays.setdefault(key, 'Code system ' + system)
 
+    # the shared libraries the test measures test, which no measure may use yet
+    for lib in tested:
+        users.setdefault(('1-library', lib), set())
+        displays.setdefault(lib, 'Library ' + lib.split('|')[0].rsplit('/', 1)[-1])
+
     dependencies = []
     for (kind_order, key), measures_using in sorted(users.items()):
         entry = {'extension': [reference_source(a, path) for a, path in sorted(measures_using)],
                  'type': 'depends-on'}
+        if not entry['extension']:
+            del entry['extension']
         if key in displays:
             entry['display'] = displays[key]
         entry['resource'] = key
@@ -300,9 +310,17 @@ def main():
             m = json.load(f)
         measures[m['url']] = m
     status = 0
-    chosen = []
+    chosen, tested = [], set()
     for url, m in sorted(measures.items()):
-        if m['name'].endswith('Tests'):   # the shared libraries' test measures
+        if m['name'].endswith('Tests'):   # the shared libraries' test measures, not part of the AU
+            name = m['name'][:-len('Tests')]
+            if name in deps.cql:
+                found = deps.library_dependencies(name)
+                tested |= {lib for lib in found['libraries']
+                           if not lib.split('|')[0].endswith('Tests')}
+            else:
+                print(f'! {url}: no library {name} in input/cql for it to test')
+                status = 1
             continue
         if not short_name(m):
             print(f'! {url} has no short-name identifier')
@@ -311,7 +329,7 @@ def main():
             print(f'! {url} has no intended venue (EC or EH): run extract_madie_export.py on its package')
             status = 1
         chosen.append(m)
-    library, missing = build(deps, chosen, built, canonicals, versions)
+    library, missing = build(deps, chosen, built, canonicals, versions, tested)
     path = os.path.join(LIBRARY_DIR, NAME + '.json')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:
         json.dump(library, f, indent=2, ensure_ascii=False)

@@ -14,6 +14,6 @@ This manifest library is a draft manifest for [testing](https://hl7.org/fhir/uv/
 
 ### Test Measures
 
-These measures carry the tests of the [Common libraries](libraries.html#common-libraries). They are not quality measures.
+These measures carry the tests of the [Common libraries](libraries.html#common-libraries). They are not quality measures and not part of the AU, so the [testing manifest](terminology.html) leaves them out. It lists the libraries they test.
 
 {% include index-test-measures.xhtml %}
