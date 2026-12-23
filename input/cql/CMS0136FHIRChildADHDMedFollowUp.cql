@@ -11,7 +11,9 @@ include SupplementalDataElements version '6.2.000' called SDE
 include Hospice version '7.0.000' called Hospice
 include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 include Status version '2.1.000' called Status
-include CQMCommon version '5.2.000' called CQMCommon
+include CQMConcepts version '0.6.000' called CQMConcepts
+include ClaimCommon version '0.6.000' called ClaimCommon
+include ClaimElements version '0.6.000' called ClaimElements
 
 codesystem "RXNORM": 'http://www.nlm.nih.gov/research/umls/rxnorm'
 
@@ -71,7 +73,7 @@ define "Qualifying Encounter":
       union [Encounter: "Preventive Care, Established Office Visit, 0 to 17"]
       union [Encounter: "Preventive Care Services, Initial Office Visit, 0 to 17"]
   ).isEncounterPerformed ( ) ) ValidEncounters
-    where CQMCommon."ToDateInterval" ( ValidEncounters.period ) during day of Interval["IPSD" - 6 months, "IPSD"]
+    where ValidEncounters.period.toDateInterval ( ) during day of Interval["IPSD" - 6 months, "IPSD"]
 
     /*Index Prescription Start Date (IPSD)*/
 
@@ -112,7 +114,7 @@ define "ADHD Medication Prescribed During Intake Period and Not Previously on AD
 
 define "Inpatient Stay with Qualifying Diagnosis During Initiation Phase":
   "Inpatient Stay with Qualifying Diagnosis" InpatientStay
-    where CQMCommon."ToDateInterval" ( InpatientStay.period ) starts 30 days or less after day of "IPSD"
+    where InpatientStay.period.toDateInterval ( ) starts 30 days or less after day of "IPSD"
 
 define "Inpatient Stay with Qualifying Diagnosis":
   ( ( [Encounter: "Encounter Inpatient"] ).isEncounterPerformed ( ) ) InpatientStay
@@ -134,7 +136,7 @@ define "Numerator 1":
 
 define "Encounter During Initiation Phase":
   ( "Qualifying Numerator Encounter".isEncounterPerformed ( ) ) ValidNumeratorEncounter
-    where CQMCommon."ToDateInterval" ( ValidNumeratorEncounter.period ) starts 30 days or less after day of "IPSD"
+    where ValidNumeratorEncounter.period.toDateInterval ( ) starts 30 days or less after day of "IPSD"
 
 define "Qualifying Numerator Encounter":
   [Encounter: "Office Visit"]
@@ -143,7 +145,7 @@ define "Qualifying Numerator Encounter":
     union [Encounter: "Preventive Care Services Individual Counseling"]
     union ( [Encounter: "Psychotherapy and Pharmacologic Management"] PsychPharmManagement
         where exists ( PsychPharmManagement.location Location
-            where CQMCommon."GetLocation" ( Location.location ).type in "Ambulatory"
+            where exists ( [FHIR.Location] L where Location.location.references ( L ) and L.type in "Ambulatory" )
         )
     )
     union [Encounter: "Outpatient Consultation"]
@@ -172,7 +174,7 @@ define "ADHD Cumulative Medication Duration":
 
 define "Inpatient Stay with Qualifying Diagnosis During Continuation and Maintenance Phase":
   "Inpatient Stay with Qualifying Diagnosis" InpatientStay
-    where CQMCommon."ToDateInterval" ( InpatientStay.period ) starts 300 days or less after day of "IPSD"
+    where InpatientStay.period.toDateInterval ( ) starts 300 days or less after day of "IPSD"
 
 define "ADHD Medications Taken on IPSD or During Continuation and Maintenance Phase":
   ( ( ( ( ( ( [USQualityCore.MedicationRequest: "Atomoxetine"] ).isMedicationOrder ( ) ) AtomoxetineMed
@@ -279,12 +281,12 @@ define "Two or More Encounters 31 to 300 Days into Continuation and Maintenance 
 
 define "Encounter 31 to 300 Days into Continuation and Maintenance Phase":
   ( "Qualifying Numerator Encounter".isEncounterPerformed ( ) ) ValidNumeratorEncounter
-    where CQMCommon."ToDateInterval" ( ValidNumeratorEncounter.period ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
+    where ValidNumeratorEncounter.period.toDateInterval ( ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
     return date from start of ValidNumeratorEncounter.period
 
 define "Virtual Encounter 31 to 300 Days into Continuation and Maintenance Phase":
   ( ( [Encounter: "Virtual Encounter"] ).isEncounterPerformed ( ) ) VirtualEnc
-    where CQMCommon."ToDateInterval" ( VirtualEnc.period ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
+    where VirtualEnc.period.toDateInterval ( ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
     return date from start of VirtualEnc.period
 
 define "SDE Ethnicity":
@@ -298,3 +300,25 @@ define "SDE Race":
 
 define "SDE Sex":
   SDE."SDE Sex"
+
+define fluent function hasPrincipalDiagnosisOf(TheEncounter FHIR.Encounter, diagnosisValueSet System.ValueSet):
+  exists ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis
+      where ( ClaimDiagnosis.encounter.references ( TheEncounter )
+          or ClaimDiagnosis.serviced during TheEncounter.period
+          or ClaimDiagnosis.claim.billablePeriod during TheEncounter.period
+      )
+        and ( ( ClaimDiagnosis.diagnosis as CodeableConcept ) in diagnosisValueSet
+            or exists ( [FHIR.Condition] DxCondition
+                where ( ClaimDiagnosis.diagnosis as Reference ).references ( DxCondition )
+                  and DxCondition.code in diagnosisValueSet
+            )
+        )
+        and ClaimDiagnosis.diagnosisType.isPrincipalDiagnosis ( )
+  )
+    or exists ( TheEncounter.diagnosis EncDx
+        with [FHIR.Condition] EncDxCondition
+          such that EncDx.condition.references ( EncDxCondition )
+            and EncDxCondition.code in diagnosisValueSet
+        where EncDx.use ~ FHIRCommon."Billing"
+          and EncDx.rank = 1
+    )

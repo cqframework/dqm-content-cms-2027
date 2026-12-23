@@ -8,7 +8,6 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include CQMElements version '0.6.000' called CQMElements
 include CQMConcepts version '0.6.000' called CQMConcepts
@@ -41,11 +40,13 @@ define "Initial Population":
 
 define "Inpatient Encounters of Patients Aged 65 through 94":
   ( CQMElements."Hospitalization Encounters" ( CQMElements."Inpatient Encounter"
-    union CQMElements."Emergency Department Encounter" ) ) EncounterInpatient
+    union CQMElements."Emergency Department Encounter"
+    union CQMElements."Observation Encounter"
+    union CQMElements."Outpatient Surgery Encounter" ) ) EncounterInpatient
     with ( [USQualityCore.Coverage: "Medicare FFS Payer"]
       union [USQualityCore.Coverage: "Medicare Advantage Payer"] ) MedicarePayer
       such that EncounterInpatient.type in CQMConcepts."Encounter Inpatient"
-        and EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService ( ).lengthInDays ( ) < 365
+        and EncounterInpatient.hospitalizationLengthOfStay ( ) < 365
         and EncounterInpatient.status = 'finished'
         and Patient.ageInYearsAt ( date from start of EncounterInpatient.period ) in Interval[65, 94]
         and EncounterInpatient.period ends during day of "Measurement Period"
@@ -53,7 +54,7 @@ define "Inpatient Encounters of Patients Aged 65 through 94":
 define "SDE Encounter With First Body Temperature":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstTemperature: First([USCore.BodyTemperatureProfile] Temperature
-        where Temperature.effective.earliest() during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Temperature.effective.earliest() during EncounterInpatient.hospitalization()
           and Temperature.status in { 'final', 'amended', 'corrected' }
           and Temperature.value is not null
         sort by effective.earliest()
@@ -68,7 +69,7 @@ define "SDE Encounter With First Body Temperature":
 define "SDE Encounter With First Heart Rate":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstHeartRate: First([USCore.HeartRateProfile] HeartRate
-        where HeartRate.effective.earliest() during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where HeartRate.effective.earliest() during EncounterInpatient.hospitalization()
           and HeartRate.status in { 'final', 'amended', 'corrected' }
           and HeartRate.value is not null
         sort by effective.earliest()
@@ -83,7 +84,7 @@ define "SDE Encounter With First Heart Rate":
 define "SDE Encounter With First Oxygen Saturation":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstOxygenSat: First([USCore.PulseOximetryProfile: code in "Oxygen Saturation by Pulse Oximetry"] O2Saturation
-        where O2Saturation.effective.earliest() during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where O2Saturation.effective.earliest() during EncounterInpatient.hospitalization()
           and O2Saturation.status in { 'final', 'amended', 'corrected' }
           and O2Saturation.value is not null
         sort by effective.earliest()
@@ -98,7 +99,7 @@ define "SDE Encounter With First Oxygen Saturation":
 define "SDE Encounter With First Systolic Blood Pressure":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstSystolicBP: First([USCore.BloodPressureProfile] BP
-        where BP.effective.earliest() during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where BP.effective.earliest() during EncounterInpatient.hospitalization()
           and BP.status in { 'final', 'amended', 'corrected' }
           and BP.component.value is not null
         sort by effective.earliest()
@@ -115,7 +116,7 @@ define "SDE Encounter With First Systolic Blood Pressure":
 define "SDE Encounter With First Resulted Bicarbonate Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedBicarbonateLab: First([USQualityCore.LaboratoryResultObservation: "Bicarbonate Lab Test"] BicarbonateLab
-        where Coalesce(BicarbonateLab.issued, BicarbonateLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(BicarbonateLab.issued, BicarbonateLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and BicarbonateLab.status in { 'final', 'amended', 'corrected' }
           and BicarbonateLab.value is not null
         sort by Coalesce(issued, effective.earliest())
@@ -131,7 +132,7 @@ define "SDE Encounter With First Resulted Bicarbonate Lab Test":
 define "SDE Encounter With First Resulted Creatinine Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedCreatinineLab: First([USQualityCore.LaboratoryResultObservation: "Creatinine Lab Test"] CreatinineLab
-        where Coalesce(CreatinineLab.issued, CreatinineLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(CreatinineLab.issued, CreatinineLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and CreatinineLab.status in { 'final', 'amended', 'corrected' }
           and CreatinineLab.value is not null
         sort by Coalesce(issued, effective.earliest())
@@ -147,7 +148,7 @@ define "SDE Encounter With First Resulted Creatinine Lab Test":
 define "SDE Encounter With First Resulted Hematocrit Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedHematocritLab: First([USQualityCore.LaboratoryResultObservation: "Hematocrit Lab Test"] HematocritLab
-        where Coalesce(HematocritLab.issued, HematocritLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(HematocritLab.issued, HematocritLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and HematocritLab.status in { 'final', 'amended', 'corrected' }
           and HematocritLab.value is not null
         sort by Coalesce(issued, effective.earliest())
@@ -163,7 +164,7 @@ define "SDE Encounter With First Resulted Hematocrit Lab Test":
 define "SDE Encounter With First Resulted Platelet Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedPlateletLab: First([USQualityCore.LaboratoryResultObservation: "Platelet Count Lab Test"] PlateletLab
-        where Coalesce(PlateletLab.issued, PlateletLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(PlateletLab.issued, PlateletLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and PlateletLab.status in { 'final', 'amended', 'corrected' }
           and PlateletLab.value is not null
         sort by Coalesce(issued, effective.earliest())
@@ -179,7 +180,7 @@ define "SDE Encounter With First Resulted Platelet Lab Test":
 define "SDE Encounter With First Resulted Sodium Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedSodiumLab: First([USQualityCore.LaboratoryResultObservation: "Sodium Lab Test"] SodiumLab
-        where Coalesce(SodiumLab.issued, SodiumLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(SodiumLab.issued, SodiumLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and SodiumLab.status in { 'final', 'amended', 'corrected' }
           and SodiumLab.value is not null
         sort by Coalesce(issued, effective.earliest())
@@ -195,7 +196,7 @@ define "SDE Encounter With First Resulted Sodium Lab Test":
 define "SDE Encounter With First Resulted White Blood Cells Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedWhiteBloodCellLab: First([USQualityCore.LaboratoryResultObservation: "White Blood Cells Count Lab Test"] WhiteBloodCellLab
-        where Coalesce(WhiteBloodCellLab.issued, WhiteBloodCellLab.effective.earliest()) during EncounterInpatient.hospitalizationWithObservationAndOutpatientSurgeryService()
+        where Coalesce(WhiteBloodCellLab.issued, WhiteBloodCellLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and WhiteBloodCellLab.status in { 'final', 'amended', 'corrected' }
           and WhiteBloodCellLab.value is not null
         sort by Coalesce(issued, effective.earliest())

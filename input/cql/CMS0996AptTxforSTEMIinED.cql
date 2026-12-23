@@ -11,7 +11,6 @@ include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
-include CQMCommon version '5.2.000' called CQMCommon
 include CQMElements version '0.6.000' called CQMElements
 include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts

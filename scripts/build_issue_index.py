@@ -121,7 +121,7 @@ LISTED = {
     # 60: list and emphasis problems found once the fields render as markdown (comment on #60)
     60: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE', 'CMS1339FHIRGermline', 'NHSNHOB'],
     # 64: the 'Intensive Care Unit' value set (1029.206, including 1029.394) uses v3-RoleCode
-    64: ['CQMCommon', 'CQMConcepts'],
+    64: ['CQMConcepts'],
     # 63: test case periods other than 2028, or CQL defaults that disagree with the test cases
     63: ['CMS0022FHIRPCSBPScreeningFollowUp', 'CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn',
          'CMS1173FHIRDiagnosticDelayVTE', 'CMSFHIR0529HybridHospitalWideReadmission',

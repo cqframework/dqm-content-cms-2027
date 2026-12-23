@@ -58,11 +58,11 @@ MADiE also exports a measure without copyright text as a `copyright` with only a
 
 These are in the content of particular measures, and their developers fix them in MADiE.
 
-* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 54 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0136 and CMS0334 still don't compile after the update:
-  * CMS0136 uses functions that CQMCommon 5.2.000 removed.
-  * CMS0334 calls PCMaternal 5.33.000's fluent functions on FHIR Encounters, but those functions now take US Quality Core Encounters.
+* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 54 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0334 still doesn't compile after the update: it calls PCMaternal 5.33.000's fluent functions on FHIR Encounters, but those functions now take US Quality Core Encounters.
 
-  Each measure should be updated in MADiE to the current library versions. The [CQMCommon Migration Assessment](cqmcommon-migration.html) covers the further move from CQMCommon to CQMConcepts and CQMElements.
+  CMS0136 didn't compile either, because it used functions that CQMCommon 5.2.000 removed. It compiles now that this guide has moved it off CQMCommon (Round 2), along with the other measures that used CQMCommon; see the [CQMCommon Migration Assessment](cqmcommon-migration.html).
+
+  Each measure should be updated in MADiE to the current library versions, and moved off CQMCommon in the same way.
 * **[#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) Value sets the terminology server lacks.** Nine value sets used by six measures aren't on tx.fhir.org, so the build doesn't expand or validate them. Eight of them exist in VSAC only as drafts. The testing manifests, which include drafts, pin them at `draft`, and they're expanded for testing. The ninth (`2.16.840.1.113762.1.4.1190.63`) isn't in VSAC at all. One of them, NHSNHOB's "Bacterial and Fungal Blood Culture Tests", has an old expansion in this guide, so the build doesn't report it. The developers should confirm that the value sets will be published, and VSAC should publish them.
 * **[#27](https://github.com/cqframework/dqm-content-cms-2027/issues/27) Citation URL with unencoded `<` and `>`.** A CMS0056 citation links to a DOI containing `<` and `>`, which should be percent-encoded.
 * **[#32](https://github.com/cqframework/dqm-content-cms-2027/issues/32) Stratifier criteria.** CMS0074's three age stratifiers all use `Initial Population` as their criteria, rather than the `Stratification 1`–`3` definitions in its library.

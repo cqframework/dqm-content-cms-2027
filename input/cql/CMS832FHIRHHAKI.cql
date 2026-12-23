@@ -8,7 +8,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
+include CQMElements version '0.6.000' called CQMElements
 include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -59,7 +59,7 @@ define "Numerator Exclusions":
   null
 
 define "Qualifying Encounters":
-  [USQualityCore.Encounter: "Encounter Inpatient"] InpatientEncounter
+  (CQMElements."Inpatient Hospitalization Encounters"([USQualityCore.Encounter: "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status = 'finished'
       and InpatientEncounter.period.start is not null
       and InpatientEncounter.period.end is not null
@@ -67,13 +67,13 @@ define "Qualifying Encounters":
       and InpatientEncounter.period.toInterval ( ) ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of InpatientEncounter.period) >= 18
       and Patient.sex ( ) in { "Female (finding)".code, "Male (finding)".code }
-      and duration in hours of InpatientEncounter.hospitalizationWithObservation ( ) >= 48
+      and duration in hours of InpatientEncounter.hospitalization() >= 48
 
 define "Inpatient Encounters With Creatinine":
   from
     "Qualifying Encounters" Encounter48Hours,
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] CreatinineTest
-    let HospitalizationPeriod: Encounter48Hours.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: Encounter48Hours.hospitalization(),
     CreatinineTime: CreatinineTest.effective.toInterval ( ),
     CreatinineResult: FHIRHelpers.ToQuantity ( CreatinineTest.value as FHIR.Quantity )
     where CreatinineTest.isResulted ( )
@@ -97,7 +97,7 @@ define "Qualifying Creatinine Lab Results":
   from
     "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter,
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] CreatinineTest
-    let HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     CreatinineTime: CreatinineTest.effective.toInterval ( ),
     CreatinineQuantity: FHIRHelpers.ToQuantity ( CreatinineTest.value as FHIR.Quantity )
     where CreatinineTest.isResulted ( )
@@ -114,7 +114,7 @@ define "Qualifying Creatinine Lab Results":
 define function CreatinineLabTestsWithResultWithinFirst48Hours(qualifyingEncounter USQualityCore.Encounter):
   from
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] CreatinineTest
-    let HospitalizationPeriod: qualifyingEncounter.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: qualifyingEncounter.hospitalization(),
     CreatinineTestTime: CreatinineTest.effective.toInterval ( )
     where CreatinineTest.isResulted ( )
       and CreatinineTest.value is not null
@@ -151,7 +151,7 @@ define "Increase Of 0.3 Or More Using Lowest Creatinine Within 24 Hours":
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] SubsequentCreatinineLabResult
     let IndexCreatinineLabResultTime: IndexCreatinineLabResult.effective.toInterval ( ),
     SubsequentCreatinineLabResultTime: SubsequentCreatinineLabResult.effective.toInterval ( ),
-    HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     IndexCreatinineResult: FHIRHelpers.ToQuantity ( IndexCreatinineLabResult.value as FHIR.Quantity ),
     SubsequentCreatinineResult: FHIRHelpers.ToQuantity ( SubsequentCreatinineLabResult.value as FHIR.Quantity )
     where IndexCreatinineLabResult.isResulted ( )
@@ -174,7 +174,7 @@ define "Increase Of 0.3 Or More Using First Creatinine Within First 48 Hours":
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] SubsequentCreatinineLabResult
     let IndexCreatinineLabResultTime: IndexCreatinineLabResult.effective.toInterval ( ),
     SubsequentCreatinineLabResultTime: SubsequentCreatinineLabResult.effective.toInterval ( ),
-    HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     IndexCreatinineResult: FHIRHelpers.ToQuantity ( IndexCreatinineLabResult.value as FHIR.Quantity ),
     SubsequentCreatinineResult: FHIRHelpers.ToQuantity ( SubsequentCreatinineLabResult.value as FHIR.Quantity )
     where IndexCreatinineLabResult.isResulted ( )
@@ -194,7 +194,7 @@ define "Encounters With Kidney Dialysis Started 48 Hours Or Less After Arrival":
   from
     [USQualityCore.Procedure: "Hospital Based Dialysis Services"] DialysisProcedure,
     "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter
-    let HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     DialysisTime: DialysisProcedure.performed.toInterval ( )
     where DialysisProcedure.status = 'completed'
       and DialysisTime starts during Interval[start of HospitalizationPeriod, start of HospitalizationPeriod + 48 hours]
@@ -212,7 +212,7 @@ define "Encounters With 1.5 Times Serum Creatinine Increase":
     "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter,
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] HighCreatinineTest
     let HighCreatinineTime: HighCreatinineTest.effective.toInterval ( ),
-    HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     HighCreatinineResult: FHIRHelpers.ToQuantity ( HighCreatinineTest.value as FHIR.Quantity ),
     LowestPriorResult: QualifyingEncounter.LowestSerumCreatinineWithin7DaysPrior ( HighCreatinineTest )
     where HighCreatinineTest.isResulted ( )
@@ -229,7 +229,7 @@ define "Encounters With 2 Times Serum Creatinine Increase":
     "Encounters With 1.5 Times Serum Creatinine Increase" EncounterWithHighCreatinine,
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] HighCreatinineTest
     let HighCreatinineTime: HighCreatinineTest.effective.toInterval ( ),
-    HospitalizationPeriod: EncounterWithHighCreatinine.hospitalizationWithObservation ( ),
+    HospitalizationPeriod: EncounterWithHighCreatinine.hospitalization(),
     HighCreatinineResult: FHIRHelpers.ToQuantity ( HighCreatinineTest.value as FHIR.Quantity ),
     LowestPriorResult: EncounterWithHighCreatinine.LowestSerumCreatinineWithin7DaysPrior ( HighCreatinineTest )
     where HighCreatinineTest.isResulted ( )
@@ -253,13 +253,13 @@ define "Encounters With High Risk Procedures For AKI":
   "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter
     with [USQualityCore.Procedure: "High Risk Procedures for AKI"] HighRiskProcedure
       such that HighRiskProcedure.status = 'completed'
-        and HighRiskProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithObservation ( )
+        and HighRiskProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalization()
 
 define "Encounters With Kidney Dialysis Started More Than 48 Hours After Arrival":
   from
     [USQualityCore.Procedure: "Hospital Based Dialysis Services"] DialysisProcedure,
     "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter
-    let HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     DialysisTime: DialysisProcedure.performed.toInterval ( )
     where DialysisProcedure.status = 'completed'
       and DialysisTime starts during Interval ( start of HospitalizationPeriod + 48 hours, end of HospitalizationPeriod )
@@ -280,7 +280,7 @@ define "Qualifying Creatinine Lab Result By Time":
   from
     "Inpatient Encounters With Creatinine" QualifyingEncounter,
     [USQualityCore.LaboratoryResultObservation: "Creatinine Mass Per Volume"] CreatinineTest
-    let HospitalizationPeriod: QualifyingEncounter.hospitalizationWithObservation ( ),
+    let HospitalizationPeriod: QualifyingEncounter.hospitalization(),
     CreatinineTime: CreatinineTest.effective.toInterval ( ),
     CreatinineResult: FHIRHelpers.ToQuantity ( CreatinineTest.value as FHIR.Quantity )
     where CreatinineTest.isResulted ( )
@@ -299,14 +299,14 @@ define "Qualifying Creatinine Lab Result By Time":
 define fluent function LowestSerumCreatinineIn24Hours(QualifyingEncounter USQualityCore.Encounter):
   Min("Qualifying Creatinine Lab Result By Time" LabResult
       where LabResult.encounterId = QualifyingEncounter.id.value
-        and LabResult.creatinineTime during Interval[start of QualifyingEncounter.hospitalizationWithObservation(), start of QualifyingEncounter.hospitalizationWithObservation() + 24 hours]
+        and LabResult.creatinineTime during Interval[start of QualifyingEncounter.hospitalization(), start of QualifyingEncounter.hospitalization() + 24 hours]
       return LabResult.creatinine
   )
 
 define fluent function EarliestSerumCreatinineTimeIn48Hours(QualifyingEncounter USQualityCore.Encounter):
   Min("Qualifying Creatinine Lab Result By Time" LabResult
       where LabResult.encounterId = QualifyingEncounter.id.value
-        and LabResult.creatinineTime during Interval[start of QualifyingEncounter.hospitalizationWithObservation(), start of QualifyingEncounter.hospitalizationWithObservation() + 48 hours]
+        and LabResult.creatinineTime during Interval[start of QualifyingEncounter.hospitalization(), start of QualifyingEncounter.hospitalization() + 48 hours]
       return LabResult.creatinineTime
   )
 
@@ -338,11 +338,11 @@ define fluent function FirstSerumCreatinineIn48Hours(QualifyingEncounter USQuali
   QualifyingEncounter.EarliestSerumCreatinineResult ( )
 
 define fluent function FemaleEGFR(QualifyingEncounter USQualityCore.Encounter):
-  if Patient.sex ( ) = "Female (finding)".code then ( 142 * Min({ QualifyingEncounter.IndexCreatinine().value / 0.7, 1 }) ^ ( - 0.241 ) * Max({ QualifyingEncounter.IndexCreatinine().value / 0.7, 1 }) ^ ( - 1.200 ) * 0.9938 ^ AgeInYearsAt(date from start of QualifyingEncounter.hospitalizationWithObservation()) * 1.012 ) 
+  if Patient.sex ( ) = "Female (finding)".code then ( 142 * Min({ QualifyingEncounter.IndexCreatinine().value / 0.7, 1 }) ^ ( - 0.241 ) * Max({ QualifyingEncounter.IndexCreatinine().value / 0.7, 1 }) ^ ( - 1.200 ) * 0.9938 ^ AgeInYearsAt(date from start of QualifyingEncounter.hospitalization()) * 1.012 ) 
     else null as Decimal
 
 define fluent function MaleEGFR(QualifyingEncounter USQualityCore.Encounter):
-  if Patient.sex ( ) = "Male (finding)".code then ( 142 * Min({ QualifyingEncounter.IndexCreatinine().value / 0.9, 1 }) ^ ( - 0.302 ) * Max({ QualifyingEncounter.IndexCreatinine().value / 0.9, 1 }) ^ ( - 1.200 ) * 0.9938 ^ AgeInYearsAt(date from start of QualifyingEncounter.hospitalizationWithObservation()) ) 
+  if Patient.sex ( ) = "Male (finding)".code then ( 142 * Min({ QualifyingEncounter.IndexCreatinine().value / 0.9, 1 }) ^ ( - 0.302 ) * Max({ QualifyingEncounter.IndexCreatinine().value / 0.9, 1 }) ^ ( - 1.200 ) * 0.9938 ^ AgeInYearsAt(date from start of QualifyingEncounter.hospitalization()) ) 
     else null as Decimal
 
 define fluent function IndexCreatinine(QualifyingEncounter USQualityCore.Encounter):
@@ -413,7 +413,7 @@ define "Risk Variable Obesity":
 define "Risk Variable Encounter Length Of Stay":
   "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter
     return Tuple {
-      encounterLOS: difference in days between start of QualifyingEncounter.hospitalizationWithObservation ( ) and end of QualifyingEncounter.hospitalizationWithObservation ( ),
+      encounterLOS: difference in days between start of QualifyingEncounter.hospitalization() and end of QualifyingEncounter.hospitalization(),
       encounterId: QualifyingEncounter.id.value,
       encounterPeriod: QualifyingEncounter.period
     }
@@ -459,7 +459,7 @@ define "Risk Variable Age":
   "Encounters With Creatinine And Without Obstetrical Conditions" QualifyingEncounter
     return Tuple {
       encounterId: QualifyingEncounter.id.value,
-      age: AgeInYearsAt(date from start of QualifyingEncounter.hospitalizationWithObservation())
+      age: AgeInYearsAt(date from start of QualifyingEncounter.hospitalization())
     }
 
 define "SDE Ethnicity":
@@ -476,21 +476,21 @@ define "SDE Sex":
 
 define fluent function "FirstBodyTemperature"(QualifyingEncounter USQualityCore.Encounter):
   First(["USCore.BodyTemperatureProfile"] FirstTemperature
-      where FirstTemperature.effective.earliest() during QualifyingEncounter.hospitalizationWithObservation()
+      where FirstTemperature.effective.earliest() during QualifyingEncounter.hospitalization()
         and FirstTemperature.value is not null
       sort by effective.earliest()
   ).value as FHIR.Quantity
 
 define fluent function "FirstHeartRate"(QualifyingEncounter USQualityCore.Encounter):
   First(["USCore.HeartRateProfile"] FirstHeartBeats
-      where FirstHeartBeats.effective.earliest() during QualifyingEncounter.hospitalizationWithObservation()
+      where FirstHeartBeats.effective.earliest() during QualifyingEncounter.hospitalization()
         and FirstHeartBeats.value is not null
       sort by effective.earliest()
   ).value as FHIR.Quantity
 
 define fluent function "FirstRespiratoryRate"(QualifyingEncounter USQualityCore.Encounter):
   First(["USCore.RespiratoryRateProfile"] FirstRespiration
-      where FirstRespiration.effective.earliest() during QualifyingEncounter.hospitalizationWithObservation()
+      where FirstRespiration.effective.earliest() during QualifyingEncounter.hospitalization()
         and FirstRespiration.value is not null
       sort by effective.earliest()
   ).value as FHIR.Quantity
@@ -500,7 +500,7 @@ define "Qualifying Blood Pressure Reading":
 
 define fluent function "FirstSystolicBloodPressure"(QualifyingEncounter USQualityCore.Encounter):
   First("Qualifying Blood Pressure Reading" SBPReading
-      where SBPReading.effective.earliest() during QualifyingEncounter.hospitalizationWithObservation()
+      where SBPReading.effective.earliest() during QualifyingEncounter.hospitalization()
       return singleton from(SBPReading.component SBPComponent
           where SBPComponent.code ~ "Systolic blood pressure"
           return SBPComponent.value as FHIR.Quantity

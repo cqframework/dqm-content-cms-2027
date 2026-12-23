@@ -28,7 +28,7 @@ import sys
 CMS_ID = 'https://madie.cms.gov/measure/cmsId'
 
 # Infrastructure libraries, usable by any measure
-COMMON = ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
+COMMON = ['CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
           'MedicationCommon', 'SupplementalDataElements', 'FHIRBuilders', 'CQMUSQualityCoreCommon',
           'CQMCumulativeMedicationDuration']
 

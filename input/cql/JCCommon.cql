@@ -12,7 +12,6 @@ include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMConcepts version '0.6.000' called CQMConcepts
 include CQMElements version '0.6.000' called CQMElements
 include CQMInferences version '0.6.000' called CQMInferences
-include CQMCommon version '5.2.000' called CQMCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include ClaimElements version '0.6.000' called ClaimElements
 include ClaimCommon version '0.6.000' called ClaimCommon
@@ -69,7 +68,7 @@ define "Ischemic Stroke Encounters With Selected Discharge Disposition":
 define "Encounter With Comfort Measures During Hospitalization":
   "Ischemic Stroke Encounter" IschemicStrokeEncounter
     with "Intervention Comfort Measures" ComfortMeasure
-     such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during IschemicStrokeEncounter.hospitalizationWithObservation()
+     such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during IschemicStrokeEncounter.hospitalization()
 
 define "Intervention Comfort Measures":
   ( ["ServiceRequest": "Comfort Measures"] ComfortCare
@@ -90,10 +89,10 @@ define fluent function calendarDayOfOrDayAfter(StartValue DateTime):
     or encounterdis.hospitalization.dischargeDisposition in "Discharged to Home for Hospice Care"
     or encounterdis.hospitalization.dischargeDisposition in "Discharged to Health Care Facility for Hospice Care"
     
-define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter Encounter):
-	Interval[ date from (start of TheEncounter.hospitalizationWithObservation()), date from (start of TheEncounter.period) + 1 days]
+define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter USQualityCore.Encounter):
+	Interval[ date from (start of TheEncounter.hospitalization()), date from (start of TheEncounter.period) + 1 days]
 	
 define fluent function isReasonForVisit(condition FHIR.Condition, encounter USQualityCore.Encounter):
   encounter.reasonReference.references(condition)	
-define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter Encounter):
-	Interval[ date from (start of TheEncounter.hospitalizationWithObservation()), date from (start of TheEncounter.period) + 1 days]
+define fluent function fromDayOfStartOfHospitalizationToDayAfterAdmission(TheEncounter USQualityCore.Encounter):
+	Interval[ date from (start of TheEncounter.hospitalization()), date from (start of TheEncounter.period) + 1 days]

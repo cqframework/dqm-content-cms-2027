@@ -8,7 +8,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
+include CQMElements version '0.6.000' called CQMElements
 include MedicationCommon version '0.3.000' called MedicationCommon
 include SupplementalDataElements version '6.2.000' called SDE
 
@@ -55,7 +55,7 @@ define "Measurement Population":
   "Denominator"
 
 define "Qualifying Encounter":
-  [USQualityCore.Encounter: "Encounter Inpatient"] InpatientEncounter
+  (CQMElements."Inpatient Hospitalization Encounters"([USQualityCore.Encounter: "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status.value = 'finished'
       and InpatientEncounter.period.start.value is not null
       and InpatientEncounter.period.end.value is not null
@@ -65,7 +65,7 @@ define "Qualifying Encounter":
 
 define "Encounter With Hospitalization Period":
   "Qualifying Encounter" InpatientEncounter
-    let HospitalPeriod: InpatientEncounter.hospitalizationWithObservation ( )
+    let HospitalPeriod: InpatientEncounter.hospitalization ( )
     where HospitalPeriod.hasStart ( )
       and HospitalPeriod.hasEnd ( )
       and start of HospitalPeriod <= end of HospitalPeriod

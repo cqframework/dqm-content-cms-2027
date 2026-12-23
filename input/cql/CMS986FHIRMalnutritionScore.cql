@@ -10,7 +10,6 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
-include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
 include CQMElements version '0.6.000' called CQMElements
 include CQMInferences version '0.6.000' called CQMInferences
@@ -61,7 +60,7 @@ define "Measure Population":
   "Initial Population"
 
 define "Initial Population":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterInpatient
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) EncounterInpatient
     where EncounterInpatient.period ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of EncounterInpatient.period) >= 18
       and ( duration in hours of EncounterInpatient.period >= 24 )
@@ -93,7 +92,7 @@ define "Intervention Hospice Care":
 define "Encounters With Hospice During Eligible Encounter":
   "Measure Population" QualifyingEncounter
     with "Intervention Hospice Care" HospiceStatusDate
-      such that HospiceStatusDate during day of QualifyingEncounter.hospitalizationWithObservation ( )
+      such that HospiceStatusDate during day of QualifyingEncounter.hospitalization()
 
 define "Intervention Dietitian Referral":
   ( ["USQualityCore.ServiceRequest": "Dietitian Referral"] DietitianReferralOrder
@@ -112,7 +111,7 @@ define "Intervention Dietitian Referral":
 define "Encounters With Dietitian Referral":
   "Measure Population" QualifyingEncounter
     with "Intervention Dietitian Referral" DietitianReferralDate
-      such that DietitianReferralDate during day of QualifyingEncounter.hospitalizationWithObservation ( )
+      such that DietitianReferralDate during day of QualifyingEncounter.hospitalization()
 
 define "Encounters With Malnutrition Risk Screening":
   "Encounters With Malnutrition Risk Screening Not At Risk"
@@ -126,7 +125,7 @@ define "Encounters With Malnutrition Risk Screening Not At Risk":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that MalnutritionRiskScreen.isResulted ( )
-        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
         and ( MalnutritionRiskScreen.value ~ "Not at risk for malnutrition" )
         and MalnutritionRiskScreen.effective.latest ( ) = "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEncounter)
 
@@ -138,7 +137,7 @@ define "Encounters With Malnutrition Risk Screening At Risk":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that MalnutritionRiskScreen.isResulted ( )
-        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
         and ( MalnutritionRiskScreen.value as FHIR.CodeableConcept in "Malnutrition Screening Finding of At Risk Result"
             or MalnutritionRiskScreen.value ~ "At risk for malnutrition"
         )
@@ -152,7 +151,7 @@ define "Encounter With Most Recent Malnutrition Risk Screening And Identified St
   "Encounters With Malnutrition Risk Screening At Risk Or With Dietitian Referral" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that ( MalnutritionRiskScreen.isResulted ( )
-          and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( MalnutritionRiskScreen.value ~ "Not at risk for malnutrition" )
           or ( MalnutritionRiskScreen.value as FHIR.CodeableConcept in "Malnutrition Screening Finding of At Risk Result" )
           or ( MalnutritionRiskScreen.value ~ "At risk for malnutrition" )
@@ -162,7 +161,7 @@ define "Encounter With Most Recent Malnutrition Risk Screening And Identified St
 define function "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEncounter USQualityCore.Encounter):
   Max(["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       where MalnutritionRiskScreen.isResulted()
-        and MalnutritionRiskScreen.effective.toInterval() during QualifyingEncounter.hospitalizationWithObservation()
+        and MalnutritionRiskScreen.effective.toInterval() during QualifyingEncounter.hospitalization()
         and MalnutritionRiskScreen.value is not null
       return MalnutritionRiskScreen.effective.latest()
   )
@@ -170,7 +169,7 @@ define function "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEnco
 define function "LastNutritionAssessmentDayDuringEncounter"(QualifyingEncounter USQualityCore.Encounter):
   Max(["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       where NutritionAssessmentStatus.isResulted()
-        and NutritionAssessmentStatus.effective.toInterval() during QualifyingEncounter.hospitalizationWithObservation()
+        and NutritionAssessmentStatus.effective.toInterval() during QualifyingEncounter.hospitalization()
         and NutritionAssessmentStatus.value is not null
       return NutritionAssessmentStatus.effective.latest()
   )
@@ -179,7 +178,7 @@ define "Encounter With Most Recent Nutrition Assessment And Identified Status":
   "Encounters With Malnutrition Risk Screening At Risk Or With Dietitian Referral" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       such that ( NutritionAssessmentStatus.isResulted ( )
-          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Well Nourished or Not Malnourished or Mildly Malnourished"
               or ( NutritionAssessmentStatus.value ~ "Well nourished (finding)" )
               or ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Moderately Malnourished" )
@@ -194,7 +193,7 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Moderately Or 
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       such that ( NutritionAssessmentStatus.isResulted ( )
-          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Moderately Malnourished"
               or NutritionAssessmentStatus.value ~ "Moderately malnourished"
               or NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Severely Malnourished"
@@ -207,7 +206,7 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Not Or Mildly 
   ( "Measure Population" QualifyingEncounter
       with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
         such that ( NutritionAssessmentStatus.isResulted ( )
-            and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+            and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
             and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Well Nourished or Not Malnourished or Mildly Malnourished"
                 or NutritionAssessmentStatus.value ~ "Well nourished (finding)"
             )
@@ -219,7 +218,7 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Not Or Mildly 
 define "Encounters With Malnutrition Diagnosis":
   ( "Measure Population" QualifyingEncounter
       where exists ( "Has Malnutrition Diagnosis" DiagnosedMalnutrition
-          where DiagnosedMalnutrition.prevalencePeriod ( ) overlaps day of QualifyingEncounter.hospitalizationWithObservation ( )
+          where DiagnosedMalnutrition.prevalencePeriod ( ) overlaps day of QualifyingEncounter.hospitalization()
       )
   )
     union "Encounters With Encounter Diagnosis Of Malnutrition Diagnosis"
@@ -247,7 +246,7 @@ define "Encounters With Nutrition Care Plan":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.Procedure": "Nutrition Care Plan"] DocumentedNutritionCarePlan
       such that DocumentedNutritionCarePlan.status in { 'completed', 'in-progress' }
-        and DocumentedNutritionCarePlan.performed.earliest ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        and DocumentedNutritionCarePlan.performed.earliest ( ) during QualifyingEncounter.hospitalization()
 
 define function "MeasureObservation1"(MalnutritionRiskScreen USQualityCore.Encounter):
   if "Encounters With Malnutrition Risk Screening Or With Dietitian Referral" contains MalnutritionRiskScreen then 1 

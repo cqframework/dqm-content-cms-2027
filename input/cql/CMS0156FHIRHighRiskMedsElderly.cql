@@ -11,7 +11,6 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include Hospice version '7.0.000' called Hospice
 include PalliativeCare version '2.0.000' called PalliativeCare
-include CQMCommon version '5.2.000' called CQMCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status

@@ -8,7 +8,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include CQMCommon version '5.2.000' called CQMCommon
+include CQMElements version '0.6.000' called CQMElements
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include JCCommon version '8.39.000' called JC
@@ -42,12 +42,12 @@ define "Denominator Exclusions":
 
 define "Encounter Less Than Two Days":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
-    where IschemicStrokeEncounter.hospitalizationWithObservation ( ).lengthInDays ( ) < 2
+    where IschemicStrokeEncounter.hospitalizationLengthOfStay ( ) < 2
 
 define "Encounter With Comfort Measures During Day Of Or Day After Arrival":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with JC."Intervention Comfort Measures" ComfortMeasure
-      such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+      such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Encounter With Thrombolytic Therapy Given Prior To Arrival Or During Hospitalization":
   "Encounter With Thrombolytic Therapy Medication Or Procedures"
@@ -57,7 +57,7 @@ define "Encounter With Thrombolytic Therapy Given Prior To Arrival Or During Hos
 define "Encounter With Thrombolytic Therapy Medication Or Procedures":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with "Thrombolytic Therapy Medication Or Procedures" ThrombolyticTherapy
-      such that ThrombolyticTherapy.effective.toInterval ( ) starts during Interval[start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) - 24 hours, end of IschemicStrokeEncounter.hospitalizationWithObservation ( ) )
+      such that ThrombolyticTherapy.effective.toInterval ( ) starts during Interval[start of IschemicStrokeEncounter.hospitalization ( ) - 24 hours, end of IschemicStrokeEncounter.hospitalization ( ) )
 
 define "Thrombolytic Therapy Medication Or Procedures":
   ( ["MedicationAdministration": "Thrombolytic tPA Therapy"] ThrombolyticMedication
@@ -88,7 +88,7 @@ define "Encounter With Thrombolytic Therapy Prior To Arrival":
 define "Encounter With Thrombolytic Therapy Documented As Already Given":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     where exists ( [USQualityCore.ConditionProblemsHealthConcerns: "Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility"] PriorTPA
-        where PriorTPA.recordedDate during IschemicStrokeEncounter.hospitalizationWithObservation ( )
+        where PriorTPA.recordedDate during IschemicStrokeEncounter.hospitalization ( )
           and ( PriorTPA.verificationStatus !~ FHIRCommon."refuted"
               and PriorTPA.verificationStatus !~ FHIRCommon."entered-in-error"
           )
@@ -101,7 +101,7 @@ define "Encounter With Antithrombotic Therapy":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.MedicationAdministration": "Antithrombotic Therapy for Ischemic Stroke"] Antithrombotic
       such that Antithrombotic.status in { 'in-progress', 'completed' }
-        and Antithrombotic.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        and Antithrombotic.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Denominator Exceptions":
   "Encounter With Documented Reason For No Antithrombotic Ordered Or Administered Day Of Or Day After Hospital Arrival"
@@ -111,7 +111,7 @@ define "Denominator Exceptions":
 define "Encounter With Documented Reason For No Antithrombotic Ordered Or Administered Day Of Or Day After Hospital Arrival":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with "Documented Reason For No Antithrombotic Ordered Or Administered" NoAntithrombotic
-      such that NoAntithrombotic.authoredOn during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+      such that NoAntithrombotic.authoredOn during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Documented Reason For No Antithrombotic Ordered Or Administered":
   "Reason For Not Ordering Antithrombotic"
@@ -158,14 +158,14 @@ define "Encounter With Pharmacological Contraindications For Antithrombotic Ther
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.MedicationAdministration": "Pharmacological Contraindications For Antithrombotic Therapy"] PharmacologicalContraindications
       such that PharmacologicalContraindications.status in { 'in-progress', 'completed' }
-        and PharmacologicalContraindications.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        and PharmacologicalContraindications.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Encounter With An INR Greater Than 3.5":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.LaboratoryResultObservation": "INR"] INR
       such that INR.value as Quantity > 3.5
         and INR.status in { 'final', 'amended', 'corrected' }
-        and INR.issued during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        and INR.issued during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "SDE Ethnicity":
   SDE."SDE Ethnicity"

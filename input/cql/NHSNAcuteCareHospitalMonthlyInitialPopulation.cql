@@ -6,7 +6,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMCommon version '5.2.000' called CQMCommon
+include CQMConcepts version '0.6.000' called CQMConcepts
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 
 codesystem "Observation Category": 'http://terminology.hl7.org/CodeSystem/observation-category'
@@ -45,9 +45,9 @@ define "Encounters By Class":
     union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."short stay"]
 
 define "Encounters By Type":
-  [USQualityCore.Encounter: CQMCommon."Encounter Inpatient"]
-    union [USQualityCore.Encounter: CQMCommon."Emergency Department Visit"]
-    union [USQualityCore.Encounter: CQMCommon."Observation Services"]
+  [USQualityCore.Encounter: CQMConcepts."Encounter Inpatient"]
+    union [USQualityCore.Encounter: CQMConcepts."Emergency Department Visit"]
+    union [USQualityCore.Encounter: CQMConcepts."Observation Services"]
 
 define "Qualifying Encounters During Measurement Period":
   ( "Encounters By Class"

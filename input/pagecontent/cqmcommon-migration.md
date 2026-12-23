@@ -1,8 +1,30 @@
 {: toc}
 
+### Status
+
+CQMCommon is deprecated. In Round 2 this guide removed it and moved every library that used it to CQMConcepts and CQMElements. The rest of this page is the assessment as it was written before that work, with the Round 2 notes added. The measures are authored in MADiE, so their developers need to make the same changes there. A measure extracted again from a package that still includes CQMCommon would bring it back, so the extraction script reports any library that includes it, and doesn't extract CQMCommon itself.
+
+| Library | Change made |
+|---|---|
+| The 36 libraries that included CQMCommon without using it: the 35 listed [below](#libraries-that-include-cqmcommon-without-using-it) (CMS0334 among them) and CMS0142 | The include is deleted |
+| NHSNACH | The `Encounter Inpatient`, `Emergency Department Visit` and `Observation Services` value sets come from CQMConcepts |
+| CMS1017, CMS1061 (PostopVTE) | The include is deleted: `lengthInDays()` now resolves to the identical function in CQMConcepts |
+| CMS0136 | `ToDateInterval` is CQMConcepts' `toDateInterval()`, and `GetLocation` is a lookup in the query. The assessment missed one more function CQMCommon 5.2.000 removed, `hasPrincipalDiagnosisOf()`; CMS0136 now defines it locally, as CMS1244 and CMS1264 do, from the claim diagnosis or the encounter's billing diagnosis of rank 1. CMS0136 now compiles, for the first time in this guide |
+| JCCommon, CMS0071, CMS0072 | `hospitalizationWithObservation()` is `hospitalization()`, on JCCommon's grouped `"Ischemic Stroke Encounter"`. CMS0072's `hospitalizationWithObservation().lengthInDays()` is `hospitalizationLengthOfStay()`. JCCommon's unused `fromDayOfStartOfHospitalizationToDayAfterAdmission()`, which the export defines twice, takes a US Quality Core Encounter |
+| CMS0871, CMS0832, CMS0986 | The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000), over the inpatient encounters and the ED and observation encounters, and `hospitalizationWithObservation()` is `hospitalization()`. That function keeps each inpatient encounter as the population member, with the encounters linked to it, so the measures' existing filters and episode selection don't change |
+| CMS0529, CMS0844 | Their `"Hospitalization Encounters"` grouping adds observation and outpatient surgery encounters to the inpatient and ED ones. The episode selection is unchanged (groups whose last encounter is inpatient). `hospitalizationWithObservationAndOutpatientSurgeryService()` is `hospitalization()`, its `lengthInDays()` is `hospitalizationLengthOfStay()`, and `edVisit()` is CQMElements' |
+{: .grid}
+
+The [local-helper measures](#measures-with-a-local-hospitalization-helper) and [PCMaternal](#pcmaternal-cms0334-and-cms1028) don't use CQMCommon, so they are unchanged.
+
+Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
+
+* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late.
+* **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
+
 ### Summary
 
-This page assesses moving the measures and libraries in this guide from [CQMCommon](Library-CQMCommon.html) to the newer Common libraries, [CQMConcepts](Library-CQMConcepts.html), [CQMElements](Library-CQMElements.html) and [CQMInferences](Library-CQMInferences.html). The aim is that every library uses the hospitalization logic in CQMElements, which handles overlapping and linked encounters.
+This page assesses moving the measures and libraries in this guide from CQMCommon to the newer Common libraries, [CQMConcepts](Library-CQMConcepts.html), [CQMElements](Library-CQMElements.html) and [CQMInferences](Library-CQMInferences.html). The aim is that every library uses the hospitalization logic in CQMElements, which handles overlapping and linked encounters.
 
 | Group | Libraries | Change |
 |---|---|---|
