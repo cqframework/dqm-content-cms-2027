@@ -13,7 +13,7 @@ include SupplementalDataElements version '6.1.000' called SDE
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
 include CQMElements version '0.6.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
+include CQMInferences version '0.6.000' called CQMInferences
 include ClaimCommon version '0.5.000' called ClaimCommon
 include ClaimElements version '0.5.000' called ClaimElements
 include Status version '2.1.000' called Status

@@ -13,7 +13,7 @@ include SupplementalDataElements version '6.1.000' called SDE
 include PCMaternal version '5.33.000' called PCMaternal
 include CQMConcepts version '0.6.000' called CQMConcepts
 include CQMElements version '0.6.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
+include CQMInferences version '0.6.000' called CQMInferences
 include ClaimElements version '0.5.000' called ClaimElements
 include ClaimCommon version '0.5.000' called ClaimCommon
 

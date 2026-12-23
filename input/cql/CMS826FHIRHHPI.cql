@@ -11,7 +11,7 @@ include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
 include CQMCommon version '5.2.000' called CQMCommon
 include CQMElements version '0.6.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
+include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.5.000' called ClaimCommon
 include ClaimElements version '0.5.000' called ClaimElements

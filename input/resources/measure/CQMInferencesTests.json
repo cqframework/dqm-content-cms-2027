@@ -698,17 +698,17 @@
         {
           "type": "depends-on",
           "display": "Library CQMInferences",
-          "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
+          "resource": "https://madie.cms.gov/Library/CQMInferences|0.6.000"
         },
         {
           "type": "depends-on",
           "display": "Library CQMElements",
-          "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.6.000"
         },
         {
           "type": "depends-on",
           "display": "Library CQMConcepts",
-          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.6.000"
         },
         {
           "type": "depends-on",
@@ -880,15 +880,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:15974cac-6bd5-45b0-aa61-c97428d0d16c"
+      "value": "urn:uuid:d62da9ca-3778-4e85-a914-cd453fa65060"
     }
   ],
-  "version": "0.1.000",
+  "version": "0.2.000",
   "name": "CQMInferencesTests",
   "title": "CQMInferencesTests Measure",
   "status": "active",
   "experimental": true,
-  "date": "2026-12-05T17:24:05+00:00",
+  "date": "2026-12-20T19:39:41+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -901,7 +901,7 @@
     }
   ],
   "description": "Tests for the CQMInferences library",
-  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The test data is in `input/tests/CQMInferencesTests/<patient id>/`, one folder per patient. Patient ids\n    are GUIDs, as MADiE expects, so each case is identified by its label, the patient's given name (e.g.\n    `01-Inpatient-Timing`). See the README there for what each case contains. Every expression is evaluated\n    once per case, so the tests list the expected result for each case they cover, and are `true` for any\n    other case. Every test must be `true` on every case: `false` or `null` is a failure.\n\n    MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resource\n    ids. Each resource has a readable key (e.g. `inp-01-during`) in an identifier with the system\n    `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase),\n    and the tests check which encounters a definition returns by that key.\n\n    The definitions run over the \"Measurement Period\" parameter of CQMInferences, whose default is 2026\n    (MADiE passes the measure's Measurement Period, also 2026). Every encounter in the test data ends at\n    12:00Z, so its date is the same in any time zone the engine normalizes to when it compares at day\n    precision. The retrieves need the CQMConcepts value set expansions, and the test data uses codes that\n    are members of them.",
+  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.The test data is in `input/tests/CQMInferencesTests/<patient id>/`, one folder per patient. Patient idsare GUIDs, as MADiE expects, so each case is identified by its label, the patient's given name (e.g.`01-Inpatient-Timing`). See the README there for what each case contains. Every expression is evaluatedonce per case, so the tests list the expected result for each case they cover, and are `true` for anyother case. Every test must be `true` on every case: `false` or `null` is a failure.MADiE replaces resource ids that aren't GUIDs with new GUIDs on import, so the tests don't use resourceids. Each resource has a readable key (e.g. `inp-01-during`) in an identifier with the system`http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers` (`<type>` the resource type in lowercase),and the tests check which encounters a definition returns by that key.The definitions run over the \"Measurement Period\" parameter of CQMInferences, whose default is 2026(MADiE passes the measure's Measurement Period, also 2026). Every encounter in the test data ends at12:00Z, so its date is the same in any time zone the engine normalizes to when it compares at dayprecision. The retrieves need the CQMConcepts value set expansions, and the test data uses codes thatare members of them.",
   "effectivePeriod": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -949,6 +949,10 @@
           "valueCode": "boolean"
         },
         {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b222ae15b2a42e93507a704"
+        },
+        {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
@@ -964,6 +968,12 @@
       "population": [
         {
           "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "fb8373a9-4539-497e-9a08-7cd556107580"
+            }
+          ],
           "code": {
             "coding": [
               {
