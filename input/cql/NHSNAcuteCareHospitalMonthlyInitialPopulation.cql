@@ -98,8 +98,8 @@ define "SDE Condition Problems HealthConcerns":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      // Round 2: the id of the encounter the diagnosis references, found with FHIRCommon references(), in place of getId(), which isn't in CQMUSQualityCoreCommon (#21)
-      encounterReferenceId: First([USQualityCore.Encounter] E where Diagnosis.encounter.references ( E ) return E.id),
+      // Round 2: getId() is the local function below, since CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's getId() (#21)
+      encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -121,8 +121,8 @@ define "SDE Condition Diagnosis":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
-      // Round 2: the id of the encounter the diagnosis references, found with FHIRCommon references(), in place of getId(), which isn't in CQMUSQualityCoreCommon (#21)
-      encounterReferenceId: First([USQualityCore.Encounter] E where Diagnosis.encounter.references ( E ) return E.id),
+      // Round 2: getId() is the local function below, since CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's getId() (#21)
+      encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
       evidence: Diagnosis.evidence,
@@ -699,6 +699,13 @@ define fluent function getLocation(reference FHIR.Reference):
       // Round 2: the reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
       where reference.references ( Locations )
   )
+
+// Round 2: a local copy of the published USQualityCoreCommon 0.5.0 getId(), which CQMUSQualityCoreCommon doesn't have (#21)
+/*
+@description: Returns the id of the given uri (i.e. everything after the last slash)
+*/
+define fluent function getId(uri String):
+  Last(Split(uri, '/'))
 
 define fluent function hasCategory(diagnosticReport FHIR.DiagnosticReport, category Code):
   exists ( diagnosticReport.category D
