@@ -110,7 +110,8 @@ LISTED = {
     42: ['CMS0129FHIRProstCaBoneScanUse'],
     # 49: translator warnings ('An operand identifier ... is hiding another identifier')
     49: ['CMS0646FHIRIntravesicalBCGTherapy', 'AlaraCommonFunctions', 'PCMaternal', 'CMS506FHIRSafeUseofOpioids',
-         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR'],
+         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR',
+         'CQMElements'],
     # 50: the MADiE packages with a venue useContext (the extraction script replaces it with a correct one)
     50: ['CMS1154ScreeningPrediabetesFHIR', 'CMSFHIR0529HybridHospitalWideReadmission',
          'CMSFHIR0844HybridHospitalWideMortality', 'CMS1317AdvancedCarePlanningFHIR'],
@@ -146,7 +147,7 @@ TX_LAGGING = {'http://hl7.org/fhir/sid/icd-10-cm', 'http://www.cms.gov/Medicare/
               'http://www.ama-assn.org/go/cpt', 'http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets',
               'http://hl7.org/fhir/sid/cvx', 'urn:oid:2.16.840.1.113883.6.238'}
 # 48: SNOMED CT codes inactive in the terminology server's release
-INACTIVE_SNOMED = ['169331000', '258232002']
+INACTIVE_SNOMED = ['169331000', '258232002', '183944003']
 
 
 # Issues with a Library resource's metadata, which don't pass to the measures that include the library
