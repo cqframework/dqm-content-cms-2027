@@ -23,16 +23,13 @@ that key (`"EncounterKey"`, `"LocationKey"`, `"Find"`).
 The retrieves and the visit functions need the CQMConcepts value set expansions, and the test data uses
 codes that are members of them.
 
-NOTE: Case 01-ED-Observation-Inpatient and 03-Surgery-Inpatient are known to fail due to JS
-issue: https://github.com/cqframework/cql-execution/issues/424
-
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElementsTests.cql
 
-NOTE: This is in the process of being established as the measure CQMConceptsTests in MADiE:
-https://madie.cms.gov/measures/6ad7eeae1fbcbfc8d7e0c8de/edit/details/
+NOTE: This measure is released in MADiE:
+https://madie.cms.gov/measures/6b222ae65b2a42e93507a712/edit/details/
 */
-library CQMElementsTests version '0.1.000'
+library CQMElementsTests version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -41,7 +38,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 include CQMConcepts version '0.6.000'
-include CQMElements version '0.5.000'
+include CQMElements version '0.6.000'
 
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
 
@@ -62,12 +59,16 @@ context Patient
 define "Case":
   FHIRHelpers.ToString ( First(Patient.name.given) )
 
-define "Patient Reference":
-  'Patient/' + FHIRHelpers.ToString ( Patient.id )
+// A built encounter's subject is compared with the subject of the encounter it was built from, not with
+// 'Patient/' + Patient.id: MADiE runs a test case with the Patient's id replaced by the test case's own
+// id, so references in the case data don't name the Patient's id there.
 
 // Resources are identified by a readable key (e.g. `inp-01`) in an identifier, not by their ids:
 // MADiE replaces resource ids that aren't GUIDs with new GUIDs on import. The key's system is
 // http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase.
+
+
+
 
 
 
@@ -250,7 +251,14 @@ define TestHospitalizationEncounters:
     when '05-Gap-Exactly-One-Hour' then "HasEncounterKeys"("Hospitalizations", { 'inp-05' })
     when '06-Gap-One-Hour-One-Minute' then "HasEncounterKeys"("Hospitalizations", { 'ed-06', 'inp-06' })
     when '07-Inpatient-Two-ICU-Stays' then "HasEncounterKeys"("Hospitalizations", { 'inp-07' })
-    when '08-No-Encounters' then not exists "Hospitalizations" 
+    when '08-No-Encounters' then not exists "Hospitalizations"
+    when '09-Short-ED-Within-Hour' then "HasEncounterKeys"("Hospitalizations", { 'inp-09' })
+    // Consecutive inpatient encounters form one hospitalization, ending with the last of them
+    
+    when '10-ED-Inpatient-Transfer' then "HasEncounterKeys"("Hospitalizations", { 'inp-b-10' })
+    // An encounter within an hour after discharge joins the hospitalization, and ends it
+    
+    when '11-ED-After-Discharge' then "HasEncounterKeys"("Hospitalizations", { 'ed-11' }) 
     else true end
 
 define TestHospitalizationEncountersContainedInOrder:
@@ -289,7 +297,7 @@ define TestHospitalizationEncountersKeepsLastEncounterElements:
     when '01-ED-Observation-Inpatient' then "Inpatient Hospitalization".period ~ "Find"("Encounters", 'inp-01').period
       and "Inpatient Hospitalization".status = 'finished'
       and "Inpatient Hospitalization".type ~ "Find"("Encounters", 'inp-01').type
-      and "Inpatient Hospitalization".subject.reference = "Patient Reference"
+      and "Inpatient Hospitalization".subject.reference = "Find"("Encounters", 'inp-01').subject.reference
       and "Inpatient Hospitalization".location ~ "Find"("Encounters", 'inp-01').location 
     else true end
 
@@ -309,6 +317,124 @@ define TestHospitalizationEncountersIncludeEveryEncounter:
   ) = Count("Encounters")
 
 /*
+ * Inpatient Hospitalization Encounters
+ */
+
+// The finished inpatient encounters, with the finished ED, observation and outpatient surgery encounters
+// before them
+
+
+
+
+define "Inpatient Hospitalizations":
+  CQMElements."Inpatient Hospitalization Encounters" ( CQMElements."Inpatient Encounter", CQMElements."Emergency Department Encounter"
+    union CQMElements."Observation Encounter"
+    union CQMElements."Outpatient Surgery Encounter" )
+
+define function "Inpatient Included Keys"(key String):
+  "EncounterKeys"("Find"("Inpatient Hospitalizations", key).includedEncounters())
+
+// One result for each inpatient encounter, whatever encounters come before or after it
+
+
+define TestInpatientHospitalizationEncounters:
+  case "Case"
+    when '01-ED-Observation-Inpatient' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-01' })
+    when '02-ED-Inpatient-Gap-Over-Hour' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-02' })
+    when '03-Surgery-Inpatient' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-03' })
+    when '07-Inpatient-Two-ICU-Stays' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-07' })
+    when '08-No-Encounters' then not exists "Inpatient Hospitalizations"
+    // Consecutive inpatient encounters are not combined
+    
+    when '10-ED-Inpatient-Transfer' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-a-10', 'inp-b-10' })
+    // Unlike Hospitalization Encounters, an encounter after discharge doesn't become the result
+    
+    when '11-ED-After-Discharge' then "HasEncounterKeys"("Inpatient Hospitalizations", { 'inp-11' }) 
+    else true end
+
+// The included encounters are the original encounters, in order, from the first encounter of the chain
+// before the admission to the inpatient encounter
+
+
+
+define TestInpatientHospitalizationEncountersIncluded:
+  case "Case"
+    // Every encounter of an ED -> observation -> inpatient chain, not only the one next to the admission
+    
+    when '01-ED-Observation-Inpatient' then "Inpatient Included Keys"('inp-01') = { 'ed-01', 'obs-01', 'inp-01' }
+    when '02-ED-Inpatient-Gap-Over-Hour' then "Inpatient Included Keys"('inp-02') = { 'inp-02' }
+    when '03-Surgery-Inpatient' then "Inpatient Included Keys"('inp-03') = { 'surg-03', 'inp-03' }
+    // The cancelled ED visit isn't in the input
+    
+    when '04-Cancelled-ED-Inpatient' then "Inpatient Included Keys"('inp-04') = { 'inp-04' }
+    when '05-Gap-Exactly-One-Hour' then "Inpatient Included Keys"('inp-05') = { 'ed-05', 'inp-05' }
+    when '06-Gap-One-Hour-One-Minute' then "Inpatient Included Keys"('inp-06') = { 'inp-06' }
+    // An encounter that starts within the hour before the admission
+    
+    when '09-Short-ED-Within-Hour' then "Inpatient Included Keys"('inp-09') = { 'ed-09', 'inp-09' }
+    when '10-ED-Inpatient-Transfer' then "Inpatient Included Keys"('inp-a-10') = { 'ed-10', 'inp-a-10' }
+      and "Inpatient Included Keys"('inp-b-10') = { 'inp-b-10' }
+    // An encounter after the discharge is not included
+    
+    when '11-ED-After-Discharge' then "Inpatient Included Keys"('inp-11') = { 'inp-11' } 
+    else true end
+
+// The fluent functions read the included encounters
+
+
+define TestInpatientHospitalizationEncountersVisits:
+  case "Case"
+    when '01-ED-Observation-Inpatient' then "EncounterKey"("Find"("Inpatient Hospitalizations", 'inp-01').edVisit()) = 'ed-01'
+      and "EncounterKey"("Find"("Inpatient Hospitalizations", 'inp-01').observationVisit()) = 'obs-01'
+      and "Find"("Inpatient Hospitalizations", 'inp-01').hospitalAdmissionTime ( ) = @2024-03-01T08:00:00.000Z
+    when '03-Surgery-Inpatient' then "EncounterKey"("Find"("Inpatient Hospitalizations", 'inp-03').outpatientSurgeryVisit()) = 'surg-03'
+    when '09-Short-ED-Within-Hour' then "EncounterKey"("Find"("Inpatient Hospitalizations", 'inp-09').edVisit()) = 'ed-09'
+      and "Find"("Inpatient Hospitalizations", 'inp-09').hospitalAdmissionTime ( ) = @2024-12-01T09:15:00.000Z
+    when '10-ED-Inpatient-Transfer' then "EncounterKey"("Find"("Inpatient Hospitalizations", 'inp-a-10').edVisit()) = 'ed-10'
+      and "Find"("Inpatient Hospitalizations", 'inp-b-10').edVisit ( ) is null
+      and "Find"("Inpatient Hospitalizations", 'inp-b-10').hospitalAdmissionTime ( ) = @2024-12-07T10:30:00.000Z 
+    else true end
+
+define TestInpatientHospitalizationEncountersKeepsInpatientElements:
+  case "Case"
+    when '01-ED-Observation-Inpatient' then "Find"("Inpatient Hospitalizations", 'inp-01').period ~ "Find"("Encounters", 'inp-01').period
+      and "Find"("Inpatient Hospitalizations", 'inp-01').status = 'finished'
+      and "Find"("Inpatient Hospitalizations", 'inp-01').type ~ "Find"("Encounters", 'inp-01').type
+      and "Find"("Inpatient Hospitalizations", 'inp-01').subject.reference = "Find"("Encounters", 'inp-01').subject.reference
+      and "Find"("Inpatient Hospitalizations", 'inp-01').location ~ "Find"("Encounters", 'inp-01').location 
+    else true end
+
+// Invariant: one result for each inpatient encounter
+
+
+define TestInpatientHospitalizationEncountersOnePerInpatient:
+  Count("Inpatient Hospitalizations") = Count(CQMElements."Inpatient Encounter")
+
+// Invariant: an included encounter is never itself a built encounter with contained encounters
+
+
+define TestInpatientHospitalizationEncountersNotNested:
+  AllTrue((flatten("Inpatient Hospitalizations" H
+        return H.includedEncounters()
+    )) I
+      return not exists I.includedEncounters()
+  )
+
+// Invariant: the last included encounter is the inpatient encounter
+
+
+define TestInpatientHospitalizationEncountersEndWithInpatient:
+  AllTrue("Inpatient Hospitalizations" H
+      return "EncounterKey"(Last(H.includedEncounters())) = "EncounterKey"(H)
+  )
+
+// Invariant
+
+
+define TestInpatientHospitalizationEncountersEmptyInput:
+  not exists CQMElements."Inpatient Hospitalization Encounters" ( List < USQualityCore.Encounter > { }, "Encounters" )
+
+/*
  * Normalize Encounters
  */
 
@@ -323,17 +449,26 @@ define TestNormalizeEncounters:
     when '08-No-Encounters' then not exists "Normalized" 
     else true end
 
+// The period's start and end are read directly, not with `start of` / `end of`: the normalized period is
+// built in CQL, and MADiE's engine (cql-execution) chooses among FHIRHelpers' ToInterval overloads by
+// testing the argument's type at run time, which fails for a value built in CQL
+// (https://github.com/cqframework/cql-execution/issues/391), so `start of` it is null there.
+
+
+
+
+
 define TestNormalizeEncountersPeriodSpansEpisode:
   case "Case"
-    when '01-ED-Observation-Inpatient' then start of "Find Normalized"('inp-01').period = @2024-03-01T08:00:00.000Z
-      and end of "Find Normalized"('inp-01').period = @2024-03-05T10:00:00.000Z 
+    when '01-ED-Observation-Inpatient' then "Find Normalized"('inp-01').period.start.value = @2024-03-01T08:00:00.000Z
+      and "Find Normalized"('inp-01').period.end.value = @2024-03-05T10:00:00.000Z 
     else true end
 
 define TestNormalizeEncountersKeepsLastEncounterElements:
   case "Case"
     when '01-ED-Observation-Inpatient' then "Find Normalized"('inp-01').status = 'finished'
       and "Find Normalized"('inp-01').type ~ "Find"("Encounters", 'inp-01').type
-      and "Find Normalized"('inp-01').subject.reference = "Patient Reference" 
+      and "Find Normalized"('inp-01').subject.reference = "Find"("Encounters", 'inp-01').subject.reference 
     else true end
 
 define TestNormalizeEncountersFlattensLocations:
@@ -609,6 +744,14 @@ define _Passed:
     and TestHospitalizationEncountersKeepsLastEncounterElements
     and TestHospitalizationEncountersEmptyInput
     and TestHospitalizationEncountersIncludeEveryEncounter
+    and TestInpatientHospitalizationEncounters
+    and TestInpatientHospitalizationEncountersIncluded
+    and TestInpatientHospitalizationEncountersVisits
+    and TestInpatientHospitalizationEncountersKeepsInpatientElements
+    and TestInpatientHospitalizationEncountersOnePerInpatient
+    and TestInpatientHospitalizationEncountersNotNested
+    and TestInpatientHospitalizationEncountersEndWithInpatient
+    and TestInpatientHospitalizationEncountersEmptyInput
     and TestNormalizeEncounters
     and TestNormalizeEncountersPeriodSpansEpisode
     and TestNormalizeEncountersKeepsLastEncounterElements

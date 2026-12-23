@@ -10,7 +10,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMConcepts version '0.6.000' called CQMConcepts
-include CQMElements version '0.5.000' called CQMElements
+include CQMElements version '0.6.000' called CQMElements
 include HOBOrganismTaxonomy version '0.3.000'
 
 codesystem SNOMEDCT: 'http://snomed.info/sct'
