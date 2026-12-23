@@ -11,7 +11,7 @@ include SupplementalDataElements version '6.1.000' called SDE
 include Hospice version '7.0.000' called Hospice
 include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
 include Status version '2.1.000' called Status
-include CQMConcepts version '0.5.000' called CQMConcepts
+include CQMConcepts version '0.6.000' called CQMConcepts
 
 valueset "Annual Wellness Visit": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1240'
 valueset "Antidepressant Medication": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.196.12.1213'
