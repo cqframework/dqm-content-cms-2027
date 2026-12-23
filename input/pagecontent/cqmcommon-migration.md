@@ -15,12 +15,30 @@ CQMCommon is deprecated. In Round 2 this guide removed it and moved every librar
 | CMS0529, CMS0844 | Their `"Hospitalization Encounters"` grouping adds observation and outpatient surgery encounters to the inpatient and ED ones. The episode selection is unchanged (groups whose last encounter is inpatient). `hospitalizationWithObservationAndOutpatientSurgeryService()` is `hospitalization()`, its `lengthInDays()` is `hospitalizationLengthOfStay()`, and `edVisit()` is CQMElements' |
 {: .grid}
 
-The [local-helper measures](#measures-with-a-local-hospitalization-helper) and [PCMaternal](#pcmaternal-cms0334-and-cms1028) don't use CQMCommon, so they are unchanged.
+The [local-helper measures](#measures-with-a-local-hospitalization-helper) and [PCMaternal](#pcmaternal-cms0334-and-cms1028) don't use CQMCommon, so this work doesn't change them. They do have proposed versions, from the other Round 2 library updates (below).
 
 Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
 
 * **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late.
 * **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
+
+**Proposed versions.** The changes are proposals, based only on the Round 2 common libraries, for the measure developers to use as part of applying the Round 1 feedback. Every library changed from its Round 1 content for the Round 2 libraries, these among them, has the next minor version with a `-proposed` suffix, and its measure has the same version (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The 36 libraries that only lost the include have a comment where it was. The libraries refactored above are:
+
+| Library | Round 1 version | Proposed version |
+|---|---|---|
+| NHSNAcuteCareHospitalMonthlyInitialPopulation | 0.1.002 | 0.2.000-proposed |
+| CMS1017FHIRHHFI | 1.0.006 | 1.1.000-proposed |
+| PostopVTEFHIR (CMS1061) | 0.0.026 | 0.1.000-proposed |
+| CMS0136FHIRChildADHDMedFollowUp | 1.0.002 | 1.1.000-proposed |
+| JCCommon | 8.39.000 | 8.40.000-proposed |
+| CMS71FHIRSTKAnticoagAFFlutter | 1.0.002 | 1.1.000-proposed |
+| CMS72FHIRSTKAntithromboticDay2 | 1.0.001 | 1.1.000-proposed |
+| CMS871FHIRHHHyper | 1.0.001 | 1.1.000-proposed |
+| CMS832FHIRHHAKI | 1.0.001 | 1.1.000-proposed |
+| CMS986FHIRMalnutritionScore | 1.0.003 | 1.1.000-proposed |
+| CMSFHIR0529HybridHospitalWideReadmission | 0.7.002 | 0.8.000-proposed |
+| CMSFHIR0844HybridHospitalWideMortality | 0.7.002 | 0.8.000-proposed |
+{: .grid}
 
 ### Summary
 
