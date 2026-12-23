@@ -9,7 +9,7 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Hospice version '7.0.000' called Hospice
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 include Status version '2.1.000' called Status
 include CQMConcepts version '0.6.000' called CQMConcepts
 

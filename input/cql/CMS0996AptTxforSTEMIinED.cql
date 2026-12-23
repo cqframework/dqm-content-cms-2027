@@ -8,7 +8,7 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include CQMCommon version '5.2.000' called CQMCommon
@@ -131,8 +131,8 @@ define "ED Encounters With Active Oral Anticoagulant Medication At The Start Or 
         where OralAnticoagulant.status in { 'active', 'completed' }
           and OralAnticoagulant.intent = 'order'
           and ( OralAnticoagulant.authoredOn 90 days or less on or before start of EDwithSTEMI.period
-              or ( CMD.MedicationRequestPeriod ( OralAnticoagulant ) is not null
-                  and start of EDwithSTEMI.period during CMD.MedicationRequestPeriod ( OralAnticoagulant )
+              or ( OralAnticoagulant.medicationRequestPeriod ( ) is not null
+                  and start of EDwithSTEMI.period during OralAnticoagulant.medicationRequestPeriod ( )
               )
           )
     )

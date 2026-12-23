@@ -7,7 +7,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 
 parameter "Measurement Period" Interval<DateTime> 
 

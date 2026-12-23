@@ -10,7 +10,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 include Hospice version '7.0.000' called Hospice
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 
 codesystem "CPT": 'http://www.ama-assn.org/go/cpt'
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'

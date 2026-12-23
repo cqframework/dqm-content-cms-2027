@@ -11,7 +11,7 @@ include SupplementalDataElements version '6.2.000' called SDE
 include AdultOutpatientEncounters version '5.0.000' called AdultOutpatientEncounters
 include Hospice version '7.0.000' called Hospice
 include Status version '2.1.000' called Status
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 
 codesystem "LOINC": 'http://loinc.org'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
