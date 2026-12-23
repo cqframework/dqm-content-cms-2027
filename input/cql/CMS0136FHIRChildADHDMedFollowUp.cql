@@ -1,4 +1,8 @@
-library CMS0136FHIRChildADHDMedFollowUp version '1.0.002'
+library CMS0136FHIRChildADHDMedFollowUp version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.002'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -6,14 +10,15 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include SupplementalDataElements version '6.2.000' called SDE
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include Hospice version '7.0.000' called Hospice
-include CQMCumulativeMedicationDuration version '0.2.000' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
 include Status version '2.1.000' called Status
-include CQMConcepts version '0.6.000' called CQMConcepts
-include ClaimCommon version '0.6.000' called ClaimCommon
-include ClaimElements version '0.6.000' called ClaimElements
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: added in place of the deprecated CQMCommon (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: added in place of the deprecated CQMCommon (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: added in place of the deprecated CQMCommon (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "RXNORM": 'http://www.nlm.nih.gov/research/umls/rxnorm'
 
@@ -73,6 +78,7 @@ define "Qualifying Encounter":
       union [Encounter: "Preventive Care, Established Office Visit, 0 to 17"]
       union [Encounter: "Preventive Care Services, Initial Office Visit, 0 to 17"]
   ).isEncounterPerformed ( ) ) ValidEncounters
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where ValidEncounters.period.toDateInterval ( ) during day of Interval["IPSD" - 6 months, "IPSD"]
 
     /*Index Prescription Start Date (IPSD)*/
@@ -114,6 +120,7 @@ define "ADHD Medication Prescribed During Intake Period and Not Previously on AD
 
 define "Inpatient Stay with Qualifying Diagnosis During Initiation Phase":
   "Inpatient Stay with Qualifying Diagnosis" InpatientStay
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where InpatientStay.period.toDateInterval ( ) starts 30 days or less after day of "IPSD"
 
 define "Inpatient Stay with Qualifying Diagnosis":
@@ -136,6 +143,7 @@ define "Numerator 1":
 
 define "Encounter During Initiation Phase":
   ( "Qualifying Numerator Encounter".isEncounterPerformed ( ) ) ValidNumeratorEncounter
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where ValidNumeratorEncounter.period.toDateInterval ( ) starts 30 days or less after day of "IPSD"
 
 define "Qualifying Numerator Encounter":
@@ -145,6 +153,7 @@ define "Qualifying Numerator Encounter":
     union [Encounter: "Preventive Care Services Individual Counseling"]
     union ( [Encounter: "Psychotherapy and Pharmacologic Management"] PsychPharmManagement
         where exists ( PsychPharmManagement.location Location
+            // Round 2: the Location retrieved by reference in place of "GetLocation"() from the deprecated CQMCommon (#21)
             where exists ( [FHIR.Location] L where Location.location.references ( L ) and L.type in "Ambulatory" )
         )
     )
@@ -174,6 +183,7 @@ define "ADHD Cumulative Medication Duration":
 
 define "Inpatient Stay with Qualifying Diagnosis During Continuation and Maintenance Phase":
   "Inpatient Stay with Qualifying Diagnosis" InpatientStay
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where InpatientStay.period.toDateInterval ( ) starts 300 days or less after day of "IPSD"
 
 define "ADHD Medications Taken on IPSD or During Continuation and Maintenance Phase":
@@ -281,11 +291,13 @@ define "Two or More Encounters 31 to 300 Days into Continuation and Maintenance 
 
 define "Encounter 31 to 300 Days into Continuation and Maintenance Phase":
   ( "Qualifying Numerator Encounter".isEncounterPerformed ( ) ) ValidNumeratorEncounter
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where ValidNumeratorEncounter.period.toDateInterval ( ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
     return date from start of ValidNumeratorEncounter.period
 
 define "Virtual Encounter 31 to 300 Days into Continuation and Maintenance Phase":
   ( ( [Encounter: "Virtual Encounter"] ).isEncounterPerformed ( ) ) VirtualEnc
+    // Round 2: the fluent toDateInterval() from CQMConcepts in place of "ToDateInterval"() from the deprecated CQMCommon (#21)
     where VirtualEnc.period.toDateInterval ( ) starts during day of Interval["IPSD" + 31 days, "IPSD" + 300 days]
     return date from start of VirtualEnc.period
 
@@ -300,6 +312,7 @@ define "SDE Race":
 
 define "SDE Sex":
   SDE."SDE Sex"
+// Round 2: a local copy of the hasPrincipalDiagnosisOf() in CMS1244FHIRECATHOQR, in place of the one in the deprecated CQMCommon (#21)
 
 define fluent function hasPrincipalDiagnosisOf(TheEncounter FHIR.Encounter, diagnosisValueSet System.ValueSet):
   exists ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis

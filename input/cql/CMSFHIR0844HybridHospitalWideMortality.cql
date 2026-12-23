@@ -1,4 +1,8 @@
-library CMSFHIR0844HybridHospitalWideMortality version '0.7.002'
+library CMSFHIR0844HybridHospitalWideMortality version '0.8.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '0.7.002'. The version has been incremented to '0.8.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -7,10 +11,11 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include SupplementalDataElements version '6.2.000' called SDE
-include CQMElements version '0.6.000' called CQMElements
-include CQMConcepts version '0.6.000' called CQMConcepts
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "LOINC": 'http://loinc.org'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -40,12 +45,14 @@ define "Initial Population":
 
 define "Inpatient Encounters of Patients Aged 65 through 94":
   ( CQMElements."Hospitalization Encounters" ( CQMElements."Inpatient Encounter"
+    // Round 2: observation and outpatient surgery encounters added to the grouping, so that hospitalization() and hospitalizationLengthOfStay() from CQMElements can be used in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon; CQMElements counts only finished encounters (#21, #69)
     union CQMElements."Emergency Department Encounter"
     union CQMElements."Observation Encounter"
     union CQMElements."Outpatient Surgery Encounter" ) ) EncounterInpatient
     with ( [USQualityCore.Coverage: "Medicare FFS Payer"]
       union [USQualityCore.Coverage: "Medicare Advantage Payer"] ) MedicarePayer
       such that EncounterInpatient.type in CQMConcepts."Encounter Inpatient"
+        // Round 2: hospitalizationLengthOfStay() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService().lengthInDays() from the deprecated CQMCommon (#21, #69)
         and EncounterInpatient.hospitalizationLengthOfStay ( ) < 365
         and EncounterInpatient.status = 'finished'
         and Patient.ageInYearsAt ( date from start of EncounterInpatient.period ) in Interval[65, 94]
@@ -54,6 +61,7 @@ define "Inpatient Encounters of Patients Aged 65 through 94":
 define "SDE Encounter With First Body Temperature":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstTemperature: First([USCore.BodyTemperatureProfile] Temperature
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Temperature.effective.earliest() during EncounterInpatient.hospitalization()
           and Temperature.status in { 'final', 'amended', 'corrected' }
           and Temperature.value is not null
@@ -69,6 +77,7 @@ define "SDE Encounter With First Body Temperature":
 define "SDE Encounter With First Heart Rate":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstHeartRate: First([USCore.HeartRateProfile] HeartRate
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where HeartRate.effective.earliest() during EncounterInpatient.hospitalization()
           and HeartRate.status in { 'final', 'amended', 'corrected' }
           and HeartRate.value is not null
@@ -84,6 +93,7 @@ define "SDE Encounter With First Heart Rate":
 define "SDE Encounter With First Oxygen Saturation":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstOxygenSat: First([USCore.PulseOximetryProfile: code in "Oxygen Saturation by Pulse Oximetry"] O2Saturation
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where O2Saturation.effective.earliest() during EncounterInpatient.hospitalization()
           and O2Saturation.status in { 'final', 'amended', 'corrected' }
           and O2Saturation.value is not null
@@ -99,6 +109,7 @@ define "SDE Encounter With First Oxygen Saturation":
 define "SDE Encounter With First Systolic Blood Pressure":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstSystolicBP: First([USCore.BloodPressureProfile] BP
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where BP.effective.earliest() during EncounterInpatient.hospitalization()
           and BP.status in { 'final', 'amended', 'corrected' }
           and BP.component.value is not null
@@ -116,6 +127,7 @@ define "SDE Encounter With First Systolic Blood Pressure":
 define "SDE Encounter With First Resulted Bicarbonate Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedBicarbonateLab: First([USQualityCore.LaboratoryResultObservation: "Bicarbonate Lab Test"] BicarbonateLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(BicarbonateLab.issued, BicarbonateLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and BicarbonateLab.status in { 'final', 'amended', 'corrected' }
           and BicarbonateLab.value is not null
@@ -132,6 +144,7 @@ define "SDE Encounter With First Resulted Bicarbonate Lab Test":
 define "SDE Encounter With First Resulted Creatinine Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedCreatinineLab: First([USQualityCore.LaboratoryResultObservation: "Creatinine Lab Test"] CreatinineLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(CreatinineLab.issued, CreatinineLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and CreatinineLab.status in { 'final', 'amended', 'corrected' }
           and CreatinineLab.value is not null
@@ -148,6 +161,7 @@ define "SDE Encounter With First Resulted Creatinine Lab Test":
 define "SDE Encounter With First Resulted Hematocrit Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedHematocritLab: First([USQualityCore.LaboratoryResultObservation: "Hematocrit Lab Test"] HematocritLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(HematocritLab.issued, HematocritLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and HematocritLab.status in { 'final', 'amended', 'corrected' }
           and HematocritLab.value is not null
@@ -164,6 +178,7 @@ define "SDE Encounter With First Resulted Hematocrit Lab Test":
 define "SDE Encounter With First Resulted Platelet Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedPlateletLab: First([USQualityCore.LaboratoryResultObservation: "Platelet Count Lab Test"] PlateletLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(PlateletLab.issued, PlateletLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and PlateletLab.status in { 'final', 'amended', 'corrected' }
           and PlateletLab.value is not null
@@ -180,6 +195,7 @@ define "SDE Encounter With First Resulted Platelet Lab Test":
 define "SDE Encounter With First Resulted Sodium Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedSodiumLab: First([USQualityCore.LaboratoryResultObservation: "Sodium Lab Test"] SodiumLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(SodiumLab.issued, SodiumLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and SodiumLab.status in { 'final', 'amended', 'corrected' }
           and SodiumLab.value is not null
@@ -196,6 +212,7 @@ define "SDE Encounter With First Resulted Sodium Lab Test":
 define "SDE Encounter With First Resulted White Blood Cells Lab Test":
   "Inpatient Encounters of Patients Aged 65 through 94" EncounterInpatient
     let FirstResultedWhiteBloodCellLab: First([USQualityCore.LaboratoryResultObservation: "White Blood Cells Count Lab Test"] WhiteBloodCellLab
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservationAndOutpatientSurgeryService() from the deprecated CQMCommon (#21, #69)
         where Coalesce(WhiteBloodCellLab.issued, WhiteBloodCellLab.effective.earliest()) during EncounterInpatient.hospitalization()
           and WhiteBloodCellLab.status in { 'final', 'amended', 'corrected' }
           and WhiteBloodCellLab.value is not null

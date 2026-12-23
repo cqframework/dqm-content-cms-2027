@@ -1,4 +1,8 @@
-library CMS0128FHIRAntidepressantMgmt version '1.0.004'
+library CMS0128FHIRAntidepressantMgmt version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.004'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -6,12 +10,12 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon
-include SupplementalDataElements version '6.2.000' called SDE
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include Hospice version '7.0.000' called Hospice
-include CQMCumulativeMedicationDuration version '0.2.000' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
 include Status version '2.1.000' called Status
-include CQMConcepts version '0.6.000' called CQMConcepts
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
 
 valueset "Annual Wellness Visit": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1240'
 valueset "Antidepressant Medication": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.464.1003.196.12.1213'

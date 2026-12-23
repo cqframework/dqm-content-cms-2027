@@ -269,7 +269,8 @@ def measure_issues(m):
                 found.add(56)
     if m.get('improvementNotation', {}).get('coding', [{}])[0].get('display') == 'decrease':
         found.add(52)
-    if not re.match(r'\d', m.get('version', '0')):
+    # NHSNHOB was exported as a draft; this guide gives it a proposed version (libraries.md)
+    if not re.match(r'\d', m.get('version', '0')) or m['name'] == 'NHSNHOB':
         found.add(57)
     if not re.match(r'CMS\d{4}FHIR', m['name']) or (b.cms_id(m) or '').replace('CMS', '') != \
             next((i['value'].replace('CMS', '') for i in m.get('identifier', [])
