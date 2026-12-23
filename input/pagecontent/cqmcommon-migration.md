@@ -123,6 +123,38 @@ These 35 measure libraries include CQMCommon but use nothing from it. The includ
 
 Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also in the [local helper](#measures-with-a-local-hospitalization-helper) group, and CMS0334 and CMS1028 in the [PCMaternal](#pcmaternal-cms0334-and-cms1028) group; deleting their include is part of that work.
 
+### Round 2 changes to the Common libraries
+
+The Round 2 versions of the Common libraries (CQMConcepts, CQMElements and CQMInferences 0.6.000) change some results for measures that already use them. The migration should target these versions, and its test cases should expect these results.
+
+**Conditions and allergies with no onset (CQMConcepts `prevalencePeriod()`).** In 0.5.000 a Condition or AllergyIntolerance with no onset got a prevalence period with a closed null start, which CQL reads as "from the beginning of time". The same happened to an onset Range with no low value. In 0.6.000 the start comes from `knownStart()`, so a missing onset is an unknown start, as FHIR intends. An active condition is still ongoing at the end, but comparisons that depend on its start now return null rather than true, so the condition no longer qualifies. For an active condition with no onset, compared with the measurement period:
+
+| Comparison | 0.5.000 | 0.6.000 |
+|---|---|---|
+| `overlaps` | true | null |
+| `starts on or before end of` | true | null |
+| `overlaps before` | true | null |
+{: .grid}
+
+A condition abated before the measurement period gives the same results as before (`overlaps` false, `ends before start of` true). The new `Period()` also no longer raises an error when the abatement is before the onset; it returns an interval that ends at the abatement and has an unknown start.
+
+`prevalencePeriod()` is used by 26 measures: CMS0002, CMS0022, CMS0056, CMS0069, CMS0090, CMS0129, CMS0133, CMS0135, CMS0142, CMS0143, CMS0144, CMS0149, CMS0159, CMS0314, CMS0347, CMS0645, CMS0646, CMS0951, CMS1017, CMS1154, CMS1157, CMS1188, CMS506, CMS877, CMS986 and PostopVTE. Seven of them have test cases with an active (or status-less) condition or allergy that has no onset, and these cases may change:
+
+| Measure | Cases with such data |
+|---|---|
+| PostopVTE | 41 of 58 |
+| CMS0144 | 5 of 48 |
+| CMS1017 | 4 of 63 |
+| CMS0133 | 3 of 73 |
+| CMS0135 | 3 of 40 |
+| CMS877 | 2 of 53 |
+| CMS986 | 1 of 161 |
+{: .grid}
+
+For each, the measure developer decides whether a condition with no recorded onset should qualify. If it should, the test data needs an onset, or the logic needs to say so explicitly, for example with `hasKnownStart()`. `relevantDate()` also changed. An onset Range with no low value is now treated as no onset, so the asserted or recorded date is used. Only CMS0996 uses it.
+
+**Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last. But `start of First(...)` is no longer the earliest start when one linked encounter lies inside another. That affects CQMElements' `hospitalization()` and nine measures that compute the start themselves ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). Until CQMElements provides the earliest start, a migrated measure should compute it with `Min(... start of E.period)`, not `First`.
+
 ### Effort and order
 
 | Step | Effort |
