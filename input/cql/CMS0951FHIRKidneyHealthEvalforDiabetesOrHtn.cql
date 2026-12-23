@@ -5,7 +5,7 @@ using USCore version '6.1.0-derived'
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 include Hospice version '7.0.000' called Hospice
 include PalliativeCare version '2.0.000' called PalliativeCare
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon

@@ -9,7 +9,7 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0-ballot' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0-ballot' called USCoreElements
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 

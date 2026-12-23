@@ -12,7 +12,7 @@ include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called US
 include CQMCommon version '5.2.000' called CQMCommon
 include ClaimCommon version '0.6.000' called ClaimCommon
 include ClaimElements version '0.6.000' called ClaimElements
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "RoleCode": 'http://terminology.hl7.org/CodeSystem/v3-RoleCode'

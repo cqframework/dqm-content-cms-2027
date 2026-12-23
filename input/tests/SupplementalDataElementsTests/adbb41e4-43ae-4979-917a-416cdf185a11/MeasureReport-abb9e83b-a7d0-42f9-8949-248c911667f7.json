@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "abb9e83b-a7d0-42f9-8949-248c911667f7",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "dcbe298f-39fa-463d-8cf5-f00317e80364-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "adbb41e4-43ae-4979-917a-416cdf185a11"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#dcbe298f-39fa-463d-8cf5-f00317e80364-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Male (us-core-sex), one OMB race category (White), OMB ethnicity Not Hispanic or Latino, a veteran (Title 38 indicator confirmed, with a recorded date), and one Medicare Coverage within the Measurement Period."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Male (us-core-sex), one OMB race category (White), OMB ethnicity Not Hispanic or Latino, a veteran (Title 38 indicator confirmed, with a recorded date), and one Medicare Coverage within the Measurement Period."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/SupplementalDataElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/adbb41e4-43ae-4979-917a-416cdf185a11"
+    },
+    {
+      "reference": "Coverage/12785f8d-2ce1-4522-97a3-a1eb363cc5e1"
+    },
+    {
+      "reference": "Organization/3cdfb03a-62ff-4945-b78e-21d0f1d851d0"
+    }
+  ]
+}

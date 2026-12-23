@@ -17,7 +17,7 @@ include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.6.000' called ClaimCommon
 include ClaimElements version '0.6.000' called ClaimElements
 include MedicationCommon version '0.3.000' called MedicationCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 
 valueset "Abnormal Weight Loss": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1258.2'
 valueset "Anticoagulants for All Indications": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22'

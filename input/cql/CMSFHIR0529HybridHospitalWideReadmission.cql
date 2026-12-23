@@ -9,7 +9,7 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
 include CQMCommon version '5.2.000' called CQMCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 include CQMElements version '0.6.000' called CQMElements
 include CQMConcepts version '0.6.000' called CQMConcepts
 

@@ -13,7 +13,7 @@ include Hospice version '7.0.000' called Hospice
 include PalliativeCare version '2.0.000' called PalliativeCare
 include CQMCommon version '5.2.000' called CQMCommon
 include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 include Status version '2.1.000' called Status
 
 codesystem "RXNORM": 'http://www.nlm.nih.gov/research/umls/rxnorm'

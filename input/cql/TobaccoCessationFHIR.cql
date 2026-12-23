@@ -15,7 +15,7 @@ include CQMInferences version '0.6.000' called CQMInferences
 include CQMConcepts version '0.6.000' called CQMConcepts
 include ClaimCommon version '0.6.000' called ClaimCommon
 include ClaimElements version '0.6.000' called ClaimElements
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "LOINC": 'http://loinc.org'
