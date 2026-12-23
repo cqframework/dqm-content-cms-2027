@@ -29,7 +29,8 @@ CMS_ID = 'https://madie.cms.gov/measure/cmsId'
 
 # Infrastructure libraries, usable by any measure
 COMMON = ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
-          'MedicationCommon', 'SupplementalDataElements', 'FHIRBuilders']
+          'MedicationCommon', 'SupplementalDataElements', 'FHIRBuilders', 'CQMUSQualityCoreCommon',
+          'CQMCumulativeMedicationDuration']
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INCLUDES = os.path.join(ROOT, 'input', 'includes')
