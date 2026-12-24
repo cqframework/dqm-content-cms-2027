@@ -16,17 +16,19 @@ The Measures column counts the measures that use each library, directly or throu
 
 **Proposed versions.** Each measure and shared library in this repository that was updated to use the Round 2 common libraries has a minor-incremented version with a `-proposed` suffix (e.g. CMS0002FHIRPCSDepScreenAndFollowUp 1.0.002 becomes 1.1.000-proposed). The suffix marks the changes as proposed updates based only on the Round 2 common libraries; measure developers can use them as part of applying the Round 1 feedback. Each of these libraries has a NOTE giving the version it was submitted with for Round 1 review, and each change in its CQL has a `// Round 2:` comment that explains it and cites the related issues. NHSNHOB, exported as the draft `Draft based on 0.0.000` ([#57](https://github.com/cqframework/dqm-content-cms-2027/issues/57)), has `0.1.000-proposed` for its library and its measure. The measures keep their version-specific identifiers from MADiE.
 
+In the indexes below, the version links to the library's CQL in the `round-2` branch on GitHub, and Diff links to its changes from the Round 1 content in the [Round 2 pull request](https://github.com/cqframework/dqm-content-cms-2027/pull/70). CQMUSQualityCoreCommon and CQMCumulativeMedicationDuration are new in Round 2, so their diffs show the whole library.
+
 {% include index-libraries-common.xhtml %}
 
 ### Shared Libraries
 
-Grouped by publisher. Used by lists the measures that use each library, directly or through another library. The version links to the library's CQL in the `round-2` branch on GitHub. Diff links to its changes from the Round 1 content in the [Round 2 pull request](https://github.com/cqframework/dqm-content-cms-2027/pull/70), for each library changed for the Round 2 common libraries (those with a `-proposed` version).
+Grouped by publisher. Used by lists the measures that use each library, directly or through another library. Only the libraries changed for the Round 2 common libraries, those with a `-proposed` version, have a diff.
 
 {% include index-libraries-shared.xhtml %}
 
 ### Measure Libraries
 
-The primary library of each measure, by CMS identifier. The version and Diff links are as for the shared libraries, above.
+The primary library of each measure, by CMS identifier.
 
 {% include index-libraries-measure.xhtml %}
 
