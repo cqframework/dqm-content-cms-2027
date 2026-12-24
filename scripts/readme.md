@@ -131,7 +131,7 @@ python scripts/valueset_code_systems.py
 hospital measures. It lists the measures (composed-of), each with a `crmi-intendedUsageContext` extension for
 its intended venue (the measure's own venue `useContext`, EC or EH) and its short-name identifier as the
 `label`, and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
-for every measure that uses it. Every entry has a `cqf-resourceType` extension on its `resource` naming the type of the artifact (Measure, Library, ValueSet or CodeSystem). A value set that a grouping value set includes cites the grouping value set
+for every measure that uses it. The shared libraries' test measures (`*Tests`) aren't part of the AU and are left out, but the libraries they test (<X> for <X>Tests, with its includes) are listed even where no measure uses them yet. Every entry has a `cqf-resourceType` extension on its `resource` naming the type of the artifact (Measure, Library, ValueSet or CodeSystem). A value set that a grouping value set includes cites the grouping value set
 instead, with the path `compose.include.valueSet`, so the manifest records each grouping value set's members. A measure's dependencies are those in its effective data requirements in the
 build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
 library and the code systems its value sets' definitions use. It is a draft manifest:

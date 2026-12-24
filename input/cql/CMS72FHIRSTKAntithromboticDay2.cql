@@ -1,4 +1,8 @@
-library CMS72FHIRSTKAntithromboticDay2 version '1.0.001'
+library CMS72FHIRSTKAntithromboticDay2 version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.001'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,10 +12,11 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include CQMCommon version '5.2.000' called CQMCommon
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
-include JCCommon version '8.39.000' called JC
+include CQMElements version '0.6.000' called CQMElements // Round 2: added in place of the deprecated CQMCommon (#21)
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+include JCCommon version '8.40.000-proposed' called JC // Round 2: proposed version, was '8.39.000'
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'
 
@@ -42,12 +47,14 @@ define "Denominator Exclusions":
 
 define "Encounter Less Than Two Days":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
-    where IschemicStrokeEncounter.hospitalizationWithObservation ( ).lengthInDays ( ) < 2
+    // Round 2: hospitalizationLengthOfStay() from CQMElements in place of hospitalizationWithObservation().lengthInDays() from the deprecated CQMCommon (#21, #69)
+    where IschemicStrokeEncounter.hospitalizationLengthOfStay ( ) < 2
 
 define "Encounter With Comfort Measures During Day Of Or Day After Arrival":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with JC."Intervention Comfort Measures" ComfortMeasure
-      such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+      // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+      such that Coalesce(start of ComfortMeasure.performed.toInterval(), ComfortMeasure.authoredOn) during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Encounter With Thrombolytic Therapy Given Prior To Arrival Or During Hospitalization":
   "Encounter With Thrombolytic Therapy Medication Or Procedures"
@@ -57,7 +64,8 @@ define "Encounter With Thrombolytic Therapy Given Prior To Arrival Or During Hos
 define "Encounter With Thrombolytic Therapy Medication Or Procedures":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with "Thrombolytic Therapy Medication Or Procedures" ThrombolyticTherapy
-      such that ThrombolyticTherapy.effective.toInterval ( ) starts during Interval[start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) - 24 hours, end of IschemicStrokeEncounter.hospitalizationWithObservation ( ) )
+      // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+      such that ThrombolyticTherapy.effective.toInterval ( ) starts during Interval[start of IschemicStrokeEncounter.hospitalization ( ) - 24 hours, end of IschemicStrokeEncounter.hospitalization ( ) )
 
 define "Thrombolytic Therapy Medication Or Procedures":
   ( ["MedicationAdministration": "Thrombolytic tPA Therapy"] ThrombolyticMedication
@@ -88,7 +96,8 @@ define "Encounter With Thrombolytic Therapy Prior To Arrival":
 define "Encounter With Thrombolytic Therapy Documented As Already Given":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     where exists ( [USQualityCore.ConditionProblemsHealthConcerns: "Status post administration of tPA (rtPA) in a different facility within the last 24 hours prior to admission to current facility"] PriorTPA
-        where PriorTPA.recordedDate during IschemicStrokeEncounter.hospitalizationWithObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        where PriorTPA.recordedDate during IschemicStrokeEncounter.hospitalization ( )
           and ( PriorTPA.verificationStatus !~ FHIRCommon."refuted"
               and PriorTPA.verificationStatus !~ FHIRCommon."entered-in-error"
           )
@@ -101,7 +110,8 @@ define "Encounter With Antithrombotic Therapy":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.MedicationAdministration": "Antithrombotic Therapy for Ischemic Stroke"] Antithrombotic
       such that Antithrombotic.status in { 'in-progress', 'completed' }
-        and Antithrombotic.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and Antithrombotic.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Denominator Exceptions":
   "Encounter With Documented Reason For No Antithrombotic Ordered Or Administered Day Of Or Day After Hospital Arrival"
@@ -111,7 +121,8 @@ define "Denominator Exceptions":
 define "Encounter With Documented Reason For No Antithrombotic Ordered Or Administered Day Of Or Day After Hospital Arrival":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with "Documented Reason For No Antithrombotic Ordered Or Administered" NoAntithrombotic
-      such that NoAntithrombotic.authoredOn during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+      // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+      such that NoAntithrombotic.authoredOn during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Documented Reason For No Antithrombotic Ordered Or Administered":
   "Reason For Not Ordering Antithrombotic"
@@ -158,14 +169,16 @@ define "Encounter With Pharmacological Contraindications For Antithrombotic Ther
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.MedicationAdministration": "Pharmacological Contraindications For Antithrombotic Therapy"] PharmacologicalContraindications
       such that PharmacologicalContraindications.status in { 'in-progress', 'completed' }
-        and PharmacologicalContraindications.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and PharmacologicalContraindications.effective.toInterval ( ) starts during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "Encounter With An INR Greater Than 3.5":
   JC."Ischemic Stroke Encounter" IschemicStrokeEncounter
     with ["USQualityCore.LaboratoryResultObservation": "INR"] INR
       such that INR.value as Quantity > 3.5
         and INR.status in { 'final', 'amended', 'corrected' }
-        and INR.issued during day of ( start of IschemicStrokeEncounter.hospitalizationWithObservation ( ) ).calendarDayOfOrDayAfter ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and INR.issued during day of ( start of IschemicStrokeEncounter.hospitalization ( ) ).calendarDayOfOrDayAfter ( )
 
 define "SDE Ethnicity":
   SDE."SDE Ethnicity"

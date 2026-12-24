@@ -1,4 +1,8 @@
-library CMS0996AptTxforSTEMIinED version '2.0.001'
+library CMS0996AptTxforSTEMIinED version '2.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '2.0.001'. The version has been incremented to '2.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,15 +12,15 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include CQMConcepts version '0.5.000' called CQMConcepts
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.6.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 include Status version '2.1.000' called Status
 
 codesystem "LOINC": 'http://loinc.org'
@@ -131,8 +135,9 @@ define "ED Encounters With Active Oral Anticoagulant Medication At The Start Or 
         where OralAnticoagulant.status in { 'active', 'completed' }
           and OralAnticoagulant.intent = 'order'
           and ( OralAnticoagulant.authoredOn 90 days or less on or before start of EDwithSTEMI.period
-              or ( CMD.MedicationRequestPeriod ( OralAnticoagulant ) is not null
-                  and start of EDwithSTEMI.period during CMD.MedicationRequestPeriod ( OralAnticoagulant )
+              // Round 2: CQMCumulativeMedicationDuration has only the fluent medicationRequestPeriod() (#21)
+              or ( OralAnticoagulant.medicationRequestPeriod ( ) is not null
+                  and start of EDwithSTEMI.period during OralAnticoagulant.medicationRequestPeriod ( )
               )
           )
     )

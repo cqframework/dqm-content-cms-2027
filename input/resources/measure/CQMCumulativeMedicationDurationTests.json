@@ -1,0 +1,164 @@
+{
+  "resourceType": "Measure",
+  "id": "CQMCumulativeMedicationDurationTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      }
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CQMCumulativeMedicationDurationTests"
+    }
+  ],
+  "version": "0.1.000-draft",
+  "name": "CQMCumulativeMedicationDurationTests",
+  "title": "CQMCumulativeMedicationDurationTests Measure",
+  "status": "draft",
+  "experimental": true,
+  "date": "2026-12-23",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the CQMCumulativeMedicationDuration library",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CQMCumulativeMedicationDurationTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "Group_1"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "InitialPopulation_1"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}

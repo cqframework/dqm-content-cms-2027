@@ -1,0 +1,2650 @@
+{
+  "resourceType": "Measure",
+  "id": "CQMUSQualityCoreCommonTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "409073007"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "183944003"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "156009"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "38341003"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "195967001"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "44054006"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "22298006"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "24484000"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/sid/cvx",
+            "code": "140"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+            "code": "197361"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://loinc.org",
+            "code": "8480-6"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "80146002"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "110468005"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Patient data helpers\n */\n\n// The case is the test case label, which is the patient's given name\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Recorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The recorded extension value of every resource that has one\n\n\ndefine \"Recorded\":\n  @2026-03-01T10:00:00.000Z"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCommunicationNotDoneRecorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * CommunicationNotDone: recorded, topicExtent\n */\n\n\ndefine TestCommunicationNotDoneRecorded:\n  case \"Case\"\n    when '01-Accessors' then \"Find CommunicationNotDone\"('comm-nd-value-set').recorded ( ) = \"Recorded\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Negated Value Set URL"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Expected values\n */\n\n// The value set every `-value-set` resource's notDoneValueSet extension references\n\n\n\ndefine \"Negated Value Set URL\":\n  'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.526.3.1582'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCommunicationNotDoneTopicExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCommunicationNotDoneTopicExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find CommunicationNotDone\"('comm-nd-value-set').topicExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCommunicationNotDoneTopicExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCommunicationNotDoneTopicExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find CommunicationNotDone\"('comm-nd-code').topicExtent(), \"Education\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDeviceNotRequestedDoNotPerformReason"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * DeviceNotRequested: doNotPerformReason, doNotPerform, codeExtent\n */\n\n\ndefine TestDeviceNotRequestedDoNotPerformReason:\n  case \"Case\"\n    when '01-Accessors' then \"Find DeviceNotRequested\"('dev-nr-value-set').doNotPerformReason ( ) ~ \"Procedure refused\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDeviceNotRequestedDoNotPerform"
+            },
+            {
+              "url": "statement",
+              "valueString": "// doNotPerform is a modifier extension (the R5 DeviceRequest.doNotPerform element), fixed to true by the profile\n\n\ndefine TestDeviceNotRequestedDoNotPerform:\n  case \"Case\"\n    when '01-Accessors' then \"Find DeviceNotRequested\"('dev-nr-value-set').doNotPerform ( ) = true \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDeviceNotRequestedCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDeviceNotRequestedCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find DeviceNotRequested\"('dev-nr-value-set').codeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestDeviceNotRequestedCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestDeviceNotRequestedCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find DeviceNotRequested\"('dev-nr-code').codeExtent(), \"Spine board\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Family Member History"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Family Member History\":\n  singleton from ( [USQualityCore.FamilyMemberHistory] R\n      where \"Key\"('FamilyMemberHistory', R.identifier) = 'fmh-01'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistoryAbatementDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFamilyMemberHistoryAbatementDate:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Hypertensive disorder\").abatement ( ) is FHIR.date\n      and ( \"Family Member Condition\"(\"Hypertensive disorder\").abatement ( ) as FHIR.date ) = @2020-05-01 \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistoryAbatementBoolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFamilyMemberHistoryAbatementBoolean:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Asthma\").abatement ( ) is FHIR.boolean\n      and ( \"Family Member Condition\"(\"Asthma\").abatement ( ) as FHIR.boolean ) = true \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistoryAbatementAge"
+            },
+            {
+              "url": "statement",
+              "valueString": "// FHIRHelpers converts the UCUM unit `a` to the calendar unit `year`, so the comparison is with `45 years`:\n// `45 'a'` would compare as null (a UCUM and a calendar duration don't compare)\n\n\n\ndefine TestFamilyMemberHistoryAbatementAge:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Diabetes mellitus type 2\").abatement ( ) is FHIR.Age\n      and ( \"Family Member Condition\"(\"Diabetes mellitus type 2\").abatement ( ) as FHIR.Age ) = 45 years \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistoryAbatementNone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFamilyMemberHistoryAbatementNone:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Myocardial infarction\").abatement ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistorySeverity"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFamilyMemberHistorySeverity:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Hypertensive disorder\").severity ( ) ~ \"Severe\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestFamilyMemberHistorySeverityNone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestFamilyMemberHistorySeverityNone:\n  case \"Case\"\n    when '01-Accessors' then \"Family Member Condition\"(\"Asthma\").severity ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestImmunizationNotDoneVaccineCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ImmunizationNotDone: vaccineCodeExtent\n */\n\n\ndefine TestImmunizationNotDoneVaccineCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find ImmunizationNotDone\"('imm-nd-value-set').vaccineCodeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestImmunizationNotDoneVaccineCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestImmunizationNotDoneVaccineCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find ImmunizationNotDone\"('imm-nd-code').vaccineCodeExtent(), \"Influenza vaccine\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationNotDoneRecorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministrationNotDone: recorded, medicationExtent\n */\n\n\ndefine TestMedicationAdministrationNotDoneRecorded:\n  case \"Case\"\n    when '01-Accessors' then \"Find MedicationAdministrationNotDone\"('mad-nd-value-set').recorded ( ) = \"Recorded\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationNotDoneMedicationExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationNotDoneMedicationExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find MedicationAdministrationNotDone\"('mad-nd-value-set').medicationExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationAdministrationNotDoneMedicationExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationAdministrationNotDoneMedicationExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find MedicationAdministrationNotDone\"('mad-nd-code').medicationExtent(), \"Amlodipine 5 MG Oral Tablet\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseDeclinedRecorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationDispenseDeclined: recorded, medicationExtent\n */\n\n\ndefine TestMedicationDispenseDeclinedRecorded:\n  case \"Case\"\n    when '01-Accessors' then \"Find MedicationDispenseDeclined\"('mdd-value-set').recorded ( ) = \"Recorded\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseDeclinedMedicationExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseDeclinedMedicationExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find MedicationDispenseDeclined\"('mdd-value-set').medicationExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationDispenseDeclinedMedicationExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationDispenseDeclinedMedicationExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find MedicationDispenseDeclined\"('mdd-code').medicationExtent(), \"Amlodipine 5 MG Oral Tablet\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationNotRequestedMedicationExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationNotRequested: medicationExtent\n */\n\n\ndefine TestMedicationNotRequestedMedicationExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find MedicationNotRequested\"('mnr-value-set').medicationExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestMedicationNotRequestedMedicationExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestMedicationNotRequestedMedicationExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find MedicationNotRequested\"('mnr-code').medicationExtent(), \"Amlodipine 5 MG Oral Tablet\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationCancelledNotDoneReason"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ObservationCancelled: notDoneReason, codeExtent\n */\n\n\ndefine TestObservationCancelledNotDoneReason:\n  case \"Case\"\n    when '01-Accessors' then \"Find ObservationCancelled\"('obs-canc-value-set').notDoneReason ( ) ~ \"Procedure refused\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationCancelledCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestObservationCancelledCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find ObservationCancelled\"('obs-canc-value-set').codeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestObservationCancelledCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestObservationCancelledCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find ObservationCancelled\"('obs-canc-code').codeExtent(), \"Systolic blood pressure\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureRecorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Procedure: recorded (optional in the profile)\n */\n\n\ndefine TestProcedureRecorded:\n  case \"Case\"\n    when '01-Accessors' then \"Find Procedure\"('proc-recorded').recorded ( ) = \"Recorded\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureRecordedNone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProcedureRecordedNone:\n  case \"Case\"\n    when '01-Accessors' then \"Find Procedure\"('proc-not-recorded') is not null\n      and \"Find Procedure\"('proc-not-recorded').recorded ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureNotDoneRecorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ProcedureNotDone: recorded, codeExtent\n */\n\n\ndefine TestProcedureNotDoneRecorded:\n  case \"Case\"\n    when '01-Accessors' then \"Find ProcedureNotDone\"('proc-nd-value-set').recorded ( ) = \"Recorded\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureNotDoneCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProcedureNotDoneCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find ProcedureNotDone\"('proc-nd-value-set').codeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestProcedureNotDoneCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestProcedureNotDoneCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find ProcedureNotDone\"('proc-nd-code').codeExtent(), \"Appendectomy\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestServiceNotRequestedReasonRefused"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * ServiceNotRequested: reasonRefused, codeExtent\n */\n\n// The profile's reasonRefused slice is the doNotPerformReason extension\n\n\n\ndefine TestServiceNotRequestedReasonRefused:\n  case \"Case\"\n    when '01-Accessors' then \"Find ServiceNotRequested\"('snr-value-set').reasonRefused ( ) ~ \"Procedure refused\" \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestServiceNotRequestedCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestServiceNotRequestedCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find ServiceNotRequested\"('snr-value-set').codeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestServiceNotRequestedCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestServiceNotRequestedCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find ServiceNotRequested\"('snr-code').codeExtent(), \"Ambulatory surgery\") \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestTaskRejectedCodeExtentValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * TaskRejected: codeExtent\n */\n\n\ndefine TestTaskRejectedCodeExtentValueSet:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Value Set\"(\"Find TaskRejected\"('task-rej-value-set').codeExtent()) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestTaskRejectedCodeExtentCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The task-code code system is built with a Code selector: MADiE may not support a codesystem declaration for it\n\n\ndefine TestTaskRejectedCodeExtentCode:\n  case \"Case\"\n    when '01-Accessors' then \"Is Negated Code\"(\"Find TaskRejected\"('task-rej-code').codeExtent(), Code { code: 'fulfill', system: 'http://hl7.org/fhir/CodeSystem/task-code' }) \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Diagnosed Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Diagnosed Encounter\":\n  singleton from ( [USQualityCore.Encounter] R\n      where \"Key\"('Encounter', R.identifier) = 'enc-01'\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPresentOnAdmission"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPresentOnAdmission:\n  case \"Case\"\n    when '01-Accessors' then \"Diagnosis\"(1).presentOnAdmission ( ) ~ Code { code: 'Y', system: 'https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding' } \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestPresentOnAdmissionNone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestPresentOnAdmissionNone:\n  case \"Case\"\n    when '01-Accessors' then \"Diagnosis\"(2) is not null\n      and \"Diagnosis\"(2).presentOnAdmission ( ) is null \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Combined result\n */\n\n// True only if every test in this library is true, for use as the population criteria of a Cohort\n// measure. It uses `and` rather than AllTrue(), which ignores nulls, so that a null test fails it.\n// It must list each Test define; .claude/skills/cql/check_results.py checks this.\n\n\n\n\n\ndefine _Passed:\n  TestCommunicationNotDoneRecorded\n    and TestCommunicationNotDoneTopicExtentValueSet\n    and TestCommunicationNotDoneTopicExtentCode\n    and TestDeviceNotRequestedDoNotPerformReason\n    and TestDeviceNotRequestedDoNotPerform\n    and TestDeviceNotRequestedCodeExtentValueSet\n    and TestDeviceNotRequestedCodeExtentCode\n    and TestFamilyMemberHistoryAbatementDate\n    and TestFamilyMemberHistoryAbatementBoolean\n    and TestFamilyMemberHistoryAbatementAge\n    and TestFamilyMemberHistoryAbatementNone\n    and TestFamilyMemberHistorySeverity\n    and TestFamilyMemberHistorySeverityNone\n    and TestImmunizationNotDoneVaccineCodeExtentValueSet\n    and TestImmunizationNotDoneVaccineCodeExtentCode\n    and TestMedicationAdministrationNotDoneRecorded\n    and TestMedicationAdministrationNotDoneMedicationExtentValueSet\n    and TestMedicationAdministrationNotDoneMedicationExtentCode\n    and TestMedicationDispenseDeclinedRecorded\n    and TestMedicationDispenseDeclinedMedicationExtentValueSet\n    and TestMedicationDispenseDeclinedMedicationExtentCode\n    and TestMedicationNotRequestedMedicationExtentValueSet\n    and TestMedicationNotRequestedMedicationExtentCode\n    and TestObservationCancelledNotDoneReason\n    and TestObservationCancelledCodeExtentValueSet\n    and TestObservationCancelledCodeExtentCode\n    and TestProcedureRecorded\n    and TestProcedureRecordedNone\n    and TestProcedureNotDoneRecorded\n    and TestProcedureNotDoneCodeExtentValueSet\n    and TestProcedureNotDoneCodeExtentCode\n    and TestServiceNotRequestedReasonRefused\n    and TestServiceNotRequestedCodeExtentValueSet\n    and TestServiceNotRequestedCodeExtentCode\n    and TestTaskRejectedCodeExtentValueSet\n    and TestTaskRejectedCodeExtentCode\n    and TestPresentOnAdmission\n    and TestPresentOnAdmissionNone"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "recorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Communication Not Done\n*/\ndefine fluent function recorded(communicationNotDone USQualityCore.CommunicationNotDone):\n  communicationNotDone.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded').value as FHIR.dateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function ext(domainResource DomainResource, url String):\n  singleton from domainResource.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given resource with the specified url\n*/\ndefine fluent function exts(domainResource DomainResource, url String):\n  domainResource.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value uri): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find CommunicationNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find CommunicationNotDone\"(key String):\n  singleton from ( [USQualityCore.CommunicationNotDone] R\n      where \"Key\"('Communication', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Key"
+            },
+            {
+              "url": "statement",
+              "valueString": "// The key of a resource: the value of its identifier with the system\n// http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers, <type> the resource type in lowercase. It takes\n// the identifiers rather than the resource, so that one function serves every resource type.\n\n\n\n\ndefine function \"Key\"(resourceType String, identifiers List<FHIR.Identifier>):\n  singleton from ( identifiers I\n      where I.system = 'http://madie.cms.gov/fhir/NamingSystem/' + Lower(resourceType) + '-identifiers'\n      return I.value.value\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Is Negated Value Set"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the negated activity extent is the value set referenced by the notDoneValueSet extension\n\n\ndefine function \"Is Negated Value Set\"(extent Choice<FHIR.CodeableConcept, System.ValueSet>):\n  extent is System.ValueSet\n    and ( extent as System.ValueSet ).id = \"Negated Value Set URL\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "topicExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Communication Not Done\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function topicExtent(communicationNotDone USQualityCore.CommunicationNotDone):\n  communicationNotDone.topic.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "toActivityExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the extent of the activity described by the given CodeableConcept, either the CodeableConcept, or a ValueSet\n@comment: If the given CodeableConcept has a [codeOptions](https://hl7.org/fhir/extensions/StructureDefinition-codeOptions.html)\nextension, this function returns the value set it references (as a CQL ValueSet), indicating that the activity may be any\nof the codes in the value set. Otherwise, if it has a US Quality Core\n[notDoneValueSet](http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet) extension,\nthe extension used by the US Quality Core negation profiles, this function returns the value set that extension references.\nOtherwise, this function returns the CodeableConcept.\n@seealso: [Activity Extent](https://hl7.org/fhir/uv/cql/patterns.html#activity-extent)\n\nNOTE: This function is correcting an issue with the USQualityCoreCommon version.\nIt will be corrected in the next publication, but until then, do not use USQualityCoreCommon,\nuse the functions in CQMConcepts.\n\nNOTE: This function has moved to FHIRCommon in the Using CQL With FHIR STU 3 Publication, but this\nversion does not have the notDoneValueSet fallback. That extension has been replaced in the next\nversion of US Quality Core with the codeOptions extension, so that part doesn't need to be in the\nnext version of these libraries.\n*/\ndefine fluent function toActivityExtent(codeableConcept FHIR.CodeableConcept):\n  // A single if, not a nested one: the translator types `if A then ValueSet else if B then ValueSet else\n  // CodeableConcept` as ValueSet, casting the CodeableConcept to null\n  if Coalesce(codeableConcept.codeOptions(), codeableConcept.notDoneValueSet()) is not null\n    then Coalesce(codeableConcept.codeOptions(), codeableConcept.notDoneValueSet()).toValueSet()\n    else codeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeOptions"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the canonical reference to the ValueSet referred to by the codeOptions extension, if present\n@comment: This function is usable on any CodeableConcept, and looks for the [codeOptions](https://hl7.org/fhir/extensions/StructureDefinition-codeOptions.html)\nextension, returning the canonical reference to the ValueSet identifying the set of possible codes for the activity.\n@seealso: [Activity Extent](https://build.fhir.org/ig/HL7/cql-ig/patterns.html#activity-extent)\n*/\ndefine fluent function codeOptions(code CodeableConcept):\n  (code.ext('http://hl7.org/fhir/StructureDefinition/codeOptions').value as canonical)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "ext"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single extension (if present) on the given element with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given element with the specified url.\n*/\ndefine fluent function ext(element Element, url String):\n  singleton from element.exts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "exts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any extensions defined on the given element with the specified url.\n*/\ndefine fluent function exts(element Element, url String):\n  element.extension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "notDoneValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value set referenced by the [notDoneValueSet](http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet)\nextension of the given CodeableConcept, if present\n@comment: US Quality Core negation profiles (such as ServiceNotRequested and ProcedureNotDone) use this extension on the code\nto indicate that none of the codes in the referenced value set were performed or requested.\n*/\ndefine fluent function notDoneValueSet(codeableConcept FHIR.CodeableConcept):\n  codeableConcept.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneValueSet').value as FHIR.canonical"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMConcepts"
+            },
+            {
+              "url": "name",
+              "valueString": "toValueSet"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the System.ValueSet instance with the url and version (if present) of the given canonical reference\n@comment: This function returns the CQL ValueSet representation of the given canonical reference to a value set,\nwith the `id` set to the url portion of the canonical reference, and the `version` set to the version portion of the\ncanonical reference, if present.\nFor example, given the canonical reference `http://example.org/ValueSet/ABC|123`, this function returns\n`ValueSet { id: 'http://example.org/ValueSet/ABC', version: '123' }`.\n\nNOTE: This function is correcting an issue with the USQualityCoreCommon version.\nIt will be corrected in the next publication, but until then, do not use USQualityCoreCommon,\nuse the functions in CQMConcepts.\n\nNOTE: This function will move to FHIRCommon in the STU 3 Publication\n*/\ndefine fluent function toValueSet(canonical FHIR.canonical):\n  if canonical is null then null else\n    System.ValueSet {\n      id: canonical.url(),\n      version: canonical.version()\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "url"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the url portion of the given canonical reference (as a string)\n@comment: This function returns the url portion of the given canonical reference (i.e. everything up to but not including the version pipe (`|`) and version).\nIf the canonical reference does not have a version, this function returns the canonical reference.\nFor example, given the canonical reference `http://example.org/ValueSet/ABC|123`, this function returns `http://example.org/ValueSet/ABC`.\n*/\ndefine fluent function url(canonical FHIR.canonical):\n  Split(canonical, '|').first()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "version"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the version portion of the given canonical reference (as a string)\n@comment: This function returns the version portion of the given canonical reference (i.e. everything after the version pipe (`|`), if present).\nIf the canonical reference does not have a version, this function returns `null`.\nFor example, given the canonical reference `http://example.org/ValueSet/ABC|123`, this function returns `123`.\n*/\ndefine fluent function version(canonical FHIR.canonical):\n  Split(canonical, '|').skip(1).first()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Is Negated Code"
+            },
+            {
+              "url": "statement",
+              "valueString": "// True if the negated activity extent is the CodeableConcept, with the given code\n\n\ndefine function \"Is Negated Code\"(extent Choice<FHIR.CodeableConcept, System.ValueSet>, code System.Code):\n  extent is FHIR.CodeableConcept\n    and ( extent as FHIR.CodeableConcept ) ~ code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "doNotPerformReason"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the doNotPerformReason extension for a Device Not Requested\n*/\ndefine fluent function doNotPerformReason(deviceNotRequested USQualityCore.DeviceNotRequested):\n  deviceNotRequested.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 65
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find DeviceNotRequested"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find DeviceNotRequested\"(key String):\n  singleton from ( [USQualityCore.DeviceNotRequested] R\n      where \"Key\"('DeviceRequest', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 66
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToBoolean"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToBoolean(value boolean): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 67
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "doNotPerform"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the doNotPerform extension for a Device Not Requested\n*/\ndefine fluent function doNotPerform(deviceNotRequested USQualityCore.DeviceNotRequested):\n  deviceNotRequested.modifierExt('http://hl7.org/fhir/5.0/StructureDefinition/extension-DeviceRequest.doNotPerform').value as FHIR.boolean"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 68
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "modifierExt"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the single modifier extension (if present) on the given resource with the specified url.\n@comment: This function uses singleton from to ensure that a run-time exception is thrown if there\nis more than one extension on the given resource with the specified url.\n*/\ndefine fluent function modifierExt(domainResource DomainResource, url String):\n  singleton from domainResource.modifierExts(url)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 69
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "modifierExts"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns any modifier extensions defined on the given resource with the specified url.\n*/\ndefine fluent function modifierExts(domainResource DomainResource, url String):\n  domainResource.modifierExtension E\n    where E.url = url\n    return E"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 70
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Device Not Requested\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function codeExtent(deviceNotRequested USQualityCore.DeviceNotRequested):\n  deviceNotRequested.code.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 71
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "abatement"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the abatement extension for a condition of a FamilyMemberHistory\n@comment: The extension is on the condition (FamilyMemberHistory.condition), not on the FamilyMemberHistory itself.\n*/\ndefine fluent function abatement(condition USQualityCore.FamilyMemberHistory.Condition):\n  condition.ext('http://hl7.org/fhir/StructureDefinition/familymemberhistory-abatement').value as Choice<FHIR.date, FHIR.Age, FHIR.boolean>"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 72
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Family Member Condition"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * FamilyMemberHistory condition: abatement, severity\n */\n\n\ndefine function \"Family Member Condition\"(code System.Code):\n  singleton from ( \"Family Member History\".condition C\n      where C.code ~ code\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 73
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 74
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 75
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 76
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "severity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the severity extension for a condition of a FamilyMemberHistory\n@comment: The extension is on the condition (FamilyMemberHistory.condition), not on the FamilyMemberHistory itself.\n*/\ndefine fluent function severity(condition USQualityCore.FamilyMemberHistory.Condition):\n  condition.ext('http://hl7.org/fhir/StructureDefinition/familymemberhistory-severity').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 77
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "vaccineCodeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for an Immunization Not Done\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function vaccineCodeExtent(immunizationNotDone USQualityCore.ImmunizationNotDone):\n  immunizationNotDone.vaccineCode.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 78
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find ImmunizationNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find ImmunizationNotDone\"(key String):\n  singleton from ( [USQualityCore.ImmunizationNotDone] R\n      where \"Key\"('Immunization', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 79
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "recorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Medication Administration Not Done\n*/\ndefine fluent function recorded(medicationAdministrationNotDone USQualityCore.MedicationAdministrationNotDone):\n  medicationAdministrationNotDone.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded').value as FHIR.dateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 80
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find MedicationAdministrationNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find MedicationAdministrationNotDone\"(key String):\n  singleton from ( [USQualityCore.MedicationAdministrationNotDone] R\n      where \"Key\"('MedicationAdministration', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 81
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Medication Administration Not Done\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function medicationExtent(medicationAdministrationNotDone USQualityCore.MedicationAdministrationNotDone):\n  medicationAdministrationNotDone.medication.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 82
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "recorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Medication Dispense Declined\n*/\ndefine fluent function recorded(medicationDispenseDeclined USQualityCore.MedicationDispenseDeclined):\n  medicationDispenseDeclined.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded').value as FHIR.dateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 83
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find MedicationDispenseDeclined"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find MedicationDispenseDeclined\"(key String):\n  singleton from ( [USQualityCore.MedicationDispenseDeclined] R\n      where \"Key\"('MedicationDispense', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 84
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Medication Dispense Declined\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function medicationExtent(medicationDispenseDeclined USQualityCore.MedicationDispenseDeclined):\n  (medicationDispenseDeclined.medication as FHIR.CodeableConcept).toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 85
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Medication Not Requested\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function medicationExtent(medicationNotRequested USQualityCore.MedicationNotRequested):\n  medicationNotRequested.medication.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 86
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find MedicationNotRequested"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find MedicationNotRequested\"(key String):\n  singleton from ( [USQualityCore.MedicationNotRequested] R\n      where \"Key\"('MedicationRequest', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 87
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "notDoneReason"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the notDoneReason for an ObservationCancelled\n*/\ndefine fluent function notDoneReason(observationCancelled USQualityCore.ObservationCancelled):\n  observationCancelled.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-notDoneReason').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 88
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find ObservationCancelled"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find ObservationCancelled\"(key String):\n  singleton from ( [USQualityCore.ObservationCancelled] R\n      where \"Key\"('Observation', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 89
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for an ObservationCancelled\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function codeExtent(observationCancelled USQualityCore.ObservationCancelled):\n  observationCancelled.code.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "recorded"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the recorded extension for a Procedure or a Procedure Not Done\n@comment: One function for both profiles, not an overload for each: both are FHIR Procedures at run time, so\nthe Java engine (5.5.0) can't choose between two overloads and fails with \"Ambiguous call to operator\".\n*/\ndefine fluent function recorded(procedure FHIR.Procedure):\n  procedure.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-recorded').value as FHIR.dateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 91
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find Procedure"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find Procedure\"(key String):\n  singleton from ( [USQualityCore.Procedure] R\n      where \"Key\"('Procedure', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 92
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find ProcedureNotDone"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find ProcedureNotDone\"(key String):\n  singleton from ( [USQualityCore.ProcedureNotDone] R\n      where \"Key\"('Procedure', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 93
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Procedure Not Done\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function codeExtent(procedureNotDone USQualityCore.ProcedureNotDone):\n  procedureNotDone.code.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 94
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "reasonRefused"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the reasonRefused extension for a Service Not Requested\n*/\ndefine fluent function reasonRefused(serviceNotRequested USQualityCore.ServiceNotRequested):\n  serviceNotRequested.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-doNotPerformReason').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 95
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find ServiceNotRequested"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find ServiceNotRequested\"(key String):\n  singleton from ( [USQualityCore.ServiceNotRequested] R\n      where \"Key\"('ServiceRequest', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 96
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Service Not Requested\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function codeExtent(serviceNotRequested USQualityCore.ServiceNotRequested):\n  serviceNotRequested.code.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 97
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "codeExtent"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the negated activity extent for a Task Rejected\n@seealso: [Negation In US Quality Core](negation.html)\n*/\ndefine fluent function codeExtent(taskRejected USQualityCore.TaskRejected):\n  taskRejected.code.toActivityExtent()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 98
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Find TaskRejected"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function \"Find TaskRejected\"(key String):\n  singleton from ( [USQualityCore.TaskRejected] R\n      where \"Key\"('Task', R.identifier) = key\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 99
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "presentOnAdmission"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the value of the presentOnAdmission extension\n*/\ndefine fluent function presentOnAdmission(diagnosis USQualityCore.Encounter.Diagnosis):\n  diagnosis.ext('http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter-diagnosisPresentOnAdmission').value as FHIR.CodeableConcept"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 100
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMUSQualityCoreCommonTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Encounter diagnosis: presentOnAdmission\n */\n\n\ndefine function \"Diagnosis\"(rank Integer):\n  singleton from ( \"Diagnosed Encounter\".diagnosis D\n      where D.rank = rank\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 101
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToInteger(value integer): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 102
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMUSQualityCoreCommon",
+          "resource": "https://madie.cms.gov/Library/CQMUSQualityCoreCommon|0.1.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.6.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system CVX",
+          "resource": "http://hl7.org/fhir/sid/cvx"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system RXNORM",
+          "resource": "http://www.nlm.nih.gov/research/umls/rxnorm"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system LOINC",
+          "resource": "http://loinc.org"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name"
+          ]
+        },
+        {
+          "type": "Communication",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-communicationnotdone"
+          ],
+          "mustSupport": [
+            "identifier",
+            "topic"
+          ]
+        },
+        {
+          "type": "DeviceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-devicenotrequested"
+          ],
+          "mustSupport": [
+            "identifier",
+            "code"
+          ]
+        },
+        {
+          "type": "FamilyMemberHistory",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-familymemberhistory"
+          ],
+          "mustSupport": [
+            "identifier",
+            "code"
+          ]
+        },
+        {
+          "type": "Immunization",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-immunizationnotdone"
+          ],
+          "mustSupport": [
+            "vaccineCode",
+            "identifier"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministrationnotdone"
+          ],
+          "mustSupport": [
+            "identifier",
+            "medication"
+          ]
+        },
+        {
+          "type": "MedicationDispense",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationdispensedeclined"
+          ],
+          "mustSupport": [
+            "identifier",
+            "medication"
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationnotrequested"
+          ],
+          "mustSupport": [
+            "medication",
+            "identifier"
+          ]
+        },
+        {
+          "type": "Observation",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-observationcancelled"
+          ],
+          "mustSupport": [
+            "identifier",
+            "code"
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "identifier"
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedurenotdone"
+          ],
+          "mustSupport": [
+            "identifier",
+            "code"
+          ]
+        },
+        {
+          "type": "ServiceRequest",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-servicenotrequested"
+          ],
+          "mustSupport": [
+            "identifier",
+            "code"
+          ]
+        },
+        {
+          "type": "Task",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-taskrejected"
+          ],
+          "mustSupport": [
+            "code",
+            "identifier"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+          ],
+          "mustSupport": [
+            "identifier",
+            "rank"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CQMUSQualityCoreCommonTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CQMUSQualityCoreCommonTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:d82fdcb5-6a45-4f11-b3c5-2ec649899bcf"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:1570576d-813f-46cc-963d-e4ec47436a40"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "CQMUSQualityCoreCommonTests",
+  "title": "CQMUSQualityCoreCommonTests Measure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-20T21:58:51+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the CQMUSQualityCoreCommon library",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CQMUSQualityCoreCommonTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b284d545b2a42e93507b977"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "711c638d-c106-4b7b-8cb6-41e110778a36"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}

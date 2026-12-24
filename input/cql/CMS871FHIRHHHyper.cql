@@ -1,4 +1,8 @@
-library CMS871FHIRHHHyper version '1.0.001'
+library CMS871FHIRHHHyper version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.001'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -7,10 +11,11 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include MedicationCommon version '0.2.000' called MedicationCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMElements version '0.6.000' called CQMElements // Round 2: added in place of the deprecated CQMCommon (#21)
+include MedicationCommon version '0.3.000' called MedicationCommon // Round 2: was version '0.2.000' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "RXNORM": 'http://www.nlm.nih.gov/research/umls/rxnorm'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -55,7 +60,8 @@ define "Measurement Population":
   "Denominator"
 
 define "Qualifying Encounter":
-  [USQualityCore.Encounter: "Encounter Inpatient"] InpatientEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"([USQualityCore.Encounter: "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status.value = 'finished'
       and InpatientEncounter.period.start.value is not null
       and InpatientEncounter.period.end.value is not null
@@ -65,7 +71,8 @@ define "Qualifying Encounter":
 
 define "Encounter With Hospitalization Period":
   "Qualifying Encounter" InpatientEncounter
-    let HospitalPeriod: InpatientEncounter.hospitalizationWithObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+    let HospitalPeriod: InpatientEncounter.hospitalization ( )
     where HospitalPeriod.hasStart ( )
       and HospitalPeriod.hasEnd ( )
       and start of HospitalPeriod <= end of HospitalPeriod

@@ -1,4 +1,8 @@
-library NHSNAcuteCareHospitalMonthlyInitialPopulation version '0.1.002'
+library NHSNAcuteCareHospitalMonthlyInitialPopulation version '0.2.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '0.1.002'. The version has been incremented to '0.2.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -6,8 +10,9 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: added in place of the deprecated CQMCommon (#21)
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "Observation Category": 'http://terminology.hl7.org/CodeSystem/observation-category'
 codesystem "LOINC": 'http://loinc.org'
@@ -37,17 +42,19 @@ parameter "Measurement Period" Interval<DateTime>
 context Patient
 
 define "Encounters By Class":
-  [USQualityCore.Encounter: class ~ USQualityCoreCommon."emergency"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."observation encounter"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient encounter"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient acute"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."inpatient non-acute"]
-    union [USQualityCore.Encounter: class ~ USQualityCoreCommon."short stay"]
+  // Round 2: from CQMUSQualityCoreCommon in place of the published USQualityCoreCommon 0.5.0 (#21)
+  [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."emergency"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."observation encounter"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient encounter"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient acute"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."inpatient non-acute"]
+    union [USQualityCore.Encounter: class ~ CQMUSQualityCoreCommon."short stay"]
 
 define "Encounters By Type":
-  [USQualityCore.Encounter: CQMCommon."Encounter Inpatient"]
-    union [USQualityCore.Encounter: CQMCommon."Emergency Department Visit"]
-    union [USQualityCore.Encounter: CQMCommon."Observation Services"]
+  // Round 2: value set from CQMConcepts in place of the deprecated CQMCommon (#21)
+  [USQualityCore.Encounter: CQMConcepts."Encounter Inpatient"]
+    union [USQualityCore.Encounter: CQMConcepts."Emergency Department Visit"]
+    union [USQualityCore.Encounter: CQMConcepts."Observation Services"]
 
 define "Qualifying Encounters During Measurement Period":
   ( "Encounters By Class"
@@ -91,6 +98,7 @@ define "SDE Condition Problems HealthConcerns":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
+      // Round 2: getId() is the local function below, since CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's getId() (#21)
       encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
@@ -113,6 +121,7 @@ define "SDE Condition Diagnosis":
       code: Diagnosis.code,
       bodySite: Diagnosis.bodySite,
       subject: Diagnosis.subject,
+      // Round 2: getId() is the local function below, since CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's getId() (#21)
       encounterReferenceId: Diagnosis.encounter.reference.getId ( ),
       onset: Diagnosis.onset,
       stage: Diagnosis.stage,
@@ -687,8 +696,16 @@ define "Get Locations from IP Encounters in Measurement Period":
 
 define fluent function getLocation(reference FHIR.Reference):
   singleton from ( [USQualityCore.Location] Locations
-      where Locations.id = reference.reference.getId ( )
+      // Round 2: the reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
+      where reference.references ( Locations )
   )
+
+// Round 2: a local copy of the published USQualityCoreCommon 0.5.0 getId(), which CQMUSQualityCoreCommon doesn't have (#21)
+/*
+@description: Returns the id of the given uri (i.e. everything after the last slash)
+*/
+define fluent function getId(uri String):
+  Last(Split(uri, '/'))
 
 define fluent function hasCategory(diagnosticReport FHIR.DiagnosticReport, category Code):
   exists ( diagnosticReport.category D

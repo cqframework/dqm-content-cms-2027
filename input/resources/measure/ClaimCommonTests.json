@@ -3559,7 +3559,7 @@
         {
           "type": "depends-on",
           "display": "Library ClaimCommon",
-          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.6.000"
         },
         {
           "type": "depends-on",
@@ -3735,15 +3735,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:a36c2f13-0021-4b2e-8e0e-67891ddec40b"
+      "value": "urn:uuid:54bd74e3-73b6-48d6-88df-2263c577600e"
     }
   ],
-  "version": "0.1.000",
+  "version": "0.2.000",
   "name": "ClaimCommonTests",
   "title": "ClaimCommonTests Measure",
   "status": "active",
   "experimental": true,
-  "date": "2026-12-05T17:53:00+00:00",
+  "date": "2026-12-20T19:46:38+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -3756,7 +3756,7 @@
     }
   ],
   "description": "Tests for the ClaimCommon library",
-  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.\n\n    The fixtures build their resources inline with FHIRBuilders, so most tests need neither patient data\n    nor terminology. Fixture codings are built from code systems and codes declared in this library rather\n    than from the ClaimCommon code declarations, so that a wrong system or code in ClaimCommon makes a test\n    fail instead of being reproduced in the fixture. The code declarations are tested separately against\n    independently declared codes. The exceptions are:\n    * The value set test checks that the expected members are in the \"Present on Admission or Clinically\n      Undetermined\" value set, so it needs the expansion of that value set.\n    * The profile tests run the functions over retrieved US Quality Core claims. They check that the\n      FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever data\n      is loaded. With no data loaded they are vacuously true.\n\n    `dischargeStatus()` and `pointOfOrigin()` use `single()`, which throws when more than one matching\n    supporting info entry is present. That behavior cannot be expressed as a passing Boolean test, so it is\n    not covered here.",
+  "usage": "Each test expression is named `Test...` and evaluates to `true` when the test passes.The fixtures build their resources inline with FHIRBuilders, so most tests need neither patient datanor terminology. Fixture codings are built from code systems and codes declared in this library ratherthan from the ClaimCommon code declarations, so that a wrong system or code in ClaimCommon makes a testfail instead of being reproduced in the fixture. The code declarations are tested separately againstindependently declared codes. The exceptions are:* The value set test checks that the expected members are in the \"Present on Admission or Clinically  Undetermined\" value set, so it needs the expansion of that value set.* The profile tests run the functions over retrieved US Quality Core claims. They check that the  FHIR-typed overloads resolve for profiled inputs, and are invariants that must hold for whatever data  is loaded. With no data loaded they are vacuously true.`dischargeStatus()` and `pointOfOrigin()` use `single()`, which throws when more than one matchingsupporting info entry is present. That behavior cannot be expressed as a passing Boolean test, so it isnot covered here.",
   "effectivePeriod": {
     "start": "2026-01-01",
     "end": "2026-12-31"
@@ -3804,6 +3804,10 @@
           "valueCode": "boolean"
         },
         {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b222adc5b2a42e93507a6fe"
+        },
+        {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
           "valueCodeableConcept": {
             "coding": [
@@ -3819,6 +3823,12 @@
       "population": [
         {
           "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "01ba299e-a19f-4b83-9f98-d0f117e2a383"
+            }
+          ],
           "code": {
             "coding": [
               {

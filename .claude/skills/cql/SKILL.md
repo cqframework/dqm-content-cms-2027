@@ -22,8 +22,9 @@ cqframework/cqf-skills rather than adding it below.
 
 ## Validating and running
 
-Use the `cql-mcp` tools (enabled in `.claude/settings.json`; see the `cql-mcp` skill). They run the
-same language server as the VS Code CQL extension 1.0.0 (translator and engine 5.5.0).
+Use the `cql-mcp` tools (enabled in `.claude/settings.json`; see the `cql-mcp` skill). They run
+cql-language-server 5.2.0 (CQL translator and engine 5.9.0), the one the VS Code CQL extension 1.1.0
+(a pre-release) uses; the stable extension 1.0.0 has 5.0.0 (translator and engine 5.5.0).
 
 - **Validate** every library you change, and the libraries that include a changed shared library
   (such as its `*Tests.cql`): `cql_validate` with `cqlFile`. Pass `timeoutMs: 30000` on the first
@@ -108,7 +109,7 @@ fixtures for element-level functions), and `input/tests/HOB/` (a measure).
   (cqframework/dqm-content-cms-2027#21). MADiE's own copies of USQualityCoreCommon (0.1.000, 0.2.000) aren't
   extracted; includes of them are pointed at the US Quality Core package's library. A Measure titled with its bare name (as in the test
   packages) is retitled `<name> Measure`, since its Library has the same title.
-- **FHIRBuilders** (`include FHIRBuilders version '0.1.000' called Build`) builds FHIR values for
+- **FHIRBuilders** (`include FHIRBuilders version '0.2.000' called Build`) builds FHIR values for
   inline fixtures: `Build.id`, `Build.string`, `Build.uri`, `Build.code`, `Build.Period`,
   `Build.Quantity`, `Build.Coding`, `Build.CodeableConcept`, `Build.Identifier`, `Build.Reference`,
   and fluent `toFHIR…` forms (`'x'.toFHIRString()`). Use it rather than redefining builders, and

@@ -74,6 +74,7 @@ COLUMNS = [
     (65, "Latest VSAC code system versions tx.fhir.org doesn't have (tracking only)", [PUB]),
     (67, "Days supplied computed without CMD's dose casts", [DEV]),
     (68, "Supplemental data definitions not listed", [DEV]),
+    (69, "Hospitalization start from First() of encounters ordered by end", [LIB, DEV]),
     (66, "Publisher won't keep the manifest's value set pins (worked around with pin-none)", [PUB]),
 ]
 
@@ -109,7 +110,8 @@ LISTED = {
     42: ['CMS0129FHIRProstCaBoneScanUse'],
     # 49: translator warnings ('An operand identifier ... is hiding another identifier')
     49: ['CMS0646FHIRIntravesicalBCGTherapy', 'AlaraCommonFunctions', 'PCMaternal', 'CMS506FHIRSafeUseofOpioids',
-         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR'],
+         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR',
+         'CQMElements'],
     # 50: the MADiE packages with a venue useContext (the extraction script replaces it with a correct one)
     50: ['CMS1154ScreeningPrediabetesFHIR', 'CMSFHIR0529HybridHospitalWideReadmission',
          'CMSFHIR0844HybridHospitalWideMortality', 'CMS1317AdvancedCarePlanningFHIR'],
@@ -119,7 +121,7 @@ LISTED = {
     # 60: list and emphasis problems found once the fields render as markdown (comment on #60)
     60: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE', 'CMS1339FHIRGermline', 'NHSNHOB'],
     # 64: the 'Intensive Care Unit' value set (1029.206, including 1029.394) uses v3-RoleCode
-    64: ['CQMCommon', 'CQMConcepts'],
+    64: ['CQMConcepts'],
     # 63: test case periods other than 2028, or CQL defaults that disagree with the test cases
     63: ['CMS0022FHIRPCSBPScreeningFollowUp', 'CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn',
          'CMS1173FHIRDiagnosticDelayVTE', 'CMSFHIR0529HybridHospitalWideReadmission',
@@ -129,6 +131,9 @@ LISTED = {
     67: ['CMS0156FHIRHighRiskMedsElderly'],
     # 68: restored SDE definitions the Measure doesn't list as supplemental data
     68: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE'],
+    # 69: start of First(includedEncounters()) now that CQMElements 0.6.000 orders them by end
+    69: ['CQMElements', 'CMS1017FHIRHHFI', 'CMS1218FHIRHHRF', 'CMS506FHIRSafeUseofOpioids', 'CMS816FHIRHHHypo',
+         'CMS819FHIRHHORAE', 'CMS826FHIRHHPI', 'CMS877HHARMBFHIR', 'PostopVTEFHIR', 'TobaccoCessationFHIR'],
 }
 
 # 24: value sets the terminology server doesn't have
@@ -142,7 +147,7 @@ TX_LAGGING = {'http://hl7.org/fhir/sid/icd-10-cm', 'http://www.cms.gov/Medicare/
               'http://www.ama-assn.org/go/cpt', 'http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets',
               'http://hl7.org/fhir/sid/cvx', 'urn:oid:2.16.840.1.113883.6.238'}
 # 48: SNOMED CT codes inactive in the terminology server's release
-INACTIVE_SNOMED = ['169331000', '258232002']
+INACTIVE_SNOMED = ['169331000', '258232002', '183944003']
 
 
 # Issues with a Library resource's metadata, which don't pass to the measures that include the library
@@ -264,7 +269,8 @@ def measure_issues(m):
                 found.add(56)
     if m.get('improvementNotation', {}).get('coding', [{}])[0].get('display') == 'decrease':
         found.add(52)
-    if not re.match(r'\d', m.get('version', '0')):
+    # NHSNHOB was exported as a draft; this guide gives it a proposed version (libraries.md)
+    if not re.match(r'\d', m.get('version', '0')) or m['name'] == 'NHSNHOB':
         found.add(57)
     if not re.match(r'CMS\d{4}FHIR', m['name']) or (b.cms_id(m) or '').replace('CMS', '') != \
             next((i['value'].replace('CMS', '') for i in m.get('identifier', [])

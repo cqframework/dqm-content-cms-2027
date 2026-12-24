@@ -5,7 +5,7 @@
     "profile": [
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-computablelibrary",
-      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-publishablelibrary",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablelibrary",
       "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-executablelibrary",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/cql-library",
       "http://hl7.org/fhir/uv/cql/StructureDefinition/elm-json-library",
@@ -20,7 +20,7 @@
       "parameter": [
         {
           "name": "translatorVersion",
-          "valueString": "5.3.0"
+          "valueString": "5.6.1"
         },
         {
           "name": "option",
@@ -82,10 +82,10 @@
     {
       "use": "official",
       "system": "https://madie.cms.gov/login",
-      "value": "6a998777520594208bf77ae8"
+      "value": "6b2227eec637ab95a77a741f"
     }
   ],
-  "version": "6.1.000",
+  "version": "6.2.000",
   "name": "SupplementalDataElements",
   "title": "SupplementalDataElements",
   "status": "active",
@@ -98,9 +98,9 @@
       }
     ]
   },
-  "date": "2026-11-02T15:16:44+00:00",
-  "publisher": "ICF",
-  "description": "This is the QI-Core 6.0.0 version of the Supplemental Data Elements library containing the CMS SDE definitions for Payer, Race, Ethnicity and Sex",
+  "date": "2026-12-20T20:46:57+00:00",
+  "publisher": "Lantana Consulting Group",
+  "description": "This is the US Quality Core 0.5.0 version of the Supplemental Data Elements library containing the CMS SDE definitions for Payer, Race, Ethnicity, Sex, and Title 38 Veteran Status",
   "relatedArtifact": [
     {
       "type": "depends-on",
@@ -119,6 +119,11 @@
     },
     {
       "type": "depends-on",
+      "display": "Library FHIRCommon",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+    },
+    {
+      "type": "depends-on",
       "display": "Library USCommon",
       "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreCommon|2.0.0"
     },
@@ -129,8 +134,23 @@
     },
     {
       "type": "depends-on",
+      "display": "Value set Ethnicity",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.837"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Federal Administrative Sex",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1021.121"
+    },
+    {
+      "type": "depends-on",
       "display": "Value set Payer Type",
       "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.3591"
+    },
+    {
+      "type": "depends-on",
+      "display": "Value set Race",
+      "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.114222.4.11.836"
     }
   ],
   "dataRequirement": [
@@ -140,6 +160,9 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
       ],
       "mustSupport": [
+        "url",
+        "url.value",
+        "extension",
         "ombCategory",
         "detailed",
         "text"

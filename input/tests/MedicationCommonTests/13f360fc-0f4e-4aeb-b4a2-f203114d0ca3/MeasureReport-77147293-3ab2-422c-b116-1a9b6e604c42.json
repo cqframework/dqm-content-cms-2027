@@ -1,0 +1,99 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "77147293-3ab2-422c-b116-1a9b6e604c42",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "32817faf-c8ff-4ee2-bc3f-3a42346a2433-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "13f360fc-0f4e-4aeb-b4a2-f203114d0ca3"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#32817faf-c8ff-4ee2-bc3f-3a42346a2433-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationAdministrations with each category, a category with several codings, no category, and near-miss codings from the wrong code system"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "MedicationAdministrations with each category, a category with several codings, no category, and near-miss codings from the wrong code system"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/MedicationCommonTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/13f360fc-0f4e-4aeb-b4a2-f203114d0ca3"
+    },
+    {
+      "reference": "MedicationAdministration/45df937c-450e-4ba3-930b-c338436c6755"
+    },
+    {
+      "reference": "MedicationAdministration/45df937c-450e-4ba3-930b-c338436c6755-among-codings"
+    },
+    {
+      "reference": "MedicationAdministration/30478bc7-eec1-4af7-9c27-ed1a8955f8a5"
+    },
+    {
+      "reference": "MedicationAdministration/55e0ccae-99cc-4177-a182-0f8e1764840e"
+    },
+    {
+      "reference": "MedicationAdministration/74e07ecb-da25-4647-8f88-5b5210e6b874"
+    },
+    {
+      "reference": "MedicationAdministration/e18c52e2-4a62-4e42-b1ce-46d51e22be9c"
+    },
+    {
+      "reference": "MedicationAdministration/699ba1f6-19b8-4d77-871d-129fd71a51d7"
+    }
+  ]
+}

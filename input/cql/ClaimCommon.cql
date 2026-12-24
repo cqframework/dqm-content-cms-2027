@@ -26,10 +26,10 @@ of an institutional or professional type - is deliberately not defined here, for
 in MedicationCommon: naming it requires agreement on what it means. For now callers compose the
 predicates, as in `C.isActive() and C.isClaim() and (C.isInstitutional() or C.isProfessional())`.
 
-NOTE: This library is currently released in MADiE; this is the development copy
-https://madie.cms.gov/cql-libraries/6ad8c979bf531c0659c86b75/edit/details
+NOTE: This library is currently release in MADiE:
+https://madie.cms.gov/cql-libraries/6b2227bec637ab95a77a7419/edit/details
 */
-library ClaimCommon version '0.5.000'
+library ClaimCommon version '0.6.000'
 
 using FHIR version '4.0.1'
 

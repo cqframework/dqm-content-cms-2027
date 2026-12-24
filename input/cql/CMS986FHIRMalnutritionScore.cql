@@ -1,4 +1,8 @@
-library CMS986FHIRMalnutritionScore version '1.0.003'
+library CMS986FHIRMalnutritionScore version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.003'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,14 +12,14 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMConcepts version '0.5.000' called CQMConcepts
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
+include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.6.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 include Status version '2.1.000' called Status
 
 codesystem "LOINC": 'http://loinc.org'
@@ -61,7 +65,8 @@ define "Measure Population":
   "Initial Population"
 
 define "Initial Population":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterInpatient
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) EncounterInpatient
     where EncounterInpatient.period ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of EncounterInpatient.period) >= 18
       and ( duration in hours of EncounterInpatient.period >= 24 )
@@ -93,7 +98,8 @@ define "Intervention Hospice Care":
 define "Encounters With Hospice During Eligible Encounter":
   "Measure Population" QualifyingEncounter
     with "Intervention Hospice Care" HospiceStatusDate
-      such that HospiceStatusDate during day of QualifyingEncounter.hospitalizationWithObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+      such that HospiceStatusDate during day of QualifyingEncounter.hospitalization()
 
 define "Intervention Dietitian Referral":
   ( ["USQualityCore.ServiceRequest": "Dietitian Referral"] DietitianReferralOrder
@@ -112,7 +118,8 @@ define "Intervention Dietitian Referral":
 define "Encounters With Dietitian Referral":
   "Measure Population" QualifyingEncounter
     with "Intervention Dietitian Referral" DietitianReferralDate
-      such that DietitianReferralDate during day of QualifyingEncounter.hospitalizationWithObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+      such that DietitianReferralDate during day of QualifyingEncounter.hospitalization()
 
 define "Encounters With Malnutrition Risk Screening":
   "Encounters With Malnutrition Risk Screening Not At Risk"
@@ -126,7 +133,8 @@ define "Encounters With Malnutrition Risk Screening Not At Risk":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that MalnutritionRiskScreen.isResulted ( )
-        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
         and ( MalnutritionRiskScreen.value ~ "Not at risk for malnutrition" )
         and MalnutritionRiskScreen.effective.latest ( ) = "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEncounter)
 
@@ -138,7 +146,8 @@ define "Encounters With Malnutrition Risk Screening At Risk":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that MalnutritionRiskScreen.isResulted ( )
-        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
         and ( MalnutritionRiskScreen.value as FHIR.CodeableConcept in "Malnutrition Screening Finding of At Risk Result"
             or MalnutritionRiskScreen.value ~ "At risk for malnutrition"
         )
@@ -152,7 +161,8 @@ define "Encounter With Most Recent Malnutrition Risk Screening And Identified St
   "Encounters With Malnutrition Risk Screening At Risk Or With Dietitian Referral" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       such that ( MalnutritionRiskScreen.isResulted ( )
-          and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+          and MalnutritionRiskScreen.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( MalnutritionRiskScreen.value ~ "Not at risk for malnutrition" )
           or ( MalnutritionRiskScreen.value as FHIR.CodeableConcept in "Malnutrition Screening Finding of At Risk Result" )
           or ( MalnutritionRiskScreen.value ~ "At risk for malnutrition" )
@@ -162,7 +172,8 @@ define "Encounter With Most Recent Malnutrition Risk Screening And Identified St
 define function "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEncounter USQualityCore.Encounter):
   Max(["USQualityCore.ObservationScreeningAssessment": "Malnutrition Risk Screening"] MalnutritionRiskScreen
       where MalnutritionRiskScreen.isResulted()
-        and MalnutritionRiskScreen.effective.toInterval() during QualifyingEncounter.hospitalizationWithObservation()
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and MalnutritionRiskScreen.effective.toInterval() during QualifyingEncounter.hospitalization()
         and MalnutritionRiskScreen.value is not null
       return MalnutritionRiskScreen.effective.latest()
   )
@@ -170,7 +181,8 @@ define function "LastMalnutritionRiskScreeningDayDuringEncounter"(QualifyingEnco
 define function "LastNutritionAssessmentDayDuringEncounter"(QualifyingEncounter USQualityCore.Encounter):
   Max(["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       where NutritionAssessmentStatus.isResulted()
-        and NutritionAssessmentStatus.effective.toInterval() during QualifyingEncounter.hospitalizationWithObservation()
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and NutritionAssessmentStatus.effective.toInterval() during QualifyingEncounter.hospitalization()
         and NutritionAssessmentStatus.value is not null
       return NutritionAssessmentStatus.effective.latest()
   )
@@ -179,7 +191,8 @@ define "Encounter With Most Recent Nutrition Assessment And Identified Status":
   "Encounters With Malnutrition Risk Screening At Risk Or With Dietitian Referral" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       such that ( NutritionAssessmentStatus.isResulted ( )
-          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Well Nourished or Not Malnourished or Mildly Malnourished"
               or ( NutritionAssessmentStatus.value ~ "Well nourished (finding)" )
               or ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Moderately Malnourished" )
@@ -194,7 +207,8 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Moderately Or 
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
       such that ( NutritionAssessmentStatus.isResulted ( )
-          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+          and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
           and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Moderately Malnourished"
               or NutritionAssessmentStatus.value ~ "Moderately malnourished"
               or NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Severely Malnourished"
@@ -207,7 +221,8 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Not Or Mildly 
   ( "Measure Population" QualifyingEncounter
       with ["USQualityCore.ObservationScreeningAssessment": "Nutrition Assessment"] NutritionAssessmentStatus
         such that ( NutritionAssessmentStatus.isResulted ( )
-            and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+            and NutritionAssessmentStatus.effective.toInterval ( ) during QualifyingEncounter.hospitalization()
             and ( NutritionAssessmentStatus.value as FHIR.CodeableConcept in "Nutrition Assessment Status Finding of Well Nourished or Not Malnourished or Mildly Malnourished"
                 or NutritionAssessmentStatus.value ~ "Well nourished (finding)"
             )
@@ -219,7 +234,8 @@ define "Encounter With Most Recent Nutrition Assessment Status Of Not Or Mildly 
 define "Encounters With Malnutrition Diagnosis":
   ( "Measure Population" QualifyingEncounter
       where exists ( "Has Malnutrition Diagnosis" DiagnosedMalnutrition
-          where DiagnosedMalnutrition.prevalencePeriod ( ) overlaps day of QualifyingEncounter.hospitalizationWithObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+          where DiagnosedMalnutrition.prevalencePeriod ( ) overlaps day of QualifyingEncounter.hospitalization()
       )
   )
     union "Encounters With Encounter Diagnosis Of Malnutrition Diagnosis"
@@ -247,7 +263,8 @@ define "Encounters With Nutrition Care Plan":
   "Measure Population" QualifyingEncounter
     with ["USQualityCore.Procedure": "Nutrition Care Plan"] DocumentedNutritionCarePlan
       such that DocumentedNutritionCarePlan.status in { 'completed', 'in-progress' }
-        and DocumentedNutritionCarePlan.performed.earliest ( ) during QualifyingEncounter.hospitalizationWithObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of hospitalizationWithObservation() from the deprecated CQMCommon (#21, #69)
+        and DocumentedNutritionCarePlan.performed.earliest ( ) during QualifyingEncounter.hospitalization()
 
 define function "MeasureObservation1"(MalnutritionRiskScreen USQualityCore.Encounter):
   if "Encounters With Malnutrition Risk Screening Or With Dietitian Referral" contains MalnutritionRiskScreen then 1 
