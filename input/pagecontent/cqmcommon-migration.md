@@ -22,7 +22,7 @@ Results can change where encounters overlap or are linked, as [below](#why-resul
 * **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late.
 * **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
 
-**Proposed versions.** The changes are proposals, based only on the Round 2 common libraries, for the measure developers to use as part of applying the Round 1 feedback. Every library changed from its Round 1 content for the Round 2 libraries, these among them, has the next minor version with a `-proposed` suffix, and its measure has the same version (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The 36 libraries that only lost the include have a comment where it was. The libraries refactored above are:
+**Proposed versions.** The measure and shared library changes are proposals, based on the Round 2 common libraries, that measure developers may use as part of applying the Round 1 feedback. Measures and libraries with proposed changes have a minor version increment plus a `-proposed` suffix (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change in the CQL has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The Common library changes that don't come from the CQMCommon removal are described [below](#round-2-changes-to-the-common-libraries). The libraries refactored above are:
 
 | Library | Round 1 version | Proposed version |
 |---|---|---|
@@ -195,7 +195,13 @@ For each, the measure developer decides whether a condition with no recorded ons
 
 **Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last. But `start of First(...)` is no longer the earliest start when one linked encounter lies inside another. That affects CQMElements' `hospitalization()` and nine measures that compute the start themselves ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). Until CQMElements provides the earliest start, a migrated measure should compute it with `Min(... start of E.period)`, not `First`.
 
-**`getId()` (CQMUSQualityCoreCommon).** The measures now include CQMUSQualityCoreCommon in place of the USQualityCoreCommon published in US Quality Core 0.5.0 ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)). CQMUSQualityCoreCommon doesn't have `getId()`, which returns everything after the last slash of a reference. Three measures used it. Where it compared a reference with a resource id, the comparison is now FHIRCommon's `references()`:
+**CQMUSQualityCoreCommon and CQMCumulativeMedicationDuration.** These replace the USQualityCoreCommon library published in US Quality Core 0.5.0 and the CumulativeMedicationDuration library published in US CQL 2.0.0 ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)).
+
+All 64 measures and libraries that included the published USQualityCoreCommon now include CQMUSQualityCoreCommon instead. What they use from it is unchanged in CQMUSQualityCoreCommon, with the exception of `getId()` (below).
+
+The 15 measures and libraries that included the published CumulativeMedicationDuration include CQMCumulativeMedicationDuration instead. Measures that used the non-fluent functions in this library were updated to use the fluent functions instead. Note that this update can change results: based on Round 1 feedback, the duration calculations were expanded to better account for the possible elements in the Timing value. The calculations have been tested, and based on review of all the existing measure test cases, none of the changes should impact measure test cases.
+
+**`getId()` (CQMUSQualityCoreCommon).** CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's `getId()`, which returns everything after the last slash of a reference. Three measures used it. Where it compared a reference with a resource id, the comparison is now FHIRCommon's `references()`:
 
 | Library | Round 1 | Round 2 |
 |---|---|---|
@@ -204,7 +210,7 @@ For each, the measure developer decides whether a condition with no recorded ons
 | NHSNACH `getLocation` | `Locations.id = reference.reference.getId ( )` | `reference.references ( Locations )` |
 {: .grid}
 
-NHSNACH also uses `getId()` to report the id in a diagnosis's encounter reference (`encounterReferenceId`, in its two diagnosis definitions). That is a value it returns, not a comparison, so NHSNACH has a local copy of the published function, `define fluent function getId(uri String): Last(Split(uri, '/'))`, and those lines are unchanged. A migrated measure should do the same: use `references()` to match a reference to a resource, and keep a local `getId()` only where it needs the id as a value.
+NHSNACH also uses `getId()` to report the id in a diagnosis's encounter reference (`encounterReferenceId`, in its two diagnosis definitions). That is a value it returns, not a comparison, so NHSNACH has a local copy of the published function, `define fluent function getId(uri String): Last(Split(uri, '/'))`, and those lines are as they were in Round 1. A migrated measure should do the same: use `references()` to match a reference to a resource, and keep a local `getId()` only where it needs the id as a value.
 
 ### Effort and order
 
@@ -229,3 +235,4 @@ The counts on this page come from the CQL in `input/cql`, as extracted from the 
 * A library "uses" CQMCommon if it references one of CQMCommon's declarations through its alias, or calls one of CQMCommon's fluent functions without defining a local function of the same name.
 * Which library an ambiguous fluent call binds to was checked in the ELM the IG Publisher generates.
 * Call counts are occurrences in the CQL, excluding comments.
+
