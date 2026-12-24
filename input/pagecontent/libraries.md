@@ -20,13 +20,13 @@ The Measures column counts the measures that use each library, directly or throu
 
 ### Shared Libraries
 
-Grouped by publisher. Used by lists the measures that use each library, directly or through another library.
+Grouped by publisher. Used by lists the measures that use each library, directly or through another library. The version links to the library's CQL in the `round-2` branch on GitHub. Diff links to its changes from the Round 1 content in the [Round 2 pull request](https://github.com/cqframework/dqm-content-cms-2027/pull/70), for each library changed for the Round 2 common libraries (those with a `-proposed` version).
 
 {% include index-libraries-shared.xhtml %}
 
 ### Measure Libraries
 
-The primary library of each measure, by CMS identifier. The version links to the library's CQL in the `round-2` branch on GitHub, and Diff to its changes from the Round 1 content in the [Round 2 pull request](https://github.com/cqframework/dqm-content-cms-2027/pull/70).
+The primary library of each measure, by CMS identifier. The version and Diff links are as for the shared libraries, above.
 
 {% include index-libraries-measure.xhtml %}
 

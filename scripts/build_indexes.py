@@ -6,7 +6,8 @@ the index tables that input/pagecontent/measures.md and libraries.md include:
   input/includes/index-measures.xhtml           measures, by CMS ID (measures without one last)
   input/includes/index-test-measures.xhtml      measures that test the Common libraries
   input/includes/index-libraries-common.xhtml   infrastructure libraries usable by any measure
-  input/includes/index-libraries-shared.xhtml   developer libraries shared by several measures, by publisher
+  input/includes/index-libraries-shared.xhtml   developer libraries shared by several measures, by publisher,
+                                                with the same links as the measure library index
   input/includes/index-libraries-measure.xhtml  the primary library of each measure, by CMS ID, with its
                                                 version linked to its CQL on GitHub (BRANCH) and a link to
                                                 its diff in the Round 1 to Round 2 pull request (PULL)
@@ -41,8 +42,11 @@ def cql_link(name, text):
     return f'<a href="{REPO}/blob/{BRANCH}/input/cql/{name}.cql">{text}</a>'
 
 
-def diff_link(name):
+def diff_link(name, version):
+    # Only a library changed from its Round 1 content has a diff; each of those has a -proposed version.
     # GitHub anchors each file in a pull request's diff at diff-<SHA-256 of its path>
+    if not (version or '').endswith('-proposed'):
+        return '&#8212;'
     anchor = hashlib.sha256(f'input/cql/{name}.cql'.encode('utf-8')).hexdigest()
     return f'<a href="{REPO}/pull/{PULL}/files#diff-{anchor}">Diff</a>'
 
@@ -183,8 +187,9 @@ def build():
     for pub in sorted(by_publisher, key=str.lower):
         parts.append(f'<h4>{e(pub)}</h4>\n')
         parts.append(table(
-            ['Library', 'Version', 'Description', 'Used by'],
-            [[link('Library', n), version(libraries[n]), e(summary(libraries[n].get('description'))),
+            ['Library', 'Version', 'Diff', 'Description', 'Used by'],
+            [[link('Library', n), cql_link(n, version(libraries[n])), diff_link(n, libraries[n].get('version')),
+              e(summary(libraries[n].get('description'))),
               ', '.join(link('Measure', mid, label(mid)) for mid in sorted(used_by.get(n, []), key=order))
               or '&#8212;'] for n in sorted(by_publisher[pub], key=str.lower)]))
     files['index-libraries-shared.xhtml'] = '\n'.join(parts)
@@ -192,7 +197,8 @@ def build():
     files['index-libraries-measure.xhtml'] = table(
         ['CMS ID', 'Library', 'Version', 'Diff', 'Measure'],
         [[e(cid[mid]) or '&#8212;', link('Library', primary[mid]),
-          cql_link(primary[mid], version(libraries[primary[mid]])), diff_link(primary[mid]),
+          cql_link(primary[mid], version(libraries[primary[mid]])),
+          diff_link(primary[mid], libraries[primary[mid]].get('version')),
           link('Measure', mid, measures[mid].get('title') or mid)] for mid in real if primary[mid] in libraries])
     files['index-libraries-test.xhtml'] = table(
         ['Library', 'Version', 'Tests', 'Measure'],
