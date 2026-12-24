@@ -7,7 +7,9 @@ the index tables that input/pagecontent/measures.md and libraries.md include:
   input/includes/index-test-measures.xhtml      measures that test the Common libraries
   input/includes/index-libraries-common.xhtml   infrastructure libraries usable by any measure
   input/includes/index-libraries-shared.xhtml   developer libraries shared by several measures, by publisher
-  input/includes/index-libraries-measure.xhtml  the primary library of each measure, by CMS ID
+  input/includes/index-libraries-measure.xhtml  the primary library of each measure, by CMS ID, with its
+                                                version linked to its CQL on GitHub (BRANCH) and a link to
+                                                its diff in the Round 1 to Round 2 pull request (PULL)
   input/includes/index-libraries-test.xhtml     the primary libraries of the test measures
 
 A library is a Measure library if it is the primary library of a measure, a Test library if that
@@ -18,6 +20,7 @@ a Shared library otherwise. Run it after extracting measures or libraries:
   python scripts/build_indexes.py --check   exit 1 if any index is out of date
 """
 import argparse
+import hashlib
 import glob
 import html
 import json
@@ -26,6 +29,22 @@ import re
 import sys
 
 CMS_ID = 'https://madie.cms.gov/measure/cmsId'
+
+# The measure library index links each library's CQL in this branch, and its diff in the draft pull
+# request that shows the changes from the Round 1 content (main) to the Round 2 content (round-2)
+REPO = 'https://github.com/cqframework/dqm-content-cms-2027'
+BRANCH = 'round-2'
+PULL = 70
+
+
+def cql_link(name, text):
+    return f'<a href="{REPO}/blob/{BRANCH}/input/cql/{name}.cql">{text}</a>'
+
+
+def diff_link(name):
+    # GitHub anchors each file in a pull request's diff at diff-<SHA-256 of its path>
+    anchor = hashlib.sha256(f'input/cql/{name}.cql'.encode('utf-8')).hexdigest()
+    return f'<a href="{REPO}/pull/{PULL}/files#diff-{anchor}">Diff</a>'
 
 # Infrastructure libraries, usable by any measure
 COMMON = ['CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
@@ -171,8 +190,9 @@ def build():
     files['index-libraries-shared.xhtml'] = '\n'.join(parts)
 
     files['index-libraries-measure.xhtml'] = table(
-        ['CMS ID', 'Library', 'Version', 'Measure'],
-        [[e(cid[mid]) or '&#8212;', link('Library', primary[mid]), version(libraries[primary[mid]]),
+        ['CMS ID', 'Library', 'Version', 'Diff', 'Measure'],
+        [[e(cid[mid]) or '&#8212;', link('Library', primary[mid]),
+          cql_link(primary[mid], version(libraries[primary[mid]])), diff_link(primary[mid]),
           link('Measure', mid, measures[mid].get('title') or mid)] for mid in real if primary[mid] in libraries])
     files['index-libraries-test.xhtml'] = table(
         ['Library', 'Version', 'Tests', 'Measure'],

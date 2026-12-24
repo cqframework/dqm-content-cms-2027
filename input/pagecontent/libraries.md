@@ -26,7 +26,7 @@ Grouped by publisher. Used by lists the measures that use each library, directly
 
 ### Measure Libraries
 
-The primary library of each measure, by CMS identifier.
+The primary library of each measure, by CMS identifier. The version links to the library's CQL in the `round-2` branch on GitHub, and Diff to its changes from the Round 1 content in the [Round 2 pull request](https://github.com/cqframework/dqm-content-cms-2027/pull/70).
 
 {% include index-libraries-measure.xhtml %}
 
