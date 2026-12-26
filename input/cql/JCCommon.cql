@@ -39,14 +39,14 @@ define "NonElective Inpatient Enounter":
     where NonElectiveIPEncounter.status =  'finished'
 
 define "Non Elective Inpatient Encounter With Age":
-  (CQMElements."Hospitalization Encounters"(
+  // Round 2: each nonelective inpatient encounter with its ED and observation encounters, from CQMElements."Inpatient Hospitalization Encounters", in place of "Hospitalization Encounters" over all three encounter types with a filter on the type of the last encounter in each chain
+  (CQMElements."Inpatient Hospitalization Encounters"(
+    "NonElective Inpatient Enounter",
     CQMElements."Emergency Department Encounter"
       union CQMElements."Observation Encounter"
-      union "NonElective Inpatient Enounter"
   )) NonElectiveEncounter
-       where NonElectiveEncounter.type in CQMConcepts."Encounter Inpatient"
-        and AgeInYearsAt(date from start of NonElectiveEncounter.period ) >= 18
-         and NonElectiveEncounter.period ends during day of "Measurement Period"
+    where AgeInYearsAt(date from start of NonElectiveEncounter.period ) >= 18
+      and NonElectiveEncounter.period ends during day of "Measurement Period"
 
 
 define "Ischemic Stroke Encounter":
