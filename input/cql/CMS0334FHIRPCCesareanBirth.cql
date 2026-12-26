@@ -153,7 +153,8 @@ define "Encounter With Singleton Delivery":
             or ConditionEncDiagnosis.encounter.references ( DeliveryEncounter )
       )
 
-define fluent function lastGravida(TheEncounter Encounter):
+// Round 2: parameter typed USQualityCore.Encounter, since lastTimeOfDelivery() from PCMaternal takes one (an unqualified Encounter is the FHIR Encounter); CMS0334 didn't compile before (#21)
+define fluent function lastGravida(TheEncounter USQualityCore.Encounter):
   Last([USQualityCore.SimpleObservation: "[#] Pregnancies"] Gravida
       where Gravida.value is not null
         and Gravida.status in { 'final', 'amended', 'corrected' }
@@ -161,7 +162,8 @@ define fluent function lastGravida(TheEncounter Encounter):
       sort by effective.earliest()
   ).value as FHIR.integer
 
-define fluent function lastHistoryPretermBirth(TheEncounter Encounter):
+// Round 2: parameter typed USQualityCore.Encounter, since lastTimeOfDelivery() from PCMaternal takes one (an unqualified Encounter is the FHIR Encounter); CMS0334 didn't compile before (#21)
+define fluent function lastHistoryPretermBirth(TheEncounter USQualityCore.Encounter):
   Last([USQualityCore.SimpleObservation: "[#] Births.preterm"] PretermBirth
       where PretermBirth.effective.earliest() 42 weeks or less before TheEncounter.lastTimeOfDelivery()
         and PretermBirth.status in { 'final', 'amended', 'corrected' }
@@ -169,7 +171,8 @@ define fluent function lastHistoryPretermBirth(TheEncounter Encounter):
       sort by effective.earliest()
   ).value as FHIR.integer
 
-define fluent function lastHistoryTermBirth(TheEncounter Encounter):
+// Round 2: parameter typed USQualityCore.Encounter, since lastTimeOfDelivery() from PCMaternal takes one (an unqualified Encounter is the FHIR Encounter); CMS0334 didn't compile before (#21)
+define fluent function lastHistoryTermBirth(TheEncounter USQualityCore.Encounter):
   Last([USQualityCore.SimpleObservation: "[#] Births.term"] TermBirth
       where TermBirth.effective.earliest() 42 weeks or less before TheEncounter.lastTimeOfDelivery()
         and TermBirth.status in { 'final', 'amended', 'corrected' }
@@ -177,7 +180,8 @@ define fluent function lastHistoryTermBirth(TheEncounter Encounter):
       sort by effective.earliest()
   ).value as FHIR.integer
 
-define fluent function lastParity(TheEncounter Encounter):
+// Round 2: parameter typed USQualityCore.Encounter, since lastTimeOfDelivery() from PCMaternal takes one (an unqualified Encounter is the FHIR Encounter); CMS0334 didn't compile before (#21)
+define fluent function lastParity(TheEncounter USQualityCore.Encounter):
   Last([USQualityCore.SimpleObservation: "[#] Parity"] Parity
       where Parity.effective.earliest() 42 weeks or less before TheEncounter.lastTimeOfDelivery()
         and Parity.status in { 'final', 'amended', 'corrected' }
