@@ -13,9 +13,10 @@ CQMCommon is deprecated. In Round 2 this guide removed it and moved every librar
 | JCCommon, CMS0071, CMS0072 | JCCommon's `"Ischemic Stroke Encounter"` population is built with `CQMElements."Inpatient Hospitalization Encounters"`, over the nonelective inpatient encounters and the ED and observation encounters, in place of `"Hospitalization Encounters"` over all three filtered on the type of each group's last encounter ([below](#approach)). `hospitalizationWithObservation()` is `hospitalization()`, and CMS0072's `hospitalizationWithObservation().lengthInDays()` is `hospitalizationLengthOfStay()`. JCCommon's unused `fromDayOfStartOfHospitalizationToDayAfterAdmission()` takes a US Quality Core Encounter, and its duplicate definition in the export is removed |
 | CMS0871, CMS0832, CMS0986 | The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000), over the inpatient encounters and the ED and observation encounters, and `hospitalizationWithObservation()` is `hospitalization()`. That function keeps each inpatient encounter as the population member, with the encounters linked to it, so the measures' existing filters and episode selection don't change |
 | CMS0529, CMS0844 | Their `"Hospitalization Encounters"` grouping adds observation and outpatient surgery encounters to the inpatient and ED ones. The episode selection is unchanged (groups whose last encounter is inpatient). `hospitalizationWithObservationAndOutpatientSurgeryService()` is `hospitalization()`, its `lengthInDays()` is `hospitalizationLengthOfStay()`, and `edVisit()` is CQMElements' |
+| PCMaternal, CMS0334, CMS1028 | PCMaternal doesn't use CQMCommon, but its `hospitalizationWithEDOBTriageObservation()` used the same approach, so it is migrated too ([below](#pcmaternal-cms0334-and-cms1028)). Its drafted logic is enabled: `"Encounter With Age Range"` is built with `CQMElements."Inpatient Hospitalization Encounters"`, over the inpatient encounters and the ED, OB triage and observation encounters, and the helper, which keeps its name, is `hospitalization()`. Its own `Encounter Inpatient` and `Observation Services` value sets, the same as CQMConcepts', are no longer used and are removed. CMS1028 doesn't change. CMS0334's `lastGravida()`, `lastHistoryPretermBirth()`, `lastHistoryTermBirth()` and `lastParity()` take a US Quality Core Encounter, so that they can call PCMaternal's `lastTimeOfDelivery()`. CMS0334 now compiles, for the first time in this guide |
 {: .grid}
 
-The [local-helper measures](#measures-with-a-local-hospitalization-helper) and [PCMaternal](#pcmaternal-cms0334-and-cms1028) don't use CQMCommon, so this work doesn't change them. They do have proposed versions, from the other Round 2 library updates (below).
+The [local-helper measures](#measures-with-a-local-hospitalization-helper) don't use CQMCommon, so this work doesn't change them. They do have proposed versions, from the other Round 2 library updates (below).
 
 Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
 
@@ -38,6 +39,9 @@ Results can change where encounters overlap or are linked, as [below](#why-resul
 | CMS986FHIRMalnutritionScore | 1.0.003 | 1.1.000-proposed |
 | CMSFHIR0529HybridHospitalWideReadmission | 0.7.002 | 0.8.000-proposed |
 | CMSFHIR0844HybridHospitalWideMortality | 0.7.002 | 0.8.000-proposed |
+| PCMaternal | 5.33.000 | 5.34.000-proposed |
+| CMS0334FHIRPCCesareanBirth | 1.0.003 | 1.1.000-proposed |
+| CMS1028FHIRPCSevereOBComps | 1.0.005 | 1.1.000-proposed |
 {: .grid}
 
 ### Summary
@@ -154,6 +158,8 @@ The change stays inside PCMaternal: base `"Encounter With Age Range"` on this de
 {: .grid}
 
 **Resolve the testing issue first.** Every change on this page uses the same `"Hospitalization Encounters"` pattern, so whatever stopped it here may affect all of them. The function returns new Encounter instances as population members, which is the likeliest place for MADiE testing to have trouble. The Joint Commission publishes PCMaternal and also uses the pattern in JCCommon, so it may already know.
+
+**Round 2.** PCMaternal's draft is enabled, with `CQMElements."Inpatient Hospitalization Encounters"` in place of `"Hospitalization Encounters"` and the type filter, and CMS0334's compile errors are fixed ([above](#status)). The testing issue is still unknown, and no test cases were run for the change.
 
 ### Libraries that include CQMCommon without using it
 
