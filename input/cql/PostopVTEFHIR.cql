@@ -92,7 +92,8 @@ parameter "Measurement Period" Interval<DateTime>
 context Patient
 
 define "Encounters With Age 18 And Older":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterIP
+  // Round 2: each inpatient encounter with its ED and outpatient surgery encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Outpatient Surgery Encounter")) EncounterIP
     where EncounterIP.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of EncounterIP.period ) >= 18
       and EncounterIP.status = 'finished'
@@ -101,7 +102,8 @@ define "Encounters With Procedure With Anesthesia In The Operating Room":
   "Encounters With Age 18 And Older" AgeEncounter
     with ( ["USQualityCore.Procedure": "General and Neuraxial Anesthesia"] AnesthesiaProcedure
       where AnesthesiaProcedure.status = 'completed' ) CompletedAnesthesia
-      such that CompletedAnesthesia.performed.toInterval ( ) during AgeEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      such that CompletedAnesthesia.performed.toInterval ( ) during AgeEncounter.hospitalization ( )
         and exists ( AgeEncounter.location EncounterLocation
             where exists ( [Location] ProceduralLocation
                 where EncounterLocation.location.references ( ProceduralLocation )
@@ -153,7 +155,8 @@ define "Encounters With ECMO Procedure":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
     with ["USQualityCore.Procedure": "Extracorporeal Membrane Oxygenation"] ECMO
       such that ECMO.status = 'completed'
-        and ECMO.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and ECMO.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
 
 define "Encounters With Acute Brain Or Spinal Injury Or Hemorrhage Present On Admission":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
@@ -174,7 +177,8 @@ define "Encounters With Thrombectomy Before Or Same Day As Another Procedure":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
     with ["USQualityCore.Procedure": "Pulmonary Arterial Thrombectomy"] Thrombectomy
       such that Thrombectomy.status = 'completed'
-        and Thrombectomy.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and Thrombectomy.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
         and Thrombectomy.performed.toInterval ( ) starts on or before day of start of InpatientEncounter.firstProcedure ( ).performed.toInterval ( )
 
 define "Intracranial Or Spinal Surgery":
@@ -185,19 +189,24 @@ define "Intracranial Or Spinal Surgery Encounters With Discharge Less Than 5 Day
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
     with "Intracranial Or Spinal Surgery" BrainSpineSurgery
       such that BrainSpineSurgery.status = 'completed'
-        and BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-        and InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( ) ends less than 5 days after end of BrainSpineSurgery.performed.toInterval ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and InpatientEncounter.hospitalization ( ) ends less than 5 days after end of BrainSpineSurgery.performed.toInterval ( )
 
 define "Encounters With Length Of Stay Less Than 2 Days":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
-    where InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndEDLengthOfStay ( ) < 2
+    // Round 2: hospitalizationLengthOfStay() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndEDLengthOfStay() (#21, #69)
+    where InpatientEncounter.hospitalizationLengthOfStay ( ) < 2
 
 define "Intracranial Or Spinal Surgery Encounter":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
     with "Intracranial Or Spinal Surgery" BrainSpineSurgery
       such that BrainSpineSurgery.status = 'completed'
-        and BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-        and InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( ) ends more than 5 days after end of BrainSpineSurgery.performed.toInterval ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and InpatientEncounter.hospitalization ( ) ends more than 5 days after end of BrainSpineSurgery.performed.toInterval ( )
 
 define "Imaging Study for VTE":
   ["USQualityCore.LaboratoryResultObservation": "CT Angiography of Chest"] CT
@@ -208,7 +217,8 @@ define "Imaging Study for VTE":
 define "Encounters With PostOp Imaging Study Within 30 Days of Surgery":
   "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter
     with "Imaging Study for VTE" ImagingStudy
-      such that ImagingStudy.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      such that ImagingStudy.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
         and ImagingStudy.status in { 'final', 'amended', 'corrected' }
         and ImagingStudy.effective.toInterval ( ) starts 30 days or less after end of InpatientEncounter.firstProcedure ( ).performed.toInterval ( )
 
@@ -235,11 +245,13 @@ define "Apixaban Greater Than Or Equal To 10mg Daily":
     ["USQualityCore.MedicationAdministration": "Apixaban"] ApixabanMed
     where ApixabanMed.isCompleted ( )
       and ApixabanMed.isInpatient ( )
-      and ApixabanMed.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and ApixabanMed.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Apixaban"] SameDayApixaban
           where SameDayApixaban.isCompleted()
             and SameDayApixaban.isInpatient()
-            and SameDayApixaban.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+            and SameDayApixaban.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayApixaban.effective.toInterval() = date from start of ApixabanMed.effective.toInterval()
             and SameDayApixaban.administrationDose() is not null
           return all SameDayApixaban.administrationDose()
@@ -252,11 +264,13 @@ define "Dalteparin Greater Than Or Equal To 10,000 IU Daily":
     ["USQualityCore.MedicationAdministration": "Dalteparin Anticoagulant"] Dalteparin
     where Dalteparin.isCompleted ( )
       and Dalteparin.isInpatient ( )
-      and Dalteparin.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Dalteparin.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Dalteparin Anticoagulant"] SameDayDalteparin
           where SameDayDalteparin.isCompleted()
             and SameDayDalteparin.isInpatient()
-            and SameDayDalteparin.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+            and SameDayDalteparin.effective.toInterval() starts during EncounterIP.hospitalization()
             and SameDayDalteparin.dosage.dose.code.value = '[IU]'
             and date from start of SameDayDalteparin.effective.toInterval() = date from start of Dalteparin.effective.toInterval()
             and SameDayDalteparin.administrationDose() is not null
@@ -270,11 +284,13 @@ define "Enoxaparin Greater Than 80mg Daily":
     ["USQualityCore.MedicationAdministration": "Enoxaparin Anticoagulant"] Enoxaparin
     where Enoxaparin.isCompleted ( )
       and Enoxaparin.isInpatient ( )
-      and Enoxaparin.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Enoxaparin.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Enoxaparin Anticoagulant"] SameDayEnoxaparin
           where SameDayEnoxaparin.isCompleted()
             and SameDayEnoxaparin.isInpatient()
-            and SameDayEnoxaparin.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+            and SameDayEnoxaparin.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayEnoxaparin.effective.toInterval() = date from start of Enoxaparin.effective.toInterval()
             and SameDayEnoxaparin.administrationDose() is not null
           return all SameDayEnoxaparin.administrationDose()
@@ -287,11 +303,13 @@ define "Fondaparinux Greater Than Or Equal To 5mg Daily":
     ["USQualityCore.MedicationAdministration": "Fondaparinux Anticoagulant"] Fondaparinux
     where Fondaparinux.isCompleted ( )
       and Fondaparinux.isInpatient ( )
-      and Fondaparinux.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Fondaparinux.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Fondaparinux Anticoagulant"] SameDayFondaparinux
           where SameDayFondaparinux.isCompleted()
             and SameDayFondaparinux.isInpatient()
-            and SameDayFondaparinux.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+            and SameDayFondaparinux.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayFondaparinux.effective.toInterval() = date from start of Fondaparinux.effective.toInterval()
             and SameDayFondaparinux.administrationDose() is not null
           return all SameDayFondaparinux.administrationDose()
@@ -304,11 +322,13 @@ define "Rivaroxaban Greater Than Or Equal To 20 mg Daily":
     ["USQualityCore.MedicationAdministration": "Rivaroxaban Anticoagulant"] Rivaroxaban
     where Rivaroxaban.isCompleted ( )
       and Rivaroxaban.isInpatient ( )
-      and Rivaroxaban.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Rivaroxaban.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Rivaroxaban Anticoagulant"] SameDayRivaroxaban
           where SameDayRivaroxaban.isCompleted()
             and SameDayRivaroxaban.isInpatient()
-            and SameDayRivaroxaban.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+            and SameDayRivaroxaban.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayRivaroxaban.effective.toInterval() = date from start of Rivaroxaban.effective.toInterval()
             and SameDayRivaroxaban.administrationDose() is not null
           return all SameDayRivaroxaban.administrationDose()
@@ -320,8 +340,10 @@ define "Intracranial Or Spinal Surgery Encounters With PostOp Imaging Study Betw
     "Encounters With Procedure With Anesthesia In The Operating Room" InpatientEncounter,
     "Intracranial Or Spinal Surgery" BrainSpineSurgery,
     "Imaging Study for VTE" ImagingStudy
-    where BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and ImagingStudy.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+    where BrainSpineSurgery.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and ImagingStudy.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
       and ImagingStudy.status in { 'final', 'amended', 'corrected' }
       and ImagingStudy.effective during Interval[end of InpatientEncounter.firstProcedure ( ).performed.toInterval ( ) + 5 days, end of InpatientEncounter.firstProcedure ( ).performed.toInterval ( ) + 30 days]
     return InpatientEncounter
@@ -351,8 +373,10 @@ define "Encounters With PostOp Imaging Study And Non Heparin Therapeutic Anticoa
     "Encounters Without Intracranial Or Spinal Surgery With PostOp Imaging Study Within 30 Days After Surgery" QualifyingEncounter,
     "Imaging Study for VTE" ImagingStudy,
     "Non Heparin Therapeutic Medication Order" Anticoagulant
-    where ImagingStudy.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and Anticoagulant.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+    where ImagingStudy.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Anticoagulant.effective.toInterval ( ) during QualifyingEncounter.hospitalization ( )
       and Anticoagulant.effective.toInterval ( ) 24 hours or less after end of ImagingStudy.effective.toInterval ( )
     return QualifyingEncounter
 
@@ -381,8 +405,10 @@ define "Encounters With PostOp Imaging Study And IVC Filter Placement Without In
     ["USQualityCore.Procedure": "Inferior Vena Cava (IVC) Filter Placement"] IVCFilterPlacement
     where IVCFilterPlacement.status = 'completed'
       and ImagingStudy.status in { 'final', 'amended', 'corrected' }
-      and ImagingStudy.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and IVCFilterPlacement.performed.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and ImagingStudy.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and IVCFilterPlacement.performed.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
       and IVCFilterPlacement.performed.toInterval ( ) starts 24 hours or less after end of ImagingStudy.effective.toInterval ( )
     return QualifyingEncounter
 
@@ -417,8 +443,10 @@ define "Intracranial Or Spinal Surgery Encounters With PostOp Imaging Study And 
     "Intracranial Or Spinal Surgery Encounters With PostOp Imaging Study Between 5 And 30 Days After Surgery" BrainSpinalEncounter,
     "Imaging Study for VTE" ImagingStudy,
     "Non Heparin Therapeutic Medication Order" Anticoagulant
-    where ImagingStudy.effective.toInterval ( ) starts during BrainSpinalEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and Anticoagulant.effective.toInterval ( ) during BrainSpinalEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+    where ImagingStudy.effective.toInterval ( ) starts during BrainSpinalEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and Anticoagulant.effective.toInterval ( ) during BrainSpinalEncounter.hospitalization ( )
       and Anticoagulant.effective.toInterval ( ) 24 hours or less after end of ImagingStudy.effective.toInterval ( )
     return BrainSpinalEncounter
 
@@ -437,8 +465,10 @@ define "Intracranial Or Spinal Surgery Encounters With PostOp Imaging Study And 
     ["USQualityCore.Procedure": "Inferior Vena Cava (IVC) Filter Placement"] IVCFilterPlacement
     where IVCFilterPlacement.status = 'completed'
       and ImagingStudy.status in { 'final', 'amended', 'corrected' }
-      and ImagingStudy.effective.toInterval ( ) starts during BrainSpinalEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and IVCFilterPlacement.performed.toInterval ( ) during BrainSpinalEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and ImagingStudy.effective.toInterval ( ) starts during BrainSpinalEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and IVCFilterPlacement.performed.toInterval ( ) during BrainSpinalEncounter.hospitalization ( )
       and IVCFilterPlacement.performed.toInterval ( ) starts 24 hours or less after end of ImagingStudy.effective.toInterval ( )
     return BrainSpinalEncounter
 
@@ -486,14 +516,17 @@ define "Subsequent Encounters With VTE Within 30 Days PostOp":
   from
     "Subsequent Encounters With VTE Diagnosis And VTE Medication" SubsequentVTE,
     "Encounters With Procedure With Anesthesia In The Operating Room" IndexEncounter
-    let HospitalizationPeriod: IndexEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+    let HospitalizationPeriod: IndexEncounter.hospitalization ( )
     where SubsequentVTE.period starts after end of IndexEncounter.period
       and SubsequentVTE.period starts 30 days or less after end of IndexEncounter.firstProcedure ( ).performed.toInterval ( )
     return SubsequentVTE
 
 define "All Candidate Encounters":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterIP
-    let HospitalizationPeriod: EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+  // Round 2: each inpatient encounter with its ED and outpatient surgery encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Outpatient Surgery Encounter")) EncounterIP
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+    let HospitalizationPeriod: EncounterIP.hospitalization ( )
     where EncounterIP.period ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of EncounterIP.period) >= 18
       and EncounterIP.status = 'finished'
@@ -556,7 +589,8 @@ define "History of VTE":
   "Initial Population" EncounterIP
     with ["USQualityCore.ConditionProblemsHealthConcerns": "Personal history of other venous thrombosis and embolism"] PriorVTE
       such that ( start of PriorVTE.prevalencePeriod ( ) before start of EncounterIP.period
-          or start of PriorVTE.prevalencePeriod ( ) during EncounterIP.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+          or start of PriorVTE.prevalencePeriod ( ) during EncounterIP.hospitalization ( )
       )
         and ( PriorVTE.verificationStatus is null
             or not PriorVTE.isRefuted ( )
@@ -798,28 +832,18 @@ define "Risk Variable Vascular Surgery":
       procedureCode: VascularSurgery.code
     }
 
-define fluent function hospitalizationWithPriorOutpatientSurgeryAndED(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Outpatient Surgery Encounter" OPSurg
-          where start of OPSurg.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorOutpatientSurgeryAndED(), which grouped each inpatient encounter with prior ED and outpatient surgery encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)
 
 define fluent function administrationDose(theAdministration USQualityCore.MedicationAdministration):
   FHIRHelpers.ToQuantity ( theAdministration.dosage.dose as FHIR.Quantity )
 
-define fluent function hospitalizationWithPriorOutpatientSurgeryAndEDLengthOfStay(QualifyingEncounter USQualityCore.Encounter):
-  QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( ).lengthInDays ( )
+// Round 2: removed the local hospitalizationWithPriorOutpatientSurgeryAndEDLengthOfStay(); its calls are hospitalizationLengthOfStay() from CQMElements (#21, #69)
 
 define fluent function firstProcedure(QualifyingEncounter USQualityCore.Encounter):
   First(["USQualityCore.Procedure": "General and Neuraxial Anesthesia"] FirstProc
       where FirstProc.status = 'completed'
-        and FirstProc.performed.toInterval() starts during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+        and FirstProc.performed.toInterval() starts during QualifyingEncounter.hospitalization()
       sort by start of performed.toInterval()
   )
 
@@ -828,8 +852,10 @@ define fluent function antiFactorXaAssayHeparinMonitoringTests(QualifyingEncount
     ["USQualityCore.MedicationAdministration": "Heparin"] HeparinMedication,
     ["USQualityCore.LaboratoryResultObservation": "Anti Factor Xa Assay"] AntiFXaHepMonitoringTest
     where AntiFXaHepMonitoringTest.effective.toInterval ( ) 35 hours or less after start of HeparinMedication.effective.toInterval ( )
-      and AntiFXaHepMonitoringTest.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and HeparinMedication.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and AntiFXaHepMonitoringTest.effective.toInterval ( ) during QualifyingEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and HeparinMedication.effective.toInterval ( ) during QualifyingEncounter.hospitalization ( )
     return AntiFXaHepMonitoringTest
 
 define fluent function aPTTHeparinMonitoringTests(QualifyingEncounter USQualityCore.Encounter):
@@ -837,8 +863,10 @@ define fluent function aPTTHeparinMonitoringTests(QualifyingEncounter USQualityC
     ["USQualityCore.MedicationAdministration": "Heparin"] HeparinMedication,
     ["USQualityCore.LaboratoryResultObservation": "aPTT Tests"] aPTTHepMonitoringTest
     where aPTTHepMonitoringTest.effective.toInterval ( ) 35 hours or less after start of HeparinMedication.effective.toInterval ( )
-      and aPTTHepMonitoringTest.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
-      and HeparinMedication.effective.toInterval ( ) during QualifyingEncounter.hospitalizationWithPriorOutpatientSurgeryAndED ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and aPTTHepMonitoringTest.effective.toInterval ( ) during QualifyingEncounter.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorOutpatientSurgeryAndED() (#21, #69)
+      and HeparinMedication.effective.toInterval ( ) during QualifyingEncounter.hospitalization ( )
     return aPTTHepMonitoringTest
 
 define fluent function encountersDiagnosis(theEncounter USQualityCore.Encounter):
