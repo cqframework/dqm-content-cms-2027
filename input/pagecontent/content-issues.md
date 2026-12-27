@@ -12,7 +12,6 @@ With the workarounds below, nothing here stops this guide from building. Each QA
 
 Most of the issues affect validation, rendering or metadata. These affect what a measure computes or whether it runs, so they come first:
 
-* **CMS0136 and CMS0334 don't compile** ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)). They use functions that the shared library versions in this guide no longer have, so they have no ELM in this guide.
 * **CMS0074's three stratifiers all select the whole initial population** ([#32](https://github.com/cqframework/dqm-content-cms-2027/issues/32)).
 * **CMS0125 identifies right mastectomies by the SNOMED code for "Right"** ([#38](https://github.com/cqframework/dqm-content-cms-2027/issues/38)), so it misses those recorded with the right breast as their body site.
 * **CMS0646 and CMS1339 use inactive SNOMED CT codes** ([#48](https://github.com/cqframework/dqm-content-cms-2027/issues/48)), which current data won't contain.
@@ -58,9 +57,9 @@ MADiE also exports a measure without copyright text as a `copyright` with only a
 
 These are in the content of particular measures, and their developers fix them in MADiE.
 
-* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 54 measures include an older version of one or more. The extraction script updates the includes so the measures compile. CMS0334 still doesn't compile after the update: it calls PCMaternal 5.33.000's fluent functions on FHIR Encounters, but those functions now take US Quality Core Encounters.
+* **[#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) Older shared library versions.** This guide keeps one version of each library, and 54 measures include an older version of one or more. The extraction script updates the includes so the measures compile.
 
-  CMS0136 didn't compile either, because it used functions that CQMCommon 5.2.000 removed. It compiles now that this guide has moved it off CQMCommon (Round 2), along with the other measures that used CQMCommon; see the [CQMCommon Migration Assessment](cqmcommon-migration.html).
+  Two measures still didn't compile after the update, and both compile now (Round 2); see the [CQMCommon Migration Assessment](cqmcommon-migration.html). CMS0136 used functions that CQMCommon 5.2.000 removed, and compiles now that this guide has moved it off CQMCommon, along with the other measures that used CQMCommon. CMS0334 called PCMaternal 5.33.000's fluent functions from its own functions on FHIR Encounters, but PCMaternal's functions now take US Quality Core Encounters. Its functions now take US Quality Core Encounters too, as part of moving PCMaternal to CQMElements' hospitalization logic.
 
   Each measure should be updated in MADiE to the current library versions, and moved off CQMCommon in the same way.
 * **[#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24) Value sets the terminology server lacks.** Nine value sets used by six measures aren't on tx.fhir.org, so the build doesn't expand or validate them. Eight of them exist in VSAC only as drafts. The testing manifests, which include drafts, pin them at `draft`, and they're expanded for testing. The ninth (`2.16.840.1.113762.1.4.1190.63`) isn't in VSAC at all. One of them, NHSNHOB's "Bacterial and Fungal Blood Culture Tests", has an old expansion in this guide, so the build doesn't report it. The developers should confirm that the value sets will be published, and VSAC should publish them.
