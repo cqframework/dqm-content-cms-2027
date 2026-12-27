@@ -35,6 +35,8 @@ Grouped by publisher. Used by lists the measures that use each library, directly
 
 The primary library of each measure, by CMS identifier.
 
+**Round 2 hospitalization logic.** Seven measures had a local `hospitalizationWithPriorEDAndObservation()`, which grouped each inpatient encounter with the ED and observation encounters that started before it, again on every call: CMS0506, CMS0816, CMS0819, CMS0826, CMS0877, CMS1336 (TobaccoCessationFHIR) and CMS1017. Each now builds its inpatient population once with `CQMElements."Inpatient Hospitalization Encounters"`, as the shared libraries above do, uses CQMElements' `hospitalization()` in place of the helper, and no longer has the helper ([CQMCommon Migration Assessment](cqmcommon-migration.html#measures-with-a-local-hospitalization-helper)). CMS0871, CMS0832 and CMS0986 build their populations the same way, in their move off CQMCommon.
+
 {% include index-libraries-measure.xhtml %}
 
 ### Test Libraries
