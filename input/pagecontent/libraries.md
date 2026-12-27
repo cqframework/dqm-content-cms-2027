@@ -24,6 +24,11 @@ In the indexes below, the version links to the library's CQL in the `round-2` br
 
 Grouped by publisher. Used by lists the measures that use each library, directly or through another library. Only the libraries changed for the Round 2 common libraries, those with a `-proposed` version, have a diff.
 
+**Round 2 hospitalization logic.** Two shared libraries build their encounter populations with `CQMElements."Inpatient Hospitalization Encounters"`, which keeps each inpatient encounter as the population member, with its linked encounters, so that CQMElements' `hospitalization()` can be used ([CQMCommon Migration Assessment](cqmcommon-migration.html#status)):
+
+* **JCCommon** (CMS0071 and CMS0072): `"Ischemic Stroke Encounter"` comes from the nonelective inpatient encounters with their ED and observation encounters, in place of `"Hospitalization Encounters"` over all three with a filter on the type of each group's last encounter.
+* **PCMaternal** (CMS0334 and CMS1028): its drafted logic is enabled. The delivery encounters come from the inpatient encounters with their ED, OB triage and observation encounters, and `hospitalizationWithEDOBTriageObservation()` is `hospitalization()`, in place of linking at most one observation and one ED or OB triage visit from raw retrieves. CMS0334 now compiles, for the first time in this guide.
+
 {% include index-libraries-shared.xhtml %}
 
 ### Measure Libraries
