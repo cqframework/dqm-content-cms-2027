@@ -56,7 +56,8 @@ define "Denominator":
   "Initial Population"
 
 define "Inpatient Encounter With Age Greater Than Or Equal To 18":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientHospitalEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientHospitalEncounter
     where InpatientHospitalEncounter.status = 'finished'
       and InpatientHospitalEncounter.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of InpatientHospitalEncounter.period ) >= 18
@@ -139,7 +140,8 @@ define "Denominator Exclusion":
       )
       or exists ( InpatientEncounter.treatmentForOpioidUseDisorders ( ) )
       or exists ( "Intervention Palliative Or Hospice Care" PalliativeOrHospiceCare
-          where Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          where Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalization ( )
       )
       or ( InpatientEncounter.hospitalization.dischargeDisposition in "Discharge To Acute Care Facility"
           or InpatientEncounter.hospitalization.dischargeDisposition ~ "Discharge to home for hospice care (procedure)"
@@ -162,7 +164,8 @@ define fluent function treatmentForOpioidUseDisorders(encounter USQualityCore.En
         with ["USQualityCore.Procedure": "Opioid Medication Assisted Treatment (MAT)"] MAT
           such that MedicationOrderTreatment.authoredOn during day of MAT.performed.toInterval ( )
             and MAT.performed.toInterval ( ) overlaps encounter.period
-            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalization ( )
             and MAT.status in { 'completed', 'in-progress' }
     )
     union ( "Active Medications For Opioid Use Disorder" MedicationActiveTreatment
@@ -178,7 +181,8 @@ define fluent function treatmentForOpioidUseDisorders(encounter USQualityCore.En
         with ["USQualityCore.ConditionProblemsHealthConcerns": "Opioid Use Disorder"] OUD
           such that MedicationOrderTreatment.authoredOn during day of OUD.prevalencePeriod ( )
             and OUD.prevalencePeriod ( ) overlaps encounter.period
-            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalization ( )
             and OUD.isVerified ( )
     )
 
@@ -217,14 +221,4 @@ define "SDE Race":
 define "SDE Sex":
   SDE."SDE Sex"
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

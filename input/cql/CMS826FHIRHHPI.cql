@@ -78,7 +78,8 @@ define "Numerator":
     union "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury"
 
 define "Encounter With Age 18 And Older":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status = 'finished'
       and InpatientEncounter.period ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of InpatientEncounter.period) >= 18
@@ -116,7 +117,8 @@ define "Encounter With Deep Tissue Pressure Injury POA By Indicator":
 
 define "Encounter With Deep Tissue Pressure Injury POA By Skin Exam Within First 72 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Deep Tissue Pressure Injury" SkinExam
       such that SkinExam.effective.toInterval ( ) starts 72 hours or less on or after start of hospitalizationPeriod
 
@@ -154,7 +156,8 @@ define "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury Not POA 
 
 define "Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Skin Exam Within 24 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable" SkinExam
       such that SkinExam.effective.toInterval ( ) starts 24 hours or less on or after start of hospitalizationPeriod
 
@@ -177,13 +180,15 @@ define "Encounter With New Deep Tissue Pressure Injury Not POA By Indicator":
 
 define "Encounter With New Deep Tissue Pressure Injury By Skin Exam After First 72 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Deep Tissue Pressure Injury" SkinExam
       such that SkinExam.effective.toInterval ( ) starts more than 72 hours after start of hospitalizationPeriod
 
 define "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury By Skin Exam After First 24 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable" SkinExam
       such that SkinExam.effective.toInterval ( ) starts more than 24 hours after start of hospitalizationPeriod
 
@@ -223,14 +228,4 @@ define "Skin Exams With Deep Tissue Pressure Injury":
   "Clinical Skin Exams With Deep Tissue Pressure Injury"
     union "Simple Skin Exams With Deep Tissue Pressure Injury"
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

@@ -59,7 +59,8 @@ define "Non Enteral Opioid Antagonist Administration":
       and AntagonistGiven.isInpatient ( )
 
 define "Qualifying Encounter":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status = 'finished'
       and InpatientEncounter.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of InpatientEncounter.period ) >= 18
@@ -95,7 +96,8 @@ define "SDE Pruritus With Neuraxial Anesthesia":
     "Numerator" InpatientHospitalization,
     ["USQualityCore.Procedure": "Neuraxial Anesthesia"] NeuraxialProcedure,
     [FHIR.Condition: "Pruritus"] PruritusDiagnosis
-    let HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let HospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     where ( PruritusDiagnosis.prevalenceInterval ( ) starts during HospitalizationPeriod
         or ( ( PruritusDiagnosis.encounter.references ( InpatientHospitalization )
               or PruritusDiagnosis.recordedDate during HospitalizationPeriod
@@ -114,7 +116,8 @@ define "SDE Pruritus With Neuraxial Anesthesia":
 define "Encounter With Opioid Administration Outside Of Operating Room":
   "Qualifying Encounter" InpatientHospitalization
     with "Opioid Administration" OpioidGiven
-      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )
         and not exists ( InpatientHospitalization.location EncounterLocation
             with [Location] ProceduralLocation
               such that EncounterLocation.location.references ( ProceduralLocation )
@@ -130,7 +133,8 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration":
     "Opioid Administration" OpioidGiven,
     "Denominator" InpatientHospitalization
     let OpioidGivenTime: OpioidGiven.effective.toInterval ( ),
-    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    HospitalizationPeriod: InpatientHospitalization.hospitalization ( ),
     NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )
     where NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod
       and OpioidGivenTime starts during HospitalizationPeriod
@@ -145,17 +149,7 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration":
       )
     return InpatientHospitalization
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)
 
 define function Period(start System.DateTime, 
 end System.DateTime, endClosed System.Boolean):

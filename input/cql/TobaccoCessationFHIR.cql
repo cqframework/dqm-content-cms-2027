@@ -47,7 +47,8 @@ parameter "Measurement Period" Interval<DateTime>
 context Patient
 
 define "Inpatient Encounters With Age Greater Than Or Equal To 12":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientHospitalEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientHospitalEncounter
     where InpatientHospitalEncounter.status = 'finished'
       and InpatientHospitalEncounter.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of InpatientHospitalEncounter.period ) >= 12
@@ -59,13 +60,15 @@ define "Encounters With Tobacco Use Screening":
 define "Encounters With Tobacco Use Screening Non User Result":
   ( "Denominator 1" InpatientEncounter
       with ["USCore.SmokingStatusProfile"] SmokingScreen
-        such that SmokingScreen.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        such that SmokingScreen.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
           and SmokingScreen.status in { 'final', 'amended', 'corrected' }
           and ( SmokingScreen.value as FHIR.CodeableConcept ) in "Tobacco Non User"
   )
     union ( "Denominator 1" InpatientEncounter
         with ["USQualityCore.ObservationScreeningAssessment": "Tobacco Use Screening"] TobaccoScreen
-          such that TobaccoScreen.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          such that TobaccoScreen.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
             and TobaccoScreen.status in { 'final', 'amended', 'corrected' }
             and ( ( TobaccoScreen.value as FHIR.CodeableConcept ) in "Tobacco Non User"
                 or TobaccoScreen.value ~ "No (qualifier value)"
@@ -75,13 +78,15 @@ define "Encounters With Tobacco Use Screening Non User Result":
 define "Encounters With Tobacco Use Screening User Result":
   ( "Denominator 1" InpatientEncounter
       with ["USCore.SmokingStatusProfile"] SmokingScreen
-        such that SmokingScreen.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        such that SmokingScreen.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
           and SmokingScreen.status in { 'final', 'amended', 'corrected' }
           and ( SmokingScreen.value as FHIR.CodeableConcept ) in "Tobacco User"
   )
     union ( "Denominator 1" InpatientEncounter
         with ["USQualityCore.ObservationScreeningAssessment": "Tobacco Use Screening"] TobaccoScreen
-          such that TobaccoScreen.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          such that TobaccoScreen.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
             and TobaccoScreen.status in { 'final', 'amended', 'corrected' }
             and ( ( TobaccoScreen.value as FHIR.CodeableConcept ) in "Tobacco User"
                 or TobaccoScreen.value ~ "Yes (qualifier value)"
@@ -96,14 +101,16 @@ define "Encounters With Identified Tobacco User And Tobacco Cessation Interventi
 define "Encounters Where 12 To 17 Years Of Age With Tobacco User Result And Received Cessation Intervention":
   "Denominator 2" InpatientEncounter
     with ["USQualityCore.Procedure": "Tobacco Use Cessation Counseling"] TobaccoCessationProcedure
-      such that TobaccoCessationProcedure.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that TobaccoCessationProcedure.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
         and TobaccoCessationProcedure.status ~ 'completed'
         and AgeInYearsAt(date from start of InpatientEncounter.period) in Interval[12, 17]
 
 define "Encounters Where 18 Or Older Years Of Age With Tobacco User Result And Received Cessation Intervention":
   "Denominator 2" InpatientEncounter
     with ["USQualityCore.Procedure": "Tobacco Use Cessation Counseling"] TobaccoCessationProcedure
-      such that TobaccoCessationProcedure.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that TobaccoCessationProcedure.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
         and TobaccoCessationProcedure.status ~ 'completed'
         and AgeInYearsAt(date from start of InpatientEncounter.period) >= 18
 
@@ -120,7 +127,8 @@ define "Encounters Where 18 Or Older Years Of Age With Tobacco User Result And R
     union ( "Encounters Where 18 Or Older Years Of Age With Tobacco User Result And Received Cessation Intervention" TobaccoCessationEncounter
         with ["USQualityCore.MedicationAdministration": "Tobacco Use Cessation Pharmacotherapy"] CessationMedicationAdmin
           such that CessationMedicationAdmin.status = 'completed'
-            and CessationMedicationAdmin.effective.toInterval ( ) starts during TobaccoCessationEncounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and CessationMedicationAdmin.effective.toInterval ( ) starts during TobaccoCessationEncounter.hospitalization ( )
     )
 
 define "Encounters Where 18 Or Older Years Of Age With Tobacco User Result And Received Cessation Intervention Without Medication":
@@ -149,12 +157,14 @@ define "Encounters With Intervention Hospice Or Palliative Care":
       union ( ["USQualityCore.Procedure": "Palliative or Hospice Care"] PalliativeOrHospiceCarePerformed
           where PalliativeOrHospiceCarePerformed.status in { 'completed', 'in-progress' }
       ) ) PalliativeOrHospiceCare
-      such that ( Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( ) )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that ( Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalization ( ) )
 
 define "Encounters With Pack Years Screening":
   ( "Denominator 3" InpatientEncounter
       with ["USQualityCore.ObservationScreeningAssessment": "Smoking Status Pack Years SCT"] PackYrScreen
-        such that PackYrScreen.effective.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        such that PackYrScreen.effective.toInterval ( ) during InpatientEncounter.hospitalization ( )
           and PackYrScreen.status in { 'final', 'amended', 'corrected' }
           and ( PackYrScreen.value as Quantity ).value is not null
   )
@@ -165,8 +175,10 @@ define "Encounters With Pack Years Screening":
         let PacksPerDayTime: PacksPerDay.effective.toInterval ( ),
         SmokingDurationTime: SmokingDuration.effective.toInterval ( ),
         PackYears: ( PacksPerDay.value as Quantity ).value * ( SmokingDuration.value as Quantity ).value
-        where PacksPerDayTime during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
-          and SmokingDurationTime during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        where PacksPerDayTime during InpatientEncounter.hospitalization ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          and SmokingDurationTime during InpatientEncounter.hospitalization ( )
           and PacksPerDayTime same day as SmokingDurationTime
           and PackYears is not null
         return InpatientEncounter
@@ -187,13 +199,15 @@ define "Smoking Duration In Years":
 define "Encounters With Current Or Former Cigarette Smoker Result":
   ( "Encounters With Tobacco Use Screening" EncounterWithScreen
       with ["USCore.SmokingStatusProfile"] SmokingScreen
-        such that SmokingScreen.effective.toInterval ( ) during EncounterWithScreen.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        such that SmokingScreen.effective.toInterval ( ) during EncounterWithScreen.hospitalization ( )
           and SmokingScreen.status in { 'final', 'amended', 'corrected' }
           and ( SmokingScreen.value as FHIR.CodeableConcept ) in "Current Or Former Cigarette Smoker"
   )
     union ( "Encounters With Tobacco Use Screening" EncounterWithScreen
         with ["USQualityCore.ObservationScreeningAssessment": "Tobacco Use Screening"] TobaccoScreen
-          such that TobaccoScreen.effective.toInterval ( ) during EncounterWithScreen.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          such that TobaccoScreen.effective.toInterval ( ) during EncounterWithScreen.hospitalization ( )
             and TobaccoScreen.status in { 'final', 'amended', 'corrected' }
             and ( TobaccoScreen.value as FHIR.CodeableConcept ) in "Current Or Former Cigarette Smoker"
     )
@@ -240,14 +254,4 @@ define "SDE Race":
 define "SDE Sex":
   SDE."SDE Sex"
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

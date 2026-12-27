@@ -74,12 +74,14 @@ context Patient
 define "Stratification 1":
   "Denominator" InpatientEncounter
     with "Therapeutic Anticoagulants Medication" Anticoagulants
-      such that Anticoagulants.effective.toInterval ( ) starts during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that Anticoagulants.effective.toInterval ( ) starts during InpatientEncounter.hospitalization ( )
 
 define "Stratification 2":
   "Denominator" InpatientEncounter
     without "Therapeutic Anticoagulants Medication" Anticoagulants
-      such that Anticoagulants.effective.toInterval ( ) starts during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that Anticoagulants.effective.toInterval ( ) starts during InpatientEncounter.hospitalization ( )
 
 define "Therapeutic Anticoagulants Medication":
   "Enoxaparin Greater Than 80mg Daily"
@@ -96,11 +98,13 @@ define "Apixaban Greater Than Or Equal To 10mg Daily":
     ["USQualityCore.MedicationAdministration": "Apixaban"] ApixabanMed
     where ApixabanMed.isCompleted ( )
       and ApixabanMed.isInpatient ( )
-      and ApixabanMed.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and ApixabanMed.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Apixaban"] SameDayApixaban
           where SameDayApixaban.isCompleted()
             and SameDayApixaban.isInpatient()
-            and SameDayApixaban.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayApixaban.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayApixaban.effective.toInterval() = date from start of ApixabanMed.effective.toInterval()
             and SameDayApixaban.administrationDose() is not null
           return all SameDayApixaban.administrationDose()
@@ -113,11 +117,13 @@ define "Dalteparin Greater Than Or Equal To 10,000 IU Daily":
     ["USQualityCore.MedicationAdministration": "Dalteparin Anticoagulant"] Dalteparin
     where Dalteparin.isCompleted ( )
       and Dalteparin.isInpatient ( )
-      and Dalteparin.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Dalteparin.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Dalteparin Anticoagulant"] SameDayDalteparin
           where SameDayDalteparin.isCompleted()
             and SameDayDalteparin.isInpatient()
-            and SameDayDalteparin.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayDalteparin.effective.toInterval() starts during EncounterIP.hospitalization()
             and SameDayDalteparin.dosage.dose.code.value = '[IU]'
             and date from start of SameDayDalteparin.effective.toInterval() = date from start of Dalteparin.effective.toInterval()
             and SameDayDalteparin.administrationDose() is not null
@@ -131,11 +137,13 @@ define "Enoxaparin Greater Than 80mg Daily":
     ["USQualityCore.MedicationAdministration": "Enoxaparin Anticoagulant"] Enoxaparin
     where Enoxaparin.isCompleted ( )
       and Enoxaparin.isInpatient ( )
-      and Enoxaparin.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Enoxaparin.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Enoxaparin Anticoagulant"] SameDayEnoxaparin
           where SameDayEnoxaparin.isCompleted()
             and SameDayEnoxaparin.isInpatient()
-            and SameDayEnoxaparin.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayEnoxaparin.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayEnoxaparin.effective.toInterval() = date from start of Enoxaparin.effective.toInterval()
             and SameDayEnoxaparin.administrationDose() is not null
           return all SameDayEnoxaparin.administrationDose()
@@ -148,11 +156,13 @@ define "Fondaparinux Greater Than Or Equal To 5mg Daily":
     ["USQualityCore.MedicationAdministration": "Fondaparinux Anticoagulant"] Fondaparinux
     where Fondaparinux.isCompleted ( )
       and Fondaparinux.isInpatient ( )
-      and Fondaparinux.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Fondaparinux.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Fondaparinux Anticoagulant"] SameDayFondaparinux
           where SameDayFondaparinux.isCompleted()
             and SameDayFondaparinux.isInpatient()
-            and SameDayFondaparinux.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayFondaparinux.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayFondaparinux.effective.toInterval() = date from start of Fondaparinux.effective.toInterval()
             and SameDayFondaparinux.administrationDose() is not null
           return all SameDayFondaparinux.administrationDose()
@@ -165,11 +175,13 @@ define "Rivaroxaban Greater Than Or Equal To 20 mg Daily":
     ["USQualityCore.MedicationAdministration": "Rivaroxaban Anticoagulant"] Rivaroxaban
     where Rivaroxaban.isCompleted ( )
       and Rivaroxaban.isInpatient ( )
-      and Rivaroxaban.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Rivaroxaban.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Sum(["USQualityCore.MedicationAdministration": "Rivaroxaban Anticoagulant"] SameDayRivaroxaban
           where SameDayRivaroxaban.isCompleted()
             and SameDayRivaroxaban.isInpatient()
-            and SameDayRivaroxaban.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayRivaroxaban.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayRivaroxaban.effective.toInterval() = date from start of Rivaroxaban.effective.toInterval()
             and SameDayRivaroxaban.administrationDose() is not null
           return all SameDayRivaroxaban.administrationDose()
@@ -192,11 +204,13 @@ define "Warfarin Administered At Least Twice Daily":
     ["USQualityCore.MedicationAdministration": "Warfarin Sodium 1 MG Oral Tablet"] Warfarin
     where Warfarin.isCompleted ( )
       and Warfarin.isInpatient ( )
-      and Warfarin.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Warfarin.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Count(["USQualityCore.MedicationAdministration": "Warfarin Sodium 1 MG Oral Tablet"] SameDayWarfarin
           where SameDayWarfarin.isCompleted()
             and SameDayWarfarin.isInpatient()
-            and SameDayWarfarin.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayWarfarin.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayWarfarin.effective.toInterval() = date from start of Warfarin.effective.toInterval()
       ) >= 2
     return Warfarin
@@ -207,11 +221,13 @@ define "Dabigatran Administered At Least Twice Daily":
     ["USQualityCore.MedicationAdministration": "dabigatran etexilate 150 MG Oral Capsule"] Dabigatran
     where Dabigatran.isCompleted ( )
       and Dabigatran.isInpatient ( )
-      and Dabigatran.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and Dabigatran.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Count(["USQualityCore.MedicationAdministration": "dabigatran etexilate 150 MG Oral Capsule"] SameDayDabigatran
           where SameDayDabigatran.isCompleted()
             and SameDayDabigatran.isInpatient()
-            and SameDayDabigatran.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayDabigatran.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayDabigatran.effective.toInterval() = date from start of Dabigatran.effective.toInterval()
       ) >= 2
     return Dabigatran
@@ -222,11 +238,13 @@ define "Apixaban Pack Administered At Least Twice Daily":
     ["USQualityCore.MedicationAdministration": "{74 (apixaban 5 MG Oral Tablet) } Pack"] ApixabanPack
     where ApixabanPack.isCompleted ( )
       and ApixabanPack.isInpatient ( )
-      and ApixabanPack.effective.toInterval ( ) starts during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and ApixabanPack.effective.toInterval ( ) starts during EncounterIP.hospitalization ( )
       and Count(["USQualityCore.MedicationAdministration": "{74 (apixaban 5 MG Oral Tablet) } Pack"] SameDayApixabanPack
           where SameDayApixabanPack.isCompleted()
             and SameDayApixabanPack.isInpatient()
-            and SameDayApixabanPack.effective.toInterval() starts during EncounterIP.hospitalizationWithPriorEDAndObservation()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and SameDayApixabanPack.effective.toInterval() starts during EncounterIP.hospitalization()
             and date from start of SameDayApixabanPack.effective.toInterval() = date from start of ApixabanPack.effective.toInterval()
       ) >= 2
     return ApixabanPack
@@ -249,7 +267,8 @@ define "Denominator Exclusions":
 
 define "Encounter With A Critical Site Bleeding Diagnosis Which Was Not POA":
   "Denominator" InpatientEncounter
-    let HospPeriod: InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let HospPeriod: InpatientEncounter.hospitalization ( )
     where exists ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis
         where ClaimDiagnosis.isRelatedTo ( InpatientEncounter )
           and ClaimDiagnosis.diagnosis in "Bleeding at Critical Site"
@@ -270,7 +289,8 @@ define "Encounter With A Critical Site Bleeding Diagnosis Which Was Not POA":
 define "Encounter With Anticoagulant Medication":
   "Qualifying Encounter" InpatientHospitalization
     with "Anticoagulant Medication" Anticoagulants
-      such that Anticoagulants.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that Anticoagulants.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )
 
 define "Encounter With Anticoagulant Medication And With Obstetrical Condition":
   "Denominator" InpatientWithMed
@@ -285,7 +305,8 @@ define "Encounter With Anticoagulant Medication And With Obstetrical Condition":
 
 define "Encounter With Anticoagulant Medication And With Duration Of Less Than 2 Days":
   "Denominator" EncounterIP
-    where duration in hours of EncounterIP.hospitalizationWithPriorEDAndObservation ( ) < 48
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    where duration in hours of EncounterIP.hospitalization ( ) < 48
 
 define "Encounter With Blood Transfusion Indicative Of Bleeding Event Within 5 Days Of Anticoagulation Medication":
   from
@@ -294,7 +315,8 @@ define "Encounter With Blood Transfusion Indicative Of Bleeding Event Within 5 D
     "Anticoagulant Medication" AnticoagulantMedication
     let AnticoagTime: AnticoagulantMedication.effective.toInterval ( ),
     BloodTransTime: BloodTransfusion.performed.toInterval ( ),
-    HospPeriod: InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    HospPeriod: InpatientEncounter.hospitalization ( )
     where BloodTransfusion.status = 'completed'
       and BloodTransTime during Interval[start of HospPeriod + 48 hours, end of HospPeriod]
       and BloodTransTime ends 120 hours or less after end of AnticoagTime
@@ -330,17 +352,20 @@ define "Encounter With Dialysis Procedure":
   "Denominator" InpatientEncounter
     with ["USQualityCore.Procedure": "Hospital Based Dialysis Services"] Dialysis
       such that Dialysis.status = 'completed'
-        and Dialysis.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        and Dialysis.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
 
 define "Encounter With ECMO Procedure":
   "Denominator" InpatientEncounter
     with ["USQualityCore.Procedure": "Extracorporeal Membrane Oxygenation"] ECMO
       such that ECMO.status = 'completed'
-        and ECMO.performed.toInterval ( ) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        and ECMO.performed.toInterval ( ) during InpatientEncounter.hospitalization ( )
 
 define "Encounter With Non Critical Site Bleeding Diagnosis Which Was Not POA":
   "Denominator" InpatientEncounter
-    let HospPeriod: InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let HospPeriod: InpatientEncounter.hospitalization ( )
     where exists ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis
         where ClaimDiagnosis.isRelatedTo ( InpatientEncounter )
           and ClaimDiagnosis.diagnosis in "Bleeding at Non Critical Site"
@@ -366,7 +391,8 @@ define "Numerator":
     union "Encounter With One Bleeding Event Factor With A Non Critical Site Bleeding Diagnosis Which Was Not POA"
 
 define "Qualifying Encounter":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterIP
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) EncounterIP
     where EncounterIP.status = 'finished'
       and EncounterIP.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of EncounterIP.period ) >= 18
@@ -399,7 +425,8 @@ define "Encounter With Decrease Of 3 g dL Between Hemoglobin Lab Tests Done With
     ["USQualityCore.LaboratoryResultObservation": "Hemoglobin lab test"] FirstHemoglobinLabResult,
     ["USQualityCore.LaboratoryResultObservation": "Hemoglobin lab test"] SecondHemoglobinLabResult,
     ["USQualityCore.LaboratoryResultObservation": "Hemoglobin lab test"] SubsequentHemoglobinLabResult
-    let HospPeriod: InpatientEncounter.hospitalizationWithPriorEDAndObservation ( ),
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let HospPeriod: InpatientEncounter.hospitalization ( ),
     Lab1Result: FirstHemoglobinLabResult.value as Quantity,
     Lab1Time: FirstHemoglobinLabResult.effective.toInterval ( ),
     Lab1TimeGap48h: Interval ( end of Lab1Time, end of Lab1Time + 48 hours],
@@ -590,7 +617,8 @@ define "Risk Variable INR":
     "Initial Population" EncounterIP,
     ["USQualityCore.LaboratoryResultObservation": "INR"] INRLabTest
     where INRLabTest.isResulted ( )
-      and INRLabTest.effective.toInterval ( ) during EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and INRLabTest.effective.toInterval ( ) during EncounterIP.hospitalization ( )
       and ( INRLabTest.value as Quantity ) > 3.5
     return all Tuple {
       encounterId: EncounterIP.id,
@@ -605,7 +633,8 @@ define "Risk Variable Prior Bleeding":
     "Initial Population" EncounterIP,
     ( ["USQualityCore.ConditionProblemsHealthConcerns": "Bleeding at Critical Site"]
       union ["USQualityCore.ConditionProblemsHealthConcerns": "Bleeding at Non Critical Site"] ) PriorBleedingDiagnosis
-    where PriorBleedingDiagnosis.prevalencePeriod ( ) before EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    where PriorBleedingDiagnosis.prevalencePeriod ( ) before EncounterIP.hospitalization ( )
       and ( PriorBleedingDiagnosis.verificationStatus is not null implies not PriorBleedingDiagnosis.isRefuted ( ) )
     return Tuple {
       encounterId: EncounterIP.id,
@@ -621,7 +650,8 @@ define "Risk Variable Medication Interactions":
     where MedInteraction.isActive ( )
       and MedInteraction.isOrderIntent ( )
       and MedPeriod is not null
-      and MedPeriod overlaps EncounterIP.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and MedPeriod overlaps EncounterIP.hospitalization ( )
     return Tuple {
       encounterId: EncounterIP.id,
       code: MedInteraction.medication
@@ -658,14 +688,4 @@ define "Risk Variable All Encounter Diagnoses With Rank And POA Indication":
 define fluent function administrationDose(theAdministration USQualityCore.MedicationAdministration):
   FHIRHelpers.ToQuantity ( theAdministration.dosage.dose as FHIR.Quantity )
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

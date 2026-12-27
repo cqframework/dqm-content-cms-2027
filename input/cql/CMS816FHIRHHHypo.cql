@@ -36,7 +36,8 @@ define "Encounters With Severe Hypoglycemic Harm Event":
     "Denominator" InpatientHospitalization,
     "Severe Hypoglycemic Harm Event" HypoglycemicEvent
     let GlucoseTestTime: HypoglycemicEvent.effective.earliest ( ),
-    HospitalizationInterval: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    HospitalizationInterval: InpatientHospitalization.hospitalization ( )
     where GlucoseTestTime during HospitalizationInterval
     return InpatientHospitalization
 
@@ -45,7 +46,8 @@ define "Glucose Test With Result Less Than 40":
     "Denominator" InpatientHospitalization,
     "Hypoglycemic Medication Administration" HypoglycemicMedication,
     ["USQualityCore.LaboratoryResultObservation": "Glucose Lab Test Mass Per Volume"] GlucoseTest
-    let HospitalizationInterval: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let HospitalizationInterval: InpatientHospitalization.hospitalization ( ),
     HypoglycemicMedicationInterval: HypoglycemicMedication.effective.toInterval ( ),
     GlucoseTestTime: GlucoseTest.effective.earliest ( )
     where GlucoseTestTime during HospitalizationInterval
@@ -67,7 +69,8 @@ define "Numerator":
   "Encounters With Severe Hypoglycemic Harm Event"
 
 define "Qualifying Encounter":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where Patient.ageInYearsAt ( date from start of InpatientEncounter.period ) >= 18
       and InpatientEncounter.period ends during day of "Measurement Period"
       and InpatientEncounter.status = 'finished'
@@ -98,7 +101,8 @@ define "SDE All Encounter Diagnoses With POA Indication":
 define "Encounters With Hypoglycemic Medication Administration":
   "Qualifying Encounter" InpatientHospitalization
     with "Hypoglycemic Medication Administration" HypoglycemicMedication
-      such that HypoglycemicMedication.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that HypoglycemicMedication.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )
 
 define "Low Glucose Test Followed By Glucose Test Result Greater Than 80":
   from
@@ -108,8 +112,10 @@ define "Low Glucose Test Followed By Glucose Test Result Greater Than 80":
     let GlucoseTestTime: LowGlucoseTest.effective.earliest ( ),
     FollowupGlucoseTestTime: FollowupGlucoseTest.effective.earliest ( )
     where FollowupGlucoseTestTime 5 minutes or less after GlucoseTestTime
-      and GlucoseTestTime during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
-      and FollowupGlucoseTestTime during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and GlucoseTestTime during InpatientHospitalization.hospitalization ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      and FollowupGlucoseTestTime during InpatientHospitalization.hospitalization ( )
       and FollowupGlucoseTest.id !~ LowGlucoseTest.id
       and FollowupGlucoseTest.isResulted ( )
       and FollowupGlucoseTest.value > 80 'mg/dL'
@@ -120,14 +126,4 @@ define "Severe Hypoglycemic Harm Event":
   "Glucose Test With Result Less Than 40" LowGlucoseTest
     where not ( LowGlucoseTest.id in "Low Glucose Test Followed By Glucose Test Result Greater Than 80".id )
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)
