@@ -14,13 +14,12 @@ CQMCommon is deprecated. In Round 2 this guide removed it and moved every librar
 | CMS0871, CMS0832, CMS0986 | The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000), over the inpatient encounters and the ED and observation encounters, and `hospitalizationWithObservation()` is `hospitalization()`. That function keeps each inpatient encounter as the population member, with the encounters linked to it, so the measures' existing filters and episode selection don't change |
 | CMS0529, CMS0844 | Their `"Hospitalization Encounters"` grouping adds observation and outpatient surgery encounters to the inpatient and ED ones. The episode selection is unchanged (groups whose last encounter is inpatient). `hospitalizationWithObservationAndOutpatientSurgeryService()` is `hospitalization()`, its `lengthInDays()` is `hospitalizationLengthOfStay()`, and `edVisit()` is CQMElements' |
 | PCMaternal, CMS0334, CMS1028 | PCMaternal doesn't use CQMCommon, but its `hospitalizationWithEDOBTriageObservation()` used the same approach, so it is migrated too ([below](#pcmaternal-cms0334-and-cms1028)). Its drafted logic is enabled: `"Encounter With Age Range"` is built with `CQMElements."Inpatient Hospitalization Encounters"`, over the inpatient encounters and the ED, OB triage and observation encounters, and the helper, which keeps its name, is `hospitalization()`. Its own `Encounter Inpatient` and `Observation Services` value sets, the same as CQMConcepts', are no longer used and are removed. CMS1028 doesn't change. CMS0334's `lastGravida()`, `lastHistoryPretermBirth()`, `lastHistoryTermBirth()` and `lastParity()` take a US Quality Core Encounter, so that they can call PCMaternal's `lastTimeOfDelivery()`. CMS0334 now compiles, for the first time in this guide |
+| CMS0506, CMS0816, CMS0819, CMS0826, CMS0877, CMS1336 (TobaccoCessation), CMS1017 | These don't use CQMCommon, but each had a local `hospitalizationWithPriorEDAndObservation()` built partly on CQMElements, so they are migrated too ([below](#measures-with-a-local-hospitalization-helper)). The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"`, as for CMS0871, the 76 helper calls are `hospitalization()`, and the helper is deleted |
 {: .grid}
-
-The [local-helper measures](#measures-with-a-local-hospitalization-helper) don't use CQMCommon, so this work doesn't change them. They do have proposed versions, from the other Round 2 library updates (below).
 
 Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
 
-* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late.
+* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late. In the local-helper measures this can now also come from an ED or observation encounter inside the inpatient stay, which their helper didn't link, because it took only those that started before the admission.
 * **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
 
 **Proposed versions.** The measure and shared library changes are proposals, based on the Round 2 common libraries, that measure developers may use as part of applying the Round 1 feedback. Measures and libraries with proposed changes have a minor version increment plus a `-proposed` suffix (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change in the CQL has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The Common library changes that don't come from the CQMCommon removal are described [below](#round-2-changes-to-the-common-libraries). The libraries refactored above are:
@@ -39,6 +38,12 @@ Results can change where encounters overlap or are linked, as [below](#why-resul
 | CMS986FHIRMalnutritionScore | 1.0.003 | 1.1.000-proposed |
 | CMSFHIR0529HybridHospitalWideReadmission | 0.7.002 | 0.8.000-proposed |
 | CMSFHIR0844HybridHospitalWideMortality | 0.7.002 | 0.8.000-proposed |
+| CMS506FHIRSafeUseofOpioids | 1.0.003 | 1.1.000-proposed |
+| CMS816FHIRHHHypo | 1.0.002 | 1.1.000-proposed |
+| CMS819FHIRHHORAE | 1.0.004 | 1.1.000-proposed |
+| CMS826FHIRHHPI | 1.0.002 | 1.1.000-proposed |
+| CMS877HHARMBFHIR | 0.3.009 | 0.4.000-proposed |
+| TobaccoCessationFHIR (CMS1336) | 0.4.005 | 0.5.000-proposed |
 | PCMaternal | 5.33.000 | 5.34.000-proposed |
 | CMS0334FHIRPCCesareanBirth | 1.0.003 | 1.1.000-proposed |
 | CMS1028FHIRPCSevereOBComps | 1.0.005 | 1.1.000-proposed |
@@ -127,6 +132,8 @@ Each measure retrieves its inpatient encounters directly (`["USQualityCore.Encou
 | [CMS1017FHIR](Measure-CMS1017FHIRHHFI.html) Hospital Harm - Falls with Injury | 19 | Decide whether the 120-day limit (`period.lengthInDays() <= 120`, on the inpatient encounter alone) should use `hospitalizationLengthOfStay()` | ~0.5 day |
 | [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html) Hospital Harm - Anticoagulant-Related Major Bleeding | 29 | The most call sites, across many definitions | 0.5–1 day |
 {: .grid}
+
+**Round 2.** All seven are migrated ([above](#status)), with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000) in place of `"Hospitalization Encounters"`. It keeps each inpatient encounter as the population member, so inpatient encounters still aren't linked to each other. The ED and observation encounters linked to it are those ending in the hour before it starts or during it, so it now also links those that start after the admission. It also no longer returns null when an ED or observation encounter ends after the inpatient one, as the helper's `singleton from` did ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). CMS1017's 120-day limit is unchanged. No test cases were run for the change.
 
 ### PCMaternal, CMS0334 and CMS1028
 
