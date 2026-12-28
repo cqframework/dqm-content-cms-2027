@@ -10,7 +10,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
 include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include Hospice version '7.0.000' called Hospice
 include Antibiotic version '2.1.000-proposed' called Antibiotic // Round 2: proposed version, was '2.0.000'
