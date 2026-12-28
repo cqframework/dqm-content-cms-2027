@@ -20,7 +20,7 @@ CQMCommon is deprecated. In Round 2 this guide removed it and moved every librar
 
 Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
 
-* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** `hospitalization()` takes its start from the first linked encounter, which CQMElements 0.6.000 orders by end. When one linked encounter lies inside another, the start comes out late. In the local-helper measures, PostopVTE and CMS1218 this can now also come from an ED, observation or outpatient surgery encounter inside the inpatient stay, which their helpers didn't link, because they took only those that started before the admission. In CMS1218 the start also decides its ED-visit exclusion.
+* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** In CQMElements 0.8.000, `hospitalization()` starts at the earliest start of the linked encounters. In 0.6.000 it took the start of the first one in order of end, which came out late when one linked encounter lay inside another. In the local-helper measures, PostopVTE and CMS1218 the linked encounters can now include an ED, observation or outpatient surgery encounter inside the inpatient stay, which their helpers didn't link, because they took only those that started before the admission. With the earliest start, such an encounter doesn't change the start of the hospitalization. In CMS1218 the start also decides its ED-visit exclusion.
 * **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
 
 **Proposed versions.** The measure and shared library changes are proposals, based on the Round 2 common libraries, that measure developers may use as part of applying the Round 1 feedback. Measures and libraries with proposed changes have a minor version increment plus a `-proposed` suffix (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change in the CQL has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The Common library changes that don't come from the CQMCommon removal are described [below](#round-2-changes-to-the-common-libraries). The libraries refactored above are:
@@ -182,35 +182,37 @@ Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also i
 
 ### Round 2 changes to the Common libraries
 
-The Round 2 versions of the Common libraries (CQMConcepts, CQMElements and CQMInferences 0.6.000) change some results for measures that already use them. The migration should target these versions, and its test cases should expect these results.
+The Round 2 versions of the Common libraries (CQMConcepts 0.7.000, CQMElements 0.8.000 and CQMInferences 0.7.000) change some results for measures that already use them. The migration should target these versions, and its test cases should expect these results.
 
-**Conditions and allergies with no onset (CQMConcepts `prevalencePeriod()`).** In 0.5.000 a Condition or AllergyIntolerance with no onset got a prevalence period with a closed null start, which CQL reads as "from the beginning of time". The same happened to an onset Range with no low value. In 0.6.000 the start comes from `knownStart()`, so a missing onset is an unknown start, as FHIR intends. An active condition is still ongoing at the end, but comparisons that depend on its start now return null rather than true, so the condition no longer qualifies. For an active condition with no onset, compared with the measurement period:
+**Conditions and allergies with no onset (CQMConcepts `prevalencePeriod()`).** In 0.5.000 a Condition or AllergyIntolerance with no onset got a prevalence period with a closed null start, which CQL reads as "from the beginning of time". The same happened to an onset Range with no low value. In 0.6.000 the start came from `knownStart()`, so a missing onset was an unknown start, as FHIR intends, and comparisons that depend on the start returned null rather than true. In 0.7.000 `Period()` treats an active period with no start as present from the beginning of time (`Interval[null, null]`). So an active condition or allergy with no onset qualifies again, as in 0.5.000. One that isn't active, such as one with no clinical status, still has an unknown start, as in 0.6.000. For an active condition with no onset, compared with the measurement period:
 
-| Comparison | 0.5.000 | 0.6.000 |
-|---|---|---|
-| `overlaps` | true | null |
-| `starts on or before end of` | true | null |
-| `overlaps before` | true | null |
+| Comparison | 0.5.000 | 0.6.000 | 0.7.000 |
+|---|---|---|---|
+| `overlaps` | true | null | true |
+| `starts on or before end of` | true | null | true |
+| `overlaps before` | true | null | true |
 {: .grid}
 
 A condition abated before the measurement period gives the same results as before (`overlaps` false, `ends before start of` true). The new `Period()` also no longer raises an error when the abatement is before the onset; it returns an interval that ends at the abatement and has an unknown start.
 
-`prevalencePeriod()` is used by 26 measures: CMS0002, CMS0022, CMS0056, CMS0069, CMS0090, CMS0129, CMS0133, CMS0135, CMS0142, CMS0143, CMS0144, CMS0149, CMS0159, CMS0314, CMS0347, CMS0645, CMS0646, CMS0951, CMS1017, CMS1154, CMS1157, CMS1188, CMS506, CMS877, CMS986 and PostopVTE. Seven of them have test cases with an active (or status-less) condition or allergy that has no onset, and these cases may change:
+`prevalencePeriod()` is used by 26 measures: CMS0002, CMS0022, CMS0056, CMS0069, CMS0090, CMS0129, CMS0133, CMS0135, CMS0142, CMS0143, CMS0144, CMS0149, CMS0159, CMS0314, CMS0347, CMS0645, CMS0646, CMS0951, CMS1017, CMS1154, CMS1157, CMS1188, CMS506, CMS877, CMS986 and PostopVTE. Seven of them have test cases with an active or status-less condition or allergy that has no onset. With 0.7.000 the cases with an active one give the same results as with 0.5.000. Only the cases where every such condition or allergy has no status may still change, in CMS0133, CMS0144 and CMS877:
 
-| Measure | Cases with such data |
-|---|---|
-| PostopVTE | 41 of 58 |
-| CMS0144 | 5 of 48 |
-| CMS1017 | 4 of 63 |
-| CMS0133 | 3 of 73 |
-| CMS0135 | 3 of 40 |
-| CMS877 | 2 of 53 |
-| CMS986 | 1 of 161 |
+| Measure | Cases with an active one | Cases with only status-less ones | Cases |
+|---|---|---|---|
+| PostopVTE | 41 | 0 | 58 |
+| CMS0144 | 3 | 2 | 48 |
+| CMS1017 | 4 | 0 | 63 |
+| CMS0133 | 0 | 3 | 73 |
+| CMS0135 | 3 | 0 | 40 |
+| CMS877 | 1 | 1 | 53 |
+| CMS986 | 1 | 0 | 161 |
 {: .grid}
 
-For each, the measure developer decides whether a condition with no recorded onset should qualify. If it should, the test data needs an onset, or the logic needs to say so explicitly, for example with `hasKnownStart()`. `relevantDate()` also changed. An onset Range with no low value is now treated as no onset, so the asserted or recorded date is used. Only CMS0996 uses it.
+For those, the measure developer decides whether a status-less condition with no recorded onset should qualify. If it should, the test data needs an onset, or the logic needs to say so explicitly, for example with `hasKnownStart()`. `relevantDate()` also changed. An onset Range with no low value is now treated as no onset, so the asserted or recorded date is used. Only CMS0996 uses it.
 
-**Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last. But `start of First(...)` is no longer the earliest start when one linked encounter lies inside another. That affects CQMElements' `hospitalization()` and nine measures that compute the start themselves ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). Until CQMElements provides the earliest start, a migrated measure should compute it with `Min(... start of E.period)`, not `First`.
+**Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last, and an ongoing encounter (no end) is last. So `start of First(...)` isn't the earliest start when one linked encounter lies inside another ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). In 0.8.000, `hospitalization()` and the period `"Inpatient Hospitalization Encounters"` returns take the earliest start (`Min`), and the nine measures that computed the start themselves now call `hospitalization()`. A migrated measure should do the same, and should compute any other start over the linked encounters with `Min(... start of E.period)`, not `First`. 0.8.000 also groups each encounter by the start of its period, which gives the same groups and avoids a cql-execution failure for ongoing encounters when the evaluation is in UTC, as in MADiE.
+
+**Other CQMConcepts 0.7.000 changes.** `toDayNumbers()` now counts the complete days correctly when the start and end have different timezone offsets. 0.7.000 also adds `startOfDay()`, `endOfDay()`, `hospitalDays()`, `hospitalDay()` and `hospitalDayNumber()`. NHSNHOB has its own `hospitalDays()`, `hospitalDay()` and `hospitalDayNumber()`, which it still uses.
 
 **CQMUSQualityCoreCommon and CQMCumulativeMedicationDuration.** These replace the USQualityCoreCommon library published in US Quality Core 0.5.0 and the CumulativeMedicationDuration library published in US CQL 2.0.0 ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)).
 

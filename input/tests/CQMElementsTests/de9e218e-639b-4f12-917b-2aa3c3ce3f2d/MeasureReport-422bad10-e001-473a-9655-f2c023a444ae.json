@@ -1,0 +1,93 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "422bad10-e001-473a-9655-f2c023a444ae",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "a19b97df-90ad-4748-a6c9-c1ce1f5a53bf-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "de9e218e-639b-4f12-917b-2aa3c3ce3f2d"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#a19b97df-90ad-4748-a6c9-c1ce1f5a53bf-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An inpatient encounter with ICU locations listed out of order, one of them before the encounter. firstInpatientIntensiveCareUnit() picks the earliest ICU stay during the encounter."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An inpatient encounter with ICU locations listed out of order, one of them before the encounter. firstInpatientIntensiveCareUnit() picks the earliest ICU stay during the encounter."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/de9e218e-639b-4f12-917b-2aa3c3ce3f2d"
+    },
+    {
+      "reference": "Encounter/679137a2-a8ed-47e6-898f-3afe197cfa71"
+    },
+    {
+      "reference": "Location/e3732d51-4f04-4ba8-b0f1-f86584879698"
+    },
+    {
+      "reference": "Location/ef87aad2-c312-4f36-9e7b-a17c499d649e"
+    },
+    {
+      "reference": "Location/e869701d-1753-4a88-86c0-e9ce55499e44"
+    },
+    {
+      "reference": "Location/6b27c0ac-610f-4e21-93de-3a52f4d97f2c"
+    }
+  ]
+}

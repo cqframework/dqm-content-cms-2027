@@ -13,8 +13,8 @@ include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
 include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include Status version '2.1.000' called Status
 

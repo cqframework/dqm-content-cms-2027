@@ -306,7 +306,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n * Hospitalization Encounters\n */\n\n\ndefine TestHospitalizationEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-01' })\n    // A gap of more than an hour separates the hospitalizations\n    \n    when '02-ED-Inpatient-Gap-Over-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-02', 'inp-02' })\n    when '03-Surgery-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-03' })\n    when '04-Cancelled-ED-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-04' })\n    // A gap of exactly one hour does not\n    \n    when '05-Gap-Exactly-One-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-05' })\n    when '06-Gap-One-Hour-One-Minute' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-06', 'inp-06' })\n    when '07-Inpatient-Two-ICU-Stays' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-07' })\n    when '08-No-Encounters' then not exists \"Hospitalizations\"\n    when '09-Short-ED-Within-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-09' })\n    // Consecutive inpatient encounters form one hospitalization, ending with the last of them\n    \n    when '10-ED-Inpatient-Transfer' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-b-10' })\n    // An encounter within an hour after discharge joins the hospitalization, and ends it\n    \n    when '11-ED-After-Discharge' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-11' }) \n    else true end"
+              "valueString": "/*\n * Hospitalization Encounters\n */\n\n\ndefine TestHospitalizationEncounters:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-01' })\n    // A gap of more than an hour separates the hospitalizations\n    \n    when '02-ED-Inpatient-Gap-Over-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-02', 'inp-02' })\n    when '03-Surgery-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-03' })\n    when '04-Cancelled-ED-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-04' })\n    // A gap of exactly one hour does not\n    \n    when '05-Gap-Exactly-One-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-05' })\n    when '06-Gap-One-Hour-One-Minute' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-06', 'inp-06' })\n    when '07-Inpatient-Two-ICU-Stays' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-07' })\n    when '08-No-Encounters' then not exists \"Hospitalizations\"\n    when '09-Short-ED-Within-Hour' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-09' })\n    // Consecutive inpatient encounters form one hospitalization, ending with the last of them\n    \n    when '10-ED-Inpatient-Transfer' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-b-10' })\n    // An encounter within an hour after discharge joins the hospitalization, and ends it\n    \n    when '11-ED-After-Discharge' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'ed-11' })\n    // An encounter within another is part of its hospitalization, which ends with the encounter that ends last\n    \n    when '12-Observation-Within-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-12' })\n    // An ongoing encounter (no end) ends the hospitalization, though it started before the ED visit ended\n    \n    when '13-ED-Ongoing-Inpatient' then \"HasEncounterKeys\"(\"Hospitalizations\", { 'inp-13' }) \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -327,7 +327,7 @@
             },
             {
               "url": "statement",
-              "valueString": "// The hospitalization each case is mostly about: the one ending with the case's inpatient encounter\n\n\ndefine \"Inpatient Hospitalization\":\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-01')\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Find\"(\"Hospitalizations\", 'inp-02')\n    when '03-Surgery-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-03')\n    when '04-Cancelled-ED-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-04')\n    when '05-Gap-Exactly-One-Hour' then \"Find\"(\"Hospitalizations\", 'inp-05')\n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'inp-06')\n    when '07-Inpatient-Two-ICU-Stays' then \"Find\"(\"Hospitalizations\", 'inp-07') \n    else null end"
+              "valueString": "// The hospitalization each case is mostly about: the one ending with the case's inpatient encounter\n\n\ndefine \"Inpatient Hospitalization\":\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-01')\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Find\"(\"Hospitalizations\", 'inp-02')\n    when '03-Surgery-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-03')\n    when '04-Cancelled-ED-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-04')\n    when '05-Gap-Exactly-One-Hour' then \"Find\"(\"Hospitalizations\", 'inp-05')\n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'inp-06')\n    when '07-Inpatient-Two-ICU-Stays' then \"Find\"(\"Hospitalizations\", 'inp-07')\n    when '12-Observation-Within-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-12')\n    when '13-ED-Ongoing-Inpatient' then \"Find\"(\"Hospitalizations\", 'inp-13') \n    else null end"
             },
             {
               "url": "displaySequence",
@@ -348,7 +348,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestHospitalizationEncountersContainedInOrder:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-01', 'obs-01', 'inp-01' }\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'inp-02' }\n    when '03-Surgery-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'surg-03', 'inp-03' }\n    // The function does not filter by status, so a cancelled encounter in the input is included\n    \n    when '04-Cancelled-ED-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-04', 'inp-04' }\n    when '05-Gap-Exactly-One-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-05', 'inp-05' } \n    else true end"
+              "valueString": "define TestHospitalizationEncountersContainedInOrder:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-01', 'obs-01', 'inp-01' }\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'inp-02' }\n    when '03-Surgery-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'surg-03', 'inp-03' }\n    // The function does not filter by status, so a cancelled encounter in the input is included\n    \n    when '04-Cancelled-ED-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-04', 'inp-04' }\n    when '05-Gap-Exactly-One-Hour' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-05', 'inp-05' }\n    // Included encounters are in order of their end, so the nested observation comes first\n    \n    when '12-Observation-Within-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'obs-12', 'inp-12' }\n    // An ongoing encounter is last\n    \n    when '13-ED-Ongoing-Inpatient' then \"ContainedKeys\"(\"Inpatient Hospitalization\".contained) = { 'ed-13', 'inp-13' } \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -705,7 +705,7 @@
             },
             {
               "url": "statement",
-              "valueString": "// The period's start and end are read directly, not with `start of` / `end of`: the normalized period is\n// built in CQL, and MADiE's engine (cql-execution) chooses among FHIRHelpers' ToInterval overloads by\n// testing the argument's type at run time, which fails for a value built in CQL\n// (https://github.com/cqframework/cql-execution/issues/391), so `start of` it is null there.\n\n\n\n\n\ndefine TestNormalizeEncountersPeriodSpansEpisode:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find Normalized\"('inp-01').period.start.value = @2024-03-01T08:00:00.000Z\n      and \"Find Normalized\"('inp-01').period.end.value = @2024-03-05T10:00:00.000Z \n    else true end"
+              "valueString": "// The period's start and end are read directly, not with `start of` / `end of`: the normalized period is\n// built in CQL, and MADiE's engine (cql-execution) chooses among FHIRHelpers' ToInterval overloads by\n// testing the argument's type at run time, which fails for a value built in CQL\n// (https://github.com/cqframework/cql-execution/issues/391), so `start of` it is null there.\n\n\n\n\n\ndefine TestNormalizeEncountersPeriodSpansEpisode:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Find Normalized\"('inp-01').period.start.value = @2024-03-01T08:00:00.000Z\n      and \"Find Normalized\"('inp-01').period.end.value = @2024-03-05T10:00:00.000Z\n    // Starts at the earliest start, not at the start of the first encounter to end\n    \n    when '12-Observation-Within-Inpatient' then \"Find Normalized\"('inp-12').period.start.value = @2024-12-15T08:00:00.000Z\n      and \"Find Normalized\"('inp-12').period.end.value = @2024-12-18T10:00:00.000Z\n    // An ongoing episode has no end\n    \n    when '13-ED-Ongoing-Inpatient' then \"Find Normalized\"('inp-13').period.start.value = @2024-12-20T10:00:00.000Z\n      and \"Find Normalized\"('inp-13').period.end is null \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -768,7 +768,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestNormalizeEncountersFlattensLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Find Normalized\"('inp-01').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Find Normalized\"('inp-03').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' } \n    else true end"
+              "valueString": "define TestNormalizeEncountersFlattensLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Find Normalized\"('inp-01').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Find Normalized\"('inp-03').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' }\n    when '13-ED-Ongoing-Inpatient' then ( ( \"Find Normalized\"('inp-13').location ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-13', 'ward-13' } \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1062,7 +1062,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n * Hospitalization timing functions\n */\n\n\ndefine TestHospitalization:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-06-01T09:00:00.000Z, @2024-06-03T09:00:00.000Z]\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-08-01T06:00:00.000Z, @2024-08-03T10:00:00.000Z]\n    when '05-Gap-Exactly-One-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-10-01T08:00:00.000Z, @2024-10-02T10:00:00.000Z]\n    else true end"
+              "valueString": "/*\n * Hospitalization timing functions\n */\n\n\ndefine TestHospitalization:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-03-01T08:00:00.000Z, @2024-03-05T10:00:00.000Z]\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-06-01T09:00:00.000Z, @2024-06-03T09:00:00.000Z]\n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-08-01T06:00:00.000Z, @2024-08-03T10:00:00.000Z]\n    when '05-Gap-Exactly-One-Hour' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-10-01T08:00:00.000Z, @2024-10-02T10:00:00.000Z]\n    // Starts at the earliest start of the included encounters (the inpatient encounter), not at the start of the\n    // first included encounter, which is the nested observation encounter because they are in order of their end\n    \n    \n    when '12-Observation-Within-Inpatient' then \"Inpatient Hospitalization\".hospitalization ( ) = Interval[@2024-12-15T08:00:00.000Z, @2024-12-18T10:00:00.000Z]\n    // Ongoing: the hospitalization has no end\n    \n    when '13-ED-Ongoing-Inpatient' then start of \"Inpatient Hospitalization\".hospitalization ( ) = @2024-12-20T10:00:00.000Z\n      and \"Inpatient Hospitalization\".hospitalization ( ) contains @2100-01-01T00:00:00.000Z \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1083,7 +1083,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestHospitalizationLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' } \n    else true end"
+              "valueString": "define TestHospitalizationLocations:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-01', 'obs-unit-01', 'ward-01', 'icu-01', 'ward-01' }\n    // The surgery has no location element, and is skipped rather than contributing a null\n    \n    when '03-Surgery-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'ward-03' }\n    when '13-ED-Ongoing-Inpatient' then ( ( \"Inpatient Hospitalization\".hospitalizationLocations ( ) ) L\n        return all \"ResolveKey\"(L.location)\n    ) = { 'er-13', 'ward-13' } \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1104,7 +1104,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestHospitalizationLengthOfStay:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 4\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 2\n    // Same-day ED visit\n    \n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'ed-06').hospitalizationLengthOfStay ( ) = 0 \n    else true end"
+              "valueString": "define TestHospitalizationLengthOfStay:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 4\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 2\n    when '12-Observation-Within-Inpatient' then \"Inpatient Hospitalization\".hospitalizationLengthOfStay ( ) = 3\n    // Same-day ED visit\n    \n    when '06-Gap-One-Hour-One-Minute' then \"Find\"(\"Hospitalizations\", 'ed-06').hospitalizationLengthOfStay ( ) = 0 \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1167,7 +1167,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestHospitalArrivalTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-03-01T08:00:00.000Z\n    // Arrival is read from locations, and the surgery has none, so arrival is the start of the inpatient\n    // location, later than the admission time\n    \n    \n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-08-01T10:30:00.000Z \n    else true end"
+              "valueString": "define TestHospitalArrivalTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-03-01T08:00:00.000Z\n    // Arrival is read from locations, and the surgery has none, so arrival is the start of the inpatient\n    // location, later than the admission time\n    \n    \n    when '03-Surgery-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-08-01T10:30:00.000Z\n    when '13-ED-Ongoing-Inpatient' then \"Inpatient Hospitalization\".hospitalArrivalTime ( ) = @2024-12-20T10:00:00.000Z \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1188,7 +1188,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define TestHospitalDepartureTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-03-05T10:00:00.000Z\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-06-03T09:00:00.000Z \n    else true end"
+              "valueString": "define TestHospitalDepartureTime:\n  case \"Case\"\n    when '01-ED-Observation-Inpatient' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-03-05T10:00:00.000Z\n    when '02-ED-Inpatient-Gap-Over-Hour' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) = @2024-06-03T09:00:00.000Z\n    // The ward location is ongoing (no end), so it is the last location even though the ED location ends\n    // later than the ward location starts, and the departure time is the end of an ongoing period\n    \n    \n    when '13-ED-Ongoing-Inpatient' then \"Inpatient Hospitalization\".hospitalDepartureTime ( ) after @2100-01-01T00:00:00.000Z \n    else true end"
             },
             {
               "url": "displaySequence",
@@ -1503,7 +1503,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by Coalesce(period.end, start of period)\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so\n          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails\n          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local\n          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a\n          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period\n          // ends at.\n          where start of N.period during NormalizedPeriod\n          sort by end of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
             },
             {
               "url": "displaySequence",
@@ -1524,7 +1524,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Returns a DateTime interval from start to end\n@comment: The ending boundary of the interval returned will be closed. Following FHIR\nPeriod semantics, if the end date is null, the interval returned is closed and null at\nthe end, meaning the period is ongoing.\n\nThe starting boundary also follows FHIR semantics, where a missing start is unknown: if the\nstart date is null, the interval returned is open and null at the start. As well, if\nthere is an end date, the start date is used only if it is known to be on or\nbefore the end date. Otherwise, the starting boundary is unknown.\n*/\ndefine function Period(start System.DateTime, end System.DateTime):\n  if start is null then\n    Interval(null as DateTime, end]\n  else if end is null or start <= end then\n    Interval[start, end]\n  else\n    Interval(null, end]"
+              "valueString": "/*\n@description: Returns a DateTime interval from start to end\n@comment: The ending boundary of the interval returned will be closed. Following FHIR\nPeriod semantics, if the end date is null, the interval returned is closed and null at\nthe end, meaning the period is ongoing.\n\nThe starting boundary also follows FHIR semantics, where a missing start is unknown: if the\nstart date is null, the interval returned is open and null at the start. As well, if\nthere is an end date, the start date is used only if it is known to be on or\nbefore the end date. Otherwise, the starting boundary is unknown.\n\nNOTE: This function is being promoted to FHIRCommon in 3.0.0\n*/\ndefine function Period(start System.DateTime, end System.DateTime):\n  if start is null then\n    Interval(null as DateTime, end]\n  else if end is null or start <= end then\n    Interval[start, end]\n  else\n    Interval(null, end]"
             },
             {
               "url": "displaySequence",
@@ -1558,27 +1558,6 @@
           "extension": [
             {
               "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToDateTime"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToDateTime(value dateTime): value.value"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 72
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
               "valueString": "FHIRBuilders"
             },
             {
@@ -1591,7 +1570,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 73
+              "valueInteger": 72
             }
           ]
         },
@@ -1612,7 +1591,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 74
+              "valueInteger": 73
             }
           ]
         },
@@ -1633,7 +1612,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 75
+              "valueInteger": 74
             }
           ]
         },
@@ -1654,7 +1633,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 76
+              "valueInteger": 75
             }
           ]
         },
@@ -1675,7 +1654,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 77
+              "valueInteger": 76
             }
           ]
         },
@@ -1696,7 +1675,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 78
+              "valueInteger": 77
             }
           ]
         },
@@ -1713,11 +1692,11 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: For a given set of inpatient encounters and a set of non-inpatient-encounters, returns the \"inpatient hospitalization\" \nencounter for the hospitalization periods represented.\n@comment: This function finds the set of inpatient hospitalization periods. For each inpatient encounter, any non-inpatient-encounters\nthat overlap within an hour before the next encounter are included in the inpatient hospitalization. The function returns each inpatient\nencounter, with the included encounters preserved in order as contained encounters.\n*/\ndefine function \"Inpatient Hospitalization Encounters\"(inpatientEncounters List<USQualityCore.Encounter>, encounters List<USQualityCore.Encounter>):\n  (0) X\n    let OUP: \"Hospitalization Encounters\"(encounters)\n    return (\n      inpatientEncounters hospitalizationEncounter\n        let \n          periodMargin: CQMConcepts.Period(start of hospitalizationEncounter.period - 1 hour, end of hospitalizationEncounter.period),\n          included: (\n            ({ hospitalizationEncounter } \n              union flatten (\n                OUP N\n                  where N.period ends during periodMargin\n                  return N.includedEncounters()\n              )\n            )  E\n              sort by Coalesce(period.end, start of period)\n          )\n        return USQualityCore.Encounter {\n          id: hospitalizationEncounter.id,\n          meta: hospitalizationEncounter.meta,\n          contained: included,\n          extension: \n            included IE\n              return FHIR.Extension {\n                url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n                value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n              },\n          identifier: hospitalizationEncounter.identifier,\n          status: hospitalizationEncounter.status,\n          statusHistory: hospitalizationEncounter.statusHistory,\n          class: hospitalizationEncounter.class,\n          classHistory: hospitalizationEncounter.classHistory,\n          type: hospitalizationEncounter.type,\n          serviceType: hospitalizationEncounter.serviceType,\n          priority: hospitalizationEncounter.priority,\n          subject: hospitalizationEncounter.subject,\n          episodeOfCare: hospitalizationEncounter.episodeOfCare,\n          basedOn: hospitalizationEncounter.basedOn,\n          participant: hospitalizationEncounter.participant,\n          appointment: hospitalizationEncounter.appointment,\n          period: hospitalizationEncounter.period,\n          length: hospitalizationEncounter.length,\n          reasonCode: hospitalizationEncounter.reasonCode,\n          reasonReference: hospitalizationEncounter.reasonReference,\n          diagnosis: hospitalizationEncounter.diagnosis,\n          account: hospitalizationEncounter.account,\n          hospitalization: hospitalizationEncounter.hospitalization,\n          location: hospitalizationEncounter.location,\n          serviceProvider: hospitalizationEncounter.serviceProvider,\n          partOf: hospitalizationEncounter.partOf\n        }\n    )"
+              "valueString": "/*\n@description: For a given set of inpatient encounters and a set of non-inpatient-encounters, returns the \"inpatient hospitalization\" \nencounter for the hospitalization periods represented.\n@comment: This function finds the set of inpatient hospitalization periods. For each inpatient encounter, any non-inpatient-encounters\nthat overlap within an hour before the next encounter are included in the inpatient hospitalization. The function returns each inpatient\nencounter, with the included encounters preserved in order as contained encounters.\n*/\ndefine function \"Inpatient Hospitalization Encounters\"(inpatientEncounters List<USQualityCore.Encounter>, encounters List<USQualityCore.Encounter>):\n  (0) X\n    let OUP: \"Hospitalization Encounters\"(encounters)\n    return (\n      inpatientEncounters hospitalizationEncounter\n        let \n          periodMargin: CQMConcepts.Period(start of hospitalizationEncounter.period - 1 hour, end of hospitalizationEncounter.period),\n          included: (\n            ({ hospitalizationEncounter } \n              union flatten (\n                OUP N\n                  where N.period ends during periodMargin\n                  return N.includedEncounters()\n              )\n            )  E\n              sort by end of period\n          )\n        return USQualityCore.Encounter {\n          id: hospitalizationEncounter.id,\n          meta: hospitalizationEncounter.meta,\n          contained: included,\n          extension: \n            included IE\n              return FHIR.Extension {\n                url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n                value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n              },\n          identifier: hospitalizationEncounter.identifier,\n          status: hospitalizationEncounter.status,\n          statusHistory: hospitalizationEncounter.statusHistory,\n          class: hospitalizationEncounter.class,\n          classHistory: hospitalizationEncounter.classHistory,\n          type: hospitalizationEncounter.type,\n          serviceType: hospitalizationEncounter.serviceType,\n          priority: hospitalizationEncounter.priority,\n          subject: hospitalizationEncounter.subject,\n          episodeOfCare: hospitalizationEncounter.episodeOfCare,\n          basedOn: hospitalizationEncounter.basedOn,\n          participant: hospitalizationEncounter.participant,\n          appointment: hospitalizationEncounter.appointment,\n          period: hospitalizationEncounter.period,\n          length: hospitalizationEncounter.length,\n          reasonCode: hospitalizationEncounter.reasonCode,\n          reasonReference: hospitalizationEncounter.reasonReference,\n          diagnosis: hospitalizationEncounter.diagnosis,\n          account: hospitalizationEncounter.account,\n          hospitalization: hospitalizationEncounter.hospitalization,\n          location: hospitalizationEncounter.location,\n          serviceProvider: hospitalizationEncounter.serviceProvider,\n          partOf: hospitalizationEncounter.partOf\n        }\n    )"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 79
+              "valueInteger": 78
             }
           ]
         },
@@ -1738,7 +1717,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 80
+              "valueInteger": 79
             }
           ]
         },
@@ -1759,7 +1738,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 81
+              "valueInteger": 80
             }
           ]
         },
@@ -1780,7 +1759,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 82
+              "valueInteger": 81
             }
           ]
         },
@@ -1801,7 +1780,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 83
+              "valueInteger": 82
             }
           ]
         },
@@ -1822,7 +1801,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 84
+              "valueInteger": 83
             }
           ]
         },
@@ -1843,7 +1822,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 85
+              "valueInteger": 84
             }
           ]
         },
@@ -1860,11 +1839,11 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Hospitalization returns the total interval for admission to discharge \nfor the given encounter, including any immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalization(encounter USQualityCore.Encounter):\n  encounter X\n    let encounters: X.includedEncounters()\n    return CQMConcepts.Period(start of First(encounters).period, end of Last(encounters).period)"
+              "valueString": "/*\n@description: Hospitalization returns the total interval for admission to discharge \nfor the given encounter, including any immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalization(encounter USQualityCore.Encounter):\n  encounter X\n    let encounters: X.includedEncounters()\n    return CQMConcepts.Period(\n      Min(encounters E return start of E.period),\n      end of Last(encounters).period\n    )"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 86
+              "valueInteger": 85
             }
           ]
         },
@@ -1885,7 +1864,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 87
+              "valueInteger": 86
             }
           ]
         },
@@ -1902,11 +1881,11 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: For a given set of encounters, returns normalized encounters that encompass the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an hour of the \nend of the previous encounter. For each such period, a \"normalized\" encounter is return that starts at the beginning of the first\nencounter during the interval, and ends at the end of the last encounter during the interval. All the included encounters are preserved \nin order as contained encounters.\n\nThe normalized encounter has:\n* An `id` equal to the last included encounter plus the `-primary`\n* The same status, class, type, and subject as the last included encounter\n* A period that spans from the start of the first included encounter to the end of the last included encounter\n* All the locations from the included encounters\n\nNOTE: Normalized encounters are a draft feature being considered to help simplify hospitalization logic. The current best-practice \napproach is the \"Hospitalization Encounters\" function.\n*/\ndefine function \"Normalize Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      primaryEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: Build.id(primaryEncounter.id + '-primary'),\n      status: primaryEncounter.status,\n      // statusHistory?\n      class: primaryEncounter.class, // TODO: Map to class based on encounter type if not present?\n      // classHistory?\n      type: primaryEncounter.type, // Include types from all includedEncounters?\n      subject: primaryEncounter.subject,\n      // participant?\n      period: Build.Period(Interval[start of First(includedEncounters).period, end of primaryEncounter.period]),\n      // length: ? Sum of included durations?\n      // reasonCode: ? All included reasonCode?\n      // reasonReference: ? Challenging, because of the reference\n      // diagnosis (condition, use, rank): ?\n      // hospitalization (origin, admitSource, dischargeDisposition)\n      // Encounters without locations are skipped: some engines don't flatten a list with a null element\n      location: flatten ( includedEncounters IE where IE.location is not null return all IE.location ),\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          }\n    }"
+              "valueString": "/*\n@description: For a given set of encounters, returns normalized encounters that encompass the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an hour of the \nend of the previous encounter. For each such period, a \"normalized\" encounter is return that starts at the beginning of the first\nencounter during the interval, and ends at the end of the last encounter during the interval. All the included encounters are preserved \nin order as contained encounters.\n\nThe normalized encounter has:\n* An `id` equal to the last included encounter plus the `-primary`\n* The same status, class, type, and subject as the last included encounter\n* A period that spans from the start of the first included encounter to the end of the last included encounter\n* All the locations from the included encounters\n\nNOTE: Normalized encounters are a draft feature being considered to help simplify hospitalization logic. The current best-practice \napproach is the \"Hospitalization Encounters\" function.\n*/\ndefine function \"Normalize Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      included: (\n        encounters N\n          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so\n          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails\n          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local\n          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a\n          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period\n          // ends at.\n          where start of N.period during NormalizedPeriod\n          sort by end of period\n      ),\n      primaryEncounter: Last(included)\n    return USQualityCore.Encounter {\n      id: Build.id(primaryEncounter.id + '-primary'),\n      status: primaryEncounter.status,\n      // statusHistory?\n      class: primaryEncounter.class, // TODO: Map to class based on encounter type if not present?\n      // classHistory?\n      type: primaryEncounter.type, // Include types from all included?\n      subject: primaryEncounter.subject,\n      // participant?\n      period: Build.Period(Interval[Min(included E return start of E.period), primaryEncounter.period.end]),\n      // length: ? Sum of included durations?\n      // reasonCode: ? All included reasonCode?\n      // reasonReference: ? Challenging, because of the reference\n      // diagnosis (condition, use, rank): ?\n      // hospitalization (origin, admitSource, dischargeDisposition)\n      // Encounters without locations are skipped: some engines don't flatten a list with a null element\n      location: flatten ( included IE where IE.location is not null return all IE.location ),\n      contained: included,\n      extension: \n        included IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          }\n    }"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 88
+              "valueInteger": 87
             }
           ]
         },
@@ -1927,7 +1906,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 89
+              "valueInteger": 88
             }
           ]
         },
@@ -1948,7 +1927,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 90
+              "valueInteger": 89
             }
           ]
         },
@@ -1966,6 +1945,27 @@
             {
               "url": "statement",
               "valueString": "define function dateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 90
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
             },
             {
               "url": "displaySequence",
@@ -2322,7 +2322,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Returns the latest departure time for encounter including any prior ED visit.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalDepartureTime(encounter USQualityCore.Encounter):\n\tend of Last(\n    (encounter.hospitalizationLocations()) HospitalLocation\n      sort by Coalesce(period.end, start of period)\n\t).period"
+              "valueString": "/*\n@description: Returns the latest departure time for encounter including any prior ED visit.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalDepartureTime(encounter USQualityCore.Encounter):\n\tend of Last(\n    (encounter.hospitalizationLocations()) HospitalLocation\n      sort by end of period\n\t).period"
             },
             {
               "url": "displaySequence",
@@ -2402,12 +2402,12 @@
         {
           "type": "depends-on",
           "display": "Library CQMElements",
-          "resource": "https://madie.cms.gov/Library/CQMElements|0.6.000"
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.8.000"
         },
         {
           "type": "depends-on",
           "display": "Library CQMConcepts",
-          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.6.000"
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.7.000"
         },
         {
           "type": "depends-on",
@@ -2765,15 +2765,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:27041a10-406a-4117-92b0-c441d2afc798"
+      "value": "urn:uuid:be354870-c338-4037-82e2-ece2da0faa9f"
     }
   ],
-  "version": "0.2.000",
+  "version": "0.3.000",
   "name": "CQMElementsTests",
   "title": "CQMElementsTests Measure",
   "status": "active",
   "experimental": false,
-  "date": "2026-12-20T19:33:19+00:00",
+  "date": "2026-12-28T01:11:42+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -2835,7 +2835,7 @@
         },
         {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
-          "valueString": "6b222ae65b2a42e93507a709"
+          "valueString": "6b2ffb435b2a42e93507c850"
         },
         {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",

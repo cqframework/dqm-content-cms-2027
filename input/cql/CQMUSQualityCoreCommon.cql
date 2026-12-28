@@ -16,9 +16,9 @@ NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMUSQualityCoreCommon.cql
 
 NOTE: This library is currently released in MADiE:
-https://madie.cms.gov/cql-libraries/6b284ba1c637ab95a77a7424/edit/details
+https://madie.cms.gov/cql-libraries/6b31d54e2f13952d15990efa/edit/details
 */
-library CQMUSQualityCoreCommon version '0.1.000'
+library CQMUSQualityCoreCommon version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -27,7 +27,7 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
 
-include CQMConcepts version '0.6.000'
+include CQMConcepts version '0.7.000'
 
 codesystem "ActCode": 'http://terminology.hl7.org/CodeSystem/v3-ActCode'
 codesystem "TaskCodeSystem": 'http://hl7.org/fhir/CodeSystem/task-code'
