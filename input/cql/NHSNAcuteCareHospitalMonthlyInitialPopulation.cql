@@ -10,7 +10,7 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
-include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: added in place of the deprecated CQMCommon (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: added in place of the deprecated CQMCommon (#21)
 include CQMUSQualityCoreCommon version '0.1.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
 // Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 

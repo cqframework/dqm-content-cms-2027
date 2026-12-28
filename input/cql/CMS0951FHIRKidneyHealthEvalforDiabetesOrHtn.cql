@@ -18,7 +18,7 @@ include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include CQMElements version '0.6.000' called CQMElements // Round 2: was version '0.5.000' (#21)
 include CQMInferences version '0.6.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
-include CQMConcepts version '0.6.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
 // Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 include Status version '2.1.000' called Status
 
