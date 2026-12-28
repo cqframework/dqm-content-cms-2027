@@ -1,0 +1,87 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "a3fa3d77-5055-4cfb-abb8-daff0859bac3",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b8485a01-10ab-47aa-ac4d-b4dcdac73d5b-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "9b355d5a-4e47-44fc-851a-77e98e2c9926"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b8485a01-10ab-47aa-ac4d-b4dcdac73d5b-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An outpatient surgery visit followed by an inpatient encounter. The admission time (from the first encounter) is earlier than the arrival time (from the first location)."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An outpatient surgery visit followed by an inpatient encounter. The admission time (from the first encounter) is earlier than the arrival time (from the first location)."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/9b355d5a-4e47-44fc-851a-77e98e2c9926"
+    },
+    {
+      "reference": "Encounter/a25997b5-d42d-4f67-99eb-651a5c41d91e"
+    },
+    {
+      "reference": "Encounter/d438e299-2278-4056-bab9-c8b397792ba9"
+    },
+    {
+      "reference": "Location/813f2500-e5c0-461e-824a-45025f5d4658"
+    }
+  ]
+}

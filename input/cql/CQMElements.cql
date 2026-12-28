@@ -5,10 +5,10 @@
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMElements.cql
 
-NOTE: This library is currently released in MADiE:
-https://madie.cms.gov/cql-libraries/6b2227ddc637ab95a77a741c/edit/details
+NOTE: This library is currently in draft in MADiE:
+https://madie.cms.gov/cql-libraries/6b2ffa1fc637ab95a77a742f/edit/details
 */
-library CQMElements version '0.6.000'
+library CQMElements version '0.8.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -50,8 +50,14 @@ define function "Hospitalization Encounters"(encounters List<USQualityCore.Encou
     let 
       includedEncounters: (
         encounters N
-          where N.period during NormalizedPeriod
-          sort by Coalesce(period.end, start of period)
+          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so
+          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails
+          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local
+          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a
+          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period
+          // ends at.
+          where start of N.period during NormalizedPeriod
+          sort by end of period
       ),
       hospitalizationEncounter: Last(includedEncounters)
     return USQualityCore.Encounter {
@@ -111,7 +117,7 @@ define function "Inpatient Hospitalization Encounters"(inpatientEncounters List<
                   return N.includedEncounters()
               )
             )  E
-              sort by Coalesce(period.end, start of period)
+              sort by end of period
           )
         return USQualityCore.Encounter {
           id: hospitalizationEncounter.id,
@@ -168,32 +174,38 @@ approach is the "Hospitalization Encounters" function.
 define function "Normalize Encounters"(encounters List<USQualityCore.Encounter>):
   (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod
     let 
-      includedEncounters: (
+      included: (
         encounters N
-          where N.period during NormalizedPeriod
-          sort by start of period
+          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so
+          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails
+          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local
+          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a
+          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period
+          // ends at.
+          where start of N.period during NormalizedPeriod
+          sort by end of period
       ),
-      primaryEncounter: Last(includedEncounters)
+      primaryEncounter: Last(included)
     return USQualityCore.Encounter {
       id: Build.id(primaryEncounter.id + '-primary'),
       status: primaryEncounter.status,
       // statusHistory?
       class: primaryEncounter.class, // TODO: Map to class based on encounter type if not present?
       // classHistory?
-      type: primaryEncounter.type, // Include types from all includedEncounters?
+      type: primaryEncounter.type, // Include types from all included?
       subject: primaryEncounter.subject,
       // participant?
-      period: Build.Period(Interval[start of First(includedEncounters).period, end of primaryEncounter.period]),
+      period: Build.Period(Interval[Min(included E return start of E.period), primaryEncounter.period.end]),
       // length: ? Sum of included durations?
       // reasonCode: ? All included reasonCode?
       // reasonReference: ? Challenging, because of the reference
       // diagnosis (condition, use, rank): ?
       // hospitalization (origin, admitSource, dischargeDisposition)
       // Encounters without locations are skipped: some engines don't flatten a list with a null element
-      location: flatten ( includedEncounters IE where IE.location is not null return all IE.location ),
-      contained: includedEncounters,
+      location: flatten ( included IE where IE.location is not null return all IE.location ),
+      contained: included,
       extension: 
-        includedEncounters IE
+        included IE
           return FHIR.Extension {
             url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),
             value: FHIR.Reference { reference: Build.string('#' + IE.id) }
@@ -298,7 +310,10 @@ Hospitalization Encounters function, so that the included encounters have been c
 define fluent function hospitalization(encounter USQualityCore.Encounter):
   encounter X
     let encounters: X.includedEncounters()
-    return CQMConcepts.Period(start of First(encounters).period, end of Last(encounters).period)
+    return CQMConcepts.Period(
+      Min(encounters E return start of E.period),
+      end of Last(encounters).period
+    )
 
 /*
 @description: Returns list of all locations within an encounter, including locations 
@@ -357,7 +372,7 @@ Hospitalization Encounters function, so that the included encounters have been c
 define fluent function hospitalDepartureTime(encounter USQualityCore.Encounter):
 	end of Last(
     (encounter.hospitalizationLocations()) HospitalLocation
-      sort by Coalesce(period.end, start of period)
+      sort by end of period
 	).period
 
 /*

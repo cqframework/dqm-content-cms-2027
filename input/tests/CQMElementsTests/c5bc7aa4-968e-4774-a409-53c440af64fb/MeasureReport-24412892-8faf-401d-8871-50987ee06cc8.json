@@ -1,0 +1,87 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "24412892-8faf-401d-8871-50987ee06cc8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "c1ebe13f-e7fd-466e-97e9-068295b5a615-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c5bc7aa4-968e-4774-a409-53c440af64fb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#c1ebe13f-e7fd-466e-97e9-068295b5a615-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "A cancelled ED visit before an inpatient encounter. The cancelled visit is excluded from the ED retrieve and from edVisit(), but included by Hospitalization Encounters when it is in the input."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "A cancelled ED visit before an inpatient encounter. The cancelled visit is excluded from the ED retrieve and from edVisit(), but included by Hospitalization Encounters when it is in the input."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c5bc7aa4-968e-4774-a409-53c440af64fb"
+    },
+    {
+      "reference": "Encounter/2407768f-05d8-497f-86ac-cc26c0685da3"
+    },
+    {
+      "reference": "Encounter/4b621a40-b261-4472-b1ee-49cc8f37b4bd"
+    },
+    {
+      "reference": "Location/aa1b4f09-1478-4bfa-af67-bb91b74f2baa"
+    }
+  ]
+}
