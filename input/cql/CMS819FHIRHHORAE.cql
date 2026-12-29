@@ -114,7 +114,8 @@ define "SDE Pruritus With Neuraxial Anesthesia":
       code: PruritusDiagnosis.code
     }
 
-define "Encounter With Opioid Administration Outside Of Operating Room":
+// Round 2: commented out because it is no longer used: the populations use "Encounter With Opioid Administration Outside Of Operating Room 1". fqm-execution evaluates every definition in the library, used or not, and in MADiE (cql-execution 3.3.2) this one fails every test case with "Patient Source does not support Is operation" (CQMElements 219:15): through hospitalizationWithPriorEDAndObservation() it passes the hospitalization records "Qualifying Encounter" builds back to CQMElements."Hospitalization Encounters", so includedEncounters() tests a CQL-built encounter with "is FHIR.Encounter".
+/*define "Encounter With Opioid Administration Outside Of Operating Room":
   "Qualifying Encounter" InpatientHospitalization
     with "Opioid Administration" OpioidGiven
       such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
@@ -125,7 +126,7 @@ define "Encounter With Opioid Administration Outside Of Operating Room":
                     where LocationType ~ "Operating Room/Suite"
                 )
                 and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )
-        )
+        )*/
 
 define "Encounter With Opioid Administration Outside Of Operating Room 1":
   "Qualifying Encounter" InpatientHospitalization
@@ -136,7 +137,8 @@ define "Encounter With Opioid Administration Outside Of Operating Room 1":
         )
         and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( OpioidGiven.effective.toInterval ( ) )
 
-define "Encounter With NonOperating Room Opioid And Antagonist Administration":
+// Round 2: commented out because it is no longer used: the populations use "Encounter With NonOperating Room Opioid And Antagonist Administration 1". fqm-execution evaluates every definition in the library, used or not, and in MADiE (cql-execution 3.3.2) this one fails every test case with "Patient Source does not support Is operation" (CQMElements 219:15): through hospitalizationWithPriorEDAndObservation() it passes the hospitalization records "Qualifying Encounter" builds back to CQMElements."Hospitalization Encounters", so includedEncounters() tests a CQL-built encounter with "is FHIR.Encounter".
+/*define "Encounter With NonOperating Room Opioid And Antagonist Administration":
   from
     "Non Enteral Opioid Antagonist Administration" NonEnteralOpioidAntagonistGiven,
     "Opioid Administration" OpioidGiven,
@@ -155,7 +157,7 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration":
               )
               and NonEntOpioidAntagonistGiveTime starts during EncounterLocation.period.toInterval ( )
       )
-    return InpatientHospitalization
+    return InpatientHospitalization*/
 
 define "Encounter With NonOperating Room Opioid And Antagonist Administration 1":
   from
@@ -179,7 +181,8 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration 1"
       and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( NonEntOpioidAntagonistGiveTime )
     return InpatientHospitalization
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
+// Round 2: commented out because it is no longer used: it was called only by the two definitions above that are no longer used, and hospitalization() and includedEncounters() from CQMElements replace it. Called on the hospitalization records "Qualifying Encounter" builds, it fails in MADiE (cql-execution 3.3.2) with "Patient Source does not support Is operation" (CQMElements 219:15).
+/*define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
   ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
       union ( CQMElements."Observation Encounter" Obs
           where start of Obs.period before start of InpatientEncounter.period
@@ -189,7 +192,7 @@ define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncount
       ) ) ) GroupedEncounter
       where GroupedEncounter.id = InpatientEncounter.id
   ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]*/
 
 define "Operating Room Locations":
   [USQualityCore.Location] FacilityLocation
