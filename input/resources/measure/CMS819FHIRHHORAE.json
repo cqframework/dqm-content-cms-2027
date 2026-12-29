@@ -44,17 +44,46 @@
         {
           "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
           "valueCoding": {
-            "system": "http://terminology.hl7.org/CodeSystem/medication-admin-category",
-            "code": "inpatient",
-            "display": "Inpatient"
+            "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
+            "code": "1096-7",
+            "display": "Operating Room/Suite"
           }
         },
         {
           "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
           "valueCoding": {
-            "system": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html",
-            "code": "1096-7",
-            "display": "Operating Room/Suite"
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "recurrence"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/condition-clinical",
+            "code": "relapse"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/fm-status",
+            "code": "active",
+            "display": "Active"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/claim-use",
+            "code": "claim",
+            "display": "Claim"
           }
         },
         {
@@ -108,78 +137,15 @@
             },
             {
               "url": "name",
-              "valueString": "Non Enteral Opioid Antagonist Administration"
+              "valueString": "Completed Inpatient Encounter"
             },
             {
               "url": "statement",
-              "valueString": "define \"Non Enteral Opioid Antagonist Administration\":\n  [\"USQualityCore.MedicationAdministration\": \"Opioid Antagonist\"] AntagonistGiven\n    where AntagonistGiven.dosage.route in \"Routes of Administration for Opioid Antagonists\"\n      and AntagonistGiven.isCompleted ( )\n      and AntagonistGiven.isInpatient ( )"
+              "valueString": "define \"Completed Inpatient Encounter\":\n  [USQualityCore.Encounter: \"Encounter Inpatient\"] InpatientEncounter\n    where InpatientEncounter.status = 'finished'"
             },
             {
               "url": "displaySequence",
               "valueInteger": 2
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "CMS819FHIRHHORAE"
-            },
-            {
-              "url": "name",
-              "valueString": "Opioid Administration"
-            },
-            {
-              "url": "statement",
-              "valueString": "define \"Opioid Administration\":\n  [\"USQualityCore.MedicationAdministration\": \"Opioids, All\"] Opioids\n    where Opioids.isCompleted ( )\n      and Opioids.isInpatient ( )"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 3
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "CMS819FHIRHHORAE"
-            },
-            {
-              "url": "name",
-              "valueString": "Qualifying Encounter"
-            },
-            {
-              "url": "statement",
-              "valueString": "define \"Qualifying Encounter\":\n  [\"USQualityCore.Encounter\": \"Encounter Inpatient\"] InpatientEncounter\n    where InpatientEncounter.status = 'finished'\n      and InpatientEncounter.period ends during day of \"Measurement Period\"\n      and Patient.ageInYearsAt ( date from start of InpatientEncounter.period ) >= 18"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 4
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "CQMElements"
-            },
-            {
-              "url": "name",
-              "valueString": "Observation Encounter"
-            },
-            {
-              "url": "statement",
-              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 5
             }
           ]
         },
@@ -200,6 +166,69 @@
             },
             {
               "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Observation Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Observation Encounter\":\n  [USQualityCore.Encounter: CQMConcepts.\"Observation Services\"] EncounterObservation\n    where EncounterObservation.status = 'finished'"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "Qualifying Encounter"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Qualifying Encounter\":\n  ( CQMElements.\"Inpatient Hospitalization Encounters\" ( \"Completed Inpatient Encounter\", CQMElements.\"Emergency Department Encounter\"\n    union CQMElements.\"Observation Encounter\" ) ) InpatientHospitalization\n    where InpatientHospitalization.period ends during day of \"Measurement Period\"\n      and Patient.ageInYearsAt ( date from start of InpatientHospitalization.period ) >= 18"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "Opioid Administration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Opioid Administration\":\n  [USQualityCore.MedicationAdministration: \"Opioids, All\"] Opioids\n    where Opioids.isCompleted ( )"
+            },
+            {
+              "url": "displaySequence",
               "valueInteger": 6
             }
           ]
@@ -213,11 +242,11 @@
             },
             {
               "url": "name",
-              "valueString": "Encounter With Opioid Administration Outside Of Operating Room"
+              "valueString": "Operating Room Locations"
             },
             {
               "url": "statement",
-              "valueString": "define \"Encounter With Opioid Administration Outside Of Operating Room\":\n  \"Qualifying Encounter\" InpatientHospitalization\n    with \"Opioid Administration\" OpioidGiven\n      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )\n        and not exists ( InpatientHospitalization.location EncounterLocation\n            with [Location] ProceduralLocation\n              such that EncounterLocation.location.references ( ProceduralLocation )\n                and exists ( ProceduralLocation.type LocationType\n                    where LocationType ~ \"Operating Room/Suite\"\n                )\n                and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )\n        )"
+              "valueString": "define \"Operating Room Locations\":\n  [USQualityCore.Location] FacilityLocation\n    where exists ( FacilityLocation.type LocationType\n        where LocationType ~ \"Operating Room/Suite\"\n    )"
             },
             {
               "url": "displaySequence",
@@ -234,15 +263,36 @@
             },
             {
               "url": "name",
-              "valueString": "Initial Population"
+              "valueString": "Encounter With Opioid Administration Outside Of Operating Room 1"
             },
             {
               "url": "statement",
-              "valueString": "define \"Initial Population\":\n  \"Encounter With Opioid Administration Outside Of Operating Room\""
+              "valueString": "define \"Encounter With Opioid Administration Outside Of Operating Room 1\":\n  \"Qualifying Encounter\" InpatientHospitalization\n    with \"Opioid Administration\" OpioidGiven\n      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )\n        and exists ( ( InpatientHospitalization.includedEncounters ( ) ) IncludedEncounter\n            where OpioidGiven.context.references ( IncludedEncounter )\n        )\n        and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( OpioidGiven.effective.toInterval ( ) )"
             },
             {
               "url": "displaySequence",
               "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "Initial Population"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Initial Population\":\n  \"Encounter With Opioid Administration Outside Of Operating Room 1\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
             }
           ]
         },
@@ -263,7 +313,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 9
+              "valueInteger": 10
             }
           ]
         },
@@ -276,15 +326,36 @@
             },
             {
               "url": "name",
-              "valueString": "Encounter With NonOperating Room Opioid And Antagonist Administration"
+              "valueString": "Non Enteral Opioid Antagonist Administration"
             },
             {
               "url": "statement",
-              "valueString": "define \"Encounter With NonOperating Room Opioid And Antagonist Administration\":\n  from\n    \"Non Enteral Opioid Antagonist Administration\" NonEnteralOpioidAntagonistGiven,\n    \"Opioid Administration\" OpioidGiven,\n    \"Denominator\" InpatientHospitalization\n    let OpioidGivenTime: OpioidGiven.effective.toInterval ( ),\n    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),\n    NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )\n    where NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod\n      and OpioidGivenTime starts during HospitalizationPeriod\n      and OpioidGivenTime ends 12 hours or less before start of NonEntOpioidAntagonistGiveTime\n      and not exists ( InpatientHospitalization.location EncounterLocation\n          with [Location] ProceduralLocation\n            such that EncounterLocation.location.references ( ProceduralLocation )\n              and exists ( ProceduralLocation.type LocationType\n                  where LocationType ~ \"Operating Room/Suite\"\n              )\n              and NonEntOpioidAntagonistGiveTime starts during EncounterLocation.period.toInterval ( )\n      )\n    return InpatientHospitalization"
+              "valueString": "define \"Non Enteral Opioid Antagonist Administration\":\n  [USQualityCore.MedicationAdministration: \"Opioid Antagonist\"] AntagonistGiven\n    where AntagonistGiven.dosage.route in \"Routes of Administration for Opioid Antagonists\"\n      and AntagonistGiven.isCompleted ( )"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 10
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "Encounter With NonOperating Room Opioid And Antagonist Administration 1"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"Encounter With NonOperating Room Opioid And Antagonist Administration 1\":\n  from\n    \"Denominator\" InpatientHospitalization,\n    \"Opioid Administration\" OpioidGiven,\n    \"Non Enteral Opioid Antagonist Administration\" NonEnteralOpioidAntagonistGiven\n    let HospitalizationPeriod: InpatientHospitalization.hospitalization ( ),\n    IncludedEncounters: InpatientHospitalization.includedEncounters ( ),\n    OpioidGivenTime: OpioidGiven.effective.toInterval ( ),\n    NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )\n    where OpioidGivenTime starts during HospitalizationPeriod\n      and NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod\n      and exists ( IncludedEncounters IncludedEncounter\n          where OpioidGiven.context.references ( IncludedEncounter )\n      )\n      and exists ( IncludedEncounters IncludedEncounter\n          where NonEnteralOpioidAntagonistGiven.context.references ( IncludedEncounter )\n      )\n      and OpioidGivenTime ends 12 hours or less before start of NonEntOpioidAntagonistGiveTime\n      and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( OpioidGivenTime )\n      and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( NonEntOpioidAntagonistGiveTime )\n    return InpatientHospitalization"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
             }
           ]
         },
@@ -301,11 +372,116 @@
             },
             {
               "url": "statement",
-              "valueString": "define \"Numerator\":\n  \"Encounter With NonOperating Room Opioid And Antagonist Administration\""
+              "valueString": "define \"Numerator\":\n  \"Encounter With NonOperating Room Opioid And Antagonist Administration 1\""
             },
             {
               "url": "displaySequence",
-              "valueInteger": 11
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE Pruritus With Neuraxial Anesthesia"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE Pruritus With Neuraxial Anesthesia\":\n  from\n    \"Numerator\" InpatientHospitalization,\n    [USQualityCore.Procedure: \"Neuraxial Anesthesia\"] NeuraxialProcedure,\n    [FHIR.Condition: \"Pruritus\"] PruritusDiagnosis\n    let HospitalizationPeriod: InpatientHospitalization.hospitalization ( )\n    where ( PruritusDiagnosis.prevalenceInterval ( ) starts during HospitalizationPeriod\n        or ( ( exists ( ( InpatientHospitalization.includedEncounters ( ) ) IncludedEncounter\n                where PruritusDiagnosis.encounter.references ( IncludedEncounter )\n            )\n              or PruritusDiagnosis.recordedDate during HospitalizationPeriod\n              or PruritusDiagnosis.assertedDate ( ) during HospitalizationPeriod\n          )\n            and PruritusDiagnosis.isActive ( )\n        )\n    )\n      and NeuraxialProcedure.status = 'completed'\n      and NeuraxialProcedure.performed.toInterval ( ) starts during HospitalizationPeriod\n    return {\n      encounterId: InpatientHospitalization.id,\n      code: PruritusDiagnosis.code\n    }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim items unfolded\n*/\ndefine \"Claim Item\":\n  flatten (\n    [USQualityCore.Claim] C \n      where C.isActive()\n        and C.isClaim()\n        and C.item is not null\n      return\n        C.item I\n          return {\n            claim: C,\n            claimId: C.id,\n            sequence: I.sequence,\n            careTeamSequence: I.careTeamSequence,\n            diagnosisSequence: I.diagnosisSequence,\n            procedureSequence: I.procedureSequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced.toServicedInterval(),\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim diagnoses unfolded\n*/\ndefine \"Claim Diagnosis\":\n  flatten (\n    [USQualityCore.Claim] C\n      where C.isActive()\n        and C.isClaim()\n        and C.diagnosis is not null\n      return\n        C.diagnosis D\n          return {\n            claimId: C.id,\n            sequence: D.sequence,\n            diagnosis: D.diagnosis,\n            type: D.type,\n            onAdmission: D.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "Claim Item Diagnosis"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Claim item diagnoses unfolded\n*/\ndefine \"Claim Item Diagnosis\":\n  flatten (\n    \"Claim Item\" I\n      where I.diagnosisSequence is not null\n      return \n        I.diagnosisSequence DS\n          let claimDiagnosis: (\"Claim Diagnosis\" D where D.claimId = I.claimId and D.sequence = DS).single()\n          return {\n            claim: I.claim,\n            claimId: I.claimId,\n            itemSequence: I.sequence,\n            category: I.category,\n            productOrService: I.productOrService,\n            modifier: I.modifier,\n            programCode: I.programCode,\n            serviced: I.serviced,\n            location: I.location,\n            bodySite: I.bodySite,\n            subSite: I.subSite,\n            encounter: I.encounter,\n            diagnosisSequence: DS,\n            diagnosis: claimDiagnosis.diagnosis,\n            diagnosisType: claimDiagnosis.type,\n            onAdmission: claimDiagnosis.onAdmission\n          }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "SDE All Encounter Diagnoses With POA Indication"
+            },
+            {
+              "url": "statement",
+              "valueString": "define \"SDE All Encounter Diagnoses With POA Indication\":\n  flatten ( \"Initial Population\" QualifyingEncounter\n      return ( ClaimElements.\"Claim Item Diagnosis\" ClaimDiagnosis\n          where ClaimDiagnosis.isRelatedTo ( QualifyingEncounter )\n          return Tuple {\n            encounterId: QualifyingEncounter.id,\n            diagnosis: ClaimDiagnosis.diagnosis,\n            POA: ClaimDiagnosis.onAdmission\n          }\n      )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
             }
           ]
         },
@@ -326,7 +502,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 12
+              "valueInteger": 19
             }
           ]
         },
@@ -347,7 +523,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 13
+              "valueInteger": 20
             }
           ]
         },
@@ -368,7 +544,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 14
+              "valueInteger": 21
             }
           ]
         },
@@ -389,7 +565,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 15
+              "valueInteger": 22
             }
           ]
         },
@@ -410,7 +586,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 16
+              "valueInteger": 23
             }
           ]
         },
@@ -431,7 +607,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 17
+              "valueInteger": 24
             }
           ]
         },
@@ -452,7 +628,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 18
+              "valueInteger": 25
             }
           ]
         },
@@ -473,7 +649,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 19
+              "valueInteger": 26
             }
           ]
         },
@@ -494,7 +670,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 20
+              "valueInteger": 27
             }
           ]
         },
@@ -515,7 +691,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 21
+              "valueInteger": 28
             }
           ]
         },
@@ -536,7 +712,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 22
+              "valueInteger": 29
             }
           ]
         },
@@ -545,19 +721,19 @@
           "extension": [
             {
               "url": "libraryName",
-              "valueString": "FHIRHelpers"
+              "valueString": "CQMElements"
             },
             {
               "url": "name",
-              "valueString": "ToConcept"
+              "valueString": "Inpatient Hospitalization Encounters"
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+              "valueString": "/*\n@description: For a given set of inpatient encounters and a set of non-inpatient-encounters, returns the \"inpatient hospitalization\" \nencounter for the hospitalization periods represented.\n@comment: This function finds the set of inpatient hospitalization periods. For each inpatient encounter, any non-inpatient-encounters\nthat overlap within an hour before the next encounter are included in the inpatient hospitalization. The function returns each inpatient\nencounter, with the included encounters preserved in order as contained encounters.\n*/\ndefine function \"Inpatient Hospitalization Encounters\"(inpatientEncounters List<USQualityCore.Encounter>, encounters List<USQualityCore.Encounter>):\n  (0) X\n    let OUP: \"Hospitalization Encounters\"(encounters)\n    return (\n      inpatientEncounters hospitalizationEncounter\n        let \n          periodMargin: CQMConcepts.Period(start of hospitalizationEncounter.period - 1 hour, end of hospitalizationEncounter.period),\n          included: (\n            ({ hospitalizationEncounter } \n              union flatten (\n                OUP N\n                  where N.period ends during periodMargin\n                  return N.includedEncounters()\n              )\n            )  E\n              sort by end of period\n          )\n        return USQualityCore.Encounter {\n          id: hospitalizationEncounter.id,\n          meta: hospitalizationEncounter.meta,\n          contained: included,\n          extension: \n            included IE\n              return FHIR.Extension {\n                url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n                value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n              },\n          identifier: hospitalizationEncounter.identifier,\n          status: hospitalizationEncounter.status,\n          statusHistory: hospitalizationEncounter.statusHistory,\n          class: hospitalizationEncounter.class,\n          classHistory: hospitalizationEncounter.classHistory,\n          type: hospitalizationEncounter.type,\n          serviceType: hospitalizationEncounter.serviceType,\n          priority: hospitalizationEncounter.priority,\n          subject: hospitalizationEncounter.subject,\n          episodeOfCare: hospitalizationEncounter.episodeOfCare,\n          basedOn: hospitalizationEncounter.basedOn,\n          participant: hospitalizationEncounter.participant,\n          appointment: hospitalizationEncounter.appointment,\n          period: hospitalizationEncounter.period,\n          length: hospitalizationEncounter.length,\n          reasonCode: hospitalizationEncounter.reasonCode,\n          reasonReference: hospitalizationEncounter.reasonReference,\n          diagnosis: hospitalizationEncounter.diagnosis,\n          account: hospitalizationEncounter.account,\n          hospitalization: hospitalizationEncounter.hospitalization,\n          location: hospitalizationEncounter.location,\n          serviceProvider: hospitalizationEncounter.serviceProvider,\n          partOf: hospitalizationEncounter.partOf\n        }\n    )"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 23
+              "valueInteger": 30
             }
           ]
         },
@@ -566,19 +742,19 @@
           "extension": [
             {
               "url": "libraryName",
-              "valueString": "FHIRHelpers"
+              "valueString": "CQMElements"
             },
             {
               "url": "name",
-              "valueString": "ToCode"
+              "valueString": "Hospitalization Encounters"
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so\n          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails\n          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local\n          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a\n          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period\n          // ends at.\n          where start of N.period during NormalizedPeriod\n          sort by end of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 24
+              "valueInteger": 31
             }
           ]
         },
@@ -587,82 +763,19 @@
           "extension": [
             {
               "url": "libraryName",
-              "valueString": "MedicationCommon"
+              "valueString": "CQMConcepts"
             },
             {
               "url": "name",
-              "valueString": "isCompleted"
+              "valueString": "Period"
             },
             {
               "url": "statement",
-              "valueString": "/*\n * MedicationAdministration status\n */\n\n/*\n@description: Returns true if the given medication administration has a status of completed\n*/\ndefine fluent function isCompleted(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-completed\".code"
+              "valueString": "/*\n@description: Returns a DateTime interval from start to end\n@comment: The ending boundary of the interval returned will be closed. Following FHIR\nPeriod semantics, if the end date is null, the interval returned is closed and null at\nthe end, meaning the period is ongoing.\n\nThe starting boundary also follows FHIR semantics, where a missing start is unknown: if the\nstart date is null, the interval returned is open and null at the start. As well, if\nthere is an end date, the start date is used only if it is known to be on or\nbefore the end date. Otherwise, the starting boundary is unknown.\n\nNOTE: This function is being promoted to FHIRCommon in 3.0.0\n*/\ndefine function Period(start System.DateTime, end System.DateTime):\n  if start is null then\n    Interval(null as DateTime, end]\n  else if end is null or start <= end then\n    Interval[start, end]\n  else\n    Interval(null, end]"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 25
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToString"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToString(value MedicationAdministrationStatus): value.value"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 26
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "MedicationCommon"
-            },
-            {
-              "url": "name",
-              "valueString": "isInpatient"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: Returns true if the given medication administration has a category of inpatient\n*/\ndefine fluent function isInpatient(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.category ~ \"medicationadministration-inpatient\""
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 27
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToString"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToString(value EncounterStatus): value.value"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 28
+              "valueInteger": 32
             }
           ]
         },
@@ -683,196 +796,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 29
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "USCoreElements"
-            },
-            {
-              "url": "name",
-              "valueString": "ageInYearsAt"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: Returns the age in years of the patient, as of the given date\n@comment: This function returns the number of whole calendar years between the patient birth \ndate and the given date. Regardless of whether the patient has a birthTime, the calculation is\nperformed using only the birth date. If the given date has a time component, it is ignored, on \nthe grounds that birth time is almost universally not considered when determining age in years.\n*/\ndefine fluent function ageInYearsAt(patient FHIR.Patient, asOf System.DateTime):\n  CalculateAgeInYearsAt(patient.birthDate, date from asOf)"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 30
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToDate"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToDate(value date): value.value"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 31
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRCommon"
-            },
-            {
-              "url": "name",
-              "valueString": "toInterval"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 32
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToDateTime"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToDateTime(value dateTime): value.value"
-            },
-            {
-              "url": "displaySequence",
               "valueInteger": 33
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToDateTime"
-            },
-            {
-              "url": "statement",
-              "valueString": "define function ToDateTime(value instant): value.value"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 34
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToQuantity"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 35
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "FHIRHelpers"
-            },
-            {
-              "url": "name",
-              "valueString": "ToCalendarUnit"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 36
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "CMS819FHIRHHORAE"
-            },
-            {
-              "url": "name",
-              "valueString": "hospitalizationWithPriorEDAndObservation"
-            },
-            {
-              "url": "statement",
-              "valueString": "define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):\n  ( singleton from ( ( CQMElements.\"Hospitalization Encounters\" ( { InpatientEncounter }\n      union ( CQMElements.\"Observation Encounter\" Obs\n          where start of Obs.period before start of InpatientEncounter.period\n      )\n      union ( CQMElements.\"Emergency Department Encounter\" ED\n          where start of ED.period before start of InpatientEncounter.period\n      ) ) ) GroupedEncounter\n      where GroupedEncounter.id = InpatientEncounter.id\n  ) ) GroupedHospitalization\n    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 37
-            }
-          ]
-        },
-        {
-          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
-          "extension": [
-            {
-              "url": "libraryName",
-              "valueString": "CQMElements"
-            },
-            {
-              "url": "name",
-              "valueString": "Hospitalization Encounters"
-            },
-            {
-              "url": "statement",
-              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return Interval[start of E.period - 1 hour, end of E.period] )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          where N.period during NormalizedPeriod\n          sort by start of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
-            },
-            {
-              "url": "displaySequence",
-              "valueInteger": 38
             }
           ]
         },
@@ -893,7 +817,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 39
+              "valueInteger": 34
             }
           ]
         },
@@ -910,11 +834,11 @@
             },
             {
               "url": "statement",
-              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '\\\\s*') then\n    FHIR.string { value: value }\n  else\n    null"
+              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
             },
             {
               "url": "displaySequence",
-              "valueInteger": 40
+              "valueInteger": 35
             }
           ]
         },
@@ -935,7 +859,280 @@
             },
             {
               "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value EncounterStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreElements"
+            },
+            {
+              "url": "name",
+              "valueString": "ageInYearsAt"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the age in years of the patient, as of the given date\n@comment: This function returns the number of whole calendar years between the patient birth \ndate and the given date. Regardless of whether the patient has a birthTime, the calculation is\nperformed using only the birth date. If the given date has a time component, it is ignored, on \nthe grounds that birth time is almost universally not considered when determining age in years.\n*/\ndefine fluent function ageInYearsAt(patient FHIR.Patient, asOf System.DateTime):\n  CalculateAgeInYearsAt(patient.birthDate, date from asOf)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 39
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 40
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
               "valueInteger": 41
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "MedicationCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isCompleted"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * MedicationAdministration status\n */\n\n/*\n@description: Returns true if the given medication administration has a status of completed\n*/\ndefine fluent function isCompleted(medicationAdministration FHIR.MedicationAdministration):\n  medicationAdministration.status ~ \"medicationadministration-completed\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 42
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value MedicationAdministrationStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 43
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 44
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 45
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 46
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 47
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 48
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Hospitalization returns the total interval for admission to discharge \nfor the given encounter, including any immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\n*/\ndefine fluent function hospitalization(encounter USQualityCore.Encounter):\n  encounter X\n    let encounters: X.includedEncounters()\n    return CQMConcepts.Period(\n      Min(encounters E return start of E.period),\n      end of Last(encounters).period\n    )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 49
             }
           ]
         },
@@ -956,7 +1153,301 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 42
+              "valueInteger": 50
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CMS819FHIRHHORAE"
+            },
+            {
+              "url": "name",
+              "valueString": "IsNotInOperatingRoomDuringHospitalization"
+            },
+            {
+              "url": "statement",
+              "valueString": "define fluent function IsNotInOperatingRoomDuringHospitalization(InpatientHospitalization USQualityCore.Encounter, AdministrationPeriod Interval<DateTime>):\n  not exists ( ( InpatientHospitalization.hospitalizationLocations ( ) ) EncounterLocation\n      with \"Operating Room Locations\" OperatingRoom\n        such that EncounterLocation.location.references ( OperatingRoom )\n      where AdministrationPeriod starts during EncounterLocation.period.toInterval ( )\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 51
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMElements"
+            },
+            {
+              "url": "name",
+              "valueString": "hospitalizationLocations"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns list of all locations within an encounter, including locations \nfor immediately prior encounters.\n@comment: This function is expected to be used on Encounter resources returned from the \nHospitalization Encounters function, so that the included encounters have been computed.\nEncounters without locations are skipped before flattening: an encounter with no location element\nhas a null location list, and some engines don't flatten a list with a null element.\n*/\ndefine fluent function hospitalizationLocations(encounter USQualityCore.Encounter):\n  flatten ((encounter.includedEncounters()) IE where IE.location is not null return all IE.location)"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 52
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "prevalenceInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized prevalence period of a given Condition resource.\n@comment: Uses the toInterval and toAbatementInterval functions to determine the widest potential interval from\nonset to abatement as specified in the given Condition.\n*/\ndefine fluent function prevalenceInterval(condition Condition):\nif condition.clinicalStatus ~ \"active\"\n  or condition.clinicalStatus ~ \"recurrence\"\n  or condition.clinicalStatus ~ \"relapse\" then\n  Interval[start of condition.onset.toInterval(), end of condition.abatementInterval()]\nelse\n  (end of condition.abatementInterval()) abatementDate\n    return \n\t  if abatementDate is null then\n        Interval[start of condition.onset.toInterval(), abatementDate)\n      else\n        Interval[start of condition.onset.toInterval(), abatementDate]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 53
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "abatementInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns an interval representing the normalized Abatement of a given Condition resource.\n@comment: @comment: If the abatement element of the Condition is represented as a DateTime, the result\nis an interval beginning and ending on that DateTime.\nIf the abatement is represented as a Quantity, the quantity is expected to be a calendar-duration and is interpreted as the age of the patient. The\nresult is an interval from the date the patient turned that age to immediately before one year later.\nIf the abatement is represented as a Quantity Interval, the quantities are expected to be calendar-durations and are interpreted as an age range during\nwhich the abatement occurred. The result is an interval from the date the patient turned the starting age of the quantity interval, and ending immediately\nbefore one year later than the date the patient turned the ending age of the quantity interval.\n\nNOTE: Due to the complexity of determining an interval from a String, this function will throw\na run-time exception if used with a Condition instance that has a String as the abatement value.\n*/\ndefine fluent function abatementInterval(condition Condition):\n  if condition.abatement is FHIR.dateTime then\n    Interval[FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime), FHIRHelpers.ToDateTime(condition.abatement as FHIR.dateTime)]\n  else if condition.abatement is FHIR.Period then\n    FHIRHelpers.ToInterval(condition.abatement as FHIR.Period)\n  else if condition.abatement is FHIR.string then\n    Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n  else if condition.abatement is FHIR.Age then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(condition.abatement as FHIR.Age) + 1 year)\n  else if condition.abatement is FHIR.Range then\n    Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).low),\n      FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((condition.abatement as FHIR.Range).high) + 1 year)\n  else if condition.abatement is FHIR.boolean then\n    Interval[end of condition.onset.toInterval(), condition.recordedDate)\n  else \n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 54
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "USCoreCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "assertedDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the assertedDate for a given condition, i.e. the date on which the existence of the condition was first asserted or acknowledged \n*/\ndefine fluent function assertedDate(condition FHIR.Condition):\n  condition.ext('http://hl7.org/fhir/StructureDefinition/condition-assertedDate').value as FHIR.dateTime"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 55
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if the given condition has a clinical status of active, recurrence, or relapse\n*/\ndefine fluent function isActive(condition FHIR.Condition):\n  condition.clinicalStatus ~ \"active\"\n    or condition.clinicalStatus ~ \"recurrence\"\n    or condition.clinicalStatus ~ \"relapse\""
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 56
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ProcedureStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 57
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isActive"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim status\n */\n\n/*\n@description: Returns true if the given claim has a status of active\n*/\ndefine fluent function isActive(claim FHIR.Claim):\n  claim.status ~ \"claim-active\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 58
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value ClaimStatus): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 59
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "isClaim"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Claim use\n */\n\n/*\n@description: Returns true if the given claim has a use of claim, i.e. it is a request for adjudication\nrather than a preauthorization or predetermination\n*/\ndefine fluent function isClaim(claim FHIR.Claim):\n  claim.use ~ \"use-claim\".code"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 60
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value Use): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 61
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toServicedInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns the given Claim.item.serviced value as an interval of DateTime\n@comment: Intended only for the serviced element of a claim item, whose possible types are FHIR.date and\nFHIR.Period. A date gives a day-precision interval that starts and ends on that date; a period gives the\nsame interval.\n\nThis covers a gap in FHIRCommon 2.0.0, whose toInterval() does not accept FHIR.date: it returns null for a\ndate. Once FHIRCommon 3.0.0 is available, with a toInterval() that covers FHIR.date, calls to this function\ncan be replaced with serviced.toInterval() and this function removed.\n\nIt has its own name, rather than being an overload of toInterval(), because a library that includes both\nFHIRCommon and ClaimCommon gets no ambiguity error for a toInterval() call on a serviced element. When\nthis function was an overload of toInterval(), ClaimElements (which includes both) got null for every\nserviced date, consistent with the call being resolved to the FHIRCommon definition.\n*/\ndefine fluent function toServicedInterval(choice Choice<FHIR.date, FHIR.Period>):\n  case\n    when choice is FHIR.date then\n      Interval[ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date)), ToDateTime(FHIRHelpers.ToDate(choice as FHIR.date))]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    else \n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 62
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "ClaimElements"
+            },
+            {
+              "url": "name",
+              "valueString": "isRelatedTo"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Determines whether the given claim diagnosis is related to the given encounter\n@comment: Returns true if the claim item diagnosis references the given encounter, has a serviced\nperiod during the encounter period, or the claim's billable period is during the encounter period.\nReturns false only if all three are false. If the relationship can't be established, the result is\nnull: the reference test is never null, but either date test is null when its interval is missing\n(no serviced element, no billable period, or an encounter with no period) or can't be compared at the\nprecision given (e.g. a serviced date on the day the encounter starts). As with any CQL conditional,\nthe unknown is propagated rather than treated as false, so `not isRelatedTo(...)` is null in that case.\n*/\ndefine fluent function isRelatedTo(\n  claimItemDiagnosis Tuple{\n    claim USQualityCore.Claim,\n    claimId FHIR.id,\n    itemSequence FHIR.positiveInt,\n    category FHIR.CodeableConcept,\n    productOrService FHIR.CodeableConcept,\n    modifier List<FHIR.CodeableConcept>,\n    programCode List<FHIR.CodeableConcept>,\n    serviced Interval<System.DateTime>,\n    location Choice<FHIR.Address,FHIR.CodeableConcept,FHIR.Reference>,\n    bodySite FHIR.CodeableConcept,\n    subSite List<FHIR.CodeableConcept>,\n    encounter List<FHIR.Reference>,\n    diagnosisSequence FHIR.positiveInt,\n    diagnosis Choice<FHIR.CodeableConcept,FHIR.Reference>,\n    diagnosisType List<FHIR.CodeableConcept>,\n    onAdmission FHIR.CodeableConcept\n  }, \n  encounter FHIR.Encounter\n):\n  claimItemDiagnosis.encounter.references(encounter)\n    or claimItemDiagnosis.serviced during encounter.period\n    or claimItemDiagnosis.claim.billablePeriod during encounter.period"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 63
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "references"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Returns true if any of the given references are to the given resource\n@comment: Returns true if the `id` element of the given resource exactly equals the tail of any of the given references.\nNOTE: This function assumes resources from the same source server.\n*/\ndefine fluent function references(references List<FHIR.Reference>, resource FHIR.Resource):\n  exists (references R where R.references(resource))"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 64
             }
           ]
         },
@@ -977,7 +1468,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 43
+              "valueInteger": 65
             }
           ]
         },
@@ -998,7 +1489,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 44
+              "valueInteger": 66
             }
           ]
         },
@@ -1019,7 +1510,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 45
+              "valueInteger": 67
             }
           ]
         },
@@ -1040,7 +1531,7 @@
             },
             {
               "url": "displaySequence",
-              "valueInteger": 46
+              "valueInteger": 68
             }
           ]
         }
@@ -1088,8 +1579,18 @@
         },
         {
           "type": "depends-on",
-          "display": "Library MedicationCommon",
-          "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
+          "display": "Library CQMElements",
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.8.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CQMConcepts",
+          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.7.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library Build",
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.2.000"
         },
         {
           "type": "depends-on",
@@ -1098,18 +1599,18 @@
         },
         {
           "type": "depends-on",
-          "display": "Library CQMElements",
-          "resource": "https://madie.cms.gov/Library/CQMElements|0.4.000"
+          "display": "Library MedicationCommon",
+          "resource": "https://madie.cms.gov/Library/MedicationCommon|0.3.000"
         },
         {
           "type": "depends-on",
-          "display": "Library Build",
-          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.1.000"
+          "display": "Library ClaimElements",
+          "resource": "https://madie.cms.gov/Library/ClaimElements|0.6.000"
         },
         {
           "type": "depends-on",
-          "display": "Library CQMConcepts",
-          "resource": "https://madie.cms.gov/Library/CQMConcepts|0.4.000"
+          "display": "Library ClaimCommon",
+          "resource": "https://madie.cms.gov/Library/ClaimCommon|0.6.000"
         },
         {
           "type": "depends-on",
@@ -1123,13 +1624,43 @@
         },
         {
           "type": "depends-on",
-          "display": "Code system MedicationAdministrationCategoryCodes",
-          "resource": "http://terminology.hl7.org/CodeSystem/medication-admin-category"
+          "display": "Code system HSLOC",
+          "resource": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
         },
         {
           "type": "depends-on",
-          "display": "Code system HSLOC",
-          "resource": "https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html"
+          "display": "Code system ConditionClinicalStatusCodes",
+          "resource": "http://terminology.hl7.org/CodeSystem/condition-clinical"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Status Codes",
+          "resource": "http://hl7.org/fhir/fm-status"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system Claim Use Codes",
+          "resource": "http://hl7.org/fhir/claim-use"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Encounter Inpatient",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Emergency Department Visit",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Observation Services",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+        },
+        {
+          "type": "depends-on",
+          "display": "Value set Opioids, All",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
         },
         {
           "type": "depends-on",
@@ -1143,23 +1674,13 @@
         },
         {
           "type": "depends-on",
-          "display": "Value set Opioids, All",
-          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
+          "display": "Value set Neuraxial Anesthesia",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24"
         },
         {
           "type": "depends-on",
-          "display": "Value set Encounter Inpatient",
-          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-        },
-        {
-          "type": "depends-on",
-          "display": "Value set Observation Services",
-          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
-        },
-        {
-          "type": "depends-on",
-          "display": "Value set Emergency Department Visit",
-          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.117.1.7.1.292"
+          "display": "Value set Pruritus",
+          "resource": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.21"
         },
         {
           "type": "depends-on",
@@ -1204,6 +1725,20 @@
           "type": "Coding"
         },
         {
+          "name": "SDE Pruritus With Neuraxial Anesthesia",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
+          "name": "SDE All Encounter Diagnoses With POA Indication",
+          "use": "out",
+          "min": 0,
+          "max": "*",
+          "type": "Resource"
+        },
+        {
           "name": "SDE Payer",
           "use": "out",
           "min": 0,
@@ -1238,83 +1773,6 @@
           ]
         },
         {
-          "type": "MedicationAdministration",
-          "profile": [
-            "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
-          ],
-          "mustSupport": [
-            "status",
-            "category"
-          ]
-        },
-        {
-          "type": "MedicationAdministration",
-          "profile": [
-            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
-          ],
-          "mustSupport": [
-            "medication",
-            "dosage",
-            "dosage.route",
-            "effective"
-          ],
-          "codeFilter": [
-            {
-              "path": "medication",
-              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
-            }
-          ]
-        },
-        {
-          "type": "MedicationAdministration",
-          "profile": [
-            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
-          ],
-          "mustSupport": [
-            "medication",
-            "dosage",
-            "dosage.route",
-            "effective"
-          ],
-          "codeFilter": [
-            {
-              "path": "medication",
-              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
-            }
-          ]
-        },
-        {
-          "type": "MedicationAdministration",
-          "profile": [
-            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
-          ],
-          "mustSupport": [
-            "medication.reference",
-            "dosage",
-            "dosage.route",
-            "effective"
-          ]
-        },
-        {
-          "type": "Medication",
-          "profile": [
-            "http://hl7.org/fhir/StructureDefinition/Medication"
-          ],
-          "mustSupport": [
-            "id",
-            "code"
-          ]
-        },
-        {
-          "type": "Patient",
-          "profile": [
-            "http://hl7.org/fhir/StructureDefinition/Patient"
-          ],
-          "mustSupport": [
-            "birthDate"
-          ]
-        },
-        {
           "type": "Encounter",
           "profile": [
             "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
@@ -1324,12 +1782,32 @@
             "status",
             "period",
             "id",
-            "location"
+            "meta",
+            "identifier",
+            "statusHistory",
+            "class",
+            "classHistory",
+            "serviceType",
+            "priority",
+            "subject",
+            "episodeOfCare",
+            "basedOn",
+            "participant",
+            "appointment",
+            "length",
+            "reasonCode",
+            "reasonReference",
+            "diagnosis",
+            "account",
+            "hospitalization",
+            "location",
+            "serviceProvider",
+            "partOf"
           ],
           "codeFilter": [
             {
               "path": "type",
-              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
             }
           ]
         },
@@ -1343,7 +1821,27 @@
             "status",
             "period",
             "id",
-            "location"
+            "meta",
+            "identifier",
+            "statusHistory",
+            "class",
+            "classHistory",
+            "serviceType",
+            "priority",
+            "subject",
+            "episodeOfCare",
+            "basedOn",
+            "participant",
+            "appointment",
+            "length",
+            "reasonCode",
+            "reasonReference",
+            "diagnosis",
+            "account",
+            "hospitalization",
+            "location",
+            "serviceProvider",
+            "partOf"
           ],
           "codeFilter": [
             {
@@ -1358,9 +1856,37 @@
             "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
           ],
           "mustSupport": [
+            "type",
+            "status",
             "period",
             "id",
-            "location"
+            "meta",
+            "identifier",
+            "statusHistory",
+            "class",
+            "classHistory",
+            "serviceType",
+            "priority",
+            "subject",
+            "episodeOfCare",
+            "basedOn",
+            "participant",
+            "appointment",
+            "length",
+            "reasonCode",
+            "reasonReference",
+            "diagnosis",
+            "account",
+            "hospitalization",
+            "location",
+            "serviceProvider",
+            "partOf"
+          ],
+          "codeFilter": [
+            {
+              "path": "type",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1111.143"
+            }
           ]
         },
         {
@@ -1369,17 +1895,110 @@
             "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
           ],
           "mustSupport": [
-            "type",
-            "status",
             "period",
             "id",
-            "location"
+            "meta",
+            "identifier",
+            "status",
+            "statusHistory",
+            "class",
+            "classHistory",
+            "type",
+            "serviceType",
+            "priority",
+            "subject",
+            "episodeOfCare",
+            "basedOn",
+            "participant",
+            "appointment",
+            "length",
+            "reasonCode",
+            "reasonReference",
+            "diagnosis",
+            "account",
+            "hospitalization",
+            "location",
+            "serviceProvider",
+            "partOf"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
+          ],
+          "mustSupport": [
+            "status"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+          ],
+          "mustSupport": [
+            "medication",
+            "effective",
+            "context",
+            "dosage",
+            "dosage.route"
           ],
           "codeFilter": [
             {
-              "path": "type",
-              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+              "path": "medication",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1196.226"
             }
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+          ],
+          "mustSupport": [
+            "medication",
+            "effective",
+            "context",
+            "dosage",
+            "dosage.route"
+          ],
+          "codeFilter": [
+            {
+              "path": "medication",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.119"
+            }
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medicationadministration"
+          ],
+          "mustSupport": [
+            "medication.reference",
+            "effective",
+            "context",
+            "dosage",
+            "dosage.route"
+          ]
+        },
+        {
+          "type": "Medication",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medication"
+          ],
+          "mustSupport": [
+            "id",
+            "code"
           ]
         },
         {
@@ -1394,10 +2013,103 @@
         {
           "type": "Location",
           "profile": [
-            "http://hl7.org/fhir/StructureDefinition/Location"
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-location"
           ],
           "mustSupport": [
             "type"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "abatement",
+            "abatement.low",
+            "abatement.high",
+            "onset",
+            "recordedDate",
+            "clinicalStatus"
+          ]
+        },
+        {
+          "type": "Condition",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Condition"
+          ],
+          "mustSupport": [
+            "code",
+            "encounter",
+            "recordedDate"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.21"
+            }
+          ]
+        },
+        {
+          "type": "Procedure",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-procedure"
+          ],
+          "mustSupport": [
+            "code",
+            "status",
+            "performed"
+          ],
+          "codeFilter": [
+            {
+              "path": "code",
+              "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1272.24"
+            }
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Claim"
+          ],
+          "mustSupport": [
+            "status",
+            "use"
+          ]
+        },
+        {
+          "type": "Claim",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
+          ],
+          "mustSupport": [
+            "item",
+            "id",
+            "diagnosis",
+            "claimId",
+            "sequence",
+            "type",
+            "onAdmission",
+            "diagnosisSequence",
+            "claim",
+            "category",
+            "productOrService",
+            "modifier",
+            "programCode",
+            "serviced",
+            "location",
+            "bodySite",
+            "subSite",
+            "encounter"
+          ]
+        },
+        {
+          "type": "Encounter",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Encounter"
+          ],
+          "mustSupport": [
+            "period"
           ]
         },
         {
@@ -1426,7 +2138,7 @@
       "extension": [
         {
           "url": "guidance",
-          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex</p>"
+          "valueMarkdown": "<p>For every patient evaluated by this measure also identify payer, race, ethnicity and sex, as well as all encounter diagnoses with their POA indicators.</p>\n<p>This measure also identifies inpatient hospitalizations for patients who receive neuraxial anesthesia and are diagnosed with pruritus.</p>"
         },
         {
           "url": "usage",
@@ -1466,7 +2178,7 @@
         ]
       },
       "system": "https://madie.cms.gov/measure/shortName",
-      "value": "CMS819FHIR"
+      "value": "CMS0819FHIR"
     },
     {
       "use": "official",
@@ -1494,7 +2206,7 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:8a13eb7c-1c4e-4fd6-a80e-b4978f36f462"
+      "value": "urn:uuid:0b4308a9-5f43-4ab2-91f3-7fbfe6e94bae"
     },
     {
       "use": "official",
@@ -1531,12 +2243,12 @@
       }
     }
   ],
-  "version": "1.1.000-proposed",
+  "version": "Draft based on 1.0.004",
   "name": "CMS819FHIRHHORAE",
   "title": "Hospital Harm - Opioid-Related Adverse EventsFHIR",
-  "status": "active",
+  "status": "draft",
   "experimental": false,
-  "date": "2026-12-10T15:02:46+00:00",
+  "date": "2026-12-28T20:56:24+00:00",
   "publisher": "Centers for Medicare &amp; Medicaid Services (CMS)",
   "contact": [
     {
@@ -1682,7 +2394,7 @@
         },
         {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
-          "valueString": "6b05ebffe8fba3f648a96c19"
+          "valueString": "6b203a5d5b2a42e93507a13b"
         },
         {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
@@ -1791,6 +2503,14 @@
       "id": "sde-ethnicity",
       "extension": [
         {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
           "valueString": "6b05aadae8fba3f648a965db"
         }
@@ -1814,6 +2534,14 @@
     {
       "id": "sde-payer",
       "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
         {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
           "valueString": "6b05aadae8fba3f648a965dc"
@@ -1839,6 +2567,14 @@
       "id": "sde-race",
       "extension": [
         {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
           "valueString": "6b05aadae8fba3f648a965dd"
         }
@@ -1863,6 +2599,14 @@
       "id": "sde-sex",
       "extension": [
         {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
           "valueString": "6b05aadae8fba3f648a965de"
         }
@@ -1881,6 +2625,86 @@
       "criteria": {
         "language": "text/cql-identifier",
         "expression": "SDE Sex"
+      }
+    },
+    {
+      "id": "sde-all-encounter-diagnoses-with-poa-indication",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b203ab05b2a42e93507a15b"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE All Encounter Diagnoses With POA Indication",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE All Encounter Diagnoses With POA Indication"
+      }
+    },
+    {
+      "id": "sde-pruritus-with-neuraxial-anesthesia",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "individual"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "subject-list"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "summary"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-includeInReportType",
+          "valueCode": "data-collection"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.supplementalData.linkId",
+          "valueString": "6b203abd5b2a42e93507a15c"
+        }
+      ],
+      "usage": [
+        {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/measure-data-usage",
+              "code": "supplemental-data"
+            }
+          ]
+        }
+      ],
+      "description": "SDE Pruritus With Neuraxial Anesthesia",
+      "criteria": {
+        "language": "text/cql-identifier",
+        "expression": "SDE Pruritus With Neuraxial Anesthesia"
       }
     }
   ]

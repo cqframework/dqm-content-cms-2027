@@ -77,7 +77,7 @@
       "value": "CMS819FHIRHHORAE"
     }
   ],
-  "version": "1.1.000-proposed",
+  "version": "1.0.004",
   "name": "CMS819FHIRHHORAE",
   "title": "CMS819FHIRHHORAE",
   "status": "active",
@@ -90,7 +90,7 @@
       }
     ]
   },
-  "date": "2026-12-10T15:02:46+00:00",
+  "date": "2026-12-28T21:55:04+00:00",
   "publisher": "Centers for Medicare & Medicaid Services (CMS)",
   "description": "CMS819FHIRHHORAE",
   "relatedArtifact": [
@@ -103,6 +103,11 @@
       "type": "depends-on",
       "display": "FHIR model information",
       "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMUSQualityCoreCommon",
+      "resource": "https://madie.cms.gov/Library/CQMUSQualityCoreCommon|0.2.000"
     },
     {
       "type": "depends-on",
@@ -123,11 +128,6 @@
       "type": "depends-on",
       "display": "Library USCoreElements",
       "resource": "https://madie.cms.gov/http://hl7.org/fhir/us/cql/Library/USCoreElements|2.0.0"
-    },
-    {
-      "type": "depends-on",
-      "display": "Library CQMUSQualityCoreCommon",
-      "resource": "https://madie.cms.gov/Library/CQMUSQualityCoreCommon|0.2.000"
     },
     {
       "type": "depends-on",
@@ -218,9 +218,17 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
       ],
       "mustSupport": [
+        "type",
+        "status",
+        "location",
         "period",
-        "id",
-        "location"
+        "id"
+      ],
+      "codeFilter": [
+        {
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        }
       ]
     },
     {
@@ -229,17 +237,9 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
       ],
       "mustSupport": [
-        "type",
-        "status",
         "period",
-        "id",
-        "location"
-      ],
-      "codeFilter": [
-        {
-          "path": "type",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-        }
+        "location",
+        "id"
       ]
     },
     {
@@ -250,6 +250,7 @@
       "mustSupport": [
         "medication",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ],
@@ -268,6 +269,7 @@
       "mustSupport": [
         "medication",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ],
@@ -286,6 +288,7 @@
       "mustSupport": [
         "medication.reference",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ]
@@ -293,7 +296,7 @@
     {
       "type": "Medication",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Medication"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medication"
       ],
       "mustSupport": [
         "id",
@@ -303,7 +306,7 @@
     {
       "type": "Location",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Location"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-location"
       ],
       "mustSupport": [
         "type"
@@ -344,12 +347,12 @@
       ]
     },
     {
-      "type": "Condition",
+      "type": "Location",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Condition"
+        "http://hl7.org/fhir/StructureDefinition/Location"
       ],
       "mustSupport": [
-        "onset"
+        "type"
       ]
     }
   ],
