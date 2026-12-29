@@ -1,26 +1,27 @@
-library CMS819FHIRHHORAE version '1.1.000-proposed'
-
-/*
-NOTE: This library was submitted for round 1 review with version '1.0.004'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
-*/
+library CMS819FHIRHHORAE version '1.0.004'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
 using FHIR version '4.0.1'
 
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
-include CQMElements version '0.8.000' called CQMElements // Round 2: was version '0.5.000' (#21)
-include CQMInferences version '0.7.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
-include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
-include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
-include MedicationCommon version '0.3.000' called MedicationCommon // Round 2: was version '0.2.000' (#21)
-include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
-// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
+
+/*include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon*/
+
+/*include CQMCommon version '5.2.000' called CQMCommon*/
+
+
+include CQMElements version '0.8.000' called CQMElements
+include CQMInferences version '0.7.000' called CQMInferences
+include CQMConcepts version '0.7.000' called CQMConcepts
+include ClaimCommon version '0.6.000' called ClaimCommon
+include ClaimElements version '0.6.000' called ClaimElements
+include MedicationCommon version '0.3.000' called MedicationCommon
+include SupplementalDataElements version '6.2.000' called SDE
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 codesystem "HSLOC": 'https://www.cdc.gov/nhsn/cdaportal/terminology/codesystem/hsloc.html'
@@ -42,28 +43,29 @@ define "Denominator":
   "Initial Population"
 
 define "Initial Population":
-  "Encounter With Opioid Administration Outside Of Operating Room"
+  "Encounter With Opioid Administration Outside Of Operating Room 1"
 
 define "Numerator":
-  "Encounter With NonOperating Room Opioid And Antagonist Administration"
+  "Encounter With NonOperating Room Opioid And Antagonist Administration 1"
 
 define "Opioid Administration":
-  ["USQualityCore.MedicationAdministration": "Opioids, All"] Opioids
+  [USQualityCore.MedicationAdministration: "Opioids, All"] Opioids
     where Opioids.isCompleted ( )
-      and Opioids.isInpatient ( )
 
 define "Non Enteral Opioid Antagonist Administration":
-  ["USQualityCore.MedicationAdministration": "Opioid Antagonist"] AntagonistGiven
+  [USQualityCore.MedicationAdministration: "Opioid Antagonist"] AntagonistGiven
     where AntagonistGiven.dosage.route in "Routes of Administration for Opioid Antagonists"
       and AntagonistGiven.isCompleted ( )
-      and AntagonistGiven.isInpatient ( )
+
+define "Completed Inpatient Encounter":
+  [USQualityCore.Encounter: "Encounter Inpatient"] InpatientEncounter
+    where InpatientEncounter.status = 'finished'
 
 define "Qualifying Encounter":
-  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
-  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
-    where InpatientEncounter.status = 'finished'
-      and InpatientEncounter.period ends during day of "Measurement Period"
-      and Patient.ageInYearsAt ( date from start of InpatientEncounter.period ) >= 18
+  ( CQMElements."Inpatient Hospitalization Encounters" ( "Completed Inpatient Encounter", CQMElements."Emergency Department Encounter"
+    union CQMElements."Observation Encounter" ) ) InpatientHospitalization
+    where InpatientHospitalization.period ends during day of "Measurement Period"
+      and Patient.ageInYearsAt ( date from start of InpatientHospitalization.period ) >= 18
 
 define "SDE Ethnicity":
   SDE."SDE Ethnicity"
@@ -78,28 +80,27 @@ define "SDE Sex":
   SDE."SDE Sex"
 
 define "SDE All Encounter Diagnoses With POA Indication":
-  "Initial Population" QualifyingEncounter
-    let ClaimDiagnoses: ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis
-        where ( ClaimDiagnosis.encounter.references ( QualifyingEncounter )
-            or ClaimDiagnosis.serviced during QualifyingEncounter.period
-            or ClaimDiagnosis.claim.billablePeriod during QualifyingEncounter.period
-        )
-    )
-    return Tuple {
-      encounterId: QualifyingEncounter.id,
-      diagnosis: ClaimDiagnoses.diagnosis,
-      POA: ClaimDiagnoses.onAdmission
-    }
+  flatten ( "Initial Population" QualifyingEncounter
+      return ( ClaimElements."Claim Item Diagnosis" ClaimDiagnosis
+          where ClaimDiagnosis.isRelatedTo ( QualifyingEncounter )
+          return Tuple {
+            encounterId: QualifyingEncounter.id,
+            diagnosis: ClaimDiagnosis.diagnosis,
+            POA: ClaimDiagnosis.onAdmission
+          }
+      )
+  )
 
 define "SDE Pruritus With Neuraxial Anesthesia":
   from
     "Numerator" InpatientHospitalization,
-    ["USQualityCore.Procedure": "Neuraxial Anesthesia"] NeuraxialProcedure,
+    [USQualityCore.Procedure: "Neuraxial Anesthesia"] NeuraxialProcedure,
     [FHIR.Condition: "Pruritus"] PruritusDiagnosis
-    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
     let HospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     where ( PruritusDiagnosis.prevalenceInterval ( ) starts during HospitalizationPeriod
-        or ( ( PruritusDiagnosis.encounter.references ( InpatientHospitalization )
+        or ( ( exists ( ( InpatientHospitalization.includedEncounters ( ) ) IncludedEncounter
+                where PruritusDiagnosis.encounter.references ( IncludedEncounter )
+            )
               or PruritusDiagnosis.recordedDate during HospitalizationPeriod
               or PruritusDiagnosis.assertedDate ( ) during HospitalizationPeriod
           )
@@ -116,8 +117,7 @@ define "SDE Pruritus With Neuraxial Anesthesia":
 define "Encounter With Opioid Administration Outside Of Operating Room":
   "Qualifying Encounter" InpatientHospitalization
     with "Opioid Administration" OpioidGiven
-      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
-      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )
+      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
         and not exists ( InpatientHospitalization.location EncounterLocation
             with [Location] ProceduralLocation
               such that EncounterLocation.location.references ( ProceduralLocation )
@@ -127,14 +127,22 @@ define "Encounter With Opioid Administration Outside Of Operating Room":
                 and OpioidGiven.effective.toInterval ( ) starts during EncounterLocation.period.toInterval ( )
         )
 
+define "Encounter With Opioid Administration Outside Of Operating Room 1":
+  "Qualifying Encounter" InpatientHospitalization
+    with "Opioid Administration" OpioidGiven
+      such that OpioidGiven.effective.toInterval ( ) starts during InpatientHospitalization.hospitalization ( )
+        and exists ( ( InpatientHospitalization.includedEncounters ( ) ) IncludedEncounter
+            where OpioidGiven.context.references ( IncludedEncounter )
+        )
+        and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( OpioidGiven.effective.toInterval ( ) )
+
 define "Encounter With NonOperating Room Opioid And Antagonist Administration":
   from
     "Non Enteral Opioid Antagonist Administration" NonEnteralOpioidAntagonistGiven,
     "Opioid Administration" OpioidGiven,
     "Denominator" InpatientHospitalization
     let OpioidGivenTime: OpioidGiven.effective.toInterval ( ),
-    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
-    HospitalizationPeriod: InpatientHospitalization.hospitalization ( ),
+    HospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( ),
     NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )
     where NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod
       and OpioidGivenTime starts during HospitalizationPeriod
@@ -149,15 +157,65 @@ define "Encounter With NonOperating Room Opioid And Antagonist Administration":
       )
     return InpatientHospitalization
 
-// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)
+define "Encounter With NonOperating Room Opioid And Antagonist Administration 1":
+  from
+    "Denominator" InpatientHospitalization,
+    "Opioid Administration" OpioidGiven,
+    "Non Enteral Opioid Antagonist Administration" NonEnteralOpioidAntagonistGiven
+    let HospitalizationPeriod: InpatientHospitalization.hospitalization ( ),
+    IncludedEncounters: InpatientHospitalization.includedEncounters ( ),
+    OpioidGivenTime: OpioidGiven.effective.toInterval ( ),
+    NonEntOpioidAntagonistGiveTime: NonEnteralOpioidAntagonistGiven.effective.toInterval ( )
+    where OpioidGivenTime starts during HospitalizationPeriod
+      and NonEntOpioidAntagonistGiveTime starts during HospitalizationPeriod
+      and exists ( IncludedEncounters IncludedEncounter
+          where OpioidGiven.context.references ( IncludedEncounter )
+      )
+      and exists ( IncludedEncounters IncludedEncounter
+          where NonEnteralOpioidAntagonistGiven.context.references ( IncludedEncounter )
+      )
+      and OpioidGivenTime ends 12 hours or less before start of NonEntOpioidAntagonistGiveTime
+      and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( OpioidGivenTime )
+      and InpatientHospitalization.IsNotInOperatingRoomDuringHospitalization ( NonEntOpioidAntagonistGiveTime )
+    return InpatientHospitalization
 
-define function Period(start System.DateTime, 
-end System.DateTime, endClosed System.Boolean):
-  if endClosed
-    or end is not null then Interval[start, end]
-    else Interval[start, end )
+define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
+  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
+      union ( CQMElements."Observation Encounter" Obs
+          where start of Obs.period before start of InpatientEncounter.period
+      )
+      union ( CQMElements."Emergency Department Encounter" ED
+          where start of ED.period before start of InpatientEncounter.period
+      ) ) ) GroupedEncounter
+      where GroupedEncounter.id = InpatientEncounter.id
+  ) ) GroupedHospitalization
+    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
 
-define fluent function prevalencePeriod(condition Condition):
-  Period(start of condition.onset.toInterval(), 
-    end of condition.abatementInterval(), condition.isActive()
+define "Operating Room Locations":
+  [USQualityCore.Location] FacilityLocation
+    where exists ( FacilityLocation.type LocationType
+        where LocationType ~ "Operating Room/Suite"
+    )
+
+define fluent function IsNotInOperatingRoomDuringHospitalization(InpatientHospitalization USQualityCore.Encounter, AdministrationPeriod Interval<DateTime>):
+  not exists ( ( InpatientHospitalization.hospitalizationLocations ( ) ) EncounterLocation
+      with "Operating Room Locations" OperatingRoom
+        such that EncounterLocation.location.references ( OperatingRoom )
+      where AdministrationPeriod starts during EncounterLocation.period.toInterval ( )
   )
+
+
+
+/*define function Period(start System.DateTime, end System.DateTime, endClosed System.Boolean):
+  if endClosed or end is not null then
+    Interval[start, end]
+  else
+    Interval[start, end)*/
+    
+/*define fluent function prevalencePeriod(condition Condition):
+  Period(
+    start of condition.onset.toInterval(), 
+    end of condition.abatementInterval(), 
+    condition.isActive()
+  )*/
+
