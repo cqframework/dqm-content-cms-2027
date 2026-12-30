@@ -1,0 +1,81 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "5ad3e750-f8c2-4474-9284-96ebaa40938f",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "b855d0a5-9e5c-4cb9-934e-5aa7629ea392-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "d59b6744-7793-4e24-b4d1-c6db248c0b88"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#b855d0a5-9e5c-4cb9-934e-5aa7629ea392-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationDispense, 2 tabs 3 times a day, quantity 180, calculated from the dosing: CumulativeDuration 30 days."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "MedicationDispense, 2 tabs 3 times a day, quantity 180, calculated from the dosing: CumulativeDuration 30 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/d59b6744-7793-4e24-b4d1-c6db248c0b88"
+    },
+    {
+      "reference": "MedicationDispense/8f33a33b-e254-429e-97bb-f0883c485956"
+    }
+  ]
+}

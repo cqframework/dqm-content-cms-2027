@@ -1,0 +1,81 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "f35c0b03-839a-46e2-b90e-406f723dbc35",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "323e86f0-0762-4afe-b233-ce032bf0e6ec-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "bef45c6d-0449-446f-a933-351d57949d80"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#323e86f0-0762-4afe-b233-ce032bf0e6ec-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationAdministration, effectiveDateTime, with the illustrative 14-day therapeutic duration: CumulativeDuration 14 days."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "MedicationAdministration, effectiveDateTime, with the illustrative 14-day therapeutic duration: CumulativeDuration 14 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/bef45c6d-0449-446f-a933-351d57949d80"
+    },
+    {
+      "reference": "MedicationAdministration/6e97a862-8e4b-4b9f-bb1e-bdc80720bfd6"
+    }
+  ]
+}

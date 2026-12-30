@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "79f39329-1905-4b42-a8d1-8df59381074b",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "fa69812a-7078-4e09-b154-8225e9047a0c-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "09b2846f-4843-4b14-a945-74b9cbd9c045"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#fa69812a-7078-4e09-b154-8225e9047a0c-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Two MedicationDispenses with the same date and days supply: CumulativeDuration 30 days (collapsed), CumulativeMedicationDuration 60 days (rolled out)."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Two MedicationDispenses with the same date and days supply: CumulativeDuration 30 days (collapsed), CumulativeMedicationDuration 60 days (rolled out)."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/09b2846f-4843-4b14-a945-74b9cbd9c045"
+    },
+    {
+      "reference": "MedicationDispense/901b89dd-fc96-4d69-8494-8d806df68729"
+    },
+    {
+      "reference": "MedicationDispense/4532f95d-bfe4-4804-b528-b4a7cc5e085c"
+    }
+  ]
+}
