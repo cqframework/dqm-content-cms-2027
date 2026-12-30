@@ -8,12 +8,13 @@ https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/CQMCumul
 NOTE: This measure is currently released in MADiE:
 https://madie.cms.gov/measures/6b2840d65b2a42e93507b952/edit/details/
 */
-library CQMCumulativeMedicationDurationTests version '0.1.000-draft'
+library CQMCumulativeMedicationDurationTests version '0.1.000'
 
+using USQualityCore version '0.5.0'
+using USCore version '6.1.0-derived'
 using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
-
 include CQMCumulativeMedicationDuration version '0.2.000' called CMD
 
 context Patient
@@ -24,7 +25,12 @@ context Patient
 
 // The case is the test case label, the patient's first given name (e.g. 'example-1-a'). MADiE replaces
 // the patient id with its own test case id when it runs a case, so the id can't identify the case.
-define "Case": FHIRHelpers.ToString(First(Patient.name.given))
+
+
+
+
+define "Case":
+  FHIRHelpers.ToString ( First(Patient.name.given) )
 
 /*
 # Example 1:
@@ -67,7 +73,7 @@ derived daysSupplied = [supply (180) / ((dosage (2) x frequency (3))] = 30
 
 /*
 # Example 3:
-MedicationRequest ½ tab 2x/day #30/2
+MedicationRequest 1/2 tab 2x/day #30/2
 * dosage = 1/2
 * frequency = 2x /day (i.e., repeats / period = day)
 * supply = 30
@@ -88,7 +94,7 @@ daysSuppliedWithRefills = [supply (30) x (1 + refills (2)) / ((dosage (1/2) x fr
 
 /*4
 # Example 4:
-MedicationDispense ½ tab 2x/day #30/2*
+MedicationDispense 1/2 tab 2x/day #30/2*
 * dosage = 1/2
 * frequency = 2x /day (i.e., repeats / period = day)
 * supply = 30
@@ -264,42 +270,67 @@ rolled out to [2020-07-01, 2020-07-30]: CumulativeMedicationDuration is 60 days.
 CumulativeDuration collapses (rather than rolls out) the periods, so it is 30 days.
 */
 
-define Prescriptions: [MedicationRequest]
-define Dispenses: [MedicationDispense]
-define Administrations: [MedicationAdministration]
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+define Prescriptions:
+  [MedicationRequest]
+
+define Dispenses:
+  [MedicationDispense]
+
+define Administrations:
+  [MedicationAdministration]
 
 define PrescriptionDosesPerDay:
   Prescriptions P
-    return all (singleton from P.dosageInstruction).timing.dosesPerDay()
+    return all ( singleton from P.dosageInstruction ).timing.dosesPerDay ( )
 
 define DispenseDosesPerDay:
   Dispenses D
-    return all (singleton from D.dosageInstruction).timing.dosesPerDay()
+    return all ( singleton from D.dosageInstruction ).timing.dosesPerDay ( )
 
 define PrescriptionPeriods:
   Prescriptions P
-    return all P.medicationRequestPeriod()
+    return all P.medicationRequestPeriod ( )
 
 define DispensePeriods:
   Dispenses D
-    return all D.medicationDispensePeriod()
+    return all D.medicationDispensePeriod ( )
 
 define AdministrationPeriods:
   Administrations A
-    return all A.medicationAdministrationPeriod()
+    return all A.medicationAdministrationPeriod ( )
 
 define RolledOutDispensePeriods:
-  DispensePeriods.rolloutIntervals()
+  DispensePeriods.rolloutIntervals ( )
 
 define CumulativeDuration:
-  (PrescriptionPeriods union DispensePeriods union AdministrationPeriods).cumulativeDuration()
+  ( PrescriptionPeriods
+      union DispensePeriods
+      union AdministrationPeriods
+  ).cumulativeDuration ( )
 
 define CumulativeMedicationDuration:
-  (Prescriptions union Dispenses).cumulativeMedicationDuration()
+  ( Prescriptions
+      union Dispenses
+  ).cumulativeMedicationDuration ( )
 
 /*
  * Tests: the expected results of each case (Parameters-expected-results.json in its folder)
  */
+
 
 define TestCumulativeDuration:
   case "Case"
@@ -343,16 +374,14 @@ define TestCumulativeDuration:
     when 'example-13-a' then CumulativeDuration = 14
     when 'example-13-b' then CumulativeDuration = 14
     when 'example-14-a' then CumulativeDuration = 58
-    when 'example-14-b' then CumulativeDuration = 30
-    else true
-  end
+    when 'example-14-b' then CumulativeDuration = 30 
+    else true end
 
 define TestCumulativeMedicationDuration:
   case "Case"
     when 'example-14-a' then CumulativeMedicationDuration = 58
-    when 'example-14-b' then CumulativeMedicationDuration = 60
-    else true
-  end
+    when 'example-14-b' then CumulativeMedicationDuration = 60 
+    else true end
 
 define _Passed:
   TestCumulativeDuration

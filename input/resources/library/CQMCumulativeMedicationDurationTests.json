@@ -13,6 +13,54 @@
     ]
   },
   "language": "en",
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "options",
+      "parameter": [
+        {
+          "name": "translatorVersion",
+          "valueString": "5.6.1"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableLocators"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListPromotion"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableResultTypes"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableDetailedErrors"
+        },
+        {
+          "name": "option",
+          "valueString": "EnableAnnotations"
+        },
+        {
+          "name": "option",
+          "valueString": "DisableListDemotion"
+        },
+        {
+          "name": "signatureLevel",
+          "valueString": "Overloads"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-cqlOptions",
+      "valueReference": {
+        "reference": "#options"
+      }
+    }
+  ],
   "url": "https://madie.cms.gov/Library/CQMCumulativeMedicationDurationTests",
   "identifier": [
     {
@@ -21,11 +69,11 @@
       "value": "CQMCumulativeMedicationDurationTests"
     }
   ],
-  "version": "0.1.000-draft",
+  "version": "0.1.000",
   "name": "CQMCumulativeMedicationDurationTests",
   "title": "CQMCumulativeMedicationDurationTests",
-  "status": "draft",
-  "experimental": true,
+  "status": "active",
+  "experimental": false,
   "type": {
     "coding": [
       {
@@ -34,9 +82,68 @@
       }
     ]
   },
-  "date": "2026-12-23",
+  "date": "2026-12-30T17:54:30+00:00",
   "publisher": "Lantana Consulting Group",
-  "description": "Tests for the CQMCumulativeMedicationDuration library.",
+  "description": "CQMCumulativeMedicationDurationTests",
+  "relatedArtifact": [
+    {
+      "type": "depends-on",
+      "display": "USQualityCore model information",
+      "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+    },
+    {
+      "type": "depends-on",
+      "display": "FHIR model information",
+      "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library FHIRHelpers",
+      "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CMD",
+      "resource": "https://madie.cms.gov/Library/CQMCumulativeMedicationDuration|0.2.000"
+    }
+  ],
+  "dataRequirement": [
+    {
+      "type": "Patient",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+      ],
+      "mustSupport": [
+        "name"
+      ]
+    },
+    {
+      "type": "MedicationRequest",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/MedicationRequest"
+      ],
+      "mustSupport": [
+        "dosageInstruction",
+        "dosageInstruction.timing"
+      ]
+    },
+    {
+      "type": "MedicationDispense",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/MedicationDispense"
+      ],
+      "mustSupport": [
+        "dosageInstruction",
+        "dosageInstruction.timing"
+      ]
+    },
+    {
+      "type": "MedicationAdministration",
+      "profile": [
+        "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
+      ]
+    }
+  ],
   "content": [
     {
       "id": "ig-loader-CQMCumulativeMedicationDurationTests.cql"

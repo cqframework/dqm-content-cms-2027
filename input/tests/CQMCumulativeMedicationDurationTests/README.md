@@ -7,9 +7,11 @@ the folder name**).
 MADiE expects patient ids to be GUIDs, so each case is identified by its **label** (`example-1-a`, named
 after the examples in the library's header comment), kept in the Patient's given name. Every resource has
 a readable **key** in an identifier with the system `http://madie.cms.gov/fhir/NamingSystem/<type>-identifiers`
-(`<type>` the resource type in lowercase): the label for the Patient, the resource's id otherwise. Each
-case also has a test case `MeasureReport` with its description and the Cohort group (`Group_1` /
-`InitialPopulation_1`, count 1).
+(`<type>` the resource type in lowercase): the label for the Patient, and for the other resources a name
+such as `example-1-a` or `pr-example-1-a` (listed under Resources below). The cases are MADiE's export
+of CQMCumulativeMedicationDurationTests 0.1.000, which gives the other resources GUID ids, so it is the
+keys, not the ids, that identify them. Each case also has a test case `MeasureReport` with its
+description and the Cohort group (`Group_1` / `InitialPopulation_1`, count 1).
 
 The expected results are in the library's `TestCumulativeDuration` and `TestCumulativeMedicationDuration`.
 To check a run:
@@ -33,7 +35,7 @@ Location and MedicationRequest that weren't in the case; MADiE drops a resource 
 resolve, so those references were removed and the medication given as a code.
 
 US Core requires a `requester` on a MedicationRequest whose intent is `order` (us-core-21), so each
-case with a MedicationRequest has a Practitioner, `pr-<label>`, as its requester.
+case with a MedicationRequest has a Practitioner, keyed `pr-<label>`, as its requester.
 
 ## Cases
 

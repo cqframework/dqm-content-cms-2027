@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "44bb3c51-3a3e-4c73-8dbd-60194c38c0b9",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "36a3c814-f3a7-4df4-8639-ba0d217a34fa-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "c1fb9713-b9ce-4263-890f-6b6f0d33b8bb"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#36a3c814-f3a7-4df4-8639-ba0d217a34fa-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationRequest, 1 tab at 9am on Monday, Wednesday and Friday, quantity 36: 3/7 doses a day, CumulativeDuration 84 days."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "MedicationRequest, 1 tab at 9am on Monday, Wednesday and Friday, quantity 36: 3/7 doses a day, CumulativeDuration 84 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/c1fb9713-b9ce-4263-890f-6b6f0d33b8bb"
+    },
+    {
+      "reference": "MedicationRequest/da7642d6-51d4-4dd1-8aca-e70a6e716086"
+    },
+    {
+      "reference": "Practitioner/5c6687c4-bd95-438c-8ed4-45866d5e1a6b"
+    }
+  ]
+}
