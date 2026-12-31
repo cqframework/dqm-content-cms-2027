@@ -1,0 +1,93 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "8829bff9-a352-4071-a324-7457905c4fd2",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "2ef08378-4c29-4dc3-af36-88030c81ca06-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "a063b1d4-a158-4df5-97e8-057a8d2e98d0"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#2ef08378-4c29-4dc3-af36-88030c81ca06-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "ServiceRequests whose code has a codeOptions extension (with and without a version), a US Quality Core notDoneValueSet extension, both, or only a coding, for toActivityExtent()"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "ServiceRequests whose code has a codeOptions extension (with and without a version), a US Quality Core notDoneValueSet extension, both, or only a coding, for toActivityExtent()"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMConceptsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/a063b1d4-a158-4df5-97e8-057a8d2e98d0"
+    },
+    {
+      "reference": "ServiceRequest/04ad8854-4197-4e53-858b-165bc3054334"
+    },
+    {
+      "reference": "ServiceRequest/97dba65c-4a1f-4a58-811b-7f5f24a17616"
+    },
+    {
+      "reference": "ServiceRequest/fd74eb84-c20e-4622-9f44-338dbe9b14e7"
+    },
+    {
+      "reference": "ServiceRequest/fd74eb84-c20e-4622-9f44-338dbe9b14e7-options"
+    },
+    {
+      "reference": "ServiceRequest/fd74eb84-c20e-4622-9f44-338dbe9b14e7-options-version"
+    }
+  ]
+}

@@ -6205,7 +6205,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
+              "valueString": "define function string(stringValue String):\n  if stringValue is not null and not Matches(stringValue, '^\\\\s*$') then\n    FHIR.string { value: stringValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -6247,7 +6247,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function Coding(value System.Code):\n  if value is not null then\n    FHIR.Coding {\n      system: uri(value.system),\n      version: string(value.version),\n      code: code(value.code),\n      display: string(value.display)\n    }\n  else\n    null"
+              "valueString": "define function Coding(codingValue System.Code):\n  if codingValue is not null then\n    FHIR.Coding {\n      system: uri(codingValue.system),\n      version: string(codingValue.version),\n      code: code(codingValue.code),\n      display: string(codingValue.display)\n    }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -6268,7 +6268,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+              "valueString": "define function uri(uriValue String):\n  if uriValue is not null and uriValue != '' then\n    FHIR.uri { value: uriValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -6289,7 +6289,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function code(value String):\n  if value is not null and value != '' then\n    FHIR.code { value: value }\n  else\n    null"
+              "valueString": "define function code(codeValue String):\n  if codeValue is not null and codeValue != '' then\n    FHIR.code { value: codeValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -6415,7 +6415,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function decimal(value Decimal):\n  if value is not null then\n    FHIR.decimal { value: value }\n  else\n    null"
+              "valueString": "define function decimal(decimalValue Decimal):\n  if decimalValue is not null then\n    FHIR.decimal { value: decimalValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -8054,7 +8054,7 @@
         {
           "type": "depends-on",
           "display": "Library Build",
-          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.2.000"
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.3.000"
         },
         {
           "type": "depends-on",
@@ -8389,15 +8389,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:a0dd723a-0e21-4d44-805a-2d08e84bcd3e"
+      "value": "urn:uuid:0b467a7c-c0f7-4471-813a-23948f2eb588"
     }
   ],
-  "version": "0.3.000",
+  "version": "0.4.000",
   "name": "CQMConceptsTests",
   "title": "CQMConceptsTests Measure",
   "status": "active",
   "experimental": true,
-  "date": "2026-12-27T23:38:46+00:00",
+  "date": "2026-12-31T18:55:09+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -8459,7 +8459,7 @@
         },
         {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
-          "valueString": "6b2ffb115b2a42e93507c849"
+          "valueString": "6b36a459d3ca5798eba67cc4"
         },
         {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
