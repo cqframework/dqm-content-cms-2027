@@ -15,8 +15,8 @@ include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
 include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include PCMaternal version '5.34.000-proposed' called PCMaternal // Round 2: proposed version, was '5.33.000'
 include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
-include CQMElements version '0.8.000' called CQMElements // Round 2: was version '0.5.000' (#21)
-include CQMInferences version '0.7.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
 // Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "LOINC": 'http://loinc.org'

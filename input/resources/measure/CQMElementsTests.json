@@ -1503,7 +1503,7 @@
             },
             {
               "url": "statement",
-              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      includedEncounters: (\n        encounters N\n          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so\n          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails\n          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local\n          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a\n          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period\n          // ends at.\n          where start of N.period during NormalizedPeriod\n          sort by end of period\n      ),\n      hospitalizationEncounter: Last(includedEncounters)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: includedEncounters,\n      extension: \n        includedEncounters IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
+              "valueString": "/*\n@description: For a given set of encounters, returns the \"hospitalization\" encounter for the hospitalization periods represented.\n@comment: This function finds the set of hospitalization periods, defined as any set of encounters that occur within an\nhour of the end of the previous encounter. For each such period, the \"hospitalization\" encounter is returned that is the last\nencounter in the series of consecutive encounters. All the included encounters are preserved in order as contained\nencounters.\n*/\ndefine function \"Hospitalization Encounters\"(encounters List<USQualityCore.Encounter>):\n  (collapse ( encounters E return CQMConcepts.Period(start of E.period - 1 hour, end of E.period) )) NormalizedPeriod\n    let \n      included: (\n        encounters N\n          // The collapsed periods don't overlap, and each encounter's period lies within exactly one of them, so\n          // testing its start gives the same grouping as testing its period. Testing the period with `during` fails\n          // for an ongoing encounter in cql-execution 3.3.2 when the evaluation's timezone offset is not the local\n          // offset (as in fqm-execution and MADiE, which evaluate in UTC): the closed null end is compared as a\n          // maximum DateTime in the local offset, which is later than the maximum DateTime the collapsed period\n          // ends at.\n          where start of N.period during NormalizedPeriod\n          sort by end of period\n      ),\n      hospitalizationEncounter: Last(included)\n    return USQualityCore.Encounter {\n      id: hospitalizationEncounter.id,\n      meta: hospitalizationEncounter.meta,\n      contained: included,\n      extension: \n        included IE\n          return FHIR.Extension {\n            url: Build.uri('http://cql.hl7.org/transient/StructureDefinition/includedEncounter'),\n            value: FHIR.Reference { reference: Build.string('#' + IE.id) }\n          },\n      identifier: hospitalizationEncounter.identifier,\n      status: hospitalizationEncounter.status,\n      statusHistory: hospitalizationEncounter.statusHistory,\n      class: hospitalizationEncounter.class,\n      classHistory: hospitalizationEncounter.classHistory,\n      type: hospitalizationEncounter.type,\n      serviceType: hospitalizationEncounter.serviceType,\n      priority: hospitalizationEncounter.priority,\n      subject: hospitalizationEncounter.subject,\n      episodeOfCare: hospitalizationEncounter.episodeOfCare,\n      basedOn: hospitalizationEncounter.basedOn,\n      participant: hospitalizationEncounter.participant,\n      appointment: hospitalizationEncounter.appointment,\n      period: hospitalizationEncounter.period,\n      length: hospitalizationEncounter.length,\n      reasonCode: hospitalizationEncounter.reasonCode,\n      reasonReference: hospitalizationEncounter.reasonReference,\n      diagnosis: hospitalizationEncounter.diagnosis,\n      account: hospitalizationEncounter.account,\n      hospitalization: hospitalizationEncounter.hospitalization,\n      location: hospitalizationEncounter.location,\n      serviceProvider: hospitalizationEncounter.serviceProvider,\n      partOf: hospitalizationEncounter.partOf\n    }"
             },
             {
               "url": "displaySequence",
@@ -1566,7 +1566,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+              "valueString": "define function uri(uriValue String):\n  if uriValue is not null and uriValue != '' then\n    FHIR.uri { value: uriValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -1587,7 +1587,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
+              "valueString": "define function string(stringValue String):\n  if stringValue is not null and not Matches(stringValue, '^\\\\s*$') then\n    FHIR.string { value: stringValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -1944,7 +1944,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function dateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+              "valueString": "define function dateTime(dateTimeValue DateTime):\n  if dateTimeValue is not null then\n    FHIR.dateTime { value: dateTimeValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2402,7 +2402,7 @@
         {
           "type": "depends-on",
           "display": "Library CQMElements",
-          "resource": "https://madie.cms.gov/Library/CQMElements|0.8.000"
+          "resource": "https://madie.cms.gov/Library/CQMElements|0.9.000"
         },
         {
           "type": "depends-on",
@@ -2412,7 +2412,7 @@
         {
           "type": "depends-on",
           "display": "Library Build",
-          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.2.000"
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.3.000"
         },
         {
           "type": "depends-on",
@@ -2765,15 +2765,15 @@
         ]
       },
       "system": "urn:ietf:rfc:3986",
-      "value": "urn:uuid:be354870-c338-4037-82e2-ece2da0faa9f"
+      "value": "urn:uuid:44099a46-7500-4f20-bc1f-e5ee2a93c953"
     }
   ],
-  "version": "0.3.000",
+  "version": "0.4.000",
   "name": "CQMElementsTests",
   "title": "CQMElementsTests Measure",
   "status": "active",
   "experimental": false,
-  "date": "2026-12-28T01:11:42+00:00",
+  "date": "2026-12-31T19:11:53+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
@@ -2835,7 +2835,7 @@
         },
         {
           "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
-          "valueString": "6b2ffb435b2a42e93507c850"
+          "valueString": "6b36a5f9d3ca5798eba67d1e"
         },
         {
           "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",

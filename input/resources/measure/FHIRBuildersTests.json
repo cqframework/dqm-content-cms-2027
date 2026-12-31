@@ -2130,7 +2130,7 @@
             },
             {
               "url": "statement",
-              "valueString": "// The primitive builders are named for the FHIR type they build (e.g. string()), and the complex type\n// builders likewise (e.g. Period(), Coding()). Each single-argument builder other than Quantity() also has\n// a fluent form named toFHIR... (e.g. toFHIRString(), toFHIRCoding()).\n// The fluent forms can't be named toString(), toBoolean(), ... because those are FHIRPath functions, and a\n// fluent call with one of those names resolves to the system conversion operator rather than to a library\n// function. The toFHIR prefix is used for every fluent form, including those without a conflict.\n//\n// Every builder returns null for a null input. The String-valued builders also return null for an empty\n// string, since FHIR does not allow empty string values, and string() also returns null for a\n// whitespace-only string.\n\ndefine function base64Binary(value String):\n  if value is not null and value != '' then\n    FHIR.base64Binary { value: value }\n  else\n    null"
+              "valueString": "// The primitive builders are named for the FHIR type they build (e.g. string()), and the complex type\n// builders likewise (e.g. Period(), Coding()). Each single-argument builder other than Quantity() also has\n// a fluent form named toFHIR... (e.g. toFHIRString(), toFHIRCoding()).\n// The fluent forms can't be named toString(), toBoolean(), ... because those are FHIRPath functions, and a\n// fluent call with one of those names resolves to the system conversion operator rather than to a library\n// function. The toFHIR prefix is used for every fluent form, including those without a conflict.\n//\n// Workaround for https://github.com/cqframework/clinical_quality_language/issues/2041: from translator\n// 5.8.0 until the fix for that issue is released, gathering data requirements overflows the stack when a\n// function here passes an expression on its operand to another function here whose operand has the same\n// name, as Coding(value) did with uri(value.system). The builders called from other builders therefore\n// name their operand after themselves (decimalValue, codeValue, stringValue, uriValue, dateTimeValue,\n// codingValue).\n// Operand names aren't part of a function's signature, so this changes nothing for callers.\n//\n// Every builder returns null for a null input. The String-valued builders also return null for an empty\n// string, since FHIR does not allow empty string values, and string() also returns null for a\n// whitespace-only string.\n\ndefine function base64Binary(value String):\n  if value is not null and value != '' then\n    FHIR.base64Binary { value: value }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2256,7 +2256,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function code(value String):\n  if value is not null and value != '' then\n    FHIR.code { value: value }\n  else\n    null"
+              "valueString": "define function code(codeValue String):\n  if codeValue is not null and codeValue != '' then\n    FHIR.code { value: codeValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2340,7 +2340,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function dateTime(value DateTime):\n  if value is not null then\n    FHIR.dateTime { value: value }\n  else\n    null"
+              "valueString": "define function dateTime(dateTimeValue DateTime):\n  if dateTimeValue is not null then\n    FHIR.dateTime { value: dateTimeValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2382,7 +2382,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function decimal(value Decimal):\n  if value is not null then\n    FHIR.decimal { value: value }\n  else\n    null"
+              "valueString": "define function decimal(decimalValue Decimal):\n  if decimalValue is not null then\n    FHIR.decimal { value: decimalValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2550,7 +2550,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function string(value String):\n  if value is not null and not Matches(value, '^\\\\s*$') then\n    FHIR.string { value: value }\n  else\n    null"
+              "valueString": "define function string(stringValue String):\n  if stringValue is not null and not Matches(stringValue, '^\\\\s*$') then\n    FHIR.string { value: stringValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2592,7 +2592,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function uri(value String):\n  if value is not null and value != '' then\n    FHIR.uri { value: value }\n  else\n    null"
+              "valueString": "define function uri(uriValue String):\n  if uriValue is not null and uriValue != '' then\n    FHIR.uri { value: uriValue }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -2907,7 +2907,7 @@
             },
             {
               "url": "statement",
-              "valueString": "define function Coding(value System.Code):\n  if value is not null then\n    FHIR.Coding {\n      system: uri(value.system),\n      version: string(value.version),\n      code: code(value.code),\n      display: string(value.display)\n    }\n  else\n    null"
+              "valueString": "define function Coding(codingValue System.Code):\n  if codingValue is not null then\n    FHIR.Coding {\n      system: uri(codingValue.system),\n      version: string(codingValue.version),\n      code: code(codingValue.code),\n      display: string(codingValue.display)\n    }\n  else\n    null"
             },
             {
               "url": "displaySequence",
@@ -3150,7 +3150,7 @@
         {
           "type": "depends-on",
           "display": "Library Build",
-          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.2.000"
+          "resource": "https://madie.cms.gov/Library/FHIRBuilders|0.3.000"
         },
         {
           "type": "depends-on",
@@ -3229,7 +3229,7 @@
   "title": "FHIRBuildersTests Measure",
   "status": "draft",
   "experimental": true,
-  "date": "2026-12-20T19:03:30+00:00",
+  "date": "2026-12-31T19:29:51+00:00",
   "publisher": "Lantana Consulting Group",
   "contact": [
     {
