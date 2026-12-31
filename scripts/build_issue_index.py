@@ -109,8 +109,7 @@ LISTED = {
     42: ['CMS0129FHIRProstCaBoneScanUse'],
     # 49: translator warnings ('An operand identifier ... is hiding another identifier')
     49: ['CMS0646FHIRIntravesicalBCGTherapy', 'AlaraCommonFunctions', 'PCMaternal', 'CMS506FHIRSafeUseofOpioids',
-         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR',
-         'CQMElements'],
+         'CMS832FHIRHHAKI', 'CMS871FHIRHHHyper', 'CMS1218FHIRHHRF', 'CMS1244FHIRECATHOQR'],
     # 50: the MADiE packages with a venue useContext (the extraction script replaces it with a correct one)
     50: ['CMS1154ScreeningPrediabetesFHIR', 'CMSFHIR0529HybridHospitalWideReadmission',
          'CMSFHIR0844HybridHospitalWideMortality', 'CMS1317AdvancedCarePlanningFHIR'],

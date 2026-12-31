@@ -82,7 +82,7 @@ These are in the shared libraries' CQL, and the libraries' developers fix them i
 
 * **[#14](https://github.com/cqframework/dqm-content-cms-2027/issues/14) Made-up displays for the POA codes.** ClaimCommon declares the Present on Admission indicator codes with displays such as `'POA-Y'`, which the code system doesn't define. The displays should be dropped, or replaced with CMS's published descriptions. CMS1028 declares the same codes itself.
 * **[#15](https://github.com/cqframework/dqm-content-cms-2027/issues/15) ClaimCommon typo and hidden operand.** ClaimCommon declares `display 'Retrospetive Diagnosis'`, which should be "Retrospective Diagnosis". Several of its fluent functions also name their operand `claims`, which hides its own `claims()` function.
-* **[#49](https://github.com/cqframework/dqm-content-cms-2027/issues/49) Operands that hide other identifiers** in AlaraCommonFunctions and PCMaternal (see [measure developers](#issues-for-measure-developers)), and in CQMElements (Round 2, 0.6.000 and 0.8.000), where the `let includedEncounters` in `"Hospitalization Encounters"` hides the `includedEncounters()` function.
+* **[#49](https://github.com/cqframework/dqm-content-cms-2027/issues/49) Operands that hide other identifiers** in AlaraCommonFunctions and PCMaternal (see [measure developers](#issues-for-measure-developers)). CQMElements 0.6.000 and 0.8.000 (Round 2) also had one, the `let includedEncounters` in `"Hospitalization Encounters"`, which hid the `includedEncounters()` function; CQMElements 0.9.000 renames it `included`.
 
 ### Issues for US Quality Core, VSAC and the IG Publisher
 
