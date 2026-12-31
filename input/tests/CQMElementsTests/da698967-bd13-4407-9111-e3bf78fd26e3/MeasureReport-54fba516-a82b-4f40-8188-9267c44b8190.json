@@ -1,0 +1,87 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "54fba516-a82b-4f40-8188-9267c44b8190",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "3f8ec66e-9015-4668-a6cd-74ce6c3344c2-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "da698967-bd13-4407-9111-e3bf78fd26e3"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#3f8ec66e-9015-4668-a6cd-74ce6c3344c2-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An ED visit before the first of two consecutive inpatient encounters is included only in the first inpatient hospitalization"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An ED visit before the first of two consecutive inpatient encounters is included only in the first inpatient hospitalization"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/da698967-bd13-4407-9111-e3bf78fd26e3"
+    },
+    {
+      "reference": "Encounter/f3c2399e-3834-4b60-b0b1-f75b6b7f3b06"
+    },
+    {
+      "reference": "Encounter/ab8d3017-6302-4647-ac71-e3e50529d50e"
+    },
+    {
+      "reference": "Encounter/b0e7a546-fd78-4d85-9a8d-c5b009cc3ad5"
+    }
+  ]
+}

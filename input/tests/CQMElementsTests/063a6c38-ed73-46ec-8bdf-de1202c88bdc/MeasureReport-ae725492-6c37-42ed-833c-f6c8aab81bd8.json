@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "ae725492-6c37-42ed-833c-f6c8aab81bd8",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "95b6717f-b3ed-46c2-81bd-d1b76740d595-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "063a6c38-ed73-46ec-8bdf-de1202c88bdc"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#95b6717f-b3ed-46c2-81bd-d1b76740d595-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An observation encounter within an inpatient encounter: the hospitalization starts at the earliest start of its encounters, not at the start of the first one to end"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An observation encounter within an inpatient encounter: the hospitalization starts at the earliest start of its encounters, not at the start of the first one to end"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/063a6c38-ed73-46ec-8bdf-de1202c88bdc"
+    },
+    {
+      "reference": "Encounter/4f533101-478e-4635-a42b-4a058478cda5"
+    },
+    {
+      "reference": "Encounter/8bb210a9-da1e-49af-958b-6a27e13079df"
+    }
+  ]
+}
