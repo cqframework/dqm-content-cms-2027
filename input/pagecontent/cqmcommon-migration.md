@@ -42,7 +42,7 @@ Results can change where encounters overlap or are linked, as [below](#why-resul
 | CMSFHIR0844HybridHospitalWideMortality | 0.7.002 | 0.8.000-proposed |
 | CMS506FHIRSafeUseofOpioids | 1.0.003 | 1.1.000-proposed |
 | CMS816FHIRHHHypo | 1.0.002 | 1.1.000-proposed |
-| CMS819FHIRHHORAE | 1.0.004 | 1.1.000-proposed |
+| CMS819FHIRHHORAE | 1.0.004 | None: the measure developer's Round 2 draft (`Draft based on 1.0.004`), [below](#measures-with-a-local-hospitalization-helper) |
 | CMS826FHIRHHPI | 1.0.002 | 1.1.000-proposed |
 | CMS877HHARMBFHIR | 0.3.009 | 0.4.000-proposed |
 | TobaccoCessationFHIR (CMS1336) | 0.4.005 | 0.5.000-proposed |
@@ -136,6 +136,8 @@ Each measure retrieves its inpatient encounters directly (`["USQualityCore.Encou
 {: .grid}
 
 **Round 2.** All seven are migrated ([above](#status)), with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000) in place of `"Hospitalization Encounters"`. It keeps each inpatient encounter as the population member, so inpatient encounters still aren't linked to each other. The ED and observation encounters linked to it are those ending in the hour before it starts or during it, so it now also links those that start after the admission. It also no longer returns null when an ED or observation encounter ends after the inpatient one, as the helper's `singleton from` did ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). CMS1017's 120-day limit is unchanged. No test cases were run for the change.
+
+CMS0819 is the measure developer's draft Round 2 submission (`Draft based on 1.0.004`) rather than a proposed version. It builds its inpatient population with `CQMElements."Inpatient Hospitalization Encounters"` and uses `hospitalization()` and `includedEncounters()` in the same way, but kept its earlier definitions and the local helper, which are no longer used. They fail every test case in MADiE's engine, so this guide comments them out, each with a `// Round 2:` comment.
 
 Two more measures had local helpers of the same kind, which this assessment didn't list, and are migrated the same way ([above](#status)): PostopVTE (CMS1061), whose `hospitalizationWithPriorOutpatientSurgeryAndED()` linked prior ED and outpatient surgery encounters, and CMS1218, whose `hospitalizationWithPriorObservationAndOutpatientSurgery()` linked prior observation and outpatient surgery encounters and left out ED, because the measure excludes encounters with an ED visit.
 
