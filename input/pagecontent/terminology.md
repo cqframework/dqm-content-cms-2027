@@ -45,7 +45,7 @@ The manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structure
 * **Sources.** A `crmi-referenceSource` extension on each dependency names an artifact that references it:
   * For a measure's dependency, it names the measure, with the path `library`.
   * For a value set that a grouping value set includes, it names the grouping value set, with the path `compose.include.valueSet`.
-  * For a direct reference code, a `crmi-referenceSource` extension on the code (its `valueCoding`) names each measure that uses it, with the path `library`. CRMI 3.0.0 allows the extension on a Coding; CRMI 2.0.0, which this guide uses, allows it only on a RelatedArtifact.
+  * For a direct reference code, a `crmi-referenceSource` extension on the code (its `valueCoding`) names each measure that uses it, with the path `library`. This pre-adopts CRMI 3.0.0-ballot, which allows the extension on a Coding. CRMI 2.0.0, which this guide uses, allows it only on a RelatedArtifact, so the build reports an error for each code, which its QA report explains ([#77](https://github.com/cqframework/dqm-content-cms-2027/issues/77)).
 * **Expansion parameters.** A contained Parameters resource, which the `cqf-expansionParameters` extension references, has these parameters:
   * `activeOnly` and `includeDraft`, both `true`: expansions include active codes only, and drafts are used;
   * a `system-version` for each code system the value sets use;

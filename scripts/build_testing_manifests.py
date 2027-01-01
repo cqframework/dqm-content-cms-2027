@@ -43,8 +43,8 @@ the latest available, drafts included. It has:
 * A cqf-directReferenceCode extension for each code the measures reference directly (those in each measure's
   effective data requirements), in the order of system and code, with a crmi-referenceSource extension on
   its valueCoding for each measure that uses it (the Measure canonical|version as the artifact and `library`
-  as the path, as for the dependencies; CRMI 3.0.0 allows crmi-referenceSource on a Coding, CRMI 2.0.0 only
-  on a RelatedArtifact). Its display is the one most of those measures give it. Its code system is a
+  as the path, as for the dependencies; a pre-adoption of CRMI 3.0.0-ballot, which allows crmi-referenceSource on
+  a Coding, where CRMI 2.0.0 allows it only on a RelatedArtifact, #77). Its display is the one most of those measures give it. Its code system is a
   dependency too.
 * A contained Parameters (cqf-expansionParameters) with activeOnly and includeDraft true, a system-version
   for each code system the value sets' definitions use, and a default-valueset-version for each value set,
