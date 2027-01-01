@@ -1,0 +1,1598 @@
+{
+  "resourceType": "Measure",
+  "id": "CQMCumulativeMedicationDurationTests",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-shareablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-computablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-publishablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-executablemeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cqlmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-elmmeasure",
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-cohortmeasure"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Library",
+      "id": "effective-data-requirements",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "HS"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "WAKE"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "C"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "CM"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "CD"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "CV"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "AC"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "ACM"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "ACD"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "ACV"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "PC"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "PCM"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "PCD"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent",
+            "code": "PCV"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "MORN"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "MORN.early"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "MORN.late"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "NOON"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "AFT"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "AFT.early"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "AFT.late"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "EVE"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "EVE.early"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "EVE.late"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "NIGHT"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://hl7.org/fhir/event-timing",
+            "code": "PHS"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "229797004",
+            "display": "Once daily (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "229799001",
+            "display": "Twice a day (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "229798009",
+            "display": "Three times daily (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "307439001",
+            "display": "Four times daily (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396125000",
+            "display": "Every twenty four hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "307470009",
+            "display": "Every twelve hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396126004",
+            "display": "Every thirty six hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "307469008",
+            "display": "Every eight hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "225756002",
+            "display": "Every four hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "307468000",
+            "display": "Every six hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396143001",
+            "display": "Every seventy two hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396131002",
+            "display": "Every forty eight hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396140003",
+            "display": "Every eight to twelve hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396139000",
+            "display": "Every six to eight hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "225754004",
+            "display": "Every three to four hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396127008",
+            "display": "Every three to six hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "225752000",
+            "display": "Every two to four hours (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396109005",
+            "display": "One to four times a day (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396108002",
+            "display": "One to three times a day (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396107007",
+            "display": "One to two times a day (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://snomed.info/sct",
+            "code": "396111001",
+            "display": "Two to four times a day (qualifier value)"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "BID"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "TID"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "QID"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "AM"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "PM"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "QD"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "QOD"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q1H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q2H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q3H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q4H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q6H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "Q8H"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "BED"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "WK"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-directReferenceCode",
+          "valueCoding": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation",
+            "code": "MO"
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Case"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Helpers\n */\n\n// The case is the test case label, the patient's first given name (e.g. 'example-1-a'). MADiE replaces\n// the patient id with its own test case id when it runs a case, so the id can't identify the case.\n\n\n\n\ndefine \"Case\":\n  FHIRHelpers.ToString ( First(Patient.name.given) )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 0
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Prescriptions"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n# Example 1:\nMedicationRequest 2 tabs 3x/day   #180/2\n* dosage = 2\n* frequency = 3x /day (i.e., repeats / period = day)\n* supply = 180\n* daysSupplied = 30 days\n* refills = 2\n\nderived daysSupplied = [supply (180) / ((dosage (2) x frequency (3))] = 30\ndaysSuppliedWithRefills = [supply (180) x (1 + refills (2)) / ((dosage (2) x frequency (3))] = 30 x 3 = 90 days\n*/\n\n/*\n## Example 1a - boundsPeriod specified\n\n## Example 1b - expectedSupplyDuration specified\n\n## Example 1c - Calculated from dosing information\n*/\n\n/*\n# Example 2:\nMedicationDispense 2 tabs 3x/day #180/2*\n* dosage = 2\n* frequency = 3x /day (i.e., repeats / period = day)\n* supply = 180\n* daysSupplied = 30 days\n* refills = n/a\n\nderived daysSupplied = [supply (180) / ((dosage (2) x frequency (3))] = 30\n*/\n\n/*\n## Example 2a - daysSupply Specified\n\n## Example 2b - Calculated from dosing information\n*/\n\n/*\n# Example 3:\nMedicationRequest 1/2 tab 2x/day #30/2\n* dosage = 1/2\n* frequency = 2x /day (i.e., repeats / period = day)\n* supply = 30\n* daysSupplied = 30\n* refills = 2\n\nderived daysSupplied = [supply (30) / ((dosage (1/2) x frequency (2))] = 30\ndaysSuppliedWithRefills = [supply (30) x (1 + refills (2)) / ((dosage (1/2) x frequency (2) = 30 x 3 = 90 days\n*/\n\n/*\n## Example 3a - boundsPeriod specified\n\n## Example 3b - expectedSupplyDuration specified\n\n## Example 3c - Calculated from dosing information\n*/\n\n/*4\n# Example 4:\nMedicationDispense 1/2 tab 2x/day #30/2*\n* dosage = 1/2\n* frequency = 2x /day (i.e., repeats / period = day)\n* supply = 30\n* daysSupplied = 30\n* refills = n/a\n\nderived daysSupplied = [supply (30) / ((dosage (1/2) x frequency (2))] = 30\n*/\n\n/*\n## Example 4a - daysSupply Specified\n\n## Example 4b - Calculated from dosing information\n*/\n\n/*\n# Example 5:\nMedicationRequest 5 ml 3x/day  #150 ml/0\n* dosage = 5 ml\n* frequency = 3x /day (i.e., repeats / period = day)\n* supply = 150 ml\n* daysSupplied = 10\n* refills = 0\n\nderived daysSupplied = [supply (150 ml) / ((dosage (5 ml) x frequency (3)) = 10 days\ndaysSuppliedWithRefills = [supply (150 ml) x (1 + refills (0)) / ((dosage (5 ml) x frequency (3)) = 10 days\n*/\n\n/*\n# Example 6:\nMedicationDispense 5 ml 3x/day  #150 ml/0*\n* dosage = 5 ml\n* frequency = 3x /day (i.e., repeats / period = day)\n* supply = 150 ml\n* daysSupplied = 10\n* refills = n/a\n\n* CMD calculated for “Medication, Dispensed” does not use the number of refills; rather, the days covered by each dispensing event must be retrieved and added.\n*/\n\n/*\n# Example 7:\n1 tab at 9am on Monday, Wednesday, and Friday #36\n* dosage = 1\n* timing.repeat.dayOfWeek = mon, wed, fri; timing.repeat.timeOfDay = 09:00\n* frequency = 3x /week = 3/7 doses per day\n* supply = 36\n* refills = 0\n\nderived daysSupplied = [supply (36) / ((dosage (1) x frequency (3/7))] = 84 days\n\n## Example 7a - MedicationRequest\n## Example 7b - MedicationDispense\n*/\n\n/*\n# Example 8:\nVariations of Example 7 that also specify frequency and period\n\n## Example 8a - frequency 1 per 1 day, with dayOfWeek and timeOfDay\nTiming does not allow frequency and period with dayOfWeek or timeOfDay, but if they are present,\nthe daily frequency still only applies on the given days of the week: 1 x 3/7 = 3/7 doses per day,\n36 / 3/7 = 84 days\n\n## Example 8b - frequency 3 per 1 week, with dayOfWeek\nThe frequency already covers the days of the week, so it is not scaled again: 3/7 doses per day,\n36 / 3/7 = 84 days\n*/\n\n/*\n# Example 9:\nDefault handling of doses per day\n\n## Example 9a - no frequency, period, or timeOfDay (when = HS)\nDefaults to 1 dose per day: 30 / 1 = 30 days\n\n## Example 9b - MedicationDispense, timeOfDay = 08:00, 20:00 (no frequency or period)\n2 doses per day: 60 / 2 = 30 days\n\n## Example 9c - frequency = 2 (no period)\nPeriod defaults to 1 day, 2 doses per day: 60 / 2 = 30 days\n*/\n\n/*\n# Example 10:\nDoses per day from timing.repeat.when and timing.code\n\n## Example 10a - when = CM, CV (breakfast and dinner)\n2 doses per day: 60 / 2 = 30 days\n\n## Example 10b - MedicationDispense, when = C (with meals)\n3 doses per day: 90 / 3 = 30 days\n\n## Example 10c - when = MORN, EVE (EventTiming code system)\n2 doses per day: 60 / 2 = 30 days\n\n## Example 10d - timing.code = BID (no repeat)\n2 doses per day: 60 / 2 = 30 days\n\n## Example 10e - timing.code = SNOMED CT 229798009 Three times daily (no repeat)\n3 doses per day: 90 / 3 = 30 days\n\n## Example 10f - MedicationDispense, timing.code = QOD (no repeat)\n0.5 doses per day: 15 / 0.5 = 30 days\n\n## Example 10g - timing.code with an unrecognized local coding and QID\nThe local coding is ignored, 4 doses per day: 120 / 4 = 30 days\n\n## Example 10h - timing.code = BID, dayOfWeek = mon, wed, fri\n2 x 3/7 = 6/7 doses per day: 36 / (6/7) = 42 days\n\n# Example 11:\nConverting expectedSupplyDuration and daysSupply to days (toDays). Each example uses\ntiming.code = BID with a quantity that would give a different result, so the\nsupply duration is shown to take precedence over the quantity-based calculation.\n\n## Example 11a - expectedSupplyDuration = 4 wk (UCUM), 2 refills\n4 x 7 = 28 days per dispense, x (1 + 2) = 84 days\n\n## Example 11b - expectedSupplyDuration = 1 mo (UCUM), no refills\nA month is assumed to be 30 days: 30 days\n\n## Example 11c - MedicationDispense, daysSupply = 2 wk (UCUM)\n2 x 7 = 14 days\n\n## Example 11d - MedicationDispense, daysSupply = 30 with free-text unit 'days' (no system)\n30 days\n\n## Example 11e - MedicationDispense, daysSupply = 72 h (UCUM)\n72 / 24 = 3 days\n\n## Example 11f - expectedSupplyDuration in a valid UCUM unit that toDays doesn't handle (2 'ms')\ntoDays returns null (with a CMDLogic.ToDays.UnknownUnit warning), so the duration\nis calculated from quantity: 60 / 2 = 30 days\n\n# Example 12:\nDoses specified as a doseRange. The high of the range is used as the dose; a doseRange\nwith no high cannot be used to calculate a duration from quantity.\n\n## Example 12a - doseRange 1-2 tab, BID\n2 tab x 2 = 4 per day: 120 / 4 = 30 days\n\n## Example 12b - MedicationDispense, doseRange 1-2 tab, BID\n2 tab x 2 = 4 per day: 120 / 4 = 30 days\n\n## Example 12c - doseRange with no high, BID, boundsPeriod 2020-06-26 to 2020-07-25\nThe duration cannot be calculated from quantity, so the boundsPeriod is used: 30 days\n\n## Example 12d - MedicationDispense, doseRange with no high, BID, daysSupply 30 d\nThe daysSupply is used: 30 days\n\n# Example 13:\nMedicationAdministration, using the (illustrative) therapeutic duration of 14 days,\nanchored to the start of effective[x].\n\n## Example 13a - effectiveDateTime 2020-06-26\nInterval[2020-06-26, 2020-07-09]: 14 days\n\n## Example 13b - effectivePeriod 2020-06-26 to 2020-06-27\nInterval[2020-06-26, 2020-07-09]: 14 days\n\n# Example 14:\nRolling out dispense intervals that are not provided in date order.\n\n## Example 14a - two dispenses (2020-05-01 for 30 days, 2020-02-01 for 28 days) and a request (2020-02-01, 28 days)\nThe dispenses are sorted before rolling out, so they remain at [2020-02-01, 2020-02-28] and\n[2020-05-01, 2020-05-30], and the request overlaps the first: 28 + 30 = 58 days.\n(Without sorting, the February dispense would be rolled out to [2020-05-31, 2020-06-27]: 86 days.)\n\n## Example 14b - two dispenses with the same date (2020-06-01) and days supply (30 days)\nBoth dispense periods are [2020-06-01, 2020-06-30], and both are kept, so the second is\nrolled out to [2020-07-01, 2020-07-30]: CumulativeMedicationDuration is 60 days.\nCumulativeDuration collapses (rather than rolls out) the periods, so it is 30 days.\n*/\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\ndefine Prescriptions:\n  [MedicationRequest]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 1
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "PrescriptionPeriods"
+            },
+            {
+              "url": "statement",
+              "valueString": "define PrescriptionPeriods:\n  Prescriptions P\n    return all P.medicationRequestPeriod ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 2
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Dispenses"
+            },
+            {
+              "url": "statement",
+              "valueString": "define Dispenses:\n  [MedicationDispense]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 3
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "DispensePeriods"
+            },
+            {
+              "url": "statement",
+              "valueString": "define DispensePeriods:\n  Dispenses D\n    return all D.medicationDispensePeriod ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 4
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "Administrations"
+            },
+            {
+              "url": "statement",
+              "valueString": "define Administrations:\n  [MedicationAdministration]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 5
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "AdministrationPeriods"
+            },
+            {
+              "url": "statement",
+              "valueString": "define AdministrationPeriods:\n  Administrations A\n    return all A.medicationAdministrationPeriod ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 6
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "CumulativeDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define CumulativeDuration:\n  ( PrescriptionPeriods\n      union DispensePeriods\n      union AdministrationPeriods\n  ).cumulativeDuration ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 7
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCumulativeDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n * Tests: the expected results of each case (Parameters-expected-results.json in its folder)\n */\n\n\ndefine TestCumulativeDuration:\n  case \"Case\"\n    when 'example-1-a' then CumulativeDuration = 90\n    when 'example-1-b' then CumulativeDuration = 90\n    when 'example-1-c' then CumulativeDuration = 90\n    when 'example-2-a' then CumulativeDuration = 30\n    when 'example-2-b' then CumulativeDuration = 30\n    when 'example-3-a' then CumulativeDuration = 90\n    when 'example-3-b' then CumulativeDuration = 90\n    when 'example-3-c' then CumulativeDuration = 90\n    when 'example-4-a' then CumulativeDuration = 30\n    when 'example-4-b' then CumulativeDuration = 30\n    when 'example-5' then CumulativeDuration = 10\n    when 'example-6' then CumulativeDuration = 10\n    when 'example-7-a' then CumulativeDuration = 84\n    when 'example-7-b' then CumulativeDuration = 84\n    when 'example-8-a' then CumulativeDuration = 84\n    when 'example-8-b' then CumulativeDuration = 84\n    when 'example-9-a' then CumulativeDuration = 30\n    when 'example-9-b' then CumulativeDuration = 30\n    when 'example-9-c' then CumulativeDuration = 30\n    when 'example-10-a' then CumulativeDuration = 30\n    when 'example-10-b' then CumulativeDuration = 30\n    when 'example-10-c' then CumulativeDuration = 30\n    when 'example-10-d' then CumulativeDuration = 30\n    when 'example-10-e' then CumulativeDuration = 30\n    when 'example-10-f' then CumulativeDuration = 30\n    when 'example-10-g' then CumulativeDuration = 30\n    when 'example-10-h' then CumulativeDuration = 42\n    when 'example-11-a' then CumulativeDuration = 84\n    when 'example-11-b' then CumulativeDuration = 30\n    when 'example-11-c' then CumulativeDuration = 14\n    when 'example-11-d' then CumulativeDuration = 30\n    when 'example-11-e' then CumulativeDuration = 3\n    when 'example-11-f' then CumulativeDuration = 30\n    when 'example-12-a' then CumulativeDuration = 30\n    when 'example-12-b' then CumulativeDuration = 30\n    when 'example-12-c' then CumulativeDuration = 30\n    when 'example-12-d' then CumulativeDuration = 30\n    when 'example-13-a' then CumulativeDuration = 14\n    when 'example-13-b' then CumulativeDuration = 14\n    when 'example-14-a' then CumulativeDuration = 58\n    when 'example-14-b' then CumulativeDuration = 30 \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 8
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "CumulativeMedicationDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define CumulativeMedicationDuration:\n  ( Prescriptions\n      union Dispenses\n  ).cumulativeMedicationDuration ( )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 9
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "TestCumulativeMedicationDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "define TestCumulativeMedicationDuration:\n  case \"Case\"\n    when 'example-14-a' then CumulativeMedicationDuration = 58\n    when 'example-14-b' then CumulativeMedicationDuration = 60 \n    else true end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 10
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDurationTests"
+            },
+            {
+              "url": "name",
+              "valueString": "_Passed"
+            },
+            {
+              "url": "statement",
+              "valueString": "define _Passed:\n  TestCumulativeDuration\n    and TestCumulativeMedicationDuration"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 11
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToString"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToString(value string): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 12
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "cumulativeDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nNow that we have functions for determining the medication period for individual\nprescriptions, administrations, and dispenses, we can combine those using\nan overall cumulative medication duration calculation.\n\nThere are two broad approaches to calculating cumulative duration, one that _collapses_\noverlapping intervals so that calculations are not duplicated, and one that _rolls out_\noverlapping intervals so that the durations are laid end-to-end.\n\nFirst, we define a function that simply calculates the cumulative duration of a set of\nintervals:\n\nNOTE: Updated argument to List<Interval<Date>> instead of List<Interval<DateTime>>\n*/\ndefine fluent function cumulativeDuration(Intervals List<Interval<Date>>):\n   if Intervals is not null then ( Sum((collapse Intervals per day)X\n        return all(difference in days between start of X and \n          end of X\n        )+ 1\n    )\n  ) \n    else null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 13
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationRequestPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nNow that we have a ToDaily function, we can approach calculation of the\nduration of medication for an order. First, consider the definitions\nfor each element:\n\n* 1 and only 1 dosageInstruction\n* 1 and only 1 doseAndRate\n* 1 timing with 1 repeat or a timing code\n* frequency, frequencyMax, defaulting to 1\n* period, periodUnit, defaulting to 1 'd'\n* doseQuantity or doseRange (the high of the range is used; a doseRange with no high cannot be used to calculate a duration)\n* timeOfDay, dayOfWeek, when, or timing.code (see dosesPerDay)\n\n* authoredOn: The date the prescription was written\n* dispenseRequest.validityPeriod: Time period supply is authorized for\n* dispenseRequest.quantity: amount of medication supplied per dispense\n* dispenseRequest.numberOfRepeatsAllowed: number of refills authorized\n* dispenseRequest.expectedSupplyDuration: duration of supply per dispense, converted to days using toDays\n* dosageInstruction.timing.repeat.boundsDuration: total duration of the repeat\n* dosageInstruction.timing.repeat.boundsRange: range of durations of the repeat\n* dosageInstruction.timing.repeat.boundsPeriod: period bounds of the repeat\n* dosageInstruction.timing.repeat.count: number of times to repeat\n* dosageInstruction.timing.repeat.countMax: maximum number of times to repeat\n* dosageInstruction.timing.repeat.frequency: event occurs frequency times per period\n* dosageInstruction.timing.repeat.frequencyMax: event occurs up to frequencyMax times per period\n* dosageInstruction.timing.repeat.period: event occurs frequency times per period\n* dosageInstruction.timing.repeat.periodMax: upper limit of period\n* dosageInstruction.timing.repeat.periodUnit: period duration (s | min | h | d | wk | mo | a)\n* dosageInstruction.timing.repeat.timeOfDay: time of day for the event (0..*)\n* dosageInstruction.timing.repeat.when: event timing (HS | WAKE | C | CM | CD | CV | AC | ACM...)\n* dosageInstruction.timing.code: BID | TID | QID | AM | PM | QD | QOD...\n* dosageInstruction.asNeeded\n* dosageInstruction.doseAndRate.doseQuantity\n* dosageInstruction.doseAndRate.doseRange\n\nIf expectedSupplyDuration is present, then the duration is\n\n    expectedSupplyDuration * (1 + numberOfRepeatsAllowed)\n\nIf expectedSupplyDuration is not present, then it must be calculated based on the quantity, dosage, and frequency:\n\n    (quantity / (dosage * frequency)) * (1 + numberOfRepeatsAllowed)\n\n    dosage: Coalesce(doseAndRate.doseRange.high, doseAndRate.doseQuantity)\n    frequency: Coalesce(frequencyMax, frequency)\n    period: Quantity(period, periodUnit)\n\nIf expectedSupplyDuration is not present and cannot be calculated, and the boundsPeriod is present (and completely specified), we can use that directly\n\n    dosage.timing.repeat.boundsPeriod\n\nThis calculation results in a number of days, which can then be turned into a period by anchoring that to the\nstart of the validityPeriod or the authoredOn:\n\n    Interval[earliestDispensable, earliestDispensable + expectedSupplyDuration - 1]\n\n    earliestDispensable: Coalesce(start of validityPeriod, authoredOn)\n\nThe following function illustrates this completely:\n*/\n\n/*\nCalculates the Medication Period for a single MedicationRequest.\nMedicationRequest instances provided to this function are expected\nto conform to the [MMEMedicationRequest](http://build.fhir.org/ig/cqframework/opioid-mme-r4/StructureDefinition-mmemedicationrequest.html)\nprofile, which expects:\n* 1 and only 1 dosageInstruction, multiple dosageInstruction elements will result in an error\n* 1 and only 1 doseAndRate, multiple doseAndRate elements will result in an error\n* 1 timing with 1 repeat or a timing code, missing timing, or a timing with neither a repeat nor a recognized code, will result in a null\n* frequency, frequencyMax, defaulting to 1\n* period, periodUnit, defaulting to 1 'd'\n* timeOfDay, dayOfWeek, when, or timing.code (see dosesPerDay)\n* doseQuantity or doseRange (the high of the range is used), missing doseQuantity and doseRange, or a doseRange with no high, will result in a null (unless a days supply is present)\nNote that MedicationRequest status is not considered by this calculation, as the\nlist of MedicationRequest instances provided to this function should already have\nconsidered appropriate statuses, depending on the use case, typically `completed`.\n\nNOTE: Updated return to use \"date from end of boundsPeriod\" to ensure result is Interval<Date>\n*/\ndefine fluent function medicationRequestPeriod(Request MedicationRequest):\n  Request R\n    let\n      dosage: singleton from R.dosageInstruction,\n      doseAndRate: singleton from dosage.doseAndRate,\n      timing: dosage.timing,\n      doseRange: doseAndRate.dose as FHIR.Range,\n      dose: Coalesce(FHIRHelpers.ToQuantity(doseRange.high), doseAndRate.doseQuantity()),\n      dailyDoses: timing.dosesPerDay(),\n      boundsPeriod: timing.repeat.bounds as Period,\n      daysSupply: R.dispenseRequest.expectedSupplyDuration.toDays(),\n      quantity: R.dispenseRequest.quantity,\n      refills: Coalesce(R.dispenseRequest.numberOfRepeatsAllowed, 0),\n      startDate:\n        Coalesce(\n          date from start of boundsPeriod,\n          date from R.authoredOn,\n          date from start of R.dispenseRequest.validityPeriod\n        ),\n      totalDaysSupplied: Coalesce(daysSupply, quantity.value / (dose.value * dailyDoses)) * (1 + refills)\n    return\n      if startDate is not null and totalDaysSupplied is not null then\n        Interval[startDate, startDate + Quantity(totalDaysSupplied - 1, 'day') ]\n      else if startDate is not null and boundsPeriod.\"end\" is not null then\n        Interval[startDate, date from end of boundsPeriod]\n      else\n        null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 14
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Quantity](https://hl7.org/fhir/datatypes.html#Quantity) \nvalue to a CQL Quantity\n@comment: If the given quantity has a comparator specified, a runtime error is raised. If the given quantity\nhas a system other than UCUM (i.e. `http://unitsofmeasure.org`) or CQL calendar units (i.e. `http://hl7.org/fhirpath/CodeSystem/calendar-units`)\nan error is raised. For UCUM to calendar units, the `ToCalendarUnit` function is used.\n@seealso: ToCalendarUnit\n*/\ndefine function ToQuantity(quantity FHIR.Quantity):\n    case\n        when quantity is null then null\n        when quantity.value is null then null\n        when quantity.comparator is not null then\n            Message(null, true, 'FHIRHelpers.ToQuantity.ComparatorQuantityNotSupported', 'Error', 'FHIR Quantity value has a comparator and cannot be converted to a System.Quantity value.')\n        when quantity.system is null or quantity.system.value = 'http://unitsofmeasure.org'\n              or quantity.system.value = 'http://hl7.org/fhirpath/CodeSystem/calendar-units' then\n            System.Quantity { value: quantity.value.value, unit: ToCalendarUnit(Coalesce(quantity.code.value, quantity.unit.value, '1')) }\n        else\n            Message(null, true, 'FHIRHelpers.ToQuantity.InvalidFHIRQuantity', 'Error', 'Invalid FHIR Quantity code: ' & quantity.unit.value & ' (' & quantity.system.value & '|' & quantity.code.value & ')')\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 15
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCalendarUnit"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts a UCUM definite duration unit to a CQL calendar duration\nunit using conversions specified in the [quantities](https://cql.hl7.org/02-authorsguide.html#quantities) \ntopic of the CQL specification.\n@comment: Note that for durations above days (or weeks), the conversion is understood to be approximate\n*/\ndefine function ToCalendarUnit(unit System.String):\n    case unit\n        when 'ms' then 'millisecond'\n        when 's' then 'second'\n        when 'min' then 'minute'\n        when 'h' then 'hour'\n        when 'd' then 'day'\n        when 'wk' then 'week'\n        when 'mo' then 'month'\n        when 'a' then 'year'\n        else unit\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 16
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "doseQuantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nReturns the dose of the given doseAndRate as a quantity, if it is specified as a quantity\n(and null if it is a range or not specified).\n\nNOTE: The dose element is defined as a choice of Range and SimpleQuantity, but at runtime\na SimpleQuantity is represented as a Quantity, so a direct cast to SimpleQuantity results\nin null. The cast through Any allows the value to be tested as a Quantity.\n*/\ndefine fluent function doseQuantity(doseAndRate FHIR.Dosage.DoseAndRate):\n  (doseAndRate.dose as Any) as FHIR.Quantity"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 17
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "dosesPerDay"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nReturns the average number of doses per day described by the given timing,\nfollowing the semantics of [Timing](https://hl7.org/fhir/R4/datatypes.html#Timing):\n\n* If frequency or period is present, the doses per day is determined by ToDaily, with frequency\n  defaulting to 1 (once per period) and period defaulting to 1 day. frequencyMax is used\n  in preference to frequency, so that the highest frequency is used.\n* Otherwise, if timeOfDay is present, the event occurs once per day at each specified\n  time of day, so the doses per day is the number of times of day.\n* Otherwise, if when is present, the doses per day is the sum of ToDaily for each event\n  (e.g. CM and CV result in 2, C results in 3). Note that events that overlap (e.g. C and CM)\n  are each counted.\n* Otherwise, if timing.code is present, the doses per day is ToDaily for the first recognized\n  coding (e.g. BID results in 2, QOD results in 0.5).\n* Otherwise, if timing.repeat is present, the event is assumed to occur once per day.\n* If dayOfWeek is present, the event only occurs on the specified days of the week, so the\n  doses per day is scaled by the number of days specified divided by 7. This scaling is\n  only applied when the doses are given per day (i.e. a period of 1 day or less, or a daily\n  rate of at least 1). When the doses are given over a longer period (e.g. 3 times per week,\n  or QOD), the frequency already accounts for the doses across the period.\n\nFor example, a timing of 9am on Monday, Wednesday, and Friday results in 3/7 doses per day.\n\nIf the timing is missing, or has neither a repeat nor a recognized code, the result is null.\n*/\ndefine fluent function dosesPerDay(timing FHIR.Timing):\n  timing T\n    let\n      R: T.repeat,\n      frequency: Coalesce(R.frequencyMax.value, R.frequency.value),\n      period: Quantity(R.period.value, R.periodUnit.value),\n      timesOfDay: Count(R.timeOfDay),\n      daysOfWeek: Count(distinct (R.dayOfWeek D return D.value)),\n      isPeriodic: frequency is not null or period is not null,\n      perDay: Coalesce(\n        if isPeriodic then\n          ToDaily(Coalesce(frequency, 1), Coalesce(period, 1 'd'))\n        else null,\n        if timesOfDay > 0 then ToDecimal(timesOfDay) else null,\n        Sum(R.\"when\" W return all ToDaily(EventTimingCode(W.value))),\n        TimingCodeToDaily(T.code),\n        if R is not null then 1.0 else null\n      ),\n      isDaily:\n        if isPeriodic then period is null or ToDaily(1, period) >= 1.0\n        else perDay >= 1.0\n    return\n      if daysOfWeek > 0 and isDaily then\n        perDay * daysOfWeek / 7.0\n      else\n        perDay"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 18
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "Quantity"
+            },
+            {
+              "url": "statement",
+              "valueString": "/**********************************************************************/\n/* Functions in this region are copied from opioid-mme-r4             */\n/**********************************************************************/\n\ndefine function Quantity(value Decimal, unit String):\n  if value is not null then\n    System.Quantity { value: value, unit: unit }\n  else\n    null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 19
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDaily"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n Goal is to get to number of days\n Two broad approaches to the calculation:\n  1) Based on supply and frequency, calculate the number of expected days the medication will cover/has covered\n  2) Based on relevant period, determine a covered interval and calculate the length of that interval in days\n\nThis topic covers several use cases and illustrates how to calculate Cumulative\nMedication Duration for each type of medication resource using the supply and\nfrequency approach.\n*/\n\n/*\n  For the first approach, we need to get from frequency to a frequency/day\n  So we define ToDaily\n*/\n\n/*\n  Calculates daily frequency given frequency within a period\n*/\ndefine function ToDaily(frequency System.Integer, period System.Quantity):\n  case period.unit\n    when 'h' then frequency * (24.0 / period.value)\n    when 'min' then frequency * (24.0 / period.value) * 60\n    when 's' then frequency * (24.0 / period.value) * 60 * 60\n    when 'd' then frequency * (24.0 / period.value) / 24\n    when 'wk' then frequency * (24.0 / period.value) / (24 * 7)\n    when 'mo' then frequency * (24.0 / period.value) / (24 * 30) /* assuming 30 days in month */\n    when 'a' then frequency * (24.0 / period.value) / (24 * 365) /* assuming 365 days in year */\n    when 'hour' then frequency * (24.0 / period.value)\n    when 'minute' then frequency * (24.0 / period.value) * 60\n    when 'second' then frequency * (24.0 / period.value) * 60 * 60\n    when 'day' then frequency * (24.0 / period.value) / 24\n    when 'week' then frequency * (24.0 / period.value) / (24 * 7)\n    when 'month' then frequency * (24.0 / period.value) / (24 * 30) /* assuming 30 days in month */\n    when 'year' then frequency * (24.0 / period.value) / (24 * 365) /* assuming 365 days in year */\n    when 'hours' then frequency * (24.0 / period.value)\n    when 'minutes' then frequency * (24.0 / period.value) * 60\n    when 'seconds' then frequency * (24.0 / period.value) * 60 * 60\n    when 'days' then frequency * (24.0 / period.value) / 24\n    when 'weeks' then frequency * (24.0 / period.value) / (24 * 7)\n    when 'months' then frequency * (24.0 / period.value) / (24 * 30) /* assuming 30 days in month */\n    when 'years' then frequency * (24.0 / period.value) / (24 * 365) /* assuming 365 days in year */\n    else Message(null, true, 'CMDLogic.ToDaily.UnknownUnit', ErrorLevel, 'Unknown unit ' & period.unit)\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 20
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDaily"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n  Returns a daily frequency for the given code representation of frequency.\n  The function expects codes from the [EventTiming](http://hl7.org/fhir/codesystem-event-timing.html),\n  [V3TimingEvent](http://hl7.org/fhir/v3/TimingEvent/cs.html), or\n  [V3GTSAbbreviation](http://terminology.hl7.org/CodeSystem-v3-GTSAbbreviation.html) code systems,\n  or the SNOMED CT frequency qualifier values listed above.\n  Note that for ranges, the boundary resulting in the highest frequency result is used. \n  E.g. `Every two to four hours` results in `12.0` and `One to two` times a day results in `2.0`.\n*/\ndefine function ToDaily(frequency Code):\n  case\n    when frequency ~ \"HS\" then 1 // event occurs [offset] before the hour of sleep (or trying to)\n    when frequency ~ \"WAKE\" then 1 // event occurs [offset] after waking\n    when frequency ~ \"C\" then 3 //\tevent occurs at a meal (from the Latin cibus)\n    when frequency ~ \"CM\" then 1 //\tevent occurs at breakfast (from the Latin cibus matutinus)\n    when frequency ~ \"CD\" then 1 //\tevent occurs at lunch (from the Latin cibus diurnus)\n    when frequency ~ \"CV\" then 1 //\tevent occurs at dinner (from the Latin ante cibus vespertinus)\n    when frequency ~ \"AC\" then 3 //\tevent occurs [offset] before a meal (from the Latin ante cibus)\n    when frequency ~ \"ACM\" then 1 //\tevent occurs [offset] before breakfast (from the Latin ante cibus matutinus)\n    when frequency ~ \"ACD\" then 1 //\tevent occurs [offset] before lunch (from the Latin ante cibus diurnus)\n    when frequency ~ \"ACV\" then 1 //\tevent occurs [offset] before dinner (from the Latin ante cibus vespertinus)\n    when frequency ~ \"PC\" then 3 //\tevent occurs [offset] after a meal (from the Latin post cibus)\n    when frequency ~ \"PCM\" then 1 //\tevent occurs [offset] after breakfast (from the Latin post cibus matutinus)\n    when frequency ~ \"PCD\" then 1 //\tevent occurs [offset] after lunch (from the Latin post cibus diurnus)\n    when frequency ~ \"PCV\" then 1 //\tevent occurs [offset] after dinner (from the Latin post cibus vespertinus)\n\n    when frequency ~ \"MORN\" then 1 //\tEvent occurs during the morning. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"MORN.early\" then 1 //\tEarly Morning\tEvent occurs during the early morning. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"MORN.late\" then 1 // Late Morning\tEvent occurs during the late morning. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"NOON\" then 1 //\tNoon\tEvent occurs around 12:00pm. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"AFT\" then 1 //\tAfternoon\tEvent occurs during the afternoon. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"AFT.early\" then 1 //\tEarly Afternoon\tEvent occurs during the early afternoon. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"AFT.late\" then 1 //\tLate Afternoon\tEvent occurs during the late afternoon. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"EVE\" then 1 //\tEvening\tEvent occurs during the evening. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"EVE.early\" then 1 //\tEarly Evening\tEvent occurs during the early evening. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"EVE.late\" then 1 //\tLate Evening\tEvent occurs during the late evening. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"NIGHT\" then 1 //\tNight\tEvent occurs during the night. The exact time is unspecified and established by institution convention or patient interpretation.\n    when frequency ~ \"PHS\" then 1 //\tAfter Sleep\tEvent occurs [offset] after subject goes to sleep. The exact time is unspecified and established by institution convention or patient interpretation.\n\n    when frequency ~ \"Once daily (qualifier value)\" then 1.0\n    when frequency ~ \"Twice a day (qualifier value)\" then 2.0\n    when frequency ~ \"Three times daily (qualifier value)\" then 3.0\n    when frequency ~ \"Four times daily (qualifier value)\" then 4.0\n    when frequency ~ \"Every twenty four hours (qualifier value)\" then 1.0\n    when frequency ~ \"Every twelve hours (qualifier value)\" then 2.0\n    when frequency ~ \"Every thirty six hours (qualifier value)\" then 0.67\n    when frequency ~ \"Every eight hours (qualifier value)\" then 3.0\n    when frequency ~ \"Every four hours (qualifier value)\" then 6.0\n    when frequency ~ \"Every six hours (qualifier value)\" then 4.0\n    when frequency ~ \"Every seventy two hours (qualifier value)\" then 0.33\n    when frequency ~ \"Every forty eight hours (qualifier value)\" then 0.5\n    when frequency ~ \"Every eight to twelve hours (qualifier value)\" then 3.0\n    when frequency ~ \"Every six to eight hours (qualifier value)\" then 4.0\n    when frequency ~ \"Every three to four hours (qualifier value)\" then 8.0\n    when frequency ~ \"Every three to six hours (qualifier value)\" then 8.0\n    when frequency ~ \"Every two to four hours (qualifier value)\" then 12.0\n    when frequency ~ \"One to four times a day (qualifier value)\" then 4.0\n    when frequency ~ \"One to three times a day (qualifier value)\" then 3.0\n    when frequency ~ \"One to two times a day (qualifier value)\" then 2.0\n    when frequency ~ \"Two to four times a day (qualifier value)\" then 4.0\n\n    when frequency ~ \"BID\" then 2.0\n    when frequency ~ \"TID\" then 3.0\n    when frequency ~ \"QID\" then 4.0\n    when frequency ~ \"AM\" then 1.0\n    when frequency ~ \"PM\" then 1.0\n    when frequency ~ \"QD\" then 1.0\n    when frequency ~ \"QOD\" then 0.5\n    when frequency ~ \"Q1H\" then 24.0\n    when frequency ~ \"Q2H\" then 12.0\n    when frequency ~ \"Q3H\" then 8.0\n    when frequency ~ \"Q4H\" then 6.0\n    when frequency ~ \"Q6H\" then 4.0\n    when frequency ~ \"Q8H\" then 3.0\n    when frequency ~ \"BED\" then 1.0\n    when frequency ~ \"WK\" then 1.0 / 7 /* once per 7 days */\n    when frequency ~ \"MO\" then 1.0 / 30 /* assuming 30 days in month */\n\n    else Message(null, true, 'CMDLogic.ToDaily.UnknownFrequencyCode', ErrorLevel, 'Unknown frequency code ' & frequency.code)\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 21
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "EventTimingCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nReturns the System.Code for the given Timing.repeat.when value. The when element is bound to the\n[EventTiming](http://hl7.org/fhir/R4/valueset-event-timing.html) value set, which includes codes from both\nthe [EventTiming](http://hl7.org/fhir/codesystem-event-timing.html) and\n[V3TimingEvent](http://hl7.org/fhir/v3/TimingEvent/cs.html) code systems, so the code system is\ndetermined from the code.\n*/\ndefine function EventTimingCode(value String):\n  Coalesce(\n    First(\n      ({ \"MORN\", \"MORN.early\", \"MORN.late\", \"NOON\", \"AFT\", \"AFT.early\", \"AFT.late\",\n        \"EVE\", \"EVE.early\", \"EVE.late\", \"NIGHT\", \"PHS\" }) E\n        where E.code = value\n    ),\n    System.Code { code: value, system: 'http://terminology.hl7.org/CodeSystem/v3-TimingEvent' }\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 22
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "TimingCodeToDaily"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nReturns the daily frequency of the first coding of the given Timing.code that ToDaily recognizes.\nOnly codings from code systems known to ToDaily (V3GTSAbbreviation, EventTiming, V3TimingEvent, and SNOMED CT)\nare considered, so that additional local codings do not result in an unknown frequency code message.\n*/\ndefine function TimingCodeToDaily(code FHIR.CodeableConcept):\n  First(\n    code.coding Coding\n      let\n        perDay:\n          if Coding.system.value in {\n            'http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation',\n            'http://hl7.org/fhir/event-timing',\n            'http://terminology.hl7.org/CodeSystem/v3-TimingEvent',\n            'http://snomed.info/sct'\n          } then\n            ToDaily(FHIRHelpers.ToCode(Coding))\n          else\n            null\n      where perDay is not null\n      return perDay\n  )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 23
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToCode"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [Coding](https://hl7.org/fhir/datatypes.html#Coding) value to a CQL Code.\n*/\ndefine function ToCode(coding FHIR.Coding):\n    if coding is null then\n        null\n    else\n        System.Code {\n          code: coding.code.value,\n          system: coding.system.value,\n          version: coding.version.value,\n          display: coding.display.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 24
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "toDays"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n  Returns the number of days represented by the given duration quantity (e.g. a\n  MedicationRequest.dispenseRequest.expectedSupplyDuration or a MedicationDispense.daysSupply).\n  UCUM units (d, wk, mo, a, h, min, s) are supported, as well as the singular and plural\n  calendar duration words (day/days, week/weeks, month/months, year/years, hour/hours,\n  minute/minutes, second/seconds), consistent with ToDaily. As with ToDaily, a month is\n  assumed to be 30 days and a year 365 days. A null quantity results in null; a quantity\n  with any other unit (or no unit) results in null and a CMDLogic.ToDays.UnknownUnit message.\n*/\ndefine fluent function toDays(quantity System.Quantity):\n  if quantity is null then\n    null\n  else\n    case\n      when quantity.unit in { 'd', 'day', 'days' } then quantity.value\n      when quantity.unit in { 'wk', 'week', 'weeks' } then quantity.value * 7\n      when quantity.unit in { 'mo', 'month', 'months' } then quantity.value * 30\n      when quantity.unit in { 'a', 'year', 'years' } then quantity.value * 365\n      when quantity.unit in { 'h', 'hour', 'hours' } then quantity.value / 24\n      when quantity.unit in { 'min', 'minute', 'minutes' } then quantity.value / (24 * 60)\n      when quantity.unit in { 's', 'second', 'seconds' } then quantity.value / (24 * 60 * 60)\n      else Message(null, true, 'CMDLogic.ToDays.UnknownUnit', ErrorLevel, 'Unknown unit ' & Coalesce(quantity.unit, '(none)'))\n    end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 25
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInteger"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToInteger(value integer): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 26
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given [Period](https://hl7.org/fhir/datatypes.html#Period)\nvalue to a CQL DateTime Interval\n@comment: If the start value of the given period is unspecified, the starting\nboundary of the resulting interval will be open (meaning the start of the interval\nis unknown, as opposed to interpreted as the beginning of time).\n*/\ndefine function ToInterval(period FHIR.Period):\n    if period is null then\n        null\n    else\n        if period.\"start\" is null then\n            Interval(period.\"start\".value, period.\"end\".value]\n        else\n            Interval[period.\"start\".value, period.\"end\".value]"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 27
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value dateTime): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 28
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDecimal"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDecimal(value decimal): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 29
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationDispensePeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nNext, consider the MedicationDispense case:\n\n* whenPrepared: When product was prepared\n* whenHandedOver: When product was given out\n* quantity: Amount dispensed\n* daysSupply: Amount of medication expressed as a timing amount, converted to days using toDays\n* dosageInstruction.timing.repeat.boundsDuration: total duration of the repeat\n* dosageInstruction.timing.repeat.boundsRange: range of durations of the repeat\n* dosageInstruction.timing.repeat.boundsPeriod: period bounds of the repeat\n* dosageInstruction.timing.repeat.count: number of times to repeat\n* dosageInstruction.timing.repeat.countMax: maximum number of times to repeat\n* dosageInstruction.timing.repeat.frequency: event occurs frequency times per period\n* dosageInstruction.timing.repeat.frequencyMax: event occurs up to frequencyMax times per period\n* dosageInstruction.timing.repeat.period: event occurs frequency times per period\n* dosageInstruction.timing.repeat.periodMax: upper limit of period\n* dosageInstruction.timing.repeat.periodUnit: period duration (s | min | h | d | wk | mo | a)\n* dosageInstruction.timing.repeat.timeOfDay: time of day for the event (0..*)\n* dosageInstruction.timing.repeat.when: event timing (HS | WAKE | C | CM | CD | CV | AC | ACM...)\n* dosageInstruction.timing.code: BID | TID | QID | AM | PM | QD | QOD...\n* dosageInstruction.asNeeded\n* dosageInstruction.doseAndRate.doseQuantity\n* dosageInstruction.doseAndRate.doseRange\n\nWe have effectively the same elements, with the same meanings, with the exception that the\nevent is documenting a single dispense, and does not contain refill information. In addition,\nmultiple dispense events would typically be present, and those would all have to be considered\nas part of an overall calculation. That will be considered when we combine results, but for\nthis function, we'll focus on calculating the duration of a single dispense.\n\nWith a MedicationDispense, dosage information is expected to be the same as the related\nMedicationRequest, so boundsPeriod would still cover the entire prescription (including refills)\nand so cannot be used to calculate the interval covered by the dispense.\n\nIf the daysSupply element is present, then the duration in days is simply\n\n    daysSupply\n\nNote specifically that we are not considering refills, as those would be covered\nby subsequent dispense records.\n\nIf daysSupplied is not present, then daysSupplied must be calculated based on\nthe quantity, dosage, and frequency:\n\n    (quantity / (dosage * frequency))\n\nThis calculation results in a number of days, which can then be turned into a\nperiod by anchoring that to the startDate, as determined by the first available\nvalue of the start of the boundsPeriod, whenHandedOver, and whenPrepared.\n\n   Interval[startDate, startDate + totalDaysSupplied - 1 day]\n*/\n\n/*\nCalculates Medication Period for a given MedicationDispense\nMedicationDispense instances provided to this function are expected\nto conform to the [TODO: MMEMedicationDispense](http://build.fhir.org/ig/cqframework/opioid-mme-r4/StructureDefinition-mmemedicationdispense.html)\nprofile, which expects:\n* 1 and only 1 dosageInstruction, multiple dosageInstruction elements will result in an error\n* 1 and only 1 doseAndRate, multiple doseAndRate elements will result in an error\n* 1 timing with 1 repeat or a timing code, missing timing, or a timing with neither a repeat nor a recognized code, will result in a null\n* frequency, frequencyMax, defaulting to 1\n* period, periodUnit, defaulting to 1 'd'\n* timeOfDay, dayOfWeek, when, or timing.code (see dosesPerDay)\n* doseQuantity or doseRange (the high of the range is used), missing doseQuantity and doseRange, or a doseRange with no high, will result in a null (unless a days supply is present)\n* whenHandedOver or whenPrepared, if missing both whenHandedOver and whenPrepared will result in a null\n\nNote that MedicationDispense status is not considered by this calculation, as the\nlist of MedicationDispense instances provided to this function should already have\nconsidered appropriate statuses, depending on the use case, typically `completed`,\nespecially since whenHandedOver would be expected to be present for a completed\nMedicationDispense.\n\nNote also that the dosage information recorded in a dispense is expected to be a copy of the\ndispense information from the related medication request. As such, the boundsPeriod would be expected\nto cover the entire range, and should _not_ be used for timing of the event.\n\nThere is also active discussion in the Pharmacy WG about what date should be used if whenPrepared/whenHandedOver is not present.\nThis may take the form of an \"original creation date\", but may also be a \"status change date\" for dispense events that are updating\nstatus of an existing dispense. That discussion is ongoing, so until that is resolved, this logic will return\nnull if whenPrepared/whenHandedOver are not available.\n*/\ndefine fluent function medicationDispensePeriod(Dispense MedicationDispense):\n  Dispense D\n    let\n      dosage: singleton from D.dosageInstruction,\n      doseAndRate: singleton from dosage.doseAndRate,\n      timing: dosage.timing,\n      doseRange: doseAndRate.dose as FHIR.Range,\n      dose: Coalesce(FHIRHelpers.ToQuantity(doseRange.high), doseAndRate.doseQuantity()),\n      daysSupply: D.daysSupply.toDays(),\n      dailyDoses: timing.dosesPerDay(),\n      startDate:\n        Coalesce(\n          date from D.whenHandedOver,\n          date from D.whenPrepared\n        ),\n      totalDaysSupplied: Coalesce(daysSupply, D.quantity.value / (dose.value * dailyDoses))\n    return\n      if startDate is not null and totalDaysSupplied is not null then\n        Interval[startDate, startDate + Quantity(totalDaysSupplied - 1, 'day')]\n      else\n        null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 30
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "medicationAdministrationPeriod"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nNext we consider MedicationAdministration. This data type is typically used to\ncapture specific administration, with the relevantPeriod capturing start and stop\ntime of the administration event:\n\n* effective[x]: Start and end time of administration (a dateTime or a Period; both are handled using toInterval())\n\nHowever, when calculating cumulative medication duration, it is typically the\ntherapeutic period of the medication that should be considered. Currently neither\nthe Medication nor MedicationKnowledge resources provide this information, so\nwe model it here as a function that can potentially be implemented in a variety\nof ways, including measure-specific values, as well as distribution as an RxNorm\ncode system supplement.\n\nHowever it is obtained, if therapeutic duration can be obtained, and the effective\nperiod has a start, the result will be\n\n    Interval[startDate, startDate + therapeuticDuration - 1 day]\n\nNOTE: Therapeutic duration needs to be established and until a way is implemented to\ndo that based on the medication, this logic is incomplete and should not be used.\n*/\ndefine fluent function medicationAdministrationPeriod(Administration MedicationAdministration):\n  Administration M\n    let\n      therapeuticDuration: TherapeuticDuration(Administration.medication),\n      startDate: date from start of Administration.effective.toInterval()\n    return\n      if startDate is not null and therapeuticDuration is not null then\n        Interval[startDate, startDate + therapeuticDuration - 1 day]\n      else\n        null"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 31
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "TherapeuticDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nReturns the established therapeutic duration for a given medication.\nThis is likely measure specific, though could potentially be established for\nany drug and distributed as a CodeSystem supplement.\nDefaulting to 14 days here for illustration.\n*/\ndefine function TherapeuticDuration(medication Concept):\n  14 days"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 32
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToConcept"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Converts the given FHIR [CodeableConcept](https://hl7.org/fhir/datatypes.html#CodeableConcept) value to a CQL Concept.\n*/\ndefine function ToConcept(concept FHIR.CodeableConcept):\n    if concept is null then\n        null\n    else\n        System.Concept {\n            codes: concept.coding C return ToCode(C),\n            display: concept.text.value\n        }"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 33
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRCommon"
+            },
+            {
+              "url": "name",
+              "valueString": "toInterval"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\n@description: Normalizes a value that is a choice of timing-valued types to an equivalent interval\n@comment: Normalizes a choice type of FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instance, FHIR.string, FHIR.Age, or FHIR.Range types\nto an equivalent interval. This selection of choice types is a superset of the majority of choice types that are used as possible\nrepresentations for timing-valued elements in FHIR, allowing this function to be used across any resource.\n\nThe input can be provided as a dateTime, Period, Timing, instant, string, Age, or Range.\nThe intent of this function is to provide a clear and concise mechanism to treat single\nelements that have multiple possible representations as intervals so that logic doesn't have to account\nfor the variability. More complex calculations (such as medication request period or dispense period\ncalculation) need specific guidance and consideration. That guidance may make use of this function, but\nthe focus of this function is on single element calculations where the semantics are unambiguous.\nIf the input is a dateTime, the result a DateTime Interval beginning and ending on that dateTime.\nIf the input is a Period, the result is a DateTime Interval.\nIf the input is a Timing, an error is raised indicating a single interval cannot be computed from a Timing.\nIf the input is an instant, the result is a DateTime Interval beginning and ending on that instant.\nIf the input is a string, an error is raised indicating a single interval cannot be computed from a string.\nIf the input is an Age, the result is a DateTime Interval beginning when the patient was the given Age,\nand ending immediately prior to when the patient was the given Age plus one year.\nIf the input is a Range, the result is a DateTime Interval beginning when the patient was the Age given\nby the low end of the Range, and ending immediately prior to when the patient was the Age given by the\nhigh end of the Range plus one year.\n\nNOTE: Due to the\ncomplexity of determining a single interval from a Timing or String type, this function will throw a run-time exception if it is used\nwith a Timing or String.\n*/\ndefine fluent function toInterval(choice Choice<FHIR.dateTime, FHIR.Period, FHIR.Timing, FHIR.instant, FHIR.string, FHIR.Age, FHIR.Range>):\n  case\n    when choice is FHIR.dateTime then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.dateTime), FHIRHelpers.ToDateTime(choice as FHIR.dateTime)]\n    when choice is FHIR.Period then\n      FHIRHelpers.ToInterval(choice as FHIR.Period)\n    when choice is FHIR.instant then\n      Interval[FHIRHelpers.ToDateTime(choice as FHIR.instant), FHIRHelpers.ToDateTime(choice as FHIR.instant)]\n    when choice is FHIR.Age then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity(choice as FHIR.Age) + 1 year)\n    when choice is FHIR.Range then\n      Interval[FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).low),\n        FHIRHelpers.ToDate(Patient.birthDate) + FHIRHelpers.ToQuantity((choice as FHIR.Range).high) + 1 year)\n    when choice is FHIR.Timing then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a Timing value is not supported')\n    when choice is FHIR.string then\n      Message(null as Interval<DateTime>, true, 'NOT_IMPLEMENTED', 'Error', 'Calculation of an interval from a String value is not supported')\n    else\n      null as Interval<DateTime>\n  end"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 34
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDateTime"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDateTime(value instant): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 35
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "FHIRHelpers"
+            },
+            {
+              "url": "name",
+              "valueString": "ToDate"
+            },
+            {
+              "url": "statement",
+              "valueString": "define function ToDate(value date): value.value"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 36
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "cumulativeMedicationDuration"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nWe can then use this function, combined with the MedicationDuration functions above\nto calculate Cumulative Medication Duration:\n\nGenerally speaking, we want to _roll out_ intervals from dispense and administration\nevents, and then collapse across that result and intervals from prescriptions.\n\nNote also that the separation of medications by type should already be done\nby this stage as well.\n\nCalculations that combine dosages from different types of medications (such as Morphine Milligram Equivalent (MME)\nor Average MME) require further consideration.\n*/\n\ndefine fluent function cumulativeMedicationDuration(Medications List<Choice<MedicationRequest, MedicationDispense>>):\n  (\n    (\n      Medications M\n        where M is MedicationRequest\n        return all (M as MedicationRequest).medicationRequestPeriod()\n    )\n      union (\n        (\n          Medications M\n            where M is MedicationDispense\n            return all (M as MedicationDispense).medicationDispensePeriod()\n        ).rolloutIntervals()\n      )\n  ).cumulativeDuration()"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 37
+            }
+          ]
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/cqf-logicDefinition",
+          "extension": [
+            {
+              "url": "libraryName",
+              "valueString": "CQMCumulativeMedicationDuration"
+            },
+            {
+              "url": "name",
+              "valueString": "rolloutIntervals"
+            },
+            {
+              "url": "statement",
+              "valueString": "/*\nNext, we define a function that rolls out intervals: each interval is moved, if necessary,\nso that it starts the day after the end of the previously rolled out interval, preserving its\nduration. Null intervals are ignored, and the intervals are sorted by start (and then end)\nbefore rolling out, so the input does not need to be sorted.\n\nNOTE: Updated argument to List<Interval<Date>> instead of List<Interval<DateTime>>\n*/\ndefine fluent function rolloutIntervals(intervals List<Interval<Date>>):\n  (intervals X where X is not null return all X sort by start of $this, end of $this) I\n    aggregate all R starting ( null as List<Interval<Date>>): R\n      union ( { I X\n          let S: Max({\n            end of Last(R) + 1 day, start of X }\n          ),\n          E: S + Quantity(Coalesce(duration in days of X, 0), 'day')\n          return Interval[S, E]}\n      )"
+            },
+            {
+              "url": "displaySequence",
+              "valueInteger": 38
+            }
+          ]
+        }
+      ],
+      "name": "EffectiveDataRequirements",
+      "status": "active",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/library-type",
+            "code": "module-definition"
+          }
+        ]
+      },
+      "relatedArtifact": [
+        {
+          "type": "depends-on",
+          "display": "USQualityCore model information",
+          "resource": "http://hl7.org/fhir/Library/USQualityCore-ModelInfo"
+        },
+        {
+          "type": "depends-on",
+          "display": "FHIR model information",
+          "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRHelpers",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRHelpers|4.0.1"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library CMD",
+          "resource": "https://madie.cms.gov/Library/CQMCumulativeMedicationDuration|0.2.000"
+        },
+        {
+          "type": "depends-on",
+          "display": "Library FHIRCommon",
+          "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system V3TimingEvent",
+          "resource": "http://terminology.hl7.org/CodeSystem/v3-TimingEvent"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system EventTiming",
+          "resource": "http://hl7.org/fhir/event-timing"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system SNOMEDCT",
+          "resource": "http://snomed.info/sct"
+        },
+        {
+          "type": "depends-on",
+          "display": "Code system GTSAbbreviation",
+          "resource": "http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation"
+        }
+      ],
+      "parameter": [
+        {
+          "name": "ErrorLevel",
+          "use": "in",
+          "min": 0,
+          "max": "1",
+          "type": "string"
+        },
+        {
+          "name": "_Passed",
+          "use": "out",
+          "min": 0,
+          "max": "1",
+          "type": "boolean"
+        }
+      ],
+      "dataRequirement": [
+        {
+          "type": "Patient",
+          "profile": [
+            "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-patient"
+          ],
+          "mustSupport": [
+            "name"
+          ]
+        },
+        {
+          "type": "MedicationRequest",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationRequest"
+          ],
+          "mustSupport": [
+            "dosageInstruction",
+            "dispenseRequest",
+            "dispenseRequest.expectedSupplyDuration",
+            "dispenseRequest.quantity",
+            "dispenseRequest.numberOfRepeatsAllowed",
+            "authoredOn",
+            "dispenseRequest.validityPeriod"
+          ]
+        },
+        {
+          "type": "MedicationDispense",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationDispense"
+          ],
+          "mustSupport": [
+            "dosageInstruction",
+            "daysSupply",
+            "whenHandedOver",
+            "whenPrepared",
+            "quantity",
+            "quantity.value"
+          ]
+        },
+        {
+          "type": "MedicationAdministration",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/MedicationAdministration"
+          ],
+          "mustSupport": [
+            "medication",
+            "effective"
+          ]
+        },
+        {
+          "type": "Patient",
+          "profile": [
+            "http://hl7.org/fhir/StructureDefinition/Patient"
+          ],
+          "mustSupport": [
+            "birthDate"
+          ]
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-renderMissingElements",
+      "valueBoolean": true
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-effectiveDataRequirements",
+      "valueCanonical": "#effective-data-requirements"
+    }
+  ],
+  "url": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "identifier": [
+    {
+      "use": "usual",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "short-name",
+            "display": "Short Name"
+          }
+        ]
+      },
+      "system": "https://madie.cms.gov/measure/shortName",
+      "value": "CQMCMDTests"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-independent",
+            "display": "Version Independent"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:aa25e3f1-10cf-4788-8e44-4c9b4141f72c"
+    },
+    {
+      "use": "official",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/artifact-identifier-type",
+            "code": "version-specific",
+            "display": "Version Specific"
+          }
+        ]
+      },
+      "system": "urn:ietf:rfc:3986",
+      "value": "urn:uuid:86a5da60-f6f2-4d9c-b63b-9e3c6d579b7e"
+    }
+  ],
+  "version": "0.1.000",
+  "name": "CQMCumulativeMedicationDurationTests",
+  "title": "CQMCumulativeMedicationDurationTests Measure",
+  "status": "active",
+  "experimental": true,
+  "date": "2026-12-30T17:54:29+00:00",
+  "publisher": "Lantana Consulting Group",
+  "contact": [
+    {
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "description": "Tests for the CQMCumulativeMedicationDuration library.",
+  "effectivePeriod": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "author": [
+    {
+      "name": "Lantana Consulting Group",
+      "telecom": [
+        {
+          "system": "url",
+          "value": "https://www.lantanagroup.com/"
+        }
+      ]
+    }
+  ],
+  "library": [
+    "https://madie.cms.gov/Library/CQMCumulativeMedicationDurationTests"
+  ],
+  "_disclaimer": {
+    "extension": [
+      {
+        "url": "http://hl7.org/fhir/StructureDefinition/data-absent-reason",
+        "valueCode": "unknown"
+      }
+    ]
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-scoring",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-scoring",
+                "code": "cohort",
+                "display": "Cohort"
+              }
+            ]
+          }
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-populationBasis",
+          "valueCode": "boolean"
+        },
+        {
+          "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.linkId",
+          "valueString": "6b2849ec5b2a42e93507b95b"
+        },
+        {
+          "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-type",
+          "valueCodeableConcept": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-type",
+                "code": "process",
+                "display": "Process"
+              }
+            ]
+          }
+        }
+      ],
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/5.0/StructureDefinition/extension-Measure.group.population.linkId",
+              "valueString": "95e87139-a35b-4224-aafa-c1ed560b1011"
+            }
+          ],
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "criteria": {
+            "language": "text/cql-identifier",
+            "expression": "_Passed"
+          }
+        }
+      ]
+    }
+  ]
+}

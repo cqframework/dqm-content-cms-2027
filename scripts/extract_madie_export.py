@@ -24,6 +24,8 @@ For each MADiE export zip it reads the transaction Bundle at the zip's root and,
 
 Libraries whose canonical isn't under this IG's base (FHIRHelpers, FHIRCommon, USCoreCommon...) come
 from the IG's dependency packages and are skipped; --include-external extracts them too.
+CQMCommon, which this IG has retired, isn't extracted either, and a library that still includes it is
+reported: its CQL has to be moved to CQMConcepts and CQMElements again (cqmcommon-migration.md).
 
 A shared library (CQMConcepts, FHIRBuilders...) is in every package that uses it. If input/cql already
 has different CQL for it (apart from line endings), at a different version or the same one, it is left
@@ -41,7 +43,7 @@ Library's depends-on canonicals), and the update is listed at the end of the run
 package's library (fhir.onc."us-quality-core".USQualityCoreCommon 0.5.0) and listed the same way. To take a library at the kept version from a package that has it, use --only,
 for example:
 
-    python scripts/extract_madie_export.py bundles/mat/measures-clinician/CMS0050FHIR-R1-MADiE.zip --only CQMCommon
+    python scripts/extract_madie_export.py bundles/mat/measures-clinician/CMS0050FHIR-R1-MADiE.zip --only SupplementalDataElements
 
 Problems are marked `!` as they happen and listed again at the end, and the exit status is then 1.
 
@@ -115,6 +117,9 @@ PACKAGE_LIBRARIES = {
     'USQualityCoreCommon': ('fhir.onc."us-quality-core".USQualityCoreCommon', '0.5.0',
                             'http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon'),
 }
+# Libraries this IG has retired: they aren't extracted, and a library that still includes one is reported,
+# since its CQL has to be moved off it again (see input/pagecontent/cqmcommon-migration.md).
+RETIRED = {'CQMCommon'}
 INCLUDE = re.compile(r"^(\s*include\s+)([A-Za-z_]\w*)(\s+version\s+')([^']+)(')", re.M)
 
 
@@ -165,6 +170,10 @@ def update_includes(lib, data, base, log, export):
 
     def sub(m):
         included, version = m.group(2), m.group(4)
+        if included in RETIRED:
+            warn(log, export, f'Library {name}: includes {included} {version}, which this IG has retired; '
+                 "move it off the library (it won't compile)")
+            return m.group(0)
         if included in PACKAGE_LIBRARIES:
             qualified, kept, canonical = PACKAGE_LIBRARIES[included]
             changed[included] = (version, kept, canonical)
@@ -375,6 +384,9 @@ def extract(export, base, args):
                         and (r.get('url') or '').startswith(base + '/')):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): MADiE copy of a '
                                'dependency package library; includes of it point to the package')
+                    continue
+                if r.get('name') in RETIRED:
+                    log.append(f'    skipped {r.get("name")} {r.get("version")}: retired in this IG')
                     continue
                 if not args.include_external and not (r.get('url') or '').startswith(base + '/'):
                     log.append(f'    skipped {r.get("name")} {r.get("version")} ({r.get("url")}): '

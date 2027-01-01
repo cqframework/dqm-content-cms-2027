@@ -1,4 +1,8 @@
-library CMS1017FHIRHHFI version '1.0.006'
+library CMS1017FHIRHHFI version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.006'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,16 +12,16 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include CQMConcepts version '0.5.000' called CQMConcepts
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
-include MedicationCommon version '0.2.000' called MedicationCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+include MedicationCommon version '0.3.000' called MedicationCommon // Round 2: was version '0.2.000' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 valueset "Abnormal Weight Loss": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1258.2'
 valueset "Anticoagulants for All Indications": 'http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113762.1.4.1248.22'
@@ -73,7 +77,8 @@ define "Numerator Exclusions":
     union "Encounter With A Fall Diagnosis Active At Start Of Hospitalization"
 
 define "Inpatient Encounter":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] EncounterInpatient
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) EncounterInpatient
     where EncounterInpatient.status = 'finished'
       and EncounterInpatient.period ends during day of "Measurement Period"
       and EncounterInpatient.period.lengthInDays ( ) <= 120
@@ -85,7 +90,8 @@ define "Adult Hospitalization":
 define "Encounter With A Fall Event":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.AdverseEvent": "Inpatient Falls"] FallsDocumentation
-      such that Coalesce(FallsDocumentation.date, FallsDocumentation.recordedDate) during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that Coalesce(FallsDocumentation.date, FallsDocumentation.recordedDate) during QualifyingEncounter.hospitalization ( )
 
 define "Encounter With A Fall Present On Admission":
   "Initial Population" QualifyingEncounter
@@ -94,7 +100,8 @@ define "Encounter With A Fall Present On Admission":
         and ClaimDiagnosis.onAdmission in "Present on Admission or Clinically Undetermined"
         and ClaimDiagnosis.diagnosis in "Inpatient Falls"
         and not exists ( ["USQualityCore.ConditionProblemsHealthConcerns": "Inpatient Falls"] HospitalFallDiagnosis
-            where start of HospitalFallDiagnosis.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            where start of HospitalFallDiagnosis.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalization ( )
               and start of HospitalFallDiagnosis.prevalencePeriod ( ) before start of QualifyingEncounter.period
               and HospitalFallDiagnosis.isVerified ( )
               and HospitalFallDiagnosis.code ~ ( ClaimDiagnosis.diagnosis as FHIR.CodeableConcept )
@@ -103,8 +110,10 @@ define "Encounter With A Fall Present On Admission":
 define "Encounter With A Fall Diagnosis Active At Start Of Hospitalization":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.ConditionProblemsHealthConcerns": "Inpatient Falls"] FallDiagnosis
-      such that start of FallDiagnosis.prevalencePeriod ( ) before start of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
-        and start of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( ) during FallDiagnosis.prevalencePeriod ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that start of FallDiagnosis.prevalencePeriod ( ) before start of QualifyingEncounter.hospitalization ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+        and start of QualifyingEncounter.hospitalization ( ) during FallDiagnosis.prevalencePeriod ( )
         and FallDiagnosis.isVerified ( )
 
 define "Encounter Where A Fall And Major Injury Occurred Not POA":
@@ -148,14 +157,16 @@ define "Encounter Where A Fall And Moderate Injury Occurred Not POA":
 define "Encounter Where A Fall And Major Injury Onset During ED Or Observation":
   "Encounter Where A Fall Occurred" FallOccurred
     with ["USQualityCore.ConditionProblemsHealthConcerns": "Major Injuries"] MajorInjury
-      such that start of MajorInjury.prevalencePeriod ( ) after start of FallOccurred.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that start of MajorInjury.prevalencePeriod ( ) after start of FallOccurred.hospitalization ( )
         and start of MajorInjury.prevalencePeriod ( ) before start of FallOccurred.period
         and MajorInjury.isVerified ( )
 
 define "Encounter Where A Fall And Moderate Injury Onset During ED Or Observation":
   "Encounter Where A Fall Occurred" FallOccurred
     with ["USQualityCore.ConditionProblemsHealthConcerns": "Moderate Injuries"] ModerateInjury
-      such that start of ModerateInjury.prevalencePeriod ( ) after start of FallOccurred.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that start of ModerateInjury.prevalencePeriod ( ) after start of FallOccurred.hospitalization ( )
         and start of ModerateInjury.prevalencePeriod ( ) before start of FallOccurred.period
         and ModerateInjury.isVerified ( )
 
@@ -171,8 +182,10 @@ define "Encounter With A Fall Diagnosis":
             or FallsCondition.encounter.references ( QualifyingEncounter )
       )
       or exists ( ["USQualityCore.ConditionProblemsHealthConcerns": "Inpatient Falls"] FallsCondition
-          where start of FallsCondition.prevalencePeriod ( ) during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
-            and start of FallsCondition.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          where start of FallsCondition.prevalencePeriod ( ) during QualifyingEncounter.hospitalization ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and start of FallsCondition.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalization ( )
       )
       or exists ( ClaimElements."Claim Item Diagnosis" CID
           where CID.isRelatedTo ( QualifyingEncounter )
@@ -206,7 +219,8 @@ define "Risk Variable All Encounter Diagnoses With Rank And POA Indication":
 define "Risk Variable Body Mass Index (BMI)":
   ["USCore.BMIProfile"] BMI
     with "Initial Population" QualifyingEncounter
-      such that BMI.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that BMI.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
     where ( BMI.value as Quantity ) is not null
       and BMI.status in { 'final', 'amended', 'corrected' }
     return BMI.value as Quantity
@@ -214,42 +228,48 @@ define "Risk Variable Body Mass Index (BMI)":
 define "Risk Variable Encounter With Anticoagulant Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Anticoagulants for All Indications"] AnticoagulantAdministered
-      such that AnticoagulantAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that AnticoagulantAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and AnticoagulantAdministered.isCompleted ( )
         and AnticoagulantAdministered.isInpatient ( )
 
 define "Risk Variable Encounter With Antidepressant Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Antidepressants"] AntidepressantAdministered
-      such that AntidepressantAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that AntidepressantAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and AntidepressantAdministered.isCompleted ( )
         and AntidepressantAdministered.isInpatient ( )
 
 define "Risk Variable Encounter With Antihypertensive Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Antihypertensives"] AntihypertensiveAdministered
-      such that AntihypertensiveAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that AntihypertensiveAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and AntihypertensiveAdministered.isCompleted ( )
         and AntihypertensiveAdministered.isInpatient ( )
 
 define "Risk Variable Encounter With CNS Depressant Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Central Nervous System Depressants"] CNSMedicationAdministered
-      such that CNSMedicationAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that CNSMedicationAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and CNSMedicationAdministered.isCompleted ( )
         and CNSMedicationAdministered.isInpatient ( )
 
 define "Risk Variable Encounter With Diuretic Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Diuretics"] DiureticAdministered
-      such that DiureticAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that DiureticAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and DiureticAdministered.isCompleted ( )
         and DiureticAdministered.isInpatient ( )
 
 define "Risk Variable Encounter With Opioid Administration During Encounter":
   "Initial Population" QualifyingEncounter
     with ["USQualityCore.MedicationAdministration": "Opioids"] OpioidAdministered
-      such that OpioidAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+      such that OpioidAdministered.effective.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
         and OpioidAdministered.isCompleted ( )
         and OpioidAdministered.isInpatient ( )
 
@@ -493,8 +513,10 @@ define "Risk Variable Encounter With Suicide Attempt":
             or SuicideIntent.encounter.references ( QualifyingEncounter )
       )
       or exists ( ["USQualityCore.ConditionProblemsHealthConcerns": "Suicide Attempt"] SuicideIntent
-          where start of SuicideIntent.prevalencePeriod ( ) during QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
-            and start of SuicideIntent.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          where start of SuicideIntent.prevalencePeriod ( ) during QualifyingEncounter.hospitalization ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and start of SuicideIntent.prevalencePeriod ( ) after start of QualifyingEncounter.hospitalization ( )
       )
       or exists ( ClaimElements."Claim Item Diagnosis" CID
           where CID.isRelatedTo ( QualifyingEncounter )
@@ -520,7 +542,8 @@ define "Risk Variable Encounter With Abnormal Weight Loss Or Malnutrition Presen
     )
 
 define function "DenominatorObservation"(QualifyingEncounter USQualityCore.Encounter):
-  duration in days of QualifyingEncounter.hospitalizationWithPriorEDAndObservation ( )
+  // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  duration in days of QualifyingEncounter.hospitalization ( )
 
 define function "NumeratorObservation"(QualifyingEncounter USQualityCore.Encounter):
   1
@@ -531,20 +554,12 @@ define fluent function isActiveAtAdmission(medication FHIR.MedicationRequest, en
   )
     and ( medication.isOrder ( )
         or ( medication.isPlan ( )
-            and medication.subject.reference.getId ( ) = Patient.id
+            // Round 2: the subject reference is matched with FHIRCommon references() in place of comparing ids with getId(), which isn't in CQMUSQualityCoreCommon (#21)
+            and medication.subject.references ( Patient )
         )
     )
     and medication.isCommunity ( )
-    and medication.medicationRequestPeriod ( ) contains date from start of encounter.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    and medication.medicationRequestPeriod ( ) contains date from start of encounter.hospitalization ( )
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

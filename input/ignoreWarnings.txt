@@ -95,6 +95,7 @@ Wrong Display Name 'vital-signs' for http://terminology.hl7.org/CodeSystem/obser
 # MADiE exports identifiers with made-up naming systems; to be raised with the MADiE team; see https://github.com/cqframework/dqm-content-cms-2027/issues/8
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/login'%
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%
+%.value.ofType(Identifier).system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%
 %.system: No definition could be found for URL value 'https://madie.cms.gov/measure/cmsId'%
 
 # ClaimCommon declares made-up displays for the Present on Admission codes; see https://github.com/cqframework/dqm-content-cms-2027/issues/14
@@ -155,6 +156,8 @@ Wrong Display Name 'Fulfill' for http://hl7.org/fhir/CodeSystem/task-code#fulfil
 # Measures use inactive SNOMED CT codes; see https://github.com/cqframework/dqm-content-cms-2027/issues/48
 %The concept '169331000' has a status of inactive and its use should be reviewed
 %The concept '258232002' has a status of inactive and its use should be reviewed
+# CQMUSQualityCoreCommonTests 0.1.000 and 0.2.000 (Round 2): 183944003 'Procedure refused'
+%The concept '183944003' has a status of inactive and its use should be reviewed
 
 # Measure libraries have operands that hide other identifiers; see https://github.com/cqframework/dqm-content-cms-2027/issues/49
 An operand identifier StagingObservation is hiding another identifier of the same name%
@@ -170,6 +173,12 @@ An operand identifier EDEncounterInpatient is hiding another identifier of the s
 
 # The IG's dependency packages carry more than one version of the CDC Race and Ethnicity code system, which the measures reference without a version as the CQL and US Core do
 %There are multiple different potential matches for the url 'urn:oid:2.16.840.1.113883.6.238'%
+
+# The same for the timing code systems CQMCumulativeMedicationDuration declares without a version;
+# reported on the library, its test measure and each measure that includes it
+%There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/v3-TimingEvent'%
+%There are multiple different potential matches for the url 'http://hl7.org/fhir/event-timing'%
+%There are multiple different potential matches for the url 'http://terminology.hl7.org/CodeSystem/v3-GTSAbbreviation'%
 
 # MADiE gives supplemental data and risk adjustment entries for the same definition the same id; see https://github.com/cqframework/dqm-content-cms-2027/issues/51
 %Duplicate id value 'sde-%
@@ -230,3 +239,10 @@ A definition for CodeSystem 'urn:oid:2.16.840.1.113883.6.238' version '1.4' coul
 
 # The testing manifest pins value sets with a draft at 'draft', VSAC's version for a draft, which the build's packages don't have; intended (draft manifests, includeDraft), see https://github.com/cqframework/dqm-content-cms-2027/issues/24 for the value sets only in VSAC as drafts
 %|draft'%
+
+# The testing manifest puts a crmi-referenceSource extension on each direct reference code (its valueCoding), naming the measures that use it. This is a pre-adoption of CRMI 3.0.0-ballot, which allows crmi-referenceSource on a Coding; CRMI 2.0.0, which this guide validates against, allows it only on a RelatedArtifact. Remove this when the guide moves to CRMI 3.0.0; see https://github.com/cqframework/dqm-content-cms-2027/issues/77
+The extension http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceSource v2.0.0 is not allowed to be used at this point%
+
+# The testing manifest puts a crmi-referenceIdentifier extension on each measure's composed-of entry for each identifier of the measure. This pre-adopts crmi-referenceIdentifier (0..*, Identifier, on RelatedArtifact), which a CRMI 3.0.0 ballot comment proposes and CRMI doesn't define yet, so the publisher can't find it. When CRMI defines it, check its URL and definition and remove this; see https://github.com/cqframework/dqm-content-cms-2027/issues/79
+The extension http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceIdentifier could not be found so is not allowed here%
+No definition could be found for URL value 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceIdentifier'%

@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "9faaa75b-e2dd-49d9-95b9-45188198a43d",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "1ce015c4-1a60-46f1-b110-541fecfa1208-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "e54542df-bd5d-4a24-8a33-909fc59e45f1"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#1ce015c4-1a60-46f1-b110-541fecfa1208-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An ED visit within an hour after inpatient discharge is not part of the inpatient hospitalization"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An ED visit within an hour after inpatient discharge is not part of the inpatient hospitalization"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/e54542df-bd5d-4a24-8a33-909fc59e45f1"
+    },
+    {
+      "reference": "Encounter/31b04da8-5684-425e-ad33-fc59b5eb26dd"
+    },
+    {
+      "reference": "Encounter/8ea3f6ef-1470-464e-a925-11aa8b9a7011"
+    }
+  ]
+}

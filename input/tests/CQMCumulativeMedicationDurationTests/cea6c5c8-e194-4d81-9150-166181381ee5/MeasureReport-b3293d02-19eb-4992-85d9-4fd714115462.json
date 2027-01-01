@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "b3293d02-19eb-4992-85d9-4fd714115462",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "5a9dfd1e-edee-439d-84b7-7da5585b3f5f-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "cea6c5c8-e194-4d81-9150-166181381ee5"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#5a9dfd1e-edee-439d-84b7-7da5585b3f5f-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "MedicationRequest, expectedSupplyDuration 4 wk with 2 refills: CumulativeDuration 84 days."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "MedicationRequest, expectedSupplyDuration 4 wk with 2 refills: CumulativeDuration 84 days."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMCumulativeMedicationDurationTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/cea6c5c8-e194-4d81-9150-166181381ee5"
+    },
+    {
+      "reference": "MedicationRequest/9a93a52b-81fe-4f83-996c-33f3cdf8aa12"
+    },
+    {
+      "reference": "Practitioner/3f55e862-2a8e-44be-935f-e0f5310306b7"
+    }
+  ]
+}

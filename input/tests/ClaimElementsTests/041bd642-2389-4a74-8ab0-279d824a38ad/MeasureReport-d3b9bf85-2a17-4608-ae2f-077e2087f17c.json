@@ -1,0 +1,111 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "d3b9bf85-2a17-4608-ae2f-077e2087f17c",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "90a2d411-f8f4-4f30-bcee-6800574515f8-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "041bd642-2389-4a74-8ab0-279d824a38ad"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#90a2d411-f8f4-4f30-bcee-6800574515f8-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "Seven claims with no encounter references, related to an encounter (or not) by billable period, serviced period, or serviced date. Covers the day-precision boundary for a serviced date on the first day of the encounter, and a missing billable period."
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "Seven claims with no encounter references, related to an encounter (or not) by billable period, serviced period, or serviced date. Covers the day-precision boundary for a serviced date on the first day of the encounter, and a missing billable period."
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/ClaimElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/041bd642-2389-4a74-8ab0-279d824a38ad"
+    },
+    {
+      "reference": "Claim/b5c304e3-698c-42d7-8295-7dc42466cd81"
+    },
+    {
+      "reference": "Claim/e19d8ee4-2448-4de4-970e-103823097408"
+    },
+    {
+      "reference": "Claim/77c11244-da3e-490f-9bcd-35506faf5253"
+    },
+    {
+      "reference": "Claim/e8749068-f34a-454f-9b16-7121a2981d53"
+    },
+    {
+      "reference": "Claim/a2c77acd-e91c-49a3-abeb-06f849764583"
+    },
+    {
+      "reference": "Claim/b7a140ad-ca91-4f5f-913b-223f91de9666"
+    },
+    {
+      "reference": "Claim/ed4854d4-6c1e-44c4-875a-1831f443c41a"
+    },
+    {
+      "reference": "Coverage/0e6a0ee5-04f5-4acb-880c-52e2c252c7f0"
+    },
+    {
+      "reference": "Encounter/f3ac8dcb-ce39-4177-b5be-5041fc1af8dd"
+    },
+    {
+      "reference": "Organization/6ea3fd16-bcdc-4dfb-aebd-94cf432c4ee3"
+    },
+    {
+      "reference": "Organization/4e9414b1-6f99-4d35-873c-dc4e7c221558"
+    }
+  ]
+}

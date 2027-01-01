@@ -1,4 +1,8 @@
-library CMS1218FHIRHHRF version '1.0.008'
+library CMS1218FHIRHHRF version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.008'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,14 +12,14 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include CQMConcepts version '0.5.000' called CQMConcepts
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
-include SupplementalDataElements version '6.1.000' called SDE
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "LOINC": 'http://loinc.org'
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
@@ -103,7 +107,8 @@ define "Elective Inpatient Encounter With OR Procedure Within 3 Days":
   "Elective Inpatient Encounter With Age And Without Obstetrical Condition" ElectiveEncounter
     let FirstProcedure: ElectiveEncounter.firstProcedure ( )
     where FirstProcedure is not null
-      and FirstProcedure.performed.toInterval ( ) starts 3 days or less after start of ElectiveEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+      and FirstProcedure.performed.toInterval ( ) starts 3 days or less after start of ElectiveEncounter.hospitalization ( )
 
 define "Elective Inpatient Encounter With Age And Without Obstetrical Condition":
   "Elective Inpatient Encounter With Age 18 And Older Without ED Visit" ElectiveEncounter
@@ -118,15 +123,18 @@ define "Elective Inpatient Encounter With Age And Without Obstetrical Condition"
     )
 
 define "Elective Inpatient Encounter With Age 18 And Older Without ED Visit":
-  ["USQualityCore.Encounter": "Elective Inpatient Encounter"] ElectiveEncounter
+  // Round 2: each elective inpatient encounter with its observation and outpatient surgery encounters (not ED), from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() and hospitalizationServiceStartWithoutED() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Elective Inpatient Encounter"], CQMElements."Observation Encounter" union CQMElements."Outpatient Surgery Encounter")) ElectiveEncounter
     where ElectiveEncounter.status = 'finished'
       and ElectiveEncounter.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of ElectiveEncounter.period ) >= 18
       and not exists ( ["USQualityCore.Encounter": "Emergency Department Visit"] EDVisit
           where EDVisit.status = 'finished'
-            and ( EDVisit.period ends 1 hour or less on or before ElectiveEncounter.hospitalizationServiceStartWithoutED ( )
+            // Round 2: start of hospitalization() from CQMElements in place of the local hospitalizationServiceStartWithoutED() (#21, #69)
+            and ( EDVisit.period ends 1 hour or less on or before start of ElectiveEncounter.hospitalization ( )
                 or ( end of EDVisit.period on or before start of ElectiveEncounter.period
-                    and EDVisit.period overlaps ElectiveEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+                    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+                    and EDVisit.period overlaps ElectiveEncounter.hospitalization ( )
                 )
             )
       )
@@ -138,7 +146,8 @@ define "Encounter With Intubation Outside Of Procedural Area Within 30 Days Of E
     let IntubationTime: EndotrachealTubeIn.performed.toInterval ( ),
     FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
     GATime: EndotrachealTubeIn.latestGeneralAnesthesiaOrMAC ( ).performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where EndotrachealTubeIn.status = 'completed'
       and IntubationTime starts 30 days or less after end of FirstProcedureTime
       and IntubationTime starts during HospitalizationPeriod
@@ -155,7 +164,8 @@ define "Encounter With Mechanical Ventilation Outside Of Procedural Area Within 
     let MVTime: Ventilation.performed.toInterval ( ),
     FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
     GATime: Ventilation.latestGeneralAnesthesiaOrMAC ( ).performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( ),
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( ),
     OxygenTime: OxygenSupport.oxygenTherapyInterval ( )
     where Ventilation.status = 'completed'
       and MVTime starts 30 days or less after end of FirstProcedureTime
@@ -173,7 +183,8 @@ define "Encounter With Extubation Outside Of Procedural Area Within 30 Days Of E
     let ExtubationTime: Extubation.performed.toInterval ( ),
     FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
     GATime: Extubation.latestGeneralAnesthesiaOrMAC ( ).performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where Extubation.status = 'completed'
       and ExtubationTime during HospitalizationPeriod
       and ExtubationTime starts 30 days or less after end of FirstProcedureTime
@@ -191,7 +202,8 @@ define "Encounter With Mechanical Ventilation Starting During Last OR Procedure 
     FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
     LastProcedure: EncounterWithSurgery.lastGeneralAnesthesiaOrMACInEncounter ( ),
     LastProcedureTime: LastProcedure.performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where Ventilation.status = 'completed'
       and LastProcedure is not null
       and MVTime starts during LastProcedureTime
@@ -219,14 +231,16 @@ define "Encounter With High Risk To Airway Head Neck And Thoracic Surgery":
   "Denominator" EncounterWithSurgery
     with ["USQualityCore.Procedure": "Head, Neck, And Thoracic Surgeries With High Risk Airway Compromise"] HeadNeckProcedure
       such that HeadNeckProcedure.status = 'completed'
-        and HeadNeckProcedure.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and HeadNeckProcedure.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalization ( )
 
 define "Encounter With Mechanical Ventilation That Starts More Than One Hour Prior To Start Of First OR Procedure":
   "Denominator" EncounterWithSurgery
     with ["USQualityCore.Procedure": "Mechanical Ventilation"] Ventilation
       such that Ventilation.status = 'completed'
         and Ventilation.performed.toInterval ( ) starts more than 1 hour before start of EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( )
-        and Ventilation.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and Ventilation.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalization ( )
 
 define "Encounter With Neuromuscular Disorder":
   "Denominator" EncounterWithSurgery
@@ -245,7 +259,8 @@ define "Encounter With PaCO2 Greater Than 50 And Arterial pH Less Than 7.30 With
     ["USQualityCore.LaboratoryResultObservation": "Gas panel - Arterial blood"] ABGPanel
     let FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
     ABGPanelInterval: ABGPanel.effective.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( ),
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( ),
     PaCO2Component: ABGPanel.component Comp
       where Comp.code in "Carbon Dioxide Partial Pressure In Arterial Blood",
     pHComponent: ABGPanel.component Comp
@@ -267,7 +282,8 @@ define "Encounter With PaO2 Less Than 50 Within 48 Hours Prior To Start Of First
     ["USQualityCore.LaboratoryResultObservation": "Oxygen Partial Pressure In Arterial Blood"] Oxygen
     let OxygenTime: Oxygen.effective.toInterval ( ),
     FirstProcedureTime: EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where Oxygen.isResulted ( )
       and OxygenTime starts 48 hours or less before start of FirstProcedureTime
       and ( Oxygen.value as Quantity ) < 50 'mm[Hg]'
@@ -303,14 +319,16 @@ define "Encounter With Tracheostomy Before Day Of First OR Procedure":
   "Denominator" EncounterWithSurgery
     with ["USQualityCore.Procedure": "Tracheostomy Procedures"] TracheostomySurgery
       such that TracheostomySurgery.status = 'completed'
-        and TracheostomySurgery.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and TracheostomySurgery.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalization ( )
         and TracheostomySurgery.performed.toInterval ( ) starts before day of EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( )
 
 define "Encounter With Tracheostomy Same Day Of First OR Procedure":
   "Denominator" EncounterWithSurgery
     with ["USQualityCore.Procedure": "Tracheostomy Procedures"] TracheostomySurgery
       such that TracheostomySurgery.status = 'completed'
-        and TracheostomySurgery.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and TracheostomySurgery.performed.toInterval ( ) starts during EncounterWithSurgery.hospitalization ( )
         and TracheostomySurgery.performed.toInterval ( ) starts during day of EncounterWithSurgery.firstProcedure ( ).performed.toInterval ( )
 
 define "General Anesthesia And MAC":
@@ -337,7 +355,8 @@ define "Intubation During General Anesthesia And MAC":
     "General Anesthesia And MAC" ProcedureWithAnesthesia
     let IntubationTime: ProceduralIntubation.performed.toInterval ( ),
     AnesthesiaTime: ProcedureWithAnesthesia.performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where ProceduralIntubation.status = 'completed'
       and IntubationTime starts during AnesthesiaTime
       and IntubationTime starts during HospitalizationPeriod
@@ -350,7 +369,8 @@ define "Mechanical Ventilation During General Anesthesia And MAC":
     "General Anesthesia And MAC" ProcedureWithAnesthesia
     let MVTime: ProceduralVentilation.performed.toInterval ( ),
     AnesthesiaTime: ProcedureWithAnesthesia.performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where ProceduralVentilation.status = 'completed'
       and MVTime starts during AnesthesiaTime
       and MVTime starts during HospitalizationPeriod
@@ -363,7 +383,8 @@ define "Extubation During General Anesthesia":
     "General Anesthesia And MAC" Anesthesia
     let GAExtubationTime: GAExtubation.performed.toInterval ( ),
     AnesthesiaTime: Anesthesia.performed.toInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where GAExtubation.status = 'completed'
       and GAExtubationTime starts during AnesthesiaTime
       and GAExtubationTime starts during HospitalizationPeriod
@@ -377,7 +398,8 @@ define "Extubation With Preceding Noninvasive Oxygen":
     let ExtubationTime: Extubation.performed.toInterval ( ),
     AnesthesiaTime: Extubation.latestGeneralAnesthesiaOrMAC ( ).performed.toInterval ( ),
     OxygenTime: OxygenSupport.oxygenTherapyInterval ( ),
-    HospitalizationPeriod: EncounterWithSurgery.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+    HospitalizationPeriod: EncounterWithSurgery.hospitalization ( )
     where Extubation.status = 'completed'
       and ExtubationTime starts during HospitalizationPeriod
       and ExtubationTime starts after AnesthesiaTime
@@ -399,8 +421,10 @@ define "Risk Variable ASA Physical Status Class":
   "Initial Population" QualifyingEncounter
     let LatestASA: Last(["USQualityCore.ObservationScreeningAssessment": "American society of anesthesiologists morbidity state"] ASAclass
         where ASAclass.isResulted()
-          and(ASAclass.effective.latest() during QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
-              or ASAclass.effective.latest() before QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+          and(ASAclass.effective.latest() during QualifyingEncounter.hospitalization()
+              // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+              or ASAclass.effective.latest() before QualifyingEncounter.hospitalization()
           )
           and(ASAclass.value as FHIR.CodeableConcept) is not null
           and(ASAclass.value as FHIR.CodeableConcept) in "ASA Physical Status Class"
@@ -416,7 +440,8 @@ define "Risk Variable Encounter Procedures":
     ["USQualityCore.Procedure": "Major Surgical Procedure"] SurgicalProcedure,
     "Initial Population" QualifyingEncounter
     where SurgicalProcedure.status = 'completed'
-      and SurgicalProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+      and SurgicalProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
     return Tuple {
       encounterId: QualifyingEncounter.id,
       procedureId: SurgicalProcedure.id,
@@ -572,7 +597,8 @@ define "Risk Variable Principal Procedure":
     let ProcedureRank: PrincipalProcedure.procedureRank ( QualifyingEncounter )
     where PrincipalProcedure.status = 'completed'
       and ProcedureRank = 1
-      and PrincipalProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+      // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+      and PrincipalProcedure.performed.toInterval ( ) starts during QualifyingEncounter.hospitalization ( )
     return Tuple {
       encounterId: QualifyingEncounter.id,
       procedureId: PrincipalProcedure.id,
@@ -704,7 +730,8 @@ define fluent function firstArterialpH(encounter USQualityCore.Encounter):
             and(Comp.value as Quantity).unit = '[pH]'
       )
       where ABGPanel.isResulted()
-        and ABGPanel.effective.toInterval() during encounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and ABGPanel.effective.toInterval() during encounter.hospitalization()
         and pHComponent is not null
       return Tuple {
         pHResult: pHComponent.value as Quantity,
@@ -765,7 +792,8 @@ define fluent function firstCarbonDioxide(encounter USQualityCore.Encounter):
             and(Comp.value as Quantity).unit = 'mm[Hg]'
       )
       where ABGPanel.isResulted()
-        and ABGPanel.effective.toInterval() during encounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and ABGPanel.effective.toInterval() during encounter.hospitalization()
         and CO2Component is not null
       return Tuple {
         CO2Result: CO2Component.value as Quantity,
@@ -897,7 +925,8 @@ define fluent function firstBloodUreaNitrogen(QualifyingEncounter USQualityCore.
 define fluent function firstProcedure(encounter USQualityCore.Encounter):
   First(["USQualityCore.Procedure": "General and Neuraxial Anesthesia Excluding Local, Regional, And Axillary"] AnesthesiaProcedure
       where AnesthesiaProcedure.status = 'completed'
-        and AnesthesiaProcedure.performed.toInterval() starts during encounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and AnesthesiaProcedure.performed.toInterval() starts during encounter.hospitalization()
         and not exists(CQMElements."Emergency Department Encounter" EDVisit
             where AnesthesiaProcedure.encounter.references(EDVisit)
         )
@@ -907,7 +936,8 @@ define fluent function firstProcedure(encounter USQualityCore.Encounter):
 define fluent function lastGeneralAnesthesiaOrMACInEncounter(encounter USQualityCore.Encounter):
   Last("General Anesthesia And MAC" AnesthesiaProcedure
       where AnesthesiaProcedure.status = 'completed'
-        and AnesthesiaProcedure.performed.toInterval() starts during encounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and AnesthesiaProcedure.performed.toInterval() starts during encounter.hospitalization()
       sort by start of performed.toInterval()
   )
 
@@ -921,8 +951,10 @@ define fluent function latestGeneralAnesthesiaOrMAC(event FHIR.Procedure):
 define fluent function latestSmokingStatus(QualifyingEncounter USQualityCore.Encounter):
   Last(["USCore.SmokingStatusProfile"] SMStatus
       where SMStatus.isResulted()
-        and(SMStatus.effective.latest() during QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
-            or SMStatus.effective.latest() before QualifyingEncounter.hospitalizationWithPriorObservationAndOutpatientSurgery()
+        // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+        and(SMStatus.effective.latest() during QualifyingEncounter.hospitalization()
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+            or SMStatus.effective.latest() before QualifyingEncounter.hospitalization()
         )
         and(SMStatus.value as FHIR.CodeableConcept) is not null
         and(SMStatus.value as FHIR.CodeableConcept) in "Smoking Status"
@@ -930,7 +962,8 @@ define fluent function latestSmokingStatus(QualifyingEncounter USQualityCore.Enc
   ).value as FHIR.CodeableConcept
 
 define fluent function earliestDuringHospitalization(observation FHIR.Observation, encounter USQualityCore.Encounter):
-  observation.effective.earliest ( ) during encounter.hospitalizationWithPriorObservationAndOutpatientSurgery ( )
+  // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorObservationAndOutpatientSurgery() (#21, #69)
+  observation.effective.earliest ( ) during encounter.hospitalization ( )
 
 define fluent function procedureRank(targetProcedure FHIR.Procedure, parentEncounter USQualityCore.Encounter):
   singleton from ( distinct ( ClaimElements."Claim Item Procedure" ClaimProcedure
@@ -943,22 +976,7 @@ define fluent function procedureRank(targetProcedure FHIR.Procedure, parentEncou
     )
   )
 
-define fluent function hospitalizationEncounterWithoutED(InpatientEncounter USQualityCore.Encounter):
-  singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Outpatient Surgery Encounter" Surgery
-          where start of Surgery.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  )
-
-define fluent function hospitalizationServiceStartWithoutED(encounter USQualityCore.Encounter):
-  start of First(encounter.hospitalizationEncounterWithoutED().includedEncounters()).period
-
-define fluent function hospitalizationWithPriorObservationAndOutpatientSurgery(InpatientEncounter USQualityCore.Encounter):
-  Interval[InpatientEncounter.hospitalizationServiceStartWithoutED ( ), end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationEncounterWithoutED(), hospitalizationServiceStartWithoutED() and hospitalizationWithPriorObservationAndOutpatientSurgery(), which grouped each elective inpatient encounter with prior observation and outpatient surgery encounters on every call; their calls use hospitalization() from CQMElements, or the encounter itself, on the encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)
 
 define fluent function oxygenTherapyInterval(oxygenSupport Choice<FHIR.Procedure, USQualityCore.SimpleObservation>):
   case
@@ -967,7 +985,8 @@ define fluent function oxygenTherapyInterval(oxygenSupport Choice<FHIR.Procedure
     else null as Interval<DateTime>end
 
 define fluent function isOutsideProceduralHospitalLocationAt(encounter USQualityCore.Encounter, eventInterval Interval<DateTime>):
-  not exists ( ( CQMElements."Encounter Locations" ( { encounter.hospitalizationEncounterWithoutED ( ) }, [USQualityCore.Location] ) ) HospitalLocation
+  // Round 2: the encounter itself, already grouped with its observation and outpatient surgery encounters by CQMElements."Inpatient Hospitalization Encounters", in place of the local hospitalizationEncounterWithoutED() (#21)
+  not exists ( ( CQMElements."Encounter Locations" ( { encounter }, [USQualityCore.Location] ) ) HospitalLocation
       where eventInterval starts during HospitalLocation.period.toInterval ( )
         and exists ( HospitalLocation.location.type LocationType
             where LocationType in "Procedural Hospital Locations"

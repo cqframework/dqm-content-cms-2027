@@ -5,9 +5,13 @@ the index tables that input/pagecontent/measures.md and libraries.md include:
 
   input/includes/index-measures.xhtml           measures, by CMS ID (measures without one last)
   input/includes/index-test-measures.xhtml      measures that test the Common libraries
-  input/includes/index-libraries-common.xhtml   infrastructure libraries usable by any measure
-  input/includes/index-libraries-shared.xhtml   developer libraries shared by several measures, by publisher
-  input/includes/index-libraries-measure.xhtml  the primary library of each measure, by CMS ID
+  input/includes/index-libraries-common.xhtml   infrastructure libraries usable by any measure, with the same
+                                                links as the measure library index
+  input/includes/index-libraries-shared.xhtml   developer libraries shared by several measures, by publisher,
+                                                with the same links as the measure library index
+  input/includes/index-libraries-measure.xhtml  the primary library of each measure, by CMS ID, with its
+                                                version linked to its CQL on GitHub (BRANCH) and a link to
+                                                its diff in the Round 1 to Round 2 pull request (PULL)
   input/includes/index-libraries-test.xhtml     the primary libraries of the test measures
 
 A library is a Measure library if it is the primary library of a measure, a Test library if that
@@ -18,6 +22,7 @@ a Shared library otherwise. Run it after extracting measures or libraries:
   python scripts/build_indexes.py --check   exit 1 if any index is out of date
 """
 import argparse
+import hashlib
 import glob
 import html
 import json
@@ -27,9 +32,30 @@ import sys
 
 CMS_ID = 'https://madie.cms.gov/measure/cmsId'
 
+# The measure library index links each library's CQL in this branch, and its diff in the draft pull
+# request that shows the changes from the Round 1 content (main) to the Round 2 content (round-2)
+REPO = 'https://github.com/cqframework/dqm-content-cms-2027'
+BRANCH = 'round-2'
+PULL = 70
+
+
+def cql_link(name, text):
+    return f'<a href="{REPO}/blob/{BRANCH}/input/cql/{name}.cql">{text}</a>'
+
+
+def diff_link(name, version, changed=False):
+    # Only a library changed from its Round 1 content has a diff: a Common library (each is at its
+    # Round 2 version, or new in Round 2), or a measure or shared library with a -proposed version.
+    # GitHub anchors each file in a pull request's diff at diff-<SHA-256 of its path>
+    if not changed and not (version or '').endswith('-proposed'):
+        return '&#8212;'
+    anchor = hashlib.sha256(f'input/cql/{name}.cql'.encode('utf-8')).hexdigest()
+    return f'<a href="{REPO}/pull/{PULL}/files#diff-{anchor}">Diff</a>'
+
 # Infrastructure libraries, usable by any measure
-COMMON = ['CQMCommon', 'CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
-          'MedicationCommon', 'SupplementalDataElements', 'FHIRBuilders']
+COMMON = ['CQMConcepts', 'CQMElements', 'CQMInferences', 'ClaimCommon', 'ClaimElements',
+          'MedicationCommon', 'SupplementalDataElements', 'FHIRBuilders', 'CQMUSQualityCoreCommon',
+          'CQMCumulativeMedicationDuration']
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INCLUDES = os.path.join(ROOT, 'input', 'includes')
@@ -151,8 +177,9 @@ def build():
         sys.exit(f'Common libraries not found in input/resources/library: {missing}')
     common = sorted(COMMON, key=str.lower)
     files['index-libraries-common.xhtml'] = table(
-        ['Library', 'Version', 'Description', 'Measures'],
-        [[link('Library', n), version(libraries[n]), e(summary(libraries[n].get('description'))),
+        ['Library', 'Version', 'Diff', 'Description', 'Measures'],
+        [[link('Library', n), cql_link(n, version(libraries[n])), diff_link(n, libraries[n].get('version'), True),
+          e(summary(libraries[n].get('description'))),
           str(len(used_by.get(n, [])))] for n in common])
 
     shared = [n for n in libraries if n not in measure_of and n not in COMMON]
@@ -163,15 +190,18 @@ def build():
     for pub in sorted(by_publisher, key=str.lower):
         parts.append(f'<h4>{e(pub)}</h4>\n')
         parts.append(table(
-            ['Library', 'Version', 'Description', 'Used by'],
-            [[link('Library', n), version(libraries[n]), e(summary(libraries[n].get('description'))),
+            ['Library', 'Version', 'Diff', 'Description', 'Used by'],
+            [[link('Library', n), cql_link(n, version(libraries[n])), diff_link(n, libraries[n].get('version')),
+              e(summary(libraries[n].get('description'))),
               ', '.join(link('Measure', mid, label(mid)) for mid in sorted(used_by.get(n, []), key=order))
               or '&#8212;'] for n in sorted(by_publisher[pub], key=str.lower)]))
     files['index-libraries-shared.xhtml'] = '\n'.join(parts)
 
     files['index-libraries-measure.xhtml'] = table(
-        ['CMS ID', 'Library', 'Version', 'Measure'],
-        [[e(cid[mid]) or '&#8212;', link('Library', primary[mid]), version(libraries[primary[mid]]),
+        ['CMS ID', 'Library', 'Version', 'Diff', 'Measure'],
+        [[e(cid[mid]) or '&#8212;', link('Library', primary[mid]),
+          cql_link(primary[mid], version(libraries[primary[mid]])),
+          diff_link(primary[mid], libraries[primary[mid]].get('version')),
           link('Measure', mid, measures[mid].get('title') or mid)] for mid in real if primary[mid] in libraries])
     files['index-libraries-test.xhtml'] = table(
         ['Library', 'Version', 'Tests', 'Measure'],

@@ -1,4 +1,8 @@
-library CMS506FHIRSafeUseofOpioids version '1.0.003'
+library CMS506FHIRSafeUseofOpioids version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.003'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,16 +12,16 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include CQMConcepts version '0.5.000' called CQMConcepts
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
-include MedicationCommon version '0.2.000' called MedicationCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+include MedicationCommon version '0.3.000' called MedicationCommon // Round 2: was version '0.2.000' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "SNOMEDCT": 'http://snomed.info/sct'
 
@@ -52,7 +56,8 @@ define "Denominator":
   "Initial Population"
 
 define "Inpatient Encounter With Age Greater Than Or Equal To 18":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientHospitalEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientHospitalEncounter
     where InpatientHospitalEncounter.status = 'finished'
       and InpatientHospitalEncounter.period ends during day of "Measurement Period"
       and Patient.ageInYearsAt ( date from start of InpatientHospitalEncounter.period ) >= 18
@@ -135,7 +140,8 @@ define "Denominator Exclusion":
       )
       or exists ( InpatientEncounter.treatmentForOpioidUseDisorders ( ) )
       or exists ( "Intervention Palliative Or Hospice Care" PalliativeOrHospiceCare
-          where Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalizationWithPriorEDAndObservation ( )
+          // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+          where Coalesce(start of PalliativeOrHospiceCare.performed.toInterval(), PalliativeOrHospiceCare.authoredOn) during InpatientEncounter.hospitalization ( )
       )
       or ( InpatientEncounter.hospitalization.dischargeDisposition in "Discharge To Acute Care Facility"
           or InpatientEncounter.hospitalization.dischargeDisposition ~ "Discharge to home for hospice care (procedure)"
@@ -158,7 +164,8 @@ define fluent function treatmentForOpioidUseDisorders(encounter USQualityCore.En
         with ["USQualityCore.Procedure": "Opioid Medication Assisted Treatment (MAT)"] MAT
           such that MedicationOrderTreatment.authoredOn during day of MAT.performed.toInterval ( )
             and MAT.performed.toInterval ( ) overlaps encounter.period
-            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalization ( )
             and MAT.status in { 'completed', 'in-progress' }
     )
     union ( "Active Medications For Opioid Use Disorder" MedicationActiveTreatment
@@ -174,7 +181,8 @@ define fluent function treatmentForOpioidUseDisorders(encounter USQualityCore.En
         with ["USQualityCore.ConditionProblemsHealthConcerns": "Opioid Use Disorder"] OUD
           such that MedicationOrderTreatment.authoredOn during day of OUD.prevalencePeriod ( )
             and OUD.prevalencePeriod ( ) overlaps encounter.period
-            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalizationWithPriorEDAndObservation ( )
+            // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+            and MedicationOrderTreatment.authoredOn during day of encounter.hospitalization ( )
             and OUD.isVerified ( )
     )
 
@@ -213,14 +221,4 @@ define "SDE Race":
 define "SDE Sex":
   SDE."SDE Sex"
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

@@ -20,7 +20,7 @@
       "parameter": [
         {
           "name": "translatorVersion",
-          "valueString": "5.5.0"
+          "valueString": "5.6.1"
         },
         {
           "name": "option",
@@ -69,7 +69,7 @@
       "value": "ClaimElementsTests"
     }
   ],
-  "version": "0.1.000",
+  "version": "0.2.000",
   "name": "ClaimElementsTests",
   "title": "ClaimElementsTests",
   "status": "active",
@@ -82,7 +82,7 @@
       }
     ]
   },
-  "date": "2026-12-05T17:57:39+00:00",
+  "date": "2026-12-20T19:50:28+00:00",
   "publisher": "Lantana Consulting Group",
   "description": "ClaimElementsTests",
   "relatedArtifact": [
@@ -103,23 +103,18 @@
     },
     {
       "type": "depends-on",
-      "display": "Library ClaimElements",
-      "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
-    },
-    {
-      "type": "depends-on",
       "display": "Library FHIRCommon",
       "resource": "https://madie.cms.gov/http://hl7.org/fhir/uv/cql/Library/FHIRCommon|2.0.0"
     },
     {
       "type": "depends-on",
       "display": "Library ClaimCommon",
-      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.6.000"
     },
     {
       "type": "depends-on",
-      "display": "Code system CPT",
-      "resource": "http://www.ama-assn.org/go/cpt"
+      "display": "Library ClaimElements",
+      "resource": "https://madie.cms.gov/Library/ClaimElements|0.6.000"
     },
     {
       "type": "depends-on",
@@ -128,13 +123,18 @@
     },
     {
       "type": "depends-on",
-      "display": "Code system PresentOnAdmission",
-      "resource": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
+      "display": "Code system ICD10PCS",
+      "resource": "http://www.cms.gov/Medicare/Coding/ICD10"
     },
     {
       "type": "depends-on",
-      "display": "Code system ICD10PCS",
-      "resource": "http://www.cms.gov/Medicare/Coding/ICD10"
+      "display": "Code system CPT",
+      "resource": "http://www.ama-assn.org/go/cpt"
+    },
+    {
+      "type": "depends-on",
+      "display": "Code system PresentOnAdmission",
+      "resource": "https://www.cms.gov/Medicare/Medicare-Fee-for-Service-Payment/HospitalAcqCond/Coding"
     }
   ],
   "dataRequirement": [
@@ -148,11 +148,18 @@
       ]
     },
     {
+      "type": "Encounter",
+      "profile": [
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
+      ]
+    },
+    {
       "type": "Claim",
       "profile": [
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-claim"
       ],
       "mustSupport": [
+        "id",
         "item"
       ]
     }

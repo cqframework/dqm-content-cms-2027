@@ -1,4 +1,8 @@
-library CMS0138FHIRTobaccoScrnCessation version '1.0.002'
+library CMS0138FHIRTobaccoScrnCessation version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.002'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -7,10 +11,10 @@ using FHIR version '4.0.1'
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
-include SupplementalDataElements version '6.1.000' called SDE
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
 include Status version '2.1.000' called Status
 include Hospice version '7.0.000' called Hospice
-include hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' called CMD
+include CQMCumulativeMedicationDuration version '0.2.000' called CMD // Round 2: in place of hl7.fhir.us.cql.CumulativeMedicationDuration version '2.0.0' (#21)
 
 codesystem "CPT": 'http://www.ama-assn.org/go/cpt'
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'

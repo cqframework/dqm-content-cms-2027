@@ -1,0 +1,84 @@
+{
+  "resourceType": "MeasureReport",
+  "id": "3f188b9c-72b0-443b-80e7-ad7835c891c6",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testcase"
+    ]
+  },
+  "contained": [
+    {
+      "resourceType": "Parameters",
+      "id": "5106c8d9-f726-4554-8223-813493339180-parameters",
+      "parameter": [
+        {
+          "name": "subject",
+          "valueString": "870ebfca-d896-4bbc-b6ee-4194f3a9d063"
+        }
+      ]
+    }
+  ],
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/StructureDefinition/cqf-inputParameters",
+      "valueReference": {
+        "reference": "#5106c8d9-f726-4554-8223-813493339180-parameters"
+      }
+    },
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-testCaseDescription",
+      "valueMarkdown": "An ED visit that starts and ends within the hour before the inpatient admission is part of the inpatient hospitalization"
+    },
+    {
+      "url": "http://hl7.org/fhir/us/cqfmeasures/StructureDefinition/cqfm-testCaseDescription",
+      "valueMarkdown": "An ED visit that starts and ends within the hour before the inpatient admission is part of the inpatient hospitalization"
+    }
+  ],
+  "modifierExtension": [
+    {
+      "url": "http://hl7.org/fhir/uv/cqm/StructureDefinition/cqm-isTestCase",
+      "valueBoolean": true
+    }
+  ],
+  "status": "complete",
+  "type": "individual",
+  "measure": "https://madie.cms.gov/Measure/CQMElementsTests",
+  "period": {
+    "start": "2026-01-01",
+    "end": "2026-12-31"
+  },
+  "group": [
+    {
+      "id": "Group_1",
+      "population": [
+        {
+          "id": "InitialPopulation_1",
+          "code": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/measure-population",
+                "code": "initial-population",
+                "display": "Initial Population"
+              }
+            ]
+          },
+          "count": 1
+        }
+      ],
+      "measureScore": {
+        "value": 1.0
+      }
+    }
+  ],
+  "evaluatedResource": [
+    {
+      "reference": "Patient/870ebfca-d896-4bbc-b6ee-4194f3a9d063"
+    },
+    {
+      "reference": "Encounter/0df8a82a-e433-416d-a40d-353066ca9c0a"
+    },
+    {
+      "reference": "Encounter/eda1a034-4f33-48e6-a176-4a21db1af060"
+    }
+  ]
+}

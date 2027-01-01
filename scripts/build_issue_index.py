@@ -119,7 +119,7 @@ LISTED = {
     # 60: list and emphasis problems found once the fields render as markdown (comment on #60)
     60: ['CMS1028FHIRPCSevereOBComps', 'CMS819FHIRHHORAE', 'CMS1339FHIRGermline', 'NHSNHOB'],
     # 64: the 'Intensive Care Unit' value set (1029.206, including 1029.394) uses v3-RoleCode
-    64: ['CQMCommon', 'CQMConcepts'],
+    64: ['CQMConcepts'],
     # 63: test case periods other than 2028, or CQL defaults that disagree with the test cases
     63: ['CMS0022FHIRPCSBPScreeningFollowUp', 'CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn',
          'CMS1173FHIRDiagnosticDelayVTE', 'CMSFHIR0529HybridHospitalWideReadmission',
@@ -142,7 +142,7 @@ TX_LAGGING = {'http://hl7.org/fhir/sid/icd-10-cm', 'http://www.cms.gov/Medicare/
               'http://www.ama-assn.org/go/cpt', 'http://www.cms.gov/Medicare/Coding/HCPCSReleaseCodeSets',
               'http://hl7.org/fhir/sid/cvx', 'urn:oid:2.16.840.1.113883.6.238'}
 # 48: SNOMED CT codes inactive in the terminology server's release
-INACTIVE_SNOMED = ['169331000', '258232002']
+INACTIVE_SNOMED = ['169331000', '258232002', '183944003']
 
 
 # Issues with a Library resource's metadata, which don't pass to the measures that include the library
@@ -264,7 +264,8 @@ def measure_issues(m):
                 found.add(56)
     if m.get('improvementNotation', {}).get('coding', [{}])[0].get('display') == 'decrease':
         found.add(52)
-    if not re.match(r'\d', m.get('version', '0')):
+    # NHSNHOB was exported as a draft; this guide gives it a proposed version (libraries.md)
+    if not re.match(r'\d', m.get('version', '0')) or m['name'] == 'NHSNHOB':
         found.add(57)
     if not re.match(r'CMS\d{4}FHIR', m['name']) or (b.cms_id(m) or '').replace('CMS', '') != \
             next((i['value'].replace('CMS', '') for i in m.get('identifier', [])

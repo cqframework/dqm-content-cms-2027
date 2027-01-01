@@ -24,16 +24,13 @@ numbers, e.g. `clm-01:1` for item 1 of claim clm-01, and `clm-01:1:2` for diagno
 
 No terminology is needed: the tests compare codes directly, not by value set membership.
 
-NOTE: Cases 02, 03, and 04 are known to fail due to the following JS engine issue:
-https://github.com/cqframework/cql-execution/issues/424
-
 NOTE: This library is developed in the dqm-content-cms-2026 repository:
 https://github.com/cqframework/dqm-content-cms-2026/blob/main/input/cql/ClaimElementsTests.cql
 
-NOTE: This is in the process of being established as the measure ClaimElementsTests in MADiE:
-https://madie.cms.gov/measures/6ad8ccb11fbcbfc8d7e0c9b5/edit/details/
+NOTE: This measure is released in MADiE:
+https://madie.cms.gov/measures/6b222ad55b2a42e93507a6fd/edit/details/
 */
-library ClaimElementsTests version '0.1.000'
+library ClaimElementsTests version '0.2.000'
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -41,8 +38,8 @@ using FHIR version '4.0.1'
 
 include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1'
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0'
-include ClaimCommon version '0.5.000'
-include ClaimElements version '0.5.000'
+include ClaimCommon version '0.6.000'
+include ClaimElements version '0.6.000'
 
 codesystem "ICD10CM": 'http://hl7.org/fhir/sid/icd-10-cm'
 codesystem "ICD10PCS": 'http://www.cms.gov/Medicare/Coding/ICD10'

@@ -13,7 +13,10 @@ The measures in this repository are tested against the latest terminology in the
 (VSAC), not a published annual update package. The testing manifest in this guide,
 [MeasuresTestingManifest](input/resources/library/MeasuresTestingManifest.json), pins the versions. It lists the
 clinician and hospital measures, each with its intended venue (EC or EH) in a `crmi-intendedUsageContext`
-extension.
+extension and its identifiers in `crmi-referenceIdentifier` extensions, and the codes they reference directly
+(`cqf-directReferenceCode`). These two extensions pre-adopt CRMI 3.0.0 features
+([#77](https://github.com/cqframework/dqm-content-cms-2027/issues/77),
+[#79](https://github.com/cqframework/dqm-content-cms-2027/issues/79)).
 
 It is a draft manifest. It pins every value set the measures use at the latest version available in
 VSAC, drafts included (`draft` for a value set with a draft), and every code system at the latest version VSAC

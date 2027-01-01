@@ -1,8 +1,59 @@
 {: toc}
 
+### Status
+
+CQMCommon is deprecated. In Round 2 this guide removed it and moved every library that used it to CQMConcepts and CQMElements. The rest of this page is the assessment as it was written before that work, with the Round 2 notes added. The measures are authored in MADiE, so their developers need to make the same changes there. A measure extracted again from a package that still includes CQMCommon would bring it back, so the extraction script reports any library that includes it, and doesn't extract CQMCommon itself.
+
+| Library | Change made |
+|---|---|
+| The 36 libraries that included CQMCommon without using it: the 35 listed [below](#libraries-that-include-cqmcommon-without-using-it) (CMS0334 among them) and CMS0142 | The include is deleted |
+| NHSNACH | The `Encounter Inpatient`, `Emergency Department Visit` and `Observation Services` value sets come from CQMConcepts |
+| CMS1017, CMS1061 (PostopVTE) | The include is deleted: `lengthInDays()` now resolves to the identical function in CQMConcepts |
+| CMS0136 | `ToDateInterval` is CQMConcepts' `toDateInterval()`, and `GetLocation` is a lookup in the query. The assessment missed one more function CQMCommon 5.2.000 removed, `hasPrincipalDiagnosisOf()`; CMS0136 now defines it locally, as CMS1244 and CMS1264 do, from the claim diagnosis or the encounter's billing diagnosis of rank 1. CMS0136 now compiles, for the first time in this guide |
+| JCCommon, CMS0071, CMS0072 | JCCommon's `"Ischemic Stroke Encounter"` population is built with `CQMElements."Inpatient Hospitalization Encounters"`, over the nonelective inpatient encounters and the ED and observation encounters, in place of `"Hospitalization Encounters"` over all three filtered on the type of each group's last encounter ([below](#approach)). `hospitalizationWithObservation()` is `hospitalization()`, and CMS0072's `hospitalizationWithObservation().lengthInDays()` is `hospitalizationLengthOfStay()`. JCCommon's unused `fromDayOfStartOfHospitalizationToDayAfterAdmission()` takes a US Quality Core Encounter, and its duplicate definition in the export is removed |
+| CMS0871, CMS0832, CMS0986 | The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000), over the inpatient encounters and the ED and observation encounters, and `hospitalizationWithObservation()` is `hospitalization()`. That function keeps each inpatient encounter as the population member, with the encounters linked to it, so the measures' existing filters and episode selection don't change |
+| CMS0529, CMS0844 | Their `"Hospitalization Encounters"` grouping adds observation and outpatient surgery encounters to the inpatient and ED ones. The episode selection is unchanged (groups whose last encounter is inpatient). `hospitalizationWithObservationAndOutpatientSurgeryService()` is `hospitalization()`, its `lengthInDays()` is `hospitalizationLengthOfStay()`, and `edVisit()` is CQMElements' |
+| PCMaternal, CMS0334, CMS1028 | PCMaternal doesn't use CQMCommon, but its `hospitalizationWithEDOBTriageObservation()` used the same approach, so it is migrated too ([below](#pcmaternal-cms0334-and-cms1028)). Its drafted logic is enabled: `"Encounter With Age Range"` is built with `CQMElements."Inpatient Hospitalization Encounters"`, over the inpatient encounters and the ED, OB triage and observation encounters, and the helper, which keeps its name, is `hospitalization()`. Its own `Encounter Inpatient` and `Observation Services` value sets, the same as CQMConcepts', are no longer used and are removed. CMS1028 doesn't change. CMS0334's `lastGravida()`, `lastHistoryPretermBirth()`, `lastHistoryTermBirth()` and `lastParity()` take a US Quality Core Encounter, so that they can call PCMaternal's `lastTimeOfDelivery()`. CMS0334 now compiles, for the first time in this guide |
+| CMS0506, CMS0816, CMS0819, CMS0826, CMS0877, CMS1336 (TobaccoCessation), CMS1017 | These don't use CQMCommon, but each had a local `hospitalizationWithPriorEDAndObservation()` built partly on CQMElements, so they are migrated too ([below](#measures-with-a-local-hospitalization-helper)). The inpatient population is built with `CQMElements."Inpatient Hospitalization Encounters"`, as for CMS0871, the 76 helper calls are `hospitalization()`, and the helper is deleted |
+| CMS1061 (PostopVTE), CMS1218 | Local hospitalization helpers of the same kind, which the assessment didn't list ([below](#measures-with-a-local-hospitalization-helper)). PostopVTE's two inpatient populations are built with `CQMElements."Inpatient Hospitalization Encounters"` over the ED and outpatient surgery encounters; its `hospitalizationWithPriorOutpatientSurgeryAndED()` is `hospitalization()` and its length-of-stay helper is `hospitalizationLengthOfStay()`. CMS1218's elective inpatient population is built the same way over the observation and outpatient surgery encounters (not ED); its `hospitalizationWithPriorObservationAndOutpatientSurgery()` is `hospitalization()`, its ED-visit exclusion uses the start of `hospitalization()`, and its procedural location check uses the grouped encounter. Their helpers are deleted |
+{: .grid}
+
+Results can change where encounters overlap or are linked, as [below](#why-results-will-change). That is the intended correction, but no measure test cases were run for this change. Two things to know:
+
+* **Hospitalization start ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)).** From CQMElements 0.8.000, `hospitalization()` starts at the earliest start of the linked encounters. In 0.6.000 it took the start of the first one in order of end, which came out late when one linked encounter lay inside another. In the local-helper measures, PostopVTE and CMS1218 the linked encounters can now include an ED, observation or outpatient surgery encounter inside the inpatient stay, which their helpers didn't link, because they took only those that started before the admission. With the earliest start, such an encounter doesn't change the start of the hospitalization. In CMS1218 the start also decides its ED-visit exclusion.
+* **Outpatient surgery status.** CQMElements counts only finished outpatient surgery encounters, where CQMCommon's outpatient surgery variant (CMS0529 and CMS0844) accepted any status.
+
+**Proposed versions.** The measure and shared library changes are proposals, based on the Round 2 common libraries, that measure developers may use as part of applying the Round 1 feedback. Measures and libraries with proposed changes have a minor version increment plus a `-proposed` suffix (see [Libraries](libraries.html)). Each library has a NOTE giving the version it was submitted with for Round 1 review. Each change in the CQL has a `// Round 2:` comment that explains it and cites the related issues: [#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21) for all of them, and also [#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69) for the hospitalization changes. The Common library changes that don't come from the CQMCommon removal are described [below](#round-2-changes-to-the-common-libraries). The libraries refactored above are:
+
+| Library | Round 1 version | Proposed version |
+|---|---|---|
+| NHSNAcuteCareHospitalMonthlyInitialPopulation | 0.1.002 | 0.2.000-proposed |
+| CMS1017FHIRHHFI | 1.0.006 | 1.1.000-proposed |
+| PostopVTEFHIR (CMS1061) | 0.0.026 | 0.1.000-proposed |
+| CMS1218FHIRHHRF | 1.0.008 | 1.1.000-proposed |
+| CMS0136FHIRChildADHDMedFollowUp | 1.0.002 | 1.1.000-proposed |
+| JCCommon | 8.39.000 | 8.40.000-proposed |
+| CMS71FHIRSTKAnticoagAFFlutter | 1.0.002 | 1.1.000-proposed |
+| CMS72FHIRSTKAntithromboticDay2 | 1.0.001 | 1.1.000-proposed |
+| CMS871FHIRHHHyper | 1.0.001 | 1.1.000-proposed |
+| CMS832FHIRHHAKI | 1.0.001 | 1.1.000-proposed |
+| CMS986FHIRMalnutritionScore | 1.0.003 | 1.1.000-proposed |
+| CMSFHIR0529HybridHospitalWideReadmission | 0.7.002 | 0.8.000-proposed |
+| CMSFHIR0844HybridHospitalWideMortality | 0.7.002 | 0.8.000-proposed |
+| CMS506FHIRSafeUseofOpioids | 1.0.003 | 1.1.000-proposed |
+| CMS816FHIRHHHypo | 1.0.002 | 1.1.000-proposed |
+| CMS819FHIRHHORAE | 1.0.004 | None: the measure developer's Round 2 draft (`Draft based on 1.0.004`), [below](#measures-with-a-local-hospitalization-helper) |
+| CMS826FHIRHHPI | 1.0.002 | 1.1.000-proposed |
+| CMS877HHARMBFHIR | 0.3.009 | 0.4.000-proposed |
+| TobaccoCessationFHIR (CMS1336) | 0.4.005 | 0.5.000-proposed |
+| PCMaternal | 5.33.000 | 5.34.000-proposed |
+| CMS0334FHIRPCCesareanBirth | 1.0.003 | 1.1.000-proposed |
+| CMS1028FHIRPCSevereOBComps | 1.0.005 | 1.1.000-proposed |
+{: .grid}
+
 ### Summary
 
-This page assesses moving the measures and libraries in this guide from [CQMCommon](Library-CQMCommon.html) to the newer Common libraries, [CQMConcepts](Library-CQMConcepts.html), [CQMElements](Library-CQMElements.html) and [CQMInferences](Library-CQMInferences.html). The aim is that every library uses the hospitalization logic in CQMElements, which handles overlapping and linked encounters.
+This page assesses moving the measures and libraries in this guide from CQMCommon to the newer Common libraries, [CQMConcepts](Library-CQMConcepts.html), [CQMElements](Library-CQMElements.html) and [CQMInferences](Library-CQMInferences.html). The aim is that every library uses the hospitalization logic in CQMElements, which handles overlapping and linked encounters.
 
 | Group | Libraries | Change |
 |---|---|---|
@@ -43,7 +94,7 @@ Two things to watch:
 * **The CQMElements functions need the grouped encounters.** Called on an encounter retrieved directly, `hospitalization()` and the related functions find no linked encounters and return an empty interval or null, with no error.
 * **Removing CQMCommon can rebind calls silently.** CQMCommon and CQMElements both define `edVisit()` and `lengthInDays()` (also in CQMConcepts) with the same signatures. Where a library includes both, the translator binds these calls to CQMCommon today (confirmed in the ELM for CMS0529). With CQMCommon removed, the same calls bind to the CQMElements or CQMConcepts versions without any compile error.
 
-One design choice is left to each measure. `"Hospitalization Encounters"` represents each linked group by its *last* encounter. A measure that selects inpatient episodes by that encounter's type (for example `where H.type in "Encounter Inpatient"`, as [JCCommon](Library-JCCommon.html) does) drops a group whose last encounter is an ED or observation visit starting within the hour after discharge. Selecting groups that *contain* an inpatient encounter keeps them. Which one is right is part of the measure's definition.
+One design choice is left to each measure. `"Hospitalization Encounters"` represents each linked group by its *last* encounter. A measure that selects inpatient episodes by that encounter's type (for example `where H.type in "Encounter Inpatient"`, as [JCCommon](Library-JCCommon.html) does) drops a group whose last encounter is an ED or observation visit starting within the hour after discharge. Selecting groups that *contain* an inpatient encounter keeps them. Which one is right is part of the measure's definition. In Round 2, JCCommon builds its population with `CQMElements."Inpatient Hospitalization Encounters"` instead, which keeps each nonelective inpatient encounter as the population member, with the ED and observation encounters linked to it. That keeps an encounter followed by an ED or observation visit within the hour, and counts back-to-back inpatient encounters as separate episodes.
 
 ### Libraries that use CQMCommon
 
@@ -84,6 +135,12 @@ Each measure retrieves its inpatient encounters directly (`["USQualityCore.Encou
 | [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html) Hospital Harm - Anticoagulant-Related Major Bleeding | 29 | The most call sites, across many definitions | 0.5–1 day |
 {: .grid}
 
+**Round 2.** All seven are migrated ([above](#status)), with `CQMElements."Inpatient Hospitalization Encounters"` (new in 0.6.000) in place of `"Hospitalization Encounters"`. It keeps each inpatient encounter as the population member, so inpatient encounters still aren't linked to each other. The ED and observation encounters linked to it are those ending in the hour before it starts or during it, so it now also links those that start after the admission. It also no longer returns null when an ED or observation encounter ends after the inpatient one, as the helper's `singleton from` did ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). CMS1017's 120-day limit is unchanged. No test cases were run for the change.
+
+CMS0819 is the measure developer's draft Round 2 submission (`Draft based on 1.0.004`) rather than a proposed version. It builds its inpatient population with `CQMElements."Inpatient Hospitalization Encounters"` and uses `hospitalization()` and `includedEncounters()` in the same way, but kept its earlier definitions and the local helper, which are no longer used. They fail every test case in MADiE's engine, so this guide comments them out, each with a `// Round 2:` comment.
+
+Two more measures had local helpers of the same kind, which this assessment didn't list, and are migrated the same way ([above](#status)): PostopVTE (CMS1061), whose `hospitalizationWithPriorOutpatientSurgeryAndED()` linked prior ED and outpatient surgery encounters, and CMS1218, whose `hospitalizationWithPriorObservationAndOutpatientSurgery()` linked prior observation and outpatient surgery encounters and left out ED, because the measure excludes encounters with an ED visit.
+
 ### PCMaternal, CMS0334 and CMS1028
 
 [PCMaternal](Library-PCMaternal.html) has its own `hospitalizationWithEDOBTriageObservation()`. It uses the CQMCommon approach (one observation stay and one ED or OB triage visit, each linked only if it ends in the hour before the next encounter starts, over raw retrieves), so delivery stays that begin with an overlapping triage or observation encounter start late.
@@ -115,6 +172,8 @@ The change stays inside PCMaternal: base `"Encounter With Age Range"` on this de
 
 **Resolve the testing issue first.** Every change on this page uses the same `"Hospitalization Encounters"` pattern, so whatever stopped it here may affect all of them. The function returns new Encounter instances as population members, which is the likeliest place for MADiE testing to have trouble. The Joint Commission publishes PCMaternal and also uses the pattern in JCCommon, so it may already know.
 
+**Round 2.** PCMaternal's draft is enabled, with `CQMElements."Inpatient Hospitalization Encounters"` in place of `"Hospitalization Encounters"` and the type filter, and CMS0334's compile errors are fixed ([above](#status)). The testing issue is still unknown, and no test cases were run for the change.
+
 ### Libraries that include CQMCommon without using it
 
 These 35 measure libraries include CQMCommon but use nothing from it. The include can simply be deleted, at about 15 minutes each, most of it MADiE's draft, version and export steps: about 1 day in all. Their results don't change.
@@ -122,6 +181,59 @@ These 35 measure libraries include CQMCommon but use nothing from it. The includ
 [CMS0002FHIR](Measure-CMS0002FHIRPCSDepScreenAndFollowUp.html), [CMS0050FHIR](Measure-CMS0050FHIRReceiptofSpecialistReport.html), [CMS0117FHIR](Measure-CMS0117FHIRChildImmunStatus.html), [CMS0129FHIR](Measure-CMS0129FHIRProstCaBoneScanUse.html), [CMS0143FHIR](Measure-CMS0143FHIRPOAGOpticNerveEval.html), [CMS0144FHIR](Measure-CMS0144FHIRHFBetaBlockerForLVSD.html), [CMS0149FHIR](Measure-CMS0149FHIRDementiaCognitiveAssess.html), [CMS0156FHIR](Measure-CMS0156FHIRHighRiskMedsElderly.html), [CMS0159FHIR](Measure-CMS0159FHIRDepRemissionat12Months.html), [CMS0177FHIR](Measure-CMS0177FHIRChildMDDSuicideAssmt.html), [CMS0314FHIR](Measure-CMS0314FHIRHIVViralSuppression.html), [CMS0334FHIR](Measure-CMS0334FHIRPCCesareanBirth.html), [CMS0349FHIR](Measure-CMS0349FHIRHIVScreening.html), [CMS0506FHIR](Measure-CMS506FHIRSafeUseofOpioids.html), [CMS0645FHIR](Measure-CMS0645FHIRBoneDensityPCADTherapy.html), [CMS0646FHIR](Measure-CMS0646FHIRIntravesicalBCGTherapy.html), [CMS0771FHIR](Measure-CMS0771FHIRUrinarySymptomScoreBPH.html), [CMS0816FHIR](Measure-CMS816FHIRHHHypo.html), [CMS0819FHIR](Measure-CMS819FHIRHHORAE.html), [CMS0826FHIR](Measure-CMS826FHIRHHPI.html), [CMS0877FHIR](Measure-CMS877HHARMBFHIR.html), [CMS0951FHIR](Measure-CMS0951FHIRKidneyHealthEvalforDiabetesOrHtn.html), [CMS0996FHIR](Measure-CMS0996AptTxforSTEMIinED.html), [CMS1028FHIR](Measure-CMS1028FHIRPCSevereOBComps.html), [CMS1056FHIR](Measure-CMS1056FHIRCTClinical.html), [CMS1074FHIR](Measure-CMS1074FHIRCTIQR.html), [CMS1154FHIR](Measure-CMS1154ScreeningPrediabetesFHIR.html), [CMS1157FHIR](Measure-CMS1157FHIRHIVRetention.html), [CMS1188FHIR](Measure-CMS1188FHIRHIVSTITesting.html), [CMS1206FHIR](Measure-CMS1206FHIRCTOQR.html), [CMS1218FHIR](Measure-CMS1218FHIRHHRF.html), [CMS1244FHIR](Measure-CMS1244FHIRECATHOQR.html), [CMS1264FHIR](Measure-CMS1264FHIRECATREHQR.html), [CMS1336FHIR](Measure-TobaccoCessationFHIR.html), [CMS1340FHIR](Measure-CMS1317AdvancedCarePlanningFHIR.html)
 
 Six of them (CMS0506, CMS0816, CMS0819, CMS0826, CMS0877 and CMS1336) are also in the [local helper](#measures-with-a-local-hospitalization-helper) group, and CMS0334 and CMS1028 in the [PCMaternal](#pcmaternal-cms0334-and-cms1028) group; deleting their include is part of that work.
+
+### Round 2 changes to the Common libraries
+
+The Round 2 versions of the Common libraries (CQMConcepts 0.7.000, CQMElements 0.9.000 and CQMInferences 0.8.000) change some results for measures that already use them. The migration should target these versions, and its test cases should expect these results.
+
+**Conditions and allergies with no onset (CQMConcepts `prevalencePeriod()`).** In 0.5.000 a Condition or AllergyIntolerance with no onset got a prevalence period with a closed null start, which CQL reads as "from the beginning of time". The same happened to an onset Range with no low value. In 0.6.000 the start came from `knownStart()`, so a missing onset was an unknown start, as FHIR intends, and comparisons that depend on the start returned null rather than true. In 0.7.000 `Period()` treats an active period with no start as present from the beginning of time (`Interval[null, null]`). So an active condition or allergy with no onset qualifies again, as in 0.5.000. One that isn't active, such as one with no clinical status, still has an unknown start, as in 0.6.000. For an active condition with no onset, compared with the measurement period:
+
+| Comparison | 0.5.000 | 0.6.000 | 0.7.000 |
+|---|---|---|---|
+| `overlaps` | true | null | true |
+| `starts on or before end of` | true | null | true |
+| `overlaps before` | true | null | true |
+{: .grid}
+
+A condition abated before the measurement period gives the same results as before (`overlaps` false, `ends before start of` true). The new `Period()` also no longer raises an error when the abatement is before the onset; it returns an interval that ends at the abatement and has an unknown start.
+
+`prevalencePeriod()` is used by 26 measures: CMS0002, CMS0022, CMS0056, CMS0069, CMS0090, CMS0129, CMS0133, CMS0135, CMS0142, CMS0143, CMS0144, CMS0149, CMS0159, CMS0314, CMS0347, CMS0645, CMS0646, CMS0951, CMS1017, CMS1154, CMS1157, CMS1188, CMS506, CMS877, CMS986 and PostopVTE. Seven of them have test cases with an active or status-less condition or allergy that has no onset. With 0.7.000 the cases with an active one give the same results as with 0.5.000. Only the cases where every such condition or allergy has no status may still change, in CMS0133, CMS0144 and CMS877:
+
+| Measure | Cases with an active one | Cases with only status-less ones | Cases |
+|---|---|---|---|
+| PostopVTE | 41 | 0 | 58 |
+| CMS0144 | 3 | 2 | 48 |
+| CMS1017 | 4 | 0 | 63 |
+| CMS0133 | 0 | 3 | 73 |
+| CMS0135 | 3 | 0 | 40 |
+| CMS877 | 1 | 1 | 53 |
+| CMS986 | 1 | 0 | 161 |
+{: .grid}
+
+For those, the measure developer decides whether a status-less condition with no recorded onset should qualify. If it should, the test data needs an onset, or the logic needs to say so explicitly, for example with `hasKnownStart()`. `relevantDate()` also changed. An onset Range with no low value is now treated as no onset, so the asserted or recorded date is used. Only CMS0996 uses it.
+
+**Order of the linked encounters (CQMElements `"Hospitalization Encounters"`).** The linked encounters are now ordered by end rather than start, so the encounter that represents a group is the one that ends last, and an ongoing encounter (no end) is last. So `start of First(...)` isn't the earliest start when one linked encounter lies inside another ([#69](https://github.com/cqframework/dqm-content-cms-2027/issues/69)). In 0.8.000, `hospitalization()` and the period `"Inpatient Hospitalization Encounters"` returns take the earliest start (`Min`), and the nine measures that computed the start themselves now call `hospitalization()`. A migrated measure should do the same, and should compute any other start over the linked encounters with `Min(... start of E.period)`, not `First`. 0.8.000 also groups each encounter by the start of its period, which gives the same groups and avoids a cql-execution failure for ongoing encounters when the evaluation is in UTC, as in MADiE.
+
+**Other CQMConcepts 0.7.000 changes.** `toDayNumbers()` now counts the complete days correctly when the start and end have different timezone offsets. 0.7.000 also adds `startOfDay()`, `endOfDay()`, `hospitalDays()`, `hospitalDay()` and `hospitalDayNumber()`. NHSNHOB has its own `hospitalDays()`, `hospitalDay()` and `hospitalDayNumber()`, which it still uses.
+
+**FHIRBuilders 0.3.000, CQMElements 0.9.000 and CQMInferences 0.8.000.** From translator 5.8.0, which MADiE takes up in 5.9.0 in its next release, gathering data requirements overflows the stack when a function passes an expression on its operand to another function whose operand has the same name ([clinical_quality_language#2041](https://github.com/cqframework/clinical_quality_language/issues/2041)). FHIRBuilders 0.3.000 works around it by renaming the operands of the builders that other builders call. CQMElements 0.9.000 includes FHIRBuilders 0.3.000, and separately renames the let `includedEncounters` in `"Hospitalization Encounters"` to `included`, so it no longer hides the `includedEncounters()` function, which the translator warned about ([#49](https://github.com/cqframework/dqm-content-cms-2027/issues/49)). CQMInferences 0.8.000 only includes CQMElements 0.9.000. Operand and let names aren't part of a function's signature, so no measure changes beyond its include versions, and no results change.
+
+**CQMUSQualityCoreCommon and CQMCumulativeMedicationDuration.** These replace the USQualityCoreCommon library published in US Quality Core 0.5.0 and the CumulativeMedicationDuration library published in US CQL 2.0.0 ([#21](https://github.com/cqframework/dqm-content-cms-2027/issues/21)).
+
+All 64 measures and libraries that included the published USQualityCoreCommon now include CQMUSQualityCoreCommon instead. What they use from it is unchanged in CQMUSQualityCoreCommon, with the exception of `getId()` (below).
+
+The 15 measures and libraries that included the published CumulativeMedicationDuration include CQMCumulativeMedicationDuration instead. Measures that used the non-fluent functions in this library were updated to use the fluent functions instead. Note that this update can change results: based on Round 1 feedback, the duration calculations were expanded to better account for the possible elements in the Timing value. The calculations have been tested, and based on review of all the existing measure test cases, none of the changes should impact measure test cases.
+
+**`getId()` (CQMUSQualityCoreCommon).** CQMUSQualityCoreCommon doesn't have the published USQualityCoreCommon's `getId()`, which returns everything after the last slash of a reference. Three measures used it. Where it compared a reference with a resource id, the comparison is now FHIRCommon's `references()`:
+
+| Library | Round 1 | Round 2 |
+|---|---|---|
+| CMS0646 `getStagingProcedure` | `FirstBladderCancerStagingMP.id = StagingReference.reference.getId ( )` | `StagingReference.references ( FirstBladderCancerStagingMP )` |
+| CMS1017 `isActiveAtAdmission` | `medication.subject.reference.getId ( ) = Patient.id` | `medication.subject.references ( Patient )` |
+| NHSNACH `getLocation` | `Locations.id = reference.reference.getId ( )` | `reference.references ( Locations )` |
+{: .grid}
+
+NHSNACH also uses `getId()` to report the id in a diagnosis's encounter reference (`encounterReferenceId`, in its two diagnosis definitions). That is a value it returns, not a comparison, so NHSNACH has a local copy of the published function, `define fluent function getId(uri String): Last(Split(uri, '/'))`, and those lines are as they were in Round 1. A migrated measure should do the same: use `references()` to match a reference to a resource, and keep a local `getId()` only where it needs the id as a value.
 
 ### Effort and order
 
@@ -146,3 +258,4 @@ The counts on this page come from the CQL in `input/cql`, as extracted from the 
 * A library "uses" CQMCommon if it references one of CQMCommon's declarations through its alias, or calls one of CQMCommon's fluent functions without defining a local function of the same name.
 * Which library an ambiguous fluent call binds to was checked in the ELM the IG Publisher generates.
 * Call counts are occurrences in the CQL, excluding comments.
+

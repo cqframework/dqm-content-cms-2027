@@ -1,4 +1,8 @@
-library CMS826FHIRHHPI version '1.0.002'
+library CMS826FHIRHHPI version '1.1.000-proposed'
+
+/*
+NOTE: This library was submitted for round 1 review with version '1.0.002'. The version has been incremented to '1.1.000' with a -proposed suffix to indicate that the changes here are proposed updates based only on the round 2 updated common libraries. Measure developers can use these proposed changes as part of applying round 1 feedback.
+*/
 
 using USQualityCore version '0.5.0'
 using USCore version '6.1.0-derived'
@@ -8,14 +12,14 @@ include hl7.fhir.uv.cql.FHIRHelpers version '4.0.1' called FHIRHelpers
 include hl7.fhir.uv.cql.FHIRCommon version '2.0.0' called FHIRCommon
 include hl7.fhir.us.cql.USCoreCommon version '2.0.0' called USCoreCommon
 include hl7.fhir.us.cql.USCoreElements version '2.0.0' called USCoreElements
-include fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' called USQualityCoreCommon
-include CQMCommon version '5.2.000' called CQMCommon
-include CQMElements version '0.5.000' called CQMElements
-include CQMInferences version '0.5.000' called CQMInferences
-include CQMConcepts version '0.5.000' called CQMConcepts
-include ClaimCommon version '0.5.000' called ClaimCommon
-include ClaimElements version '0.5.000' called ClaimElements
-include SupplementalDataElements version '6.1.000' called SDE
+include CQMUSQualityCoreCommon version '0.2.000' called CQMUSQualityCoreCommon // Round 2: in place of fhir.onc."us-quality-core".USQualityCoreCommon version '0.5.0' (#21)
+include CQMElements version '0.9.000' called CQMElements // Round 2: was version '0.5.000' (#21)
+include CQMInferences version '0.8.000' called CQMInferences // Round 2: was version '0.5.000' (#21)
+include CQMConcepts version '0.7.000' called CQMConcepts // Round 2: was version '0.5.000' (#21)
+include ClaimCommon version '0.6.000' called ClaimCommon // Round 2: was version '0.5.000' (#21)
+include ClaimElements version '0.6.000' called ClaimElements // Round 2: was version '0.5.000' (#21)
+include SupplementalDataElements version '6.2.000' called SDE // Round 2: was version '6.1.000' (#21)
+// Round 2: removed include CQMCommon version '5.2.000', which is deprecated (#21)
 
 codesystem "LOINC": 'http://loinc.org'
 
@@ -74,7 +78,8 @@ define "Numerator":
     union "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury"
 
 define "Encounter With Age 18 And Older":
-  ["USQualityCore.Encounter": "Encounter Inpatient"] InpatientEncounter
+  // Round 2: each inpatient encounter with its ED and observation encounters, from CQMElements, so that hospitalization() can be used in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+  (CQMElements."Inpatient Hospitalization Encounters"(["USQualityCore.Encounter": "Encounter Inpatient"], CQMElements."Emergency Department Encounter" union CQMElements."Observation Encounter")) InpatientEncounter
     where InpatientEncounter.status = 'finished'
       and InpatientEncounter.period ends during day of "Measurement Period"
       and AgeInYearsAt(date from start of InpatientEncounter.period) >= 18
@@ -112,7 +117,8 @@ define "Encounter With Deep Tissue Pressure Injury POA By Indicator":
 
 define "Encounter With Deep Tissue Pressure Injury POA By Skin Exam Within First 72 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Deep Tissue Pressure Injury" SkinExam
       such that SkinExam.effective.toInterval ( ) starts 72 hours or less on or after start of hospitalizationPeriod
 
@@ -150,7 +156,8 @@ define "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury Not POA 
 
 define "Encounter With Stage 2, 3, 4 Or Unstageable Pressure Injury POA By Skin Exam Within 24 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable" SkinExam
       such that SkinExam.effective.toInterval ( ) starts 24 hours or less on or after start of hospitalizationPeriod
 
@@ -173,13 +180,15 @@ define "Encounter With New Deep Tissue Pressure Injury Not POA By Indicator":
 
 define "Encounter With New Deep Tissue Pressure Injury By Skin Exam After First 72 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Deep Tissue Pressure Injury" SkinExam
       such that SkinExam.effective.toInterval ( ) starts more than 72 hours after start of hospitalizationPeriod
 
 define "Encounter With New Stage 2, 3, 4 Or Unstageable Pressure Injury By Skin Exam After First 24 Hours":
   "Encounter With Age 18 And Older" InpatientHospitalization
-    let hospitalizationPeriod: InpatientHospitalization.hospitalizationWithPriorEDAndObservation ( )
+    // Round 2: hospitalization() from CQMElements in place of the local hospitalizationWithPriorEDAndObservation() (#21, #69)
+    let hospitalizationPeriod: InpatientHospitalization.hospitalization ( )
     with "Skin Exams With Pressure Injury Stage 2, 3, 4 or Unstageable" SkinExam
       such that SkinExam.effective.toInterval ( ) starts more than 24 hours after start of hospitalizationPeriod
 
@@ -219,14 +228,4 @@ define "Skin Exams With Deep Tissue Pressure Injury":
   "Clinical Skin Exams With Deep Tissue Pressure Injury"
     union "Simple Skin Exams With Deep Tissue Pressure Injury"
 
-define fluent function hospitalizationWithPriorEDAndObservation(InpatientEncounter USQualityCore.Encounter):
-  ( singleton from ( ( CQMElements."Hospitalization Encounters" ( { InpatientEncounter }
-      union ( CQMElements."Observation Encounter" Obs
-          where start of Obs.period before start of InpatientEncounter.period
-      )
-      union ( CQMElements."Emergency Department Encounter" ED
-          where start of ED.period before start of InpatientEncounter.period
-      ) ) ) GroupedEncounter
-      where GroupedEncounter.id = InpatientEncounter.id
-  ) ) GroupedHospitalization
-    return Interval[start of First(GroupedHospitalization.includedEncounters()).period, end of InpatientEncounter.period]
+// Round 2: removed the local hospitalizationWithPriorEDAndObservation(), which grouped each inpatient encounter with prior ED and observation encounters on every call; its calls are hospitalization() from CQMElements, on the inpatient encounters grouped once by CQMElements."Inpatient Hospitalization Encounters" (#21, #69)

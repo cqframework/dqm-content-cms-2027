@@ -90,7 +90,7 @@
       }
     ]
   },
-  "date": "2026-12-10T15:02:46+00:00",
+  "date": "2026-12-28T21:55:04+00:00",
   "publisher": "Centers for Medicare & Medicaid Services (CMS)",
   "description": "CMS819FHIRHHORAE",
   "relatedArtifact": [
@@ -103,6 +103,11 @@
       "type": "depends-on",
       "display": "FHIR model information",
       "resource": "http://fhir.org/guides/cqf/common/Library/FHIR-ModelInfo|4.0.1"
+    },
+    {
+      "type": "depends-on",
+      "display": "Library CQMUSQualityCoreCommon",
+      "resource": "https://madie.cms.gov/Library/CQMUSQualityCoreCommon|0.2.000"
     },
     {
       "type": "depends-on",
@@ -126,48 +131,38 @@
     },
     {
       "type": "depends-on",
-      "display": "Library USQualityCoreCommon",
-      "resource": "https://madie.cms.gov/http://fhir.org/guides/onc/us-quality-core/Library/USQualityCoreCommon|0.5.0"
-    },
-    {
-      "type": "depends-on",
-      "display": "Library CQMCommon",
-      "resource": "https://madie.cms.gov/Library/CQMCommon|5.2.000"
-    },
-    {
-      "type": "depends-on",
       "display": "Library CQMElements",
-      "resource": "https://madie.cms.gov/Library/CQMElements|0.5.000"
+      "resource": "https://madie.cms.gov/Library/CQMElements|0.9.000"
     },
     {
       "type": "depends-on",
       "display": "Library CQMInferences",
-      "resource": "https://madie.cms.gov/Library/CQMInferences|0.5.000"
+      "resource": "https://madie.cms.gov/Library/CQMInferences|0.8.000"
     },
     {
       "type": "depends-on",
       "display": "Library CQMConcepts",
-      "resource": "https://madie.cms.gov/Library/CQMConcepts|0.5.000"
+      "resource": "https://madie.cms.gov/Library/CQMConcepts|0.7.000"
     },
     {
       "type": "depends-on",
       "display": "Library ClaimCommon",
-      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.5.000"
+      "resource": "https://madie.cms.gov/Library/ClaimCommon|0.6.000"
     },
     {
       "type": "depends-on",
       "display": "Library ClaimElements",
-      "resource": "https://madie.cms.gov/Library/ClaimElements|0.5.000"
+      "resource": "https://madie.cms.gov/Library/ClaimElements|0.6.000"
     },
     {
       "type": "depends-on",
       "display": "Library MedicationCommon",
-      "resource": "https://madie.cms.gov/Library/MedicationCommon|0.2.000"
+      "resource": "https://madie.cms.gov/Library/MedicationCommon|0.3.000"
     },
     {
       "type": "depends-on",
       "display": "Library SDE",
-      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.1.000"
+      "resource": "https://madie.cms.gov/Library/SupplementalDataElements|6.2.000"
     },
     {
       "type": "depends-on",
@@ -223,9 +218,17 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
       ],
       "mustSupport": [
+        "type",
+        "status",
+        "location",
         "period",
-        "id",
-        "location"
+        "id"
+      ],
+      "codeFilter": [
+        {
+          "path": "type",
+          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
+        }
       ]
     },
     {
@@ -234,17 +237,9 @@
         "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-encounter"
       ],
       "mustSupport": [
-        "type",
-        "status",
         "period",
-        "id",
-        "location"
-      ],
-      "codeFilter": [
-        {
-          "path": "type",
-          "valueSet": "http://cts.nlm.nih.gov/fhir/ValueSet/2.16.840.1.113883.3.666.5.307"
-        }
+        "location",
+        "id"
       ]
     },
     {
@@ -255,6 +250,7 @@
       "mustSupport": [
         "medication",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ],
@@ -273,6 +269,7 @@
       "mustSupport": [
         "medication",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ],
@@ -291,6 +288,7 @@
       "mustSupport": [
         "medication.reference",
         "effective",
+        "context",
         "dosage",
         "dosage.route"
       ]
@@ -298,7 +296,7 @@
     {
       "type": "Medication",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Medication"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-medication"
       ],
       "mustSupport": [
         "id",
@@ -308,7 +306,7 @@
     {
       "type": "Location",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Location"
+        "http://fhir.org/guides/onc/us-quality-core/StructureDefinition/us-quality-core-location"
       ],
       "mustSupport": [
         "type"
@@ -349,12 +347,12 @@
       ]
     },
     {
-      "type": "Condition",
+      "type": "Location",
       "profile": [
-        "http://hl7.org/fhir/StructureDefinition/Condition"
+        "http://hl7.org/fhir/StructureDefinition/Location"
       ],
       "mustSupport": [
-        "onset"
+        "type"
       ]
     }
   ],
