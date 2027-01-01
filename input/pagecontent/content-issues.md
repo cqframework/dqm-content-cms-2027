@@ -93,6 +93,13 @@ These are in the shared libraries' CQL, and the libraries' developers fix them i
 * **[#66](https://github.com/cqframework/dqm-content-cms-2027/issues/66) IG Publisher: value set pins in the expansion manifest.** This guide's expansion manifest uses each value set's latest version available in VSAC, drafts included (`includeDraft`), as the [testing manifests](terminology.html#manifest) pin them. With version pinning on, the publisher instead pins each value set at the version in the `us.nlm.vsac` package, often years older. It also stops with an error when the manifest pins a different version. Pinning in the input manifest used to work, so this is a publisher regression. Until it's fixed, this guide turns the publisher's pinning off (`pin-canonicals` is `pin-none`), and keeps in the manifest, by hand, the profile and HL7 code system pins the publisher used to add.
 * **[#5](https://github.com/cqframework/dqm-content-cms-2027/issues/5) IG Publisher: US Quality Core result types.** The publisher can't map US Quality Core types to FHIR types, so a library whose definitions return them gets no `dataRequirement` entries. Every measure in this guide uses US Quality Core. A fix to the IG Publisher is under review.
 
+### CRMI 3.0.0 features the testing manifest pre-adopts
+
+The [testing manifest](terminology.html#manifest) uses two features of CRMI 3.0.0 that CRMI 2.0.0, which this guide validates against, doesn't have. They aren't problems in the content, but each causes a build error, which `input/ignoreWarnings.txt` annotates so the QA report explains it.
+
+* **[#77](https://github.com/cqframework/dqm-content-cms-2027/issues/77) `crmi-referenceSource` on direct reference codes.** Each direct reference code names the measures that use it with a `crmi-referenceSource` extension on its `valueCoding`. CRMI 3.0.0-ballot allows the extension on a Coding; CRMI 2.0.0 allows it only on a RelatedArtifact, so the publisher reports an error for each code.
+* **[#79](https://github.com/cqframework/dqm-content-cms-2027/issues/79) `crmi-referenceIdentifier` on measure entries.** Each measure's entry gives the measure's identifiers in `crmi-referenceIdentifier` extensions. The extension is proposed in a CRMI 3.0.0 ballot comment and isn't defined yet, so the publisher reports two errors for each identifier.
+
 ### Measures and their issues
 
 The table shows, for each measure, the issues that affect it, grouped by who can address them. Hover over an issue number to see its title.
