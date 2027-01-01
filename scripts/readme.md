@@ -129,12 +129,16 @@ python scripts/valueset_code_systems.py
 `build_testing_manifests.py` writes the testing manifest library
 (`input/resources/library/MeasuresTestingManifest.json`), a CRMI manifest library for testing the clinician and
 hospital measures. It lists the measures (composed-of), each with a `crmi-intendedUsageContext` extension for
-its intended venue (the measure's own venue `useContext`, EC or EH) and its short-name identifier as the
+its intended venue (the measure's own venue `useContext`, EC or EH), a `crmi-referenceIdentifier` extension for
+each of its identifiers (a proposed CRMI 3.0.0 extension, #79), and its short-name identifier as the
 `label`, and every library, value set and code system they depend on (depends-on), each with a `crmi-referenceSource`
 for every measure that uses it. The shared libraries' test measures (`*Tests`) aren't part of the AU and are left out, but the libraries they test (<X> for <X>Tests, with its includes) are listed even where no measure uses them yet. Every entry has a `cqf-resourceType` extension on its `resource` naming the type of the artifact (Measure, Library, ValueSet or CodeSystem). A value set that a grouping value set includes cites the grouping value set
 instead, with the path `compose.include.valueSet`, so the manifest records each grouping value set's members. A measure's dependencies are those in its effective data requirements in the
 build output (`output/Measure-<id>.json`), the dependencies of the expressions it evaluates, with its primary
-library and the code systems its value sets' definitions use. It is a draft manifest:
+library and the code systems its value sets' definitions use. The codes the measures reference directly, from
+the same effective data requirements, are `cqf-directReferenceCode` extensions on the manifest, each with a
+`crmi-referenceSource` on its `valueCoding` for every measure that uses it (which pre-adopts CRMI 3.0.0-ballot,
+#77). It is a draft manifest:
 value sets are at the latest version available in VSAC, drafts included, and code systems at the versions the
 expansion manifest pins, else those in `output/Parameters-manifest.json`. The contained expansion parameters
 carry `activeOnly` and `includeDraft` (both true), a `system-version` for each value set code system and a
