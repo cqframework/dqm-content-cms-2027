@@ -35,6 +35,7 @@ The manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structure
   * the [Common libraries](libraries.html#common-libraries) that the test measures test, with the libraries they include, even where no measure uses them yet.
 
   The test measures themselves, and their test libraries, aren't in the manifest: they aren't part of the AU.
+* **Direct reference codes.** A [`cqf-directReferenceCode`](https://hl7.org/fhir/extensions/StructureDefinition-cqf-directReferenceCode.html) extension for each code the measures reference directly (a CQL `code` declaration), from each measure's effective data requirements. A `depends-on` entry can't cite a code, so the manifest lists them as the measures' effective data requirements do. Each code's system is a code system dependency. Where measures give a code different displays (such as `Male` and `Male (finding)`), the manifest uses the one most of them give.
 * **Versions.**
   * Libraries are at the versions this guide includes.
   * Value sets are at the latest version available in VSAC, drafts included. A value set with a draft is pinned at `draft`, VSAC's version for it. This includes value sets that exist in VSAC only as drafts ([#24](https://github.com/cqframework/dqm-content-cms-2027/issues/24)).
@@ -44,6 +45,7 @@ The manifest is a [CRMI manifest library](https://hl7.org/fhir/uv/crmi/Structure
 * **Sources.** A `crmi-referenceSource` extension on each dependency names an artifact that references it:
   * For a measure's dependency, it names the measure, with the path `library`.
   * For a value set that a grouping value set includes, it names the grouping value set, with the path `compose.include.valueSet`.
+  * For a direct reference code, a `crmi-referenceSource` extension on the code (its `valueCoding`) names each measure that uses it, with the path `library`. CRMI 3.0.0 allows the extension on a Coding; CRMI 2.0.0, which this guide uses, allows it only on a RelatedArtifact.
 * **Expansion parameters.** A contained Parameters resource, which the `cqf-expansionParameters` extension references, has these parameters:
   * `activeOnly` and `includeDraft`, both `true`: expansions include active codes only, and drafts are used;
   * a `system-version` for each code system the value sets use;
