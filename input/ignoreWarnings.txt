@@ -95,6 +95,7 @@ Wrong Display Name 'vital-signs' for http://terminology.hl7.org/CodeSystem/obser
 # MADiE exports identifiers with made-up naming systems; to be raised with the MADiE team; see https://github.com/cqframework/dqm-content-cms-2027/issues/8
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/login'%
 %.identifier[0].system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%
+%.value.ofType(Identifier).system: No definition could be found for URL value 'https://madie.cms.gov/measure/shortName'%
 %.system: No definition could be found for URL value 'https://madie.cms.gov/measure/cmsId'%
 
 # ClaimCommon declares made-up displays for the Present on Admission codes; see https://github.com/cqframework/dqm-content-cms-2027/issues/14
@@ -241,3 +242,7 @@ A definition for CodeSystem 'urn:oid:2.16.840.1.113883.6.238' version '1.4' coul
 
 # The testing manifest puts a crmi-referenceSource extension on each direct reference code (its valueCoding), naming the measures that use it. This is a pre-adoption of CRMI 3.0.0-ballot, which allows crmi-referenceSource on a Coding; CRMI 2.0.0, which this guide validates against, allows it only on a RelatedArtifact. Remove this when the guide moves to CRMI 3.0.0; see https://github.com/cqframework/dqm-content-cms-2027/issues/77
 The extension http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceSource v2.0.0 is not allowed to be used at this point%
+
+# The testing manifest puts a crmi-referenceIdentifier extension on each measure's composed-of entry for each identifier of the measure. This pre-adopts crmi-referenceIdentifier (0..*, Identifier, on RelatedArtifact), which a CRMI 3.0.0 ballot comment proposes and CRMI doesn't define yet, so the publisher can't find it. When CRMI defines it, check its URL and definition and remove this; see https://github.com/cqframework/dqm-content-cms-2027/issues/79
+The extension http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceIdentifier could not be found so is not allowed here%
+No definition could be found for URL value 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceIdentifier'%

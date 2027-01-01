@@ -13,7 +13,10 @@ the latest available, drafts included. It has:
 * relatedArtifact composed-of for each measure, as canonical|version (only the canonical when the version
   isn't a valid canonical version, as a MADiE draft's 'Draft based on 0.0.000' isn't), with a
   crmi-intendedUsageContext extension for each of the measure's venue useContexts (its cqm-publishablemeasure
-  intendedVenue: EC for a clinician measure, EH for a hospital measure, which extract_madie_export.py sets).
+  intendedVenue: EC for a clinician measure, EH for a hospital measure, which extract_madie_export.py sets),
+  and a crmi-referenceIdentifier extension for each of the measure's identifiers, as the measure has them (short
+  name, version-independent and version-specific ids, CMS id, CBE id). crmi-referenceIdentifier is proposed in a
+  CRMI 3.0.0 ballot comment and not yet defined (#79).
   The measures are those in input/resources/measure except the shared libraries' test measures (whose name
   ends in Tests), which aren't part of the AU, and each must have a venue. The entry's label is the measure's short-name identifier
   (CMS0002FHIR, NHSNHOB...).
@@ -72,6 +75,8 @@ LIBRARY_DIR = os.path.join(ROOT, 'input', 'resources', 'library')
 PROFILE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-manifestlibrary|2.0.0'
 REFERENCE_SOURCE = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceSource'
 INTENDED_USAGE_CONTEXT = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-intendedUsageContext'
+# proposed in a CRMI 3.0.0 ballot comment (0..*, Identifier, on RelatedArtifact); not yet defined
+REFERENCE_IDENTIFIER = 'http://hl7.org/fhir/uv/crmi/StructureDefinition/crmi-referenceIdentifier'
 RESOURCE_TYPE = 'http://hl7.org/fhir/StructureDefinition/cqf-resourceType'
 SHORT_NAME = ('http://terminology.hl7.org/CodeSystem/artifact-identifier-type', 'short-name')
 TYPES = {'1-library': 'Library', '2-valueset': 'ValueSet', '3-codesystem': 'CodeSystem'}
@@ -224,7 +229,8 @@ def build(deps, measures, built, canonicals, versions, tested=()):
         # a version that isn't a valid canonical version (a MADiE draft's 'Draft based on 0.0.000', #57) is left off
         canonical = m['url'] if re.search(r'\s', m.get('version') or ' ') else f'{m["url"]}|{m["version"]}'
         cid = b.cms_id(m)
-        entry = {'extension': [{'url': INTENDED_USAGE_CONTEXT, 'valueUsageContext': u} for u in venues(m)],
+        entry = {'extension': [{'url': INTENDED_USAGE_CONTEXT, 'valueUsageContext': u} for u in venues(m)]
+                 + [{'url': REFERENCE_IDENTIFIER, 'valueIdentifier': i} for i in m.get('identifier', [])],
                  'type': 'composed-of'}
         if short_name(m):
             entry['label'] = short_name(m)
@@ -322,7 +328,8 @@ def build(deps, measures, built, canonicals, versions, tested=()):
         'publisher': 'cqframework',
         'description': (f'Testing manifest for the {len(measures)} measures in this implementation guide ('
                         + ' and '.join(f'{n} {k}' for k, n in sorted(counts.items())) + ' measures, each with its '
-                        'intended venue, EC or EH, in a crmi-intendedUsageContext extension): the measures, every library, value set and code system they depend on, the codes '
+                        'intended venue, EC or EH, in a crmi-intendedUsageContext extension, and its identifiers in '
+                        'crmi-referenceIdentifier extensions): the measures, every library, value set and code system they depend on, the codes '
                         'they reference directly (cqf-directReferenceCode), and the code '
                         'system versions to expand the value sets with while the measures are tested (the final '
                         'draft manifest of the testing phase, see '
